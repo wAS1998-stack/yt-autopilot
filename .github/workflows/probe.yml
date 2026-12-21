@@ -1,0 +1,38 @@
+name: Probe services
+on: workflow_dispatch
+permissions:
+  contents: read
+  models: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: GitHub Models
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for M in openai/gpt-4o openai/gpt-4.1 openai/gpt-4o-mini; do
+            echo "== $M"
+            curl -sS -w "\nHTTP %{http_code}\n" "https://models.github.ai/inference/chat/completions" \
+              -H "Content-Type: application/json" -H "Authorization: Bearer $GITHUB_TOKEN" \
+              -d "{\"model\":\"$M\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with JSON {\\\"ok\\\": true} and one Hinglish sentence in key s\"}],\"response_format\":{\"type\":\"json_object\"}}" | head -c 700
+            echo
+          done
+          echo "== catalog"; curl -sS "https://models.github.ai/catalog/models" -H "Authorization: Bearer $GITHUB_TOKEN" | python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d)); print([m.get('id') for m in d][:60])" || true
+      - name: Pollinations picture
+        run: |
+          curl -sS -o /tmp/p.jpg -w "HTTP %{http_code} %{content_type} %{size_download} bytes %{time_total}s\n" --max-time 120 "https://image.pollinations.ai/prompt/vintage%20white%20sedan%20car%20on%20a%201970s%20Indian%20street%2C%20cinematic%20digital%20painting?width=1280&height=800&seed=7&nologo=true&model=flux"
+          file /tmp/p.jpg; head -c 300 /tmp/p.jpg | strings | head -5
+      - name: Edge voice
+        run: |
+          pip install -q edge-tts
+          edge-tts --voice hi-IN-MadhurNeural --text "लेकिन असली game तो तब शुरू हुआ, जब market में एक नई company की entry हुई।" --write-media /tmp/v.mp3 && ls -la /tmp/v.mp3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe
+          path: |
+            /tmp/p.jpg
+            /tmp/v.mp3
+          if-no-files-found: ignore
