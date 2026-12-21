@@ -616,11 +616,13 @@ def scene_pictures(sc):
 def shot_times(sc, dur):
     """Times inside a scene where the picture changes."""
     n = len(scene_pictures(sc)) if sc.get("type") == "image" else 0
+    if n and dur / n >= 5.0:
+        n *= 2
     return [dur * i / n for i in range(1, n)]
 
 
-def _camera(art, seed):
-    """One slow camera move over a picture: push in, pull out or drift sideways."""
+def _camera(art, seed, tight=False):
+    """One slow camera move over a picture: push in, pull out or drift sideways. tight = a closer second shot."""
     AH, AW = art.shape[:2]
     mode = seed % 3
     z0, z1 = [(1.02, 1.15), (1.17, 1.04), (1.10, 1.13)][mode]
@@ -628,6 +630,10 @@ def _camera(art, seed):
     pan = 0.055 if mode == 2 else 0.02
     c0 = (AW / 2 - side * AW * pan, AH * 0.51)
     c1 = (AW / 2 + side * AW * pan, AH * 0.49)
+    if tight:
+        z0, z1 = (1.42, 1.52) if mode != 1 else (1.52, 1.42)
+        c0 = (AW / 2 + side * AW * 0.07, AH * 0.43)
+        c1 = (AW / 2 + side * AW * 0.09, AH * 0.42)
 
     def view(f, v, k):
         z = (z0 + (z1 - z0) * v) * k[0]
@@ -661,9 +667,13 @@ def s_shots(sc, dur):
         lines = [l for l in (sc.get("lines") or []) if l][:2] or [" "]
         return s_text({"lines": lines, "hl": sc.get("hl", ())}, dur)
     arts = [cover(a, zoom=1.3) for a in arts]
-    n = len(arts)
     seed = zlib.crc32(sc.get("narration", "x").encode())
-    views = [_camera(a, seed + i) for i, a in enumerate(arts)]
+    views = []
+    for i, a in enumerate(arts):  # each picture gives a wide shot, then a closer one when the scene is long enough
+        views.append(_camera(a, seed + i))
+        if dur / len(arts) >= 5.0:
+            views.append(_camera(a, seed + i, tight=True))
+    n = len(views)
     twist = sc.get("kick") == "twist"
     label, stat = sc.get("label"), sc.get("stat")
     card = corner_card(label.get("title", ""), label.get("sub")) if isinstance(label, dict) and label.get("title") else None

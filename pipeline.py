@@ -375,11 +375,35 @@ def _eleven_say(text, cfg):
     return np.frombuffer(r.content, dtype=np.int16).astype(np.float32) / 32768
 
 
+def _sarvam_say(text, cfg):
+    v = cfg["voice"]
+    out = []
+    parts = re.findall(r".{1,1400}(?:[।?!.]|$)\s*", text, re.S) or [text]  # stay well under the per-request limit
+    for part in [p.strip() for p in parts if p.strip()]:
+        r = requests.post("https://api.sarvam.ai/text-to-speech", timeout=300,
+                          headers={"api-subscription-key": os.environ["SARVAM_API_KEY"]},
+                          json={"text": part, "target_language_code": "hi-IN", "model": v.get("sarvam_model", "bulbul:v3"),
+                                "speaker": v.get("sarvam_speaker", "shubh"), "pace": float(v.get("sarvam_pace", 1.0)),
+                                "speech_sample_rate": 24000})
+        if r.status_code >= 400:
+            raise RuntimeError(f"sarvam {r.status_code}: {r.text[:300]}")
+        audios = r.json().get("audios") or []
+        if not audios:
+            raise RuntimeError(f"sarvam returned no audio: {r.text[:200]}")
+        out.append(_decode(base64.b64decode(audios[0])))
+    return np.concatenate(out)
+
+
 def voice_provider(cfg):
     """elevenlabs when its key and voice are set, else whatever config says; falls back to the offline voice."""
     prov = cfg["voice"]["provider"]
     if prov == "auto":
-        prov = "elevenlabs" if os.environ.get("ELEVENLABS_API_KEY") and cfg["voice"].get("elevenlabs_voice_id") else "edge"
+        if os.environ.get("SARVAM_API_KEY"):
+            prov = "sarvam"
+        elif os.environ.get("ELEVENLABS_API_KEY") and cfg["voice"].get("elevenlabs_voice_id"):
+            prov = "elevenlabs"
+        else:
+            prov = "edge"
     return prov
 
 
@@ -388,12 +412,12 @@ def speak(narration, cfg):
     if prov == "silent":
         return np.zeros(int(SR * max(2.0, len(narration) / 15)), np.float32)
     try:
-        return {"edge": _edge_say, "kokoro": _kokoro_say, "elevenlabs": _eleven_say}[prov](narration, cfg)
+        return {"edge": _edge_say, "kokoro": _kokoro_say, "elevenlabs": _eleven_say, "sarvam": _sarvam_say}[prov](narration, cfg)
     except Exception as e:
-        if prov == "kokoro":
+        if prov == "edge":
             raise
-        print(f"  {prov} voice failed ({str(e)[:80]}); using the offline voice for this scene")
-        return _kokoro_say(narration, cfg)
+        print(f"  {prov} voice failed ({str(e)[:300]}); using the free Edge voice for this scene")
+        return _edge_say(narration, cfg)
 
 
 # ---------- picture providers ----------
@@ -404,6 +428,45 @@ def _img_cloudflare(prompt, seed):
                       timeout=180)
     r.raise_for_status()
     return base64.b64decode(r.json()["result"]["image"])
+
+
+def _openai_image(prompt, cfg, quality, ref=None):
+    """One picture from OpenAI. With ref (a PNG path), the hero in that picture is kept the same."""
+    im = cfg["images"]
+    auth = {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]}
+    base = {"model": im.get("openai_model", "gpt-image-2.5-sunburst"), "prompt": prompt,
+            "size": im.get("openai_size", "1536x1024"), "quality": quality}
+    if ref:
+        with open(ref, "rb") as fh:
+            r = requests.post("https://api.openai.com/v1/images/edits", headers=auth, data=base,
+                              files={"image": ("hero.png", fh, "image/png")}, timeout=600)
+        if r.status_code >= 400:  # newer form of the same endpoint: JSON with image references
+            b64 = base64.b64encode(Path(ref).read_bytes()).decode()
+            r = requests.post("https://api.openai.com/v1/images/edits", headers=auth, timeout=600,
+                              json={**base, "images": [{"image_url": "data:image/png;base64," + b64}]})
+    else:
+        r = requests.post("https://api.openai.com/v1/images/generations", headers=auth, json={**base, "n": 1}, timeout=600)
+    if r.status_code >= 400:
+        raise RuntimeError(f"openai {r.status_code}: {r.text[:300]}")
+    d = r.json()["data"][0]
+    return base64.b64decode(d["b64_json"]) if d.get("b64_json") else requests.get(d["url"], timeout=300).content
+
+
+def make_hero_sheet(sb, work, cfg, log=print):
+    """Draws the hero once. Every later picture of him is made from this sheet so his face stays the same."""
+    if image_provider(cfg) != "openai" or not sb.get("hero"):
+        return None
+    dest = work / "hero.png"
+    try:
+        data = _openai_image(f"{cfg['images']['style']}. Character reference sheet on a plain light background: "
+                             f"{sb['hero']}. Show him twice, side by side: full body standing, and a close-up of his face.",
+                             cfg, cfg["images"].get("key_quality", "medium"))
+        dest.write_bytes(data)
+        log("  hero sheet made")
+        return str(dest)
+    except Exception as e:
+        log(f"  hero sheet failed ({str(e)[:200]}); the hero will be described in words instead")
+        return None
 
 
 _last_poll = [0.0]
@@ -426,18 +489,35 @@ def _img_pollinations(prompt, seed):
 def image_provider(cfg):
     prov = cfg["images"]["provider"]
     if prov == "auto":
-        prov = "cloudflare" if os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_API_TOKEN") else "pollinations"
+        if os.environ.get("OPENAI_API_KEY"):
+            prov = "openai"
+        elif os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_API_TOKEN"):
+            prov = "cloudflare"
+        else:
+            prov = "pollinations"
     return prov
 
 
-def make_picture(prompt, dest, cfg, seed):
+def make_picture(prompt, dest, cfg, seed, quality="low", ref=None):
     prov = image_provider(cfg)
     if prov == "none":
         return False
     full = f"{cfg['images']['style']}. {prompt}"
-    for attempt in range(3 if prov == "cloudflare" else 5):
+    if ref:
+        full += " The man is the same character as in the reference image: same face, hair, moustache and clothes."
+    for attempt in range(5 if prov == "pollinations" else 3):
         try:
-            data = _img_cloudflare(full, seed) if prov == "cloudflare" else _img_pollinations(full, seed + attempt)
+            if prov == "openai":
+                try:
+                    data = _openai_image(full, cfg, quality, ref)
+                except RuntimeError as e:
+                    if not ref:
+                        raise
+                    print(f"  reference picture not accepted ({str(e)[:160]}); drawing from the description")
+                    ref = None
+                    data = _openai_image(full, cfg, quality)
+            else:
+                data = _img_cloudflare(full, seed) if prov == "cloudflare" else _img_pollinations(full, seed + attempt)
             img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
             if img is None or min(img.shape[:2]) < 400:
                 raise ValueError("not a usable picture")
@@ -446,7 +526,7 @@ def make_picture(prompt, dest, cfg, seed):
             cv2.imwrite(str(dest), img, [cv2.IMWRITE_JPEG_QUALITY, 93])
             return True
         except Exception as e:
-            print(f"  picture retry {attempt + 1} ({prov}): {str(e)[:60]}")
+            print(f"  picture retry {attempt + 1} ({prov}): {str(e)[:200 if prov == 'openai' else 60]}")
             time.sleep((10 if prov == "cloudflare" else 25) * (attempt + 1))
     return False
 
@@ -455,15 +535,23 @@ def add_pictures(sb, work, cfg, log=print):
     """One picture per scene. A scene whose picture fails falls back to a drawn scene, so the video still finishes."""
     ok = fail = 0
     hero = sb.get("hero", "")
+    sheet = make_hero_sheet(sb, work, cfg, log)
+    im = cfg["images"]
+    cap = int(im.get("max_per_video", 130))
     for i, s in enumerate(sb["scenes"]):
         prompts = s.get("shots") or ([s["image_prompt"]] if s.get("image_prompt") else [])
         if s.get("images") or s.get("image") or not prompts:
             continue
         made = []
         for j, pr in enumerate(prompts[:4]):
+            if ok >= cap:
+                break
+            has_hero = "{hero}" in str(pr)
             pr = str(pr).replace("{hero}", hero)
             dest = work / f"art_{i:02d}_{j}.jpg"
-            if make_picture(pr, dest, cfg, zlib.crc32(pr.encode()) % 100000):
+            key = j == 0 and (i == 0 or s.get("kick") == "twist" or i == len(sb["scenes"]) - 1)  # hook, twists, ending
+            q = im.get("key_quality", "medium") if key else im.get("quality", "low")
+            if make_picture(pr, dest, cfg, zlib.crc32(pr.encode()) % 100000, q, sheet if has_hero else None):
                 made.append(str(dest))
                 ok += 1
             else:
