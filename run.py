@@ -38,8 +38,13 @@ def main():
     t0 = time.time()
     topic, sources = None, []
 
-    if a.demo or a.storyboard:
-        path = Path(a.storyboard or P.ROOT / "samples/trailer.json")
+    queue = sorted((P.ROOT / "storyboards/queue").glob("*.json"))
+    queued = None
+    if not (a.demo or a.storyboard or a.topic) and queue:
+        queued = queue[0]  # a hand-written, fact-checked script waits in the queue: use it before asking a model
+        print(f"storyboard from queue: {queued.name}")
+    if a.demo or a.storyboard or queued:
+        path = queued or Path(a.storyboard or P.ROOT / "samples/trailer.json")
         sb = P.clean_scenes(json.loads(path.read_text(encoding="utf-8")))
         sources = sb.get("sources", [])
         slug = path.stem
@@ -77,6 +82,8 @@ def main():
         f.unlink()
     print(f"done in {time.time() - t0:.0f}s -> {final}")
 
+    if queued:
+        queued.rename(P.ROOT / "storyboards/done" / queued.name)
     if topic and not pilot:
         if cfg["upload"].get("enabled"):
             P.upload(final, meta, cfg)
