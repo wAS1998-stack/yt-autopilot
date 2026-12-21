@@ -75,5 +75,6 @@ jobs:
         run: |
           git config user.name "kissa-files-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add history.json storyboards || true
+          git add -A storyboards
+          git add history.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Record finished topic" && git push)
