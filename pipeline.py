@@ -169,6 +169,8 @@ Return JSON:
 {{"title": "Hinglish title", "title_options": [5 titles, each "<Hinglish hook> | <English keywords>", <= 70 chars],
   "thumbnail_text": "<= 4 words, Hinglish", "thumbnail_hl": ["one of those words"],
   "summary": "2 line Hinglish description", "tags": [12 tags],
+  "hero": "English description of ONE invented everyday person through whose eyes the story is told (for example a taxi driver, a shopkeeper): age, face, hair, exact clothes and colours, so an artist can draw the same person every time. Not a real person.",
+  "hero_name": "a short Hindi name with bhaiya / ji / didi",
   "beats": [{{"fact": "what this beat says, in English, with the exact fact from SOURCE",
              "chapter": "2-4 word Hinglish chapter name, only on the first beat of each of 5-7 chapters, else empty"}}]}}
 
@@ -180,13 +182,17 @@ SCENES_PROMPT = """You are the head writer of "Kissa Files". Write the scenes fo
 
 {rules}
 5. Each narration is 2-3 sentences, 28-42 words, and continues smoothly from the previous one.
-6. Most scenes are type "image". Use one of the other types where a number, a comparison or a list is the point.
-   Never the same non-image type twice in a row.
+6. Every scene is type "image" except a rare "timeline" or "bars" where a chart is truly the point.
+7. Tell the story through the hero {hero_name}: what he saw, earned, lost. Introduce him as an example ("सोचिए, ...") so
+   viewers know he is illustrative. All numbers, dates and company facts still come only from SOURCE.
 
-SCENE TYPES. Every scene has "type", "narration", "chapter" (copy from the beat, may be empty) and "image_prompt".
-"image_prompt" is English: one concrete picture of what the narration says: subject, place, era, mood, camera angle.
-No text or logos in the picture. Real people only from behind or in silhouette, never a recognisable face.
-- image:    lines (1-2 on-screen Hinglish lines, <= 4 words each), hl (words to highlight), tag (optional, e.g. "साल 1958"),
+SCENE TYPES. Every scene has "type", "narration" and "chapter" (copy from the beat, may be empty).
+Picture prompts are English: one concrete picture of what the narration says: who, doing what, where, era, mood, camera angle.
+No text or logos in pictures. Real, named people never appear; only the invented hero and unnamed ordinary people.
+- image:    shots (exactly 3 English picture prompts, one per third of the narration, each a different place or angle;
+            write {{hero}} where the hero appears, in about half of the shots),
+            label (optional small corner label: {{"title": "<= 4 words", "sub": "<= 6 words"}}),
+            stat (optional number card: {{"value": number, "prefix": "", "suffix": "", "label": "<= 5 words", "tone": "bad" or ""}}),
             kick ("twist" for a shocking reveal, else "normal")
 - title:    kicker, title (<= 6 words), subtitle, hl            (only for the very first beat)
 - counter:  value (number), prefix, suffix, label, note (source name), tone ("bad" for losses)
@@ -266,7 +272,7 @@ def write_script(topic, source, cfg, minutes, log=print):
         chunk = beats[a:a + size]
         listing = "\n".join(f"{a + i + 1}. {b.get('fact', '')}  [chapter: {b.get('chapter', '')}]" for i, b in enumerate(chunk))
         res = llm(SCENES_PROMPT.format(a=a + 1, b=a + len(chunk), topic=topic["topic"], rules=rules, prev=prev,
-                                       beats=listing, source=source), cfg, log)
+                                       beats=listing, source=source, hero_name=sb.get("hero_name", "the hero")), cfg, log)
         part = clean_scenes({"scenes": res.get("scenes", [])})["scenes"]
         if cfg["script"].get("fact_check", True) and part:
             chk = llm(CHECK_PROMPT.format(source=source, scenes=json.dumps(part, ensure_ascii=False)), cfg, log)
@@ -428,8 +434,8 @@ def make_picture(prompt, dest, cfg, seed):
     prov = image_provider(cfg)
     if prov == "none":
         return False
-    full = f"{prompt}. {cfg['images']['style']}"
-    for attempt in range(3):
+    full = f"{cfg['images']['style']}. {prompt}"
+    for attempt in range(3 if prov == "cloudflare" else 5):
         try:
             data = _img_cloudflare(full, seed) if prov == "cloudflare" else _img_pollinations(full, seed + attempt)
             img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
@@ -440,26 +446,47 @@ def make_picture(prompt, dest, cfg, seed):
             cv2.imwrite(str(dest), img, [cv2.IMWRITE_JPEG_QUALITY, 93])
             return True
         except Exception as e:
-            print(f"  picture retry {attempt + 1} ({prov}): {str(e)[:100]}")
-            time.sleep(10 * (attempt + 1))
+            print(f"  picture retry {attempt + 1} ({prov}): {str(e)[:60]}")
+            time.sleep((10 if prov == "cloudflare" else 25) * (attempt + 1))
     return False
 
 
 def add_pictures(sb, work, cfg, log=print):
     """One picture per scene. A scene whose picture fails falls back to a drawn scene, so the video still finishes."""
     ok = fail = 0
+    hero = sb.get("hero", "")
     for i, s in enumerate(sb["scenes"]):
-        if s.get("image") or not s.get("image_prompt"):
+        prompts = s.get("shots") or ([s["image_prompt"]] if s.get("image_prompt") else [])
+        if s.get("images") or s.get("image") or not prompts:
             continue
-        dest = work / f"art_{i:02d}.jpg"
-        if make_picture(s["image_prompt"], dest, cfg, zlib.crc32(s["image_prompt"].encode()) % 100000):
-            s["image"] = str(dest)
-            ok += 1
-        else:
-            fail += 1
-        if fail >= 4 and ok == 0:
+        made = []
+        for j, pr in enumerate(prompts[:4]):
+            pr = str(pr).replace("{hero}", hero)
+            dest = work / f"art_{i:02d}_{j}.jpg"
+            if make_picture(pr, dest, cfg, zlib.crc32(pr.encode()) % 100000):
+                made.append(str(dest))
+                ok += 1
+            else:
+                fail += 1
+            if fail >= 6 and ok == 0:
+                break
+        s["images"] = made
+        if fail >= 6 and ok == 0:
             log("  picture service is not answering; continuing without pictures")
             break
+    # a scene whose pictures all failed borrows its neighbour's, so no scene is ever text only
+    last = None
+    for s in sb["scenes"]:
+        if s.get("images"):
+            last = s["images"]
+        elif last and s.get("type") == "image":
+            s["images"] = last[-1:]
+    nxt = None
+    for s in reversed(sb["scenes"]):
+        if s.get("images"):
+            nxt = s["images"]
+        elif nxt and s.get("type") == "image":
+            s["images"] = nxt[:1]
     log(f"  pictures: {ok} made, {fail} failed ({image_provider(cfg)})")
     return ok
 
@@ -524,20 +551,19 @@ def build_audio(sb, cfg, log=print):
         if (i + 1) % 5 == 0 or i == len(sb["scenes"]) - 1:
             log(f"  voice {i + 1}/{len(sb['scenes'])}")
     audio = np.concatenate(clips)
-    if cfg["audio"].get("effects", True):
+    fx = cfg["audio"].get("effects", "light")  # none | light (soft whoosh on scene changes) | full (adds hits and risers)
+    if fx in ("light", "full", True):
         pos = 0.0
         for i, (s, d) in enumerate(zip(sb["scenes"], durs)):
             twist = s.get("kick") == "twist"
             if i > 0:
-                _add(audio, _whoosh(), pos - 0.16)
-                _add(audio, _hit(1.0 if twist else 0.45), pos)
-                if twist:
-                    _add(audio, _riser(), pos - 1.4)
-            bt = E.beat_time(s, d)
-            if bt:
-                _add(audio, _hit(0.3), pos + bt)
+                _add(audio, _whoosh() * (1.0 if fx != "light" else 0.5), pos - 0.16)
+                if fx != "light":
+                    _add(audio, _hit(1.0 if twist else 0.45), pos)
+                    if twist:
+                        _add(audio, _riser(), pos - 1.4)
             pos += d
-    music = cfg["audio"].get("music", "drone")
+    music = cfg["audio"].get("music", "none")
     if music == "drone":
         audio += _drone(len(audio))
     elif music and music != "none" and (ROOT / music).exists():
@@ -580,7 +606,7 @@ def package(sb, durs, sources, cfg, out_dir):
     (out_dir / "titles.txt").write_text("\n".join(titles), encoding="utf-8")
     (out_dir / "tags.txt").write_text(", ".join(sb.get("tags", [])), encoding="utf-8")
     (out_dir / "storyboard.json").write_text(json.dumps(sb, ensure_ascii=False, indent=1), encoding="utf-8")
-    arts = [s["image"] for s in sb["scenes"] if s.get("image")]
+    arts = [p for s in sb["scenes"] for p in E.scene_pictures(s)]
     picks = [arts[0], arts[len(arts) // 3], arts[len(arts) // 2]] if arts else [None] * 3
     thumbs = [E.thumbnail(sb.get("thumbnail_text") or sb.get("title", ""), out_dir / f"thumbnail_{v + 1}.png", v,
                           hl=sb.get("thumbnail_hl", ()), image=picks[v]) for v in range(3)]

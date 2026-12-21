@@ -29,11 +29,11 @@ voice:
 images:
   provider: auto                # auto = cloudflare when CF_ACCOUNT_ID and CF_API_TOKEN are set, else pollinations
                                 # or force one: cloudflare | pollinations | none
-  style: "Cinematic digital painting, rich warm colours, dramatic lighting, detailed Indian setting, wide shot, no text, no letters, no watermark, no logo"
+  style: "Indian comic book illustration, clean bold ink outlines, flat cel shading, warm earthy colours, highly detailed background, expressive faces, cinematic wide composition, no text, no letters, no watermark, no logo"
 
 audio:
-  effects: true                 # whoosh, impact hits, risers before twists
-  music: drone                  # drone (built in) | none | a file path such as assets/music/bed.mp3
+  effects: light                # none | light (soft whoosh on scene changes) | full (adds impact hits and risers)
+  music: none                   # none | drone (built in) | a licensed music file such as assets/music/bed.mp3
   music_gain: 0.08              # only for a music file
 
 upload:

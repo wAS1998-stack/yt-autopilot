@@ -515,7 +515,7 @@ def cover(img, w=W, h=H, zoom=1.0):
 
 def beat_time(sc, dur):
     """Picture scenes cut to a tighter shot halfway through, so the screen changes every few seconds."""
-    return dur * 0.5 if sc.get("type") == "image" and sc.get("image") and dur >= 6.5 else None
+    return None  # replaced by shot_times(): picture scenes now cut between several pictures
 
 
 _SHADE = None
@@ -525,7 +525,7 @@ def shade():
     global _SHADE
     if _SHADE is None:
         y = np.linspace(0, 1, H)
-        g = np.where(y < 0.12, 0.60 + y / 0.12 * 0.34, np.where(y < 0.5, 0.94, 0.94 - (y - 0.5) / 0.5 * 0.66))
+        g = np.where(y < 0.10, 0.80 + y / 0.10 * 0.20, np.where(y < 0.66, 1.0, 1.0 - (y - 0.66) / 0.34 * 0.55))
         _SHADE = np.ascontiguousarray(np.broadcast_to((g * 255).astype(np.uint8)[:, None, None], (H, W, 3)))
     return _SHADE
 
@@ -608,9 +608,105 @@ def s_image(sc, dur):
     return draw
 
 
+def scene_pictures(sc):
+    paths = sc.get("images") or ([sc["image"]] if sc.get("image") else [])
+    return [str(p) for p in paths if p]
+
+
+def shot_times(sc, dur):
+    """Times inside a scene where the picture changes."""
+    n = len(scene_pictures(sc)) if sc.get("type") == "image" else 0
+    return [dur * i / n for i in range(1, n)]
+
+
+def _camera(art, seed):
+    """One slow camera move over a picture: push in, pull out or drift sideways."""
+    AH, AW = art.shape[:2]
+    mode = seed % 3
+    z0, z1 = [(1.02, 1.15), (1.17, 1.04), (1.10, 1.13)][mode]
+    side = 1 if (seed // 3) % 2 else -1
+    pan = 0.055 if mode == 2 else 0.02
+    c0 = (AW / 2 - side * AW * pan, AH * 0.51)
+    c1 = (AW / 2 + side * AW * pan, AH * 0.49)
+
+    def view(f, v, k):
+        z = (z0 + (z1 - z0) * v) * k[0]
+        ww, wh = 1.3 * W / z, 1.3 * H / z
+        cx = clamp(c0[0] + (c1[0] - c0[0]) * v + k[1], ww / 2, AW - ww / 2)
+        cy = clamp(c0[1] + (c1[1] - c0[1]) * v + k[2], wh / 2, AH - wh / 2)
+        M = np.float32([[ww / W, 0, cx - ww / 2], [0, wh / H, cy - wh / 2]])
+        f[:] = cv2.warpAffine(art, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+                              borderMode=cv2.BORDER_REPLICATE)
+    return view
+
+
+def corner_card(title, sub=None, tone=""):
+    """Small label for the top-left corner: bold title, optional second line, coloured bar."""
+    t = text(title, 46, CREAM, "bold")
+    u = text(sub, 30, (215, 220, 228), "med") if sub else None
+    w = max(t.shape[1], (u.shape[1] + 12) if u is not None else 0) + 30
+    h = 92 + (42 if u is not None else 0)
+    card = box(w, h, (8, 14, 24), 10, 0.82)
+    card[:, :8] = np.uint8((RED if tone == "bad" else AMBER)[::-1] + (255,))
+    blit(card, t, 16, 0)
+    if u is not None:
+        blit(card, u, 22, 62)
+    return card
+
+
+def s_shots(sc, dur):
+    """A scene told in pictures: a new picture every few seconds, each with its own camera move."""
+    arts = [a for a in (cv2.imread(p) for p in scene_pictures(sc)) if a is not None]
+    if not arts:
+        lines = [l for l in (sc.get("lines") or []) if l][:2] or [" "]
+        return s_text({"lines": lines, "hl": sc.get("hl", ())}, dur)
+    arts = [cover(a, zoom=1.3) for a in arts]
+    n = len(arts)
+    seed = zlib.crc32(sc.get("narration", "x").encode())
+    views = [_camera(a, seed + i) for i, a in enumerate(arts)]
+    twist = sc.get("kick") == "twist"
+    label, stat = sc.get("label"), sc.get("stat")
+    card = corner_card(label.get("title", ""), label.get("sub")) if isinstance(label, dict) and label.get("title") else None
+    if isinstance(stat, dict) and stat.get("value") is not None:
+        v1 = float(str(stat["value"]).replace(",", ""))
+        col = RED if stat.get("tone") == "bad" else AMBER
+        fmt = lambda v: f"{stat.get('prefix', '')}{fmt_in(v)}{stat.get('suffix', '')}"
+        final = text(fmt(v1), 96, col, "bold")
+        sl = text(stat.get("label", ""), 32, (215, 220, 228), "semi") if stat.get("label") else None
+        sw = max(final.shape[1], (sl.shape[1] + 12) if sl is not None else 0) + 30
+        sbox = box(sw, 150 + (52 if sl is not None else 0), (8, 14, 24), 10, 0.82)
+        sbox[:, :8] = np.uint8(col[::-1] + (255,))
+    else:
+        stat = None
+
+    def draw(f, t):
+        i = min(n - 1, int(t / dur * n))
+        t0 = dur * i / n
+        k = kick(t0, t, (1.4 if twist else 0.8) if i == 0 else 0.4)
+        views[i](f, (t - t0) / (dur / n), k)
+        cv2.multiply(f, shade(), dst=f, scale=1 / 255)
+        if card is not None:
+            a = ease(prog(t, 0.45, 0.35))
+            blit(f, card, 70 - 60 * (1 - a), 120, alpha=a)
+        if stat is not None:
+            a = ease(prog(t, 0.6, 0.35))
+            y = 120 + (card.shape[0] + 16 if card is not None else 0)
+            blit(f, sbox, 70 - 60 * (1 - a), y, alpha=a)
+            num = text(fmt(v1 * ease(prog(t, 0.8, min(1.8, dur * 0.4)))), 96, col, "bold")
+            blit(f, num, 70 + 16 - 60 * (1 - a), y - 6, alpha=a)
+            if sl is not None:
+                blit(f, sl, 70 + 22 - 60 * (1 - a), y + 132, alpha=a)
+        if i == 0 and k[3] > 0:
+            tint = np.float32(RED[::-1] if twist else (255, 255, 255))
+            fl = k[3] * (1.0 if twist else 0.6)
+            f[:] = (f.astype(np.float32) * (1 - fl) + tint * fl).astype(np.uint8)
+    return draw
+
+
 def dark_base(sc):
     """A blurred, darkened copy of the scene's picture, used behind charts and lists."""
-    img = cv2.imread(str(sc.get("image", ""))) if sc.get("image") else None
+    pics = scene_pictures(sc)
+    img = cv2.imread(pics[0]) if pics else None
     if img is None:
         return None
     b = cover(img)
@@ -620,12 +716,12 @@ def dark_base(sc):
     return cv2.addWeighted(b, 0.30, np.full_like(b, NAVY[::-1]), 0.70, 0)
 
 
-SCENES = {"image": s_image, "title": s_title, "text": s_text, "counter": s_counter, "timeline": s_timeline, "bars": s_bars,
+SCENES = {"image": s_shots, "title": s_title, "text": s_text, "counter": s_counter, "timeline": s_timeline, "bars": s_bars,
           "points": s_points, "quote": s_quote, "photo": s_photo, "outro": s_outro}
 
 
 # ---------- captions, header, render ----------
-def caption_chunks(narration, start, end, words_per=7):
+def caption_chunks(narration, start, end, words_per=5):
     chunks = []
     for phrase in re.split(r"(?<=[।?!.,])\s+", narration.strip()):  # break at pauses first, then by length
         words = phrase.split()
@@ -639,6 +735,21 @@ def caption_chunks(narration, start, end, words_per=7):
         out.append((t, t + d, c))
         t += d
     return out
+
+
+@lru_cache(maxsize=1024)
+def _karaoke(txt, idx):
+    """Caption line with the word being spoken in yellow."""
+    size, f = 58, font("bold", 58)
+    words = txt.split()
+    pad = int(size * 0.4)
+    total = int(sum(f.getlength(w + " ") for w in words)) + 2 * pad
+    row = np.zeros((int(size * 1.2) + 2 * pad, total, 4), np.uint8)
+    x = 0.0
+    for j, w in enumerate(words):
+        blit(row, text(w, size, (255, 214, 64) if j == idx else CREAM, "bold", stroke=6), x, 0)
+        x += f.getlength(w + " ")
+    return row
 
 
 @lru_cache(maxsize=256)
@@ -678,22 +789,16 @@ def render(storyboard, durations, out_path, captions=True, voice_lead=0.3, voice
                 f = bg[oy:oy + H, ox:ox + W].copy()
                 ambient(f, T)
             draw(f, t)
-            blit(f, mini, 70, 52)
-            blit(f, brand, 132, 44)
-            if fileno is not None:
-                blit(f, fileno, W - 70, 44, anchor="tr")
+            blit(f, brand, W - 60, 40, alpha=0.9, anchor="tr")
+            blit(f, mini, W - 70 - brand.shape[1] + 6, 48, alpha=0.9, anchor="tr")
             for (a, b, txt) in caps:
                 if a <= t < b:
-                    blit(f, _caption_sprite(txt), W / 2, 985, anchor="c")
+                    nw = len(txt.split())
+                    blit(f, _karaoke(txt, min(nw - 1, int((t - a) / (b - a) * nw))), W / 2, 965, anchor="c")
                     break
             # amber curtain wipe across each cut
-            wipe = 0.2
-            if t > dur - wipe and i < len(scenes) - 1:
-                f[:, :int(W * ease((t - (dur - wipe)) / wipe))] = AMBER[::-1]
-            elif t < wipe and i > 0:
-                f[:, int(W * ease(t / wipe)):] = AMBER[::-1]
             gp = (cum + t) / total
-            f[H - 8:, :int(W * gp)] = AMBER[::-1]
+            f[H - 5:, :int(W * gp)] = AMBER[::-1]
             proc.stdin.write(f.tobytes())
         cum += dur
         done += n
