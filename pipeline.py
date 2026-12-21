@@ -77,7 +77,10 @@ def _llm_once(prompt, cfg):
         raise RuntimeError(f"busy ({r.status_code}): {r.text[:200]}")
     if r.status_code >= 400:
         raise SystemExit(f"script model refused the request ({r.status_code}): {r.text[:400]}")
-    j = r.json()
+    try:
+        j = r.json()
+    except ValueError:
+        raise RuntimeError(f"non-JSON reply ({r.status_code}): {r.text[:300]!r}")
     if prov == "gemini":
         return j["candidates"][0]["content"]["parts"][0]["text"]
     if prov == "anthropic":
@@ -90,13 +93,18 @@ def llm(prompt, cfg, log=print):
     last = None
     for attempt in range(5):
         try:
-            out = _llm_once(prompt, cfg)
+            out = _llm_once(prompt, cfg) or ""
             out = re.sub(r"^```(?:json)?\s*|\s*```$", "", out.strip())
+            if not out.startswith("{"):
+                m = re.search(r"\{.*\}", out, re.S)
+                if not m:
+                    raise RuntimeError(f"reply was not JSON: {out[:300]!r}")
+                out = m.group(0)
             time.sleep(float(cfg["script"].get("pause", 7)))  # stay under free rate limits
             return json.loads(out)
         except (RuntimeError, json.JSONDecodeError, requests.RequestException, KeyError) as e:
             last = e
-            log(f"  script model retry {attempt + 1}: {str(e)[:120]}")
+            log(f"  script model retry {attempt + 1}: {str(e)[:400]}")
             time.sleep(20 * (attempt + 1))
     raise SystemExit(f"script model failed after 5 tries: {last}")
 
