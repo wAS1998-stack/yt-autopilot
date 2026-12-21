@@ -1,0 +1,605 @@
+"""Kissa Files pipeline stages: research -> script -> fact check -> voice -> pictures -> render -> package -> upload.
+
+Every outside service is a provider picked in config.yaml. The defaults need no API key at all.
+Better services switch on by changing one word there and adding a key as a repository secret.
+"""
+import asyncio
+import base64
+import datetime
+import json
+import os
+import re
+import subprocess
+import time
+import urllib.parse
+import wave
+import zlib
+from pathlib import Path
+
+import cv2
+import numpy as np
+import requests
+import yaml
+
+import engine as E
+
+ROOT = Path(__file__).resolve().parent
+SR = 24000
+UA = {"User-Agent": "KissaFilesBot/1.0 (YouTube documentary pipeline)"}
+
+
+def load_config():
+    return yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+
+
+def load_history():
+    p = ROOT / "history.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"done": []}
+
+
+def save_history(hist):
+    (ROOT / "history.json").write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def today():
+    return datetime.date.today().isoformat()
+
+
+# ---------- script model providers ----------
+def _llm_once(prompt, cfg):
+    sc = cfg["script"]
+    prov, model = sc["provider"], sc["model"]
+    if prov == "github":  # free: GitHub Models through the workflow's own token, no key needed
+        r = requests.post("https://models.github.ai/inference/chat/completions",
+                          headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
+                                   "Accept": "application/vnd.github+json"},
+                          json={"model": model, "temperature": 0.8, "response_format": {"type": "json_object"},
+                                "messages": [{"role": "user", "content": prompt}]}, timeout=600)
+    elif prov == "gemini":  # free tier with GEMINI_API_KEY
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                          headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+                          json={"contents": [{"parts": [{"text": prompt}]}],
+                                "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}},
+                          timeout=600)
+    elif prov == "anthropic":  # paid
+        r = requests.post("https://api.anthropic.com/v1/messages",
+                          headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"},
+                          json={"model": model, "max_tokens": 8000,
+                                "messages": [{"role": "user", "content": prompt + "\n\nReturn only JSON."}]}, timeout=600)
+    elif prov == "openai":  # paid
+        r = requests.post("https://api.openai.com/v1/chat/completions",
+                          headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]},
+                          json={"model": model, "response_format": {"type": "json_object"},
+                                "messages": [{"role": "user", "content": prompt}]}, timeout=600)
+    else:
+        raise ValueError(f"unknown script provider {prov}")
+    if r.status_code == 429 or r.status_code >= 500:
+        raise RuntimeError(f"busy ({r.status_code}): {r.text[:200]}")
+    if r.status_code >= 400:
+        raise SystemExit(f"script model refused the request ({r.status_code}): {r.text[:400]}")
+    j = r.json()
+    if prov == "gemini":
+        return j["candidates"][0]["content"]["parts"][0]["text"]
+    if prov == "anthropic":
+        return j["content"][0]["text"]
+    return j["choices"][0]["message"]["content"]
+
+
+def llm(prompt, cfg, log=print):
+    """Returns parsed JSON from the configured model, retrying when the service is busy or the JSON is broken."""
+    last = None
+    for attempt in range(5):
+        try:
+            out = _llm_once(prompt, cfg)
+            out = re.sub(r"^```(?:json)?\s*|\s*```$", "", out.strip())
+            time.sleep(float(cfg["script"].get("pause", 7)))  # stay under free rate limits
+            return json.loads(out)
+        except (RuntimeError, json.JSONDecodeError, requests.RequestException, KeyError) as e:
+            last = e
+            log(f"  script model retry {attempt + 1}: {str(e)[:120]}")
+            time.sleep(20 * (attempt + 1))
+    raise SystemExit(f"script model failed after 5 tries: {last}")
+
+
+# ---------- research ----------
+def wiki_extract(title, lang="en", limit=11000):
+    r = requests.get(f"https://{lang}.wikipedia.org/w/api.php", headers=UA, timeout=60, params={
+        "action": "query", "prop": "extracts", "explaintext": 1, "redirects": 1, "titles": title, "format": "json"})
+    r.raise_for_status()
+    pages = r.json().get("query", {}).get("pages", {})
+    txt = next(iter(pages.values()), {}).get("extract", "") if pages else ""
+    return re.sub(r"\n{2,}", "\n", txt)[:limit]
+
+
+def pick_topic(hist, name=None):
+    topics = yaml.safe_load((ROOT / "topics.yaml").read_text(encoding="utf-8"))
+    done = {d["topic"] for d in hist["done"]}
+    for t in topics:
+        if (name and name.lower() in t["topic"].lower()) or (not name and t["topic"] not in done):
+            return t
+    raise SystemExit("No unused topic found in topics.yaml. Add more topics.")
+
+
+def research(topic):
+    parts, sources = [], []
+    for lang, key in (("en", "wiki_en"), ("hi", "wiki_hi")):
+        if topic.get(key):
+            txt = wiki_extract(topic[key], lang)
+            if txt:
+                parts.append(f"[Wikipedia {lang}: {topic[key]}]\n{txt}")
+                sources.append(f"https://{lang}.wikipedia.org/wiki/{topic[key].replace(' ', '_')}")
+    if not parts:
+        raise SystemExit(f"No source text found for {topic['topic']}; refusing to write from memory.")
+    return "\n\n".join(parts), sources
+
+
+# ---------- script ----------
+LANG_MIXED = """Narration is HINGLISH, the way popular Indian YouTubers speak: Hindi sentences written in Devanagari, with everyday
+English words (company, market, launch, brand, factory, sales, profit, CEO, government) kept in English in Latin letters.
+Example: "लेकिन असली game तो तब शुरू हुआ, जब market में एक नई company की entry हुई।"
+Write years and numbers as Hindi words in narration ("उन्नीस सौ अट्ठावन", "चौबीस लाख"). On-screen text uses digits."""
+LANG_PURE = """Narration is simple spoken Hindi written fully in Devanagari. Write English names in Devanagari ("एंबेसडर")
+and numbers as Hindi words ("उन्नीस सौ अट्ठावन"). On-screen text may use digits and Latin names."""
+
+RULES = """HARD RULES
+1. Use ONLY facts found in SOURCE. No invented numbers, dates, quotes or names. If SOURCE lacks a detail, leave it out.
+2. {lang}
+3. Tone: a gripping storyteller talking to one friend. Short punchy sentences. Rhetorical questions. No "namaskar dosto" intro.
+4. No party politics, no religion, no abuse, no medical, financial or legal advice. Stay neutral about real people and companies."""
+
+OUTLINE_PROMPT = """You are the head writer of "Kissa Files", a Hindi YouTube documentary channel with suspense storytelling.
+Plan a {minutes}-minute video about: {topic}   (series: {series})
+
+{rules}
+
+Plan exactly {n} beats. A beat is one scene of about 14 seconds.
+Story shape: cold-open hook with the most shocking fact and one open question (beats 1-2) -> stakes -> rise -> peak ->
+the turning point -> fall -> a twist most people get wrong -> the answer to the opening question -> one-line lesson -> outro.
+Every fourth beat must end on a question or a tease.
+
+Return JSON:
+{{"title": "Hinglish title", "title_options": [5 titles, each "<Hinglish hook> | <English keywords>", <= 70 chars],
+  "thumbnail_text": "<= 4 words, Hinglish", "thumbnail_hl": ["one of those words"],
+  "summary": "2 line Hinglish description", "tags": [12 tags],
+  "beats": [{{"fact": "what this beat says, in English, with the exact fact from SOURCE",
+             "chapter": "2-4 word Hinglish chapter name, only on the first beat of each of 5-7 chapters, else empty"}}]}}
+
+SOURCE
+{source}
+"""
+
+SCENES_PROMPT = """You are the head writer of "Kissa Files". Write the scenes for beats {a} to {b} of a video about: {topic}
+
+{rules}
+5. Each narration is 2-3 sentences, 28-42 words, and continues smoothly from the previous one.
+6. Most scenes are type "image". Use one of the other types where a number, a comparison or a list is the point.
+   Never the same non-image type twice in a row.
+
+SCENE TYPES. Every scene has "type", "narration", "chapter" (copy from the beat, may be empty) and "image_prompt".
+"image_prompt" is English: one concrete picture of what the narration says: subject, place, era, mood, camera angle.
+No text or logos in the picture. Real people only from behind or in silhouette, never a recognisable face.
+- image:    lines (1-2 on-screen Hinglish lines, <= 4 words each), hl (words to highlight), tag (optional, e.g. "साल 1958"),
+            kick ("twist" for a shocking reveal, else "normal")
+- title:    kicker, title (<= 6 words), subtitle, hl            (only for the very first beat)
+- counter:  value (number), prefix, suffix, label, note (source name), tone ("bad" for losses)
+- timeline: heading, events (3-5 of {{"year": "...", "label": "<= 5 words"}})
+- bars:     heading, unit, items (2-5 of {{"label": "...", "value": number, "tone": "bad" or ""}})
+- points:   heading, items (2-4 short lines)
+- quote:    quote (word for word from SOURCE, else a one-line takeaway), by, hl
+- outro:    heading, subtitle, button                          (only for the very last beat)
+
+PREVIOUS NARRATION (continue from here): {prev}
+
+BEATS
+{beats}
+
+Return JSON: {{"scenes": [one scene per beat, in order]}}
+
+SOURCE
+{source}
+"""
+
+CHECK_PROMPT = """You are a strict fact checker. Compare each scene's narration and on-screen text with SOURCE.
+A claim is supported only if SOURCE states it. Return JSON:
+{{"fixes": [{{"index": <scene number from 0>, "action": "rewrite" or "drop", "reason": "...",
+"scene": <the full corrected scene, same type and language style, when action is rewrite>}}]}}
+List only scenes with an unsupported number, date, name, quote or cause. Return {{"fixes": []}} if all are supported.
+
+SOURCE
+{source}
+
+SCENES
+{scenes}
+"""
+
+REQUIRED = {"image": [], "title": ["title"], "text": ["lines"], "counter": ["value"], "timeline": ["events"],
+            "bars": ["items"], "points": ["items"], "quote": ["quote"], "photo": [], "outro": []}
+
+
+def clean_scenes(sb):
+    """Repair or downgrade scenes the renderer cannot draw, so one bad scene never kills a run."""
+    good = []
+    for s in sb.get("scenes", []):
+        if not isinstance(s, dict) or not s.get("narration"):
+            continue
+        t = s.get("type")
+        ok = t in REQUIRED and all(s.get(k) not in (None, "", []) for k in REQUIRED[t])
+        try:
+            if t == "counter":
+                s["value"] = float(str(s["value"]).replace(",", ""))
+            if t == "bars":
+                for it in s["items"]:
+                    it["value"] = float(str(it["value"]).replace(",", ""))
+            if t == "timeline":
+                s["events"] = [{"year": str(e["year"]), "label": str(e["label"])} for e in s["events"]]
+        except (ValueError, KeyError, TypeError):
+            ok = False
+        if isinstance(s.get("lines"), str):
+            s["lines"] = [s["lines"]]
+        if not ok:
+            first = re.split(r"[।.?!]", s["narration"])[0].split()
+            s = {"type": "image", "narration": s["narration"], "chapter": s.get("chapter"),
+                 "image_prompt": s.get("image_prompt"), "lines": [" ".join(first[:4])]}
+        good.append(s)
+    sb["scenes"] = good
+    return sb
+
+
+def write_script(topic, source, cfg, minutes, log=print):
+    mixed = cfg["voice"]["provider"] != "kokoro"  # the free offline voice cannot read English words
+    rules = RULES.format(lang=LANG_MIXED if mixed else LANG_PURE)
+    n = max(6, minutes * 4)
+    sb = llm(OUTLINE_PROMPT.format(minutes=minutes, topic=topic["topic"], series=topic.get("series", ""),
+                                   rules=rules, n=n, source=source), cfg, log)
+    beats = sb.pop("beats", [])[:n + 4]
+    log(f"  outline: {len(beats)} beats, title: {sb.get('title')}")
+    scenes, prev, size = [], "(this is the start of the video)", 8
+    for a in range(0, len(beats), size):
+        chunk = beats[a:a + size]
+        listing = "\n".join(f"{a + i + 1}. {b.get('fact', '')}  [chapter: {b.get('chapter', '')}]" for i, b in enumerate(chunk))
+        res = llm(SCENES_PROMPT.format(a=a + 1, b=a + len(chunk), topic=topic["topic"], rules=rules, prev=prev,
+                                       beats=listing, source=source), cfg, log)
+        part = clean_scenes({"scenes": res.get("scenes", [])})["scenes"]
+        if cfg["script"].get("fact_check", True) and part:
+            chk = llm(CHECK_PROMPT.format(source=source, scenes=json.dumps(part, ensure_ascii=False)), cfg, log)
+            for fx in sorted(chk.get("fixes", []), key=lambda f: -int(f.get("index", -1))):
+                i = int(fx.get("index", -1))
+                if not 0 <= i < len(part):
+                    continue
+                log(f"  fact check: scene {a + i + 1} {fx.get('action')}: {str(fx.get('reason', ''))[:90]}")
+                if fx.get("action") == "rewrite" and isinstance(fx.get("scene"), dict):
+                    part[i] = fx["scene"]
+                else:
+                    del part[i]
+            part = clean_scenes({"scenes": part})["scenes"]
+        scenes += part
+        if part:
+            prev = part[-1]["narration"]
+        log(f"  scenes written: {len(scenes)}")
+    sb["scenes"] = scenes
+    return sb
+
+
+def quality_gate(sb, cfg, hist, minutes):
+    """Returns a list of problems. Any problem stops the run before a weak video is made."""
+    probs, sc = [], sb.get("scenes", [])
+    words = sum(len(s["narration"].split()) for s in sc)
+    need = minutes * 85
+    if words < need:
+        probs.append(f"script too short: {words} words, need {need}")
+    types = [s["type"] for s in sc]
+    if minutes >= 5 and len(set(types)) < 4:
+        probs.append(f"only {len(set(types))} scene types used; needs 4 or more for variety")
+    plain = [t for t in types if t != "image"]
+    if any(plain[i] == plain[i + 1] == plain[i + 2] for i in range(len(plain) - 2)) and len(set(plain)) == 1:
+        probs.append("every chart scene is the same type")
+    if sb.get("title") in {d.get("title", "") for d in hist["done"]}:
+        probs.append("title repeats an earlier video")
+    if cfg["voice"]["provider"] == "kokoro":
+        latin = sum(len(re.findall(r"[A-Za-z]{3,}", s["narration"])) for s in sc)
+        if latin > 6:
+            probs.append(f"{latin} English words in narration; the offline Hindi voice will misread them")
+    return probs
+
+
+# ---------- voice providers ----------
+_kokoro = None
+
+
+def _decode(path_or_bytes):
+    """Any audio file -> mono float32 at 24 kHz."""
+    args = ["ffmpeg", "-loglevel", "error", "-i", "pipe:0" if isinstance(path_or_bytes, bytes) else str(path_or_bytes),
+            "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"]
+    raw = subprocess.run(args, input=path_or_bytes if isinstance(path_or_bytes, bytes) else None,
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
+def _edge_say(text, cfg):
+    import edge_tts
+    v = cfg["voice"]
+
+    async def go():
+        buf = b""
+        async for chunk in edge_tts.Communicate(text, v.get("edge_voice", "hi-IN-MadhurNeural"),
+                                                rate=v.get("edge_rate", "+8%"), pitch=v.get("edge_pitch", "-2Hz")).stream():
+            if chunk["type"] == "audio":
+                buf += chunk["data"]
+        return buf
+    for attempt in range(4):
+        try:
+            data = asyncio.run(go())
+            if len(data) > 2000:
+                return _decode(data)
+        except Exception as e:
+            print(f"  edge voice retry {attempt + 1}: {str(e)[:100]}")
+        time.sleep(4 * (attempt + 1))
+    raise RuntimeError("edge voice gave no audio")
+
+
+def _kokoro_say(text, cfg):
+    global _kokoro
+    if _kokoro is None:
+        from kokoro_onnx import Kokoro
+        m = ROOT / "models"
+        subprocess.run(["bash", str(ROOT / "scripts/get_models.sh")], check=True, capture_output=True)
+        _kokoro = Kokoro(str(m / "kokoro-v1.0.int8.onnx"), str(m / "voices-v1.0.bin"))
+    gap, out = np.zeros(int(SR * 0.2), np.float32), []
+    for sent in [s.strip() for s in re.split(r"(?<=[।?!.])\s+", text) if s.strip()]:
+        samples, sr = _kokoro.create(sent, voice=cfg["voice"].get("kokoro_voice", "hm_omega"),
+                                     speed=cfg["voice"].get("speed", 1.0), lang="hi")
+        out += [np.asarray(samples, dtype=np.float32), gap]
+    return np.concatenate(out[:-1]) if out else np.zeros(SR, np.float32)
+
+
+def _eleven_say(text, cfg):
+    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{cfg['voice']['elevenlabs_voice_id']}",
+                      params={"output_format": "pcm_24000"}, headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
+                      json={"text": text, "model_id": cfg["voice"].get("elevenlabs_model", "eleven_multilingual_v2")},
+                      timeout=300)
+    r.raise_for_status()
+    return np.frombuffer(r.content, dtype=np.int16).astype(np.float32) / 32768
+
+
+def voice_provider(cfg):
+    """elevenlabs when its key and voice are set, else whatever config says; falls back to the offline voice."""
+    prov = cfg["voice"]["provider"]
+    if prov == "auto":
+        prov = "elevenlabs" if os.environ.get("ELEVENLABS_API_KEY") and cfg["voice"].get("elevenlabs_voice_id") else "edge"
+    return prov
+
+
+def speak(narration, cfg):
+    prov = voice_provider(cfg)
+    if prov == "silent":
+        return np.zeros(int(SR * max(2.0, len(narration) / 15)), np.float32)
+    try:
+        return {"edge": _edge_say, "kokoro": _kokoro_say, "elevenlabs": _eleven_say}[prov](narration, cfg)
+    except Exception as e:
+        if prov == "kokoro":
+            raise
+        print(f"  {prov} voice failed ({str(e)[:80]}); using the offline voice for this scene")
+        return _kokoro_say(narration, cfg)
+
+
+# ---------- picture providers ----------
+def _img_cloudflare(prompt, seed):
+    acct, tok = os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"]
+    r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/@cf/black-forest-labs/flux-1-schnell",
+                      headers={"Authorization": "Bearer " + tok}, json={"prompt": prompt, "steps": 4, "seed": seed},
+                      timeout=180)
+    r.raise_for_status()
+    return base64.b64decode(r.json()["result"]["image"])
+
+
+_last_poll = [0.0]
+
+
+def _img_pollinations(prompt, seed):
+    wait = 16 - (time.time() - _last_poll[0])  # the keyless tier allows about one picture every 15 seconds
+    if wait > 0:
+        time.sleep(wait)
+    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:900], safe="") +
+           f"?width=1280&height=800&seed={seed}&nologo=true&model=flux")
+    try:
+        r = requests.get(url, headers=UA, timeout=180)
+    finally:
+        _last_poll[0] = time.time()
+    r.raise_for_status()
+    return r.content
+
+
+def image_provider(cfg):
+    prov = cfg["images"]["provider"]
+    if prov == "auto":
+        prov = "cloudflare" if os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_API_TOKEN") else "pollinations"
+    return prov
+
+
+def make_picture(prompt, dest, cfg, seed):
+    prov = image_provider(cfg)
+    if prov == "none":
+        return False
+    full = f"{prompt}. {cfg['images']['style']}"
+    for attempt in range(3):
+        try:
+            data = _img_cloudflare(full, seed) if prov == "cloudflare" else _img_pollinations(full, seed + attempt)
+            img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+            if img is None or min(img.shape[:2]) < 400:
+                raise ValueError("not a usable picture")
+            if prov == "pollinations" and img.shape[0] >= 780:
+                img = img[:int(img.shape[0] * 0.9)]  # the bottom strip can carry the service's mark
+            cv2.imwrite(str(dest), img, [cv2.IMWRITE_JPEG_QUALITY, 93])
+            return True
+        except Exception as e:
+            print(f"  picture retry {attempt + 1} ({prov}): {str(e)[:100]}")
+            time.sleep(10 * (attempt + 1))
+    return False
+
+
+def add_pictures(sb, work, cfg, log=print):
+    """One picture per scene. A scene whose picture fails falls back to a drawn scene, so the video still finishes."""
+    ok = fail = 0
+    for i, s in enumerate(sb["scenes"]):
+        if s.get("image") or not s.get("image_prompt"):
+            continue
+        dest = work / f"art_{i:02d}.jpg"
+        if make_picture(s["image_prompt"], dest, cfg, zlib.crc32(s["image_prompt"].encode()) % 100000):
+            s["image"] = str(dest)
+            ok += 1
+        else:
+            fail += 1
+        if fail >= 4 and ok == 0:
+            log("  picture service is not answering; continuing without pictures")
+            break
+    log(f"  pictures: {ok} made, {fail} failed ({image_provider(cfg)})")
+    return ok
+
+
+# ---------- audio ----------
+def _whoosh():
+    n = int(SR * 0.32)
+    noise = np.random.default_rng(7).standard_normal(n).astype(np.float32)
+    noise = np.convolve(noise, np.ones(24) / 24, mode="same")
+    return noise * np.sin(np.linspace(0, np.pi, n)) ** 2 * 0.22
+
+
+def _hit(power=1.0):
+    n = int(SR * 0.6)
+    t = np.arange(n) / SR
+    body = np.sin(2 * np.pi * (48 + 60 * np.exp(-t * 30)) * t) * np.exp(-t * 7)
+    click = np.random.default_rng(3).standard_normal(n) * np.exp(-t * 120) * 0.25
+    return ((body + click) * 0.42 * power).astype(np.float32)
+
+
+def _riser(seconds=1.4):
+    n = int(SR * seconds)
+    t = np.arange(n) / SR
+    sweep = np.sin(2 * np.pi * (180 * t + 380 * t * t / seconds))
+    noise = np.convolve(np.random.default_rng(5).standard_normal(n), np.ones(6) / 6, mode="same")
+    return ((sweep * 0.5 + noise * 0.5) * (t / seconds) ** 2 * 0.16).astype(np.float32)
+
+
+def _drone(n):
+    t = np.arange(n) / SR
+    out = np.zeros(n, np.float32)
+    for f, lfo in ((55.0, 0.07), (82.4, 0.11), (110.0, 0.05), (164.8, 0.09)):
+        out += (np.sin(2 * np.pi * f * t) * (0.6 + 0.4 * np.sin(2 * np.pi * lfo * t))).astype(np.float32)
+    pulse = (np.sin(2 * np.pi * 41 * t) * np.exp(-((t % 1.6) * 9))).astype(np.float32) * 1.6  # slow heartbeat
+    fade = np.minimum(1, np.minimum(t, t[-1] - t) / 2.0).astype(np.float32)
+    return (out + pulse) * fade * 0.012
+
+
+def _add(audio, clip, at):
+    a = int(max(0, at) * SR)
+    n = min(len(clip), len(audio) - a)
+    if n > 0:
+        audio[a:a + n] += clip[:n]
+
+
+def build_audio(sb, cfg, log=print):
+    """Speaks every scene. Returns (audio, scene durations, voice end time inside each scene)."""
+    lead, tail = 0.3, 0.4
+    clips, durs, ends = [], [], []
+    for i, s in enumerate(sb["scenes"]):
+        v = speak(s["narration"], cfg)
+        peak = float(np.max(np.abs(v))) if len(v) else 0
+        if peak > 0:
+            v = v * (0.9 / peak)
+        dur = max(3.0, lead + len(v) / SR + tail)
+        n = int(round(dur * SR))
+        clip = np.zeros(n, np.float32)
+        clip[int(lead * SR):int(lead * SR) + len(v)] = v[:n - int(lead * SR)]
+        clips.append(clip)
+        durs.append(n / SR)
+        ends.append(lead + len(v) / SR)
+        if (i + 1) % 5 == 0 or i == len(sb["scenes"]) - 1:
+            log(f"  voice {i + 1}/{len(sb['scenes'])}")
+    audio = np.concatenate(clips)
+    if cfg["audio"].get("effects", True):
+        pos = 0.0
+        for i, (s, d) in enumerate(zip(sb["scenes"], durs)):
+            twist = s.get("kick") == "twist"
+            if i > 0:
+                _add(audio, _whoosh(), pos - 0.16)
+                _add(audio, _hit(1.0 if twist else 0.45), pos)
+                if twist:
+                    _add(audio, _riser(), pos - 1.4)
+            bt = E.beat_time(s, d)
+            if bt:
+                _add(audio, _hit(0.3), pos + bt)
+            pos += d
+    music = cfg["audio"].get("music", "drone")
+    if music == "drone":
+        audio += _drone(len(audio))
+    elif music and music != "none" and (ROOT / music).exists():
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-i", str(ROOT / music), "-t",
+                              f"{len(audio) / SR:.2f}", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                             capture_output=True, check=True).stdout
+        bed = np.frombuffer(raw, np.float32)[:len(audio)]
+        audio[:len(bed)] += bed * float(cfg["audio"].get("music_gain", 0.08))
+    return np.clip(audio, -1, 1), durs, ends
+
+
+def mux(video, audio, out):
+    wav = Path(video).with_suffix(".wav")
+    with wave.open(str(wav), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((audio * 32767).astype(np.int16).tobytes())
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(wav), "-c:v", "copy",
+                    "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                    "-movflags", "+faststart", "-shortest", str(out)], check=True)
+    wav.unlink()
+
+
+# ---------- package ----------
+def package(sb, durs, sources, cfg, out_dir):
+    """Writes thumbnails, description with chapters, titles and tags next to the video."""
+    lines, t = [], 0.0
+    for s, d in zip(sb["scenes"], durs):
+        if s.get("chapter"):
+            lines.append(f"{int(t // 60)}:{int(t % 60):02d} {s['chapter']}")
+        t += d
+    if lines and not lines[0].startswith("0:00"):
+        lines.insert(0, "0:00 शुरुआत")
+    ch = cfg["channel"]
+    desc = "\n".join([sb.get("summary", ""), "", *lines, "", f"{ch['name_hi']} | {ch['name_en']}", ch["tagline"], "",
+                      "स्रोत / Sources:", *sources, "", ch["disclaimer"]])
+    (out_dir / "description.txt").write_text(desc, encoding="utf-8")
+    titles = sb.get("title_options") or [sb.get("title", "")]
+    (out_dir / "titles.txt").write_text("\n".join(titles), encoding="utf-8")
+    (out_dir / "tags.txt").write_text(", ".join(sb.get("tags", [])), encoding="utf-8")
+    (out_dir / "storyboard.json").write_text(json.dumps(sb, ensure_ascii=False, indent=1), encoding="utf-8")
+    arts = [s["image"] for s in sb["scenes"] if s.get("image")]
+    picks = [arts[0], arts[len(arts) // 3], arts[len(arts) // 2]] if arts else [None] * 3
+    thumbs = [E.thumbnail(sb.get("thumbnail_text") or sb.get("title", ""), out_dir / f"thumbnail_{v + 1}.png", v,
+                          hl=sb.get("thumbnail_hl", ()), image=picks[v]) for v in range(3)]
+    return {"title": titles[0], "description": desc, "tags": sb.get("tags", []), "thumbnail": str(thumbs[0])}
+
+
+# ---------- upload (off until the YouTube API audit passes) ----------
+def upload(video, meta, cfg, log=print):
+    tok = requests.post("https://oauth2.googleapis.com/token", timeout=60, data={
+        "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+        "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"})
+    tok.raise_for_status()
+    auth = {"Authorization": "Bearer " + tok.json()["access_token"]}
+    body = {"snippet": {"title": meta["title"][:100], "description": meta["description"][:4900],
+                        "tags": meta["tags"][:30], "categoryId": "27", "defaultLanguage": "hi",
+                        "defaultAudioLanguage": "hi"},
+            "status": {"privacyStatus": cfg["upload"].get("privacy", "private"), "selfDeclaredMadeForKids": False,
+                       "containsSyntheticMedia": True}}
+    start = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                          headers={**auth, "X-Upload-Content-Type": "video/mp4"}, json=body, timeout=60)
+    start.raise_for_status()
+    with open(video, "rb") as fh:
+        up = requests.put(start.headers["Location"], headers={**auth, "Content-Type": "video/mp4"}, data=fh, timeout=3600)
+    up.raise_for_status()
+    vid = up.json()["id"]
+    with open(meta["thumbnail"], "rb") as fh:
+        requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
+                      headers={**auth, "Content-Type": "image/png"}, data=fh, timeout=300)
+    log(f"  uploaded: https://youtu.be/{vid} ({body['status']['privacyStatus']})")
+    return vid

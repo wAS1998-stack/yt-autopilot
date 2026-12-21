@@ -1,0 +1,41 @@
+# Kissa Files pipeline settings. The defaults need no API key. Change one word to move to a better service.
+
+channel:
+  name_en: "Kissa Files"
+  name_hi: "किस्सा फ़ाइल्स"
+  tagline: "हर बड़ी घटना के पीछे की पूरी कहानी।"
+  disclaimer: "Disclaimer: This video is for education and information. Visuals and narration are AI-generated. Facts are taken from the published sources listed above."
+
+video:
+  minutes: 9          # target length; about four scenes per minute
+  captions: true      # burned-in captions
+
+script:
+  provider: github              # free, no key: github | free with key: gemini | paid: anthropic, openai
+  model: openai/gpt-4o          # for github. gemini: gemini-flash-latest. anthropic: claude-sonnet-5-5
+  fact_check: true              # second pass that removes claims the sources do not support
+  pause: 7                      # seconds between calls, to stay inside free rate limits
+
+voice:
+  provider: auto                # auto = elevenlabs when its key and voice id are set, else edge
+                                # or force one: edge | elevenlabs | kokoro (offline, pure Hindi only) | silent
+  edge_voice: hi-IN-MadhurNeural   # male. Female: hi-IN-SwaraNeural
+  edge_rate: "+8%"
+  edge_pitch: "-2Hz"
+  kokoro_voice: hm_omega
+  elevenlabs_voice_id: ""       # paste a voice id from your ElevenLabs voice library
+  elevenlabs_model: eleven_multilingual_v2
+
+images:
+  provider: auto                # auto = cloudflare when CF_ACCOUNT_ID and CF_API_TOKEN are set, else pollinations
+                                # or force one: cloudflare | pollinations | none
+  style: "Cinematic digital painting, rich warm colours, dramatic lighting, detailed Indian setting, wide shot, no text, no letters, no watermark, no logo"
+
+audio:
+  effects: true                 # whoosh, impact hits, risers before twists
+  music: drone                  # drone (built in) | none | a file path such as assets/music/bed.mp3
+  music_gain: 0.08              # only for a music file
+
+upload:
+  enabled: false                # keep false until the YouTube API audit passes
+  privacy: private              # private | unlisted | public

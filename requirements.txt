@@ -1,0 +1,9 @@
+numpy
+opencv-python-headless
+Pillow>=10
+cairocffi
+requests
+PyYAML
+edge-tts
+kokoro-onnx
+soundfile

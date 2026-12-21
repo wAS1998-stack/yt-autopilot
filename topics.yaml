@@ -1,0 +1,19 @@
+# Topic queue. The pipeline takes the first topic not yet in history.json.
+# wiki_en / wiki_hi are Wikipedia article titles used as the source text. Add more topics at the bottom.
+
+- {topic: "Hindustan Ambassador car", series: "कैसे खत्म हुआ", wiki_en: "Hindustan Ambassador"}
+- {topic: "Kingfisher Airlines", series: "कैसे खत्म हुआ", wiki_en: "Kingfisher Airlines"}
+- {topic: "Koh-i-Noor diamond", series: "अनसुना इतिहास", wiki_en: "Koh-i-Noor"}
+- {topic: "HMT watches", series: "कैसे खत्म हुआ", wiki_en: "HMT Limited"}
+- {topic: "Nokia mobile phones", series: "कैसे खत्म हुआ", wiki_en: "Nokia"}
+- {topic: "Bhopal gas disaster", series: "अनसुना इतिहास", wiki_en: "Bhopal disaster"}
+- {topic: "Jet Airways", series: "कैसे खत्म हुआ", wiki_en: "Jet Airways"}
+- {topic: "Maruti 800", series: "उदय की कहानी", wiki_en: "Maruti 800"}
+- {topic: "Satyam scandal", series: "कैसे खत्म हुआ", wiki_en: "Satyam scandal"}
+- {topic: "Kodak", series: "कैसे खत्म हुआ", wiki_en: "Kodak"}
+- {topic: "Bajaj Chetak scooter", series: "उदय की कहानी", wiki_en: "Bajaj Chetak"}
+- {topic: "Campa Cola", series: "कैसे खत्म हुआ", wiki_en: "Campa Cola"}
+- {topic: "Doordarshan", series: "उदय की कहानी", wiki_en: "Doordarshan"}
+- {topic: "BlackBerry phones", series: "कैसे खत्म हुआ", wiki_en: "BlackBerry Limited"}
+- {topic: "Air India", series: "अनसुना इतिहास", wiki_en: "Air India"}
+- {topic: "Videocon", series: "कैसे खत्म हुआ", wiki_en: "Videocon"}
