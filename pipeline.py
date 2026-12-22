@@ -6,6 +6,8 @@ Better services switch on by changing one word there and adding a key as a repos
 import asyncio
 import base64
 import datetime
+import hashlib
+import shutil
 import json
 import os
 import re
@@ -481,11 +483,22 @@ def make_hero_sheet(sb, work, cfg, log=print):
     if image_provider(cfg) != "openai" or not sb.get("hero"):
         return None
     dest = work / "hero.png"
+    own = ROOT / str(sb.get("hero_sheet") or "-")
+    if own.is_file():  # an approved face drawn earlier
+        shutil.copy(own, dest)
+        return str(dest)
+    kept = LIBRARY / f"hero_{_library_key(sb['hero'], cfg, 'hero', None)}.png"
+    if kept.exists():  # the same hero keeps the same face in every video
+        shutil.copy(kept, dest)
+        log("  hero sheet taken from the library")
+        return str(dest)
     try:
         data = _openai_image(f"{cfg['images']['style']}. Character reference sheet on a plain light background: "
                              f"{sb['hero']}. Show him twice, side by side: full body standing, and a close-up of his face.",
                              cfg, cfg["images"].get("key_quality", "medium"))
         dest.write_bytes(data)
+        LIBRARY.mkdir(exist_ok=True)
+        shutil.copy(dest, kept)
         log("  hero sheet made")
         return str(dest)
     except Exception as e:
@@ -525,11 +538,38 @@ def image_provider(cfg):
 _no_credit = [False]
 
 
-def make_picture(prompt, dest, cfg, seed, quality="low", ref=None):
+LIBRARY = ROOT / "library"
+
+
+def _library_key(prompt, cfg, quality, ref, hero=""):
+    im = cfg["images"]
+    return hashlib.sha1("|".join([prompt, im["style"], im.get("openai_model", ""), quality, hero if ref else ""]).encode()).hexdigest()[:20]
+
+
+def make_picture(prompt, dest, cfg, seed, quality="low", ref=None, hero=""):
+    """Takes the picture from the library when the same one was drawn before; otherwise draws it and keeps a copy."""
+    kept = LIBRARY / f"{_library_key(prompt, cfg, quality, ref, hero)}.jpg"
+    if kept.exists():
+        shutil.copy(kept, dest)
+        _reused[0] += 1
+        return True
+    if not _draw_picture(prompt, dest, cfg, seed, quality, ref):
+        return False
+    LIBRARY.mkdir(exist_ok=True)
+    shutil.copy(dest, kept)
+    kept.with_suffix(".txt").write_text(prompt, encoding="utf-8")
+    return True
+
+
+_reused = [0]
+
+
+def _draw_picture(prompt, dest, cfg, seed, quality="low", ref=None):
     prov = image_provider(cfg)
     if prov == "none" or _no_credit[0]:
         return False
-    full = f"{cfg['images']['style']}. {prompt}"
+    full = (f"{cfg['images']['style']}. {prompt} Composition: the main subject is near the centre, every head is fully "
+            "visible with clear space above it. The top left corner holds only plain background, because a label is placed there. No national emblems, coats of arms or flags.")
     if ref:
         full += " The man is the same character as in the reference image: same face, hair, moustache and clothes."
     for attempt in range(3 if prov == "cloudflare" else 5):
@@ -585,7 +625,7 @@ def add_pictures(sb, work, cfg, log=print):
             dest = work / f"art_{i:02d}_{j}.jpg"
             key = j == 0 and (i == 0 or s.get("kick") == "twist" or i == len(sb["scenes"]) - 1)  # hook, twists, ending
             q = im.get("key_quality", "medium") if key else im.get("quality", "low")
-            if make_picture(pr, dest, cfg, zlib.crc32(pr.encode()) % 100000, q, sheet if has_hero else None):
+            if make_picture(pr, dest, cfg, zlib.crc32(pr.encode()) % 100000, q, sheet if has_hero else None, hero):
                 made.append(str(dest))
                 ok += 1
             else:
@@ -614,10 +654,10 @@ def add_pictures(sb, work, cfg, log=print):
         dest = work / f"art_thumb_{k}.jpg"
         has_hero = "{hero}" in str(pr)
         if make_picture(str(pr).replace("{hero}", hero), dest, cfg, 7 + k, im.get("key_quality", "medium"),
-                        sheet if has_hero else None):
+                        sheet if has_hero else None, hero):
             thumbs.append(str(dest))
     sb["thumbnail_images"] = thumbs
-    log(f"  pictures: {ok} made, {fail} failed ({image_provider(cfg)}); thumbnail pictures: {len(thumbs)}")
+    log(f"  pictures: {ok} made, {fail} failed, {_reused[0]} reused from the library ({image_provider(cfg)}); thumbnail pictures: {len(thumbs)}")
     return ok
 
 
@@ -703,6 +743,57 @@ def _add(audio, clip, at):
         audio[a:a + n] += clip[:n]
 
 
+_CLEAR_HZ = [63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500]
+_CLEAR_DB = [-50.2, -40.3, -24.0, -16.7, -16.4, -19.6, -20.9, -18.1, -16.6, -19.3, -20.4, -26.6, -27.9, -25.9, -31.0, -31.5, -32.2, -31.6, -37.8, -49.0, -46.9, -48.7, -50.2, -55.2]  # tone of the clearest passage of the approved voice
+
+
+def clear_voice(x, strength=0.8, limit=7.0):
+    """Evens out the voice: passages that sound boomy or dull are moved towards the tone of a clear one, at equal loudness."""
+    n, hop = 4096, 1024
+    x = np.asarray(x, np.float32)
+    pad = np.concatenate([np.zeros(n, np.float32), x, np.zeros(2 * n, np.float32)])
+    win = np.sqrt(np.hanning(n + 1)[:n]).astype(np.float32)
+    f = np.fft.rfftfreq(n, 1 / SR)
+    starts = np.arange(0, len(pad) - n, hop)
+    cent, want = np.array(_CLEAR_HZ, float), np.array(_CLEAR_DB)
+    sel = [(f >= c / 1.13) & (f < c * 1.13) for c in cent]
+    bands, power = np.zeros((len(starts), len(cent)), np.float64), np.zeros(len(starts))
+    for i, a in enumerate(starts):
+        p = np.abs(np.fft.rfft(pad[a:a + n] * win)) ** 2
+        power[i] = p.sum()
+        bands[i] = [p[s].mean() for s in sel]
+    speech = power > 0.05 * np.percentile(power, 80)
+    half, out = int(4.0 * SR / hop), np.zeros(len(pad), np.float32)
+    cs = np.vstack([np.zeros(len(cent)), np.cumsum(bands * speech[:, None], 0)])
+    cp = np.concatenate([[0], np.cumsum(power * speech)])
+    for i, a in enumerate(starts):
+        lo, hi = max(0, i - half), min(len(starts), i + half)
+        tot = cp[hi] - cp[lo]
+        spec = np.fft.rfft(pad[a:a + n] * win)
+        if tot > 0:
+            have = 10 * np.log10((cs[hi] - cs[lo]) / tot + 1e-12)
+            g = np.clip((want - have) * strength, -limit, limit)
+            g = np.convolve(np.pad(g, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
+            gain = 10 ** (np.interp(np.log(np.maximum(f, 20)), np.log(cent), g) / 20)
+            gain *= 1 / (1 + (70 / np.maximum(f, 1)) ** 4)  # rumble below the voice goes
+            spec = spec * gain
+        out[a:a + n] += np.fft.irfft(spec, n).astype(np.float32) * win * 0.5
+    y = out[n:n + len(x)]
+    r = lambda s: np.sqrt(np.mean(s ** 2) + 1e-12)
+    return y * (r(x) / r(y))
+
+
+def duck(bed, voice, depth_db=7.0):
+    """Lowers the music while someone speaks and lets it rise again in the pauses."""
+    hop = SR // 50
+    k = len(voice) // hop + 1
+    e = np.array([np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2)) if i * hop < len(voice) else 0 for i in range(k)])
+    on = (e > 0.12 * np.percentile(e, 85)).astype(float)
+    on = np.convolve(np.pad(on, 20, mode="edge"), np.ones(41) / 41, mode="valid")
+    g = 10 ** (-depth_db * np.interp(np.arange(len(voice)) / hop, np.arange(k), np.minimum(1, on * 1.5)) / 20)
+    return bed * g.astype(np.float32)
+
+
 def build_audio(sb, cfg, log=print):
     """Speaks every scene. Returns (audio, scene durations, voice end time inside each scene, the same audio without music)."""
     lead, tail = 0.3, 0.4
@@ -722,6 +813,8 @@ def build_audio(sb, cfg, log=print):
         if (i + 1) % 5 == 0 or i == len(sb["scenes"]) - 1:
             log(f"  voice {i + 1}/{len(sb['scenes'])}")
     audio = np.concatenate(clips)
+    if voice_provider(cfg) != "silent" and cfg["voice"].get("clarity", True):
+        audio = clear_voice(audio)
     fx = cfg["audio"].get("effects", "light")  # none | light (soft whoosh on scene changes) | full (adds hits and risers)
     if fx in ("light", "full", True):
         pos = 0.0
@@ -737,7 +830,7 @@ def build_audio(sb, cfg, log=print):
     music = cfg["audio"].get("music", "none")
     plain = np.clip(audio, -1, 1).copy()
     if music == "bed":
-        audio += _bed(len(audio)) * float(cfg["audio"].get("bed_gain", 0.055))
+        audio += duck(_bed(len(audio)) * float(cfg["audio"].get("bed_gain", 0.055)), audio)
     elif music == "drone":
         audio += _drone(len(audio))
     elif music and music != "none" and (ROOT / music).exists():

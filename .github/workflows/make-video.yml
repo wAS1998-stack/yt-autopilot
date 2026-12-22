@@ -9,6 +9,9 @@ on:
       topic:
         description: "Topic words from topics.yaml (empty = next unused topic)"
         default: ""
+      only:
+        description: "pictures mode: picture numbers to draw, separated by commas (empty = all)"
+        default: ""
       mode:
         description: "video = make a video, voices = voice audition"
         default: "video"
@@ -32,6 +35,14 @@ jobs:
       - name: System packages
         run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2 libraqm0
       - run: pip install -r requirements.txt
+      - name: Fetch the picture library
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p library /tmp/lib
+          gh release download picture-library --dir /tmp/lib --pattern "pictures-*.zip" || echo "library is empty"
+          for z in /tmp/lib/*.zip; do [ -f "$z" ] && unzip -qn "$z" -d library; done
+          ls library | sort > /tmp/lib/before.txt; wc -l < /tmp/lib/before.txt
       - name: Make the video
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -46,13 +57,35 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           MINUTES: ${{ github.event.inputs.minutes || '9' }}
+          MINUTES_ONLY: ${{ github.event.inputs.only }}
           TOPIC: ${{ github.event.inputs.topic }}
         run: |
           if [ "${{ github.event.inputs.mode }}" = "voices" ]; then python voice_test.py; exit 0; fi
+          if [ "${{ github.event.inputs.mode }}" = "pictures" ]; then python make_pictures.py "$TOPIC" "$MINUTES_ONLY"; exit 0; fi
           ARGS=(--minutes "$MINUTES")
           if [ -n "$TOPIC" ]; then ARGS+=(--topic "$TOPIC"); fi
           python run.py "${ARGS[@]}"
+      - name: Keep the new pictures for reuse
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls library 2>/dev/null | sort > /tmp/lib/after.txt
+          comm -13 /tmp/lib/before.txt /tmp/lib/after.txt > /tmp/lib/new.txt
+          if [ -s /tmp/lib/new.txt ]; then
+            Z=/tmp/pictures-${{ github.run_number }}.zip
+            (cd library && zip -q0 "$Z" -@ < /tmp/lib/new.txt)
+            gh release view picture-library >/dev/null 2>&1 || gh release create picture-library --latest=false --title "Picture library" --notes "Every picture drawn so far. Later videos reuse them at no cost."
+            gh release upload picture-library "$Z" --clobber
+          fi
+      - name: Hand over single pictures
+        if: github.event.inputs.mode == 'pictures'
+        run: |
+          cd output/pictures && git init -q -b pictures && git add -A
+          git -c user.name="kissa-files-bot" -c user.email="bot@users.noreply.github.com" commit -qm "Pictures of run ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" pictures
       - name: Publish the package as a release
+        if: github.event.inputs.mode != 'pictures'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -60,6 +93,7 @@ jobs:
           TITLE=$(head -1 "$D/titles.txt")
           gh release create "video-${{ github.run_number }}" "$D"/video*.mp4 "$D"/thumbnail_*.png "$D"/*.txt "$D"/storyboard.json --title "$TITLE" --notes "Download video.mp4 and a thumbnail, then copy the title, description and tags from the text files."
       - name: Small preview for checking
+        if: github.event.inputs.mode != 'pictures'
         run: |
           D=$(ls -d output/*/ | head -1)
           mkdir -p /tmp/preview

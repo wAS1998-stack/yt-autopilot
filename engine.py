@@ -536,7 +536,7 @@ def kick(t0, t, power=1.0):
     if p < 0 or p > 1:
         return 1.0, 0.0, 0.0, 0.0
     d = (1 - p) ** 2 * power
-    return 1 + 0.09 * d, 18 * d * math.sin(t * 95), 13 * d * math.cos(t * 81), 0.5 * power * max(0.0, 1 - p * 3.2)
+    return 1 + 0.05 * d, 0.0, 0.0, 0.3 * power * max(0.0, 1 - p * 3.2)
 
 
 def word_sprites(line, size, hl=(), color=CREAM, hl_color=AMBER):
@@ -625,24 +625,27 @@ def _camera(art, seed, tight=False):
     """One slow camera move over a picture: push in, pull out or drift sideways. tight = a closer second shot."""
     AH, AW = art.shape[:2]
     mode = seed % 3
-    z0, z1 = [(1.02, 1.15), (1.17, 1.04), (1.10, 1.13)][mode]
+    z0, z1 = [(1.02, 1.09), (1.10, 1.03), (1.06, 1.08)][mode]
     side = 1 if (seed // 3) % 2 else -1
-    pan = 0.055 if mode == 2 else 0.02
-    c0 = (AW / 2 - side * AW * pan, AH * 0.51)
-    c1 = (AW / 2 + side * AW * pan, AH * 0.49)
+    pan = 0.018 if mode == 2 else 0.008  # slow: fast drifts make bridges, gates and grilles flicker
+    c0 = (AW / 2 - side * AW * pan, AH * 0.47)
+    c1 = (AW / 2 + side * AW * pan, AH * 0.46)
     if tight:
-        z0, z1 = (1.42, 1.52) if mode != 1 else (1.52, 1.42)
-        c0 = (AW / 2 + side * AW * 0.07, AH * 0.43)
-        c1 = (AW / 2 + side * AW * 0.09, AH * 0.42)
+        z0, z1 = (1.20, 1.27) if mode != 1 else (1.27, 1.20)
+        c0 = (AW / 2 + side * AW * 0.015, AH * 0.40)  # near the top edge, so a head is never cut off
+        c1 = (AW / 2 + side * AW * 0.025, AH * 0.40)
+    art2 = cv2.resize(art, None, fx=1.5, fy=1.5, interpolation=cv2.INTER_CUBIC)
 
     def view(f, v, k):
         z = (z0 + (z1 - z0) * v) * k[0]
         ww, wh = 1.3 * W / z, 1.3 * H / z
         cx = clamp(c0[0] + (c1[0] - c0[0]) * v + k[1], ww / 2, AW - ww / 2)
         cy = clamp(c0[1] + (c1[1] - c0[1]) * v + k[2], wh / 2, AH - wh / 2)
-        M = np.float32([[ww / W, 0, cx - ww / 2], [0, wh / H, cy - wh / 2]])
-        f[:] = cv2.warpAffine(art, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
-                              borderMode=cv2.BORDER_REPLICATE)
+        # sampled at double size and averaged down: fine lines stay steady while the camera moves
+        M = np.float32([[0.75 * ww / W, 0, 1.5 * (cx - ww / 2)], [0, 0.75 * wh / H, 1.5 * (cy - wh / 2)]])
+        big = cv2.warpAffine(art2, M, (2 * W, 2 * H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+                             borderMode=cv2.BORDER_REPLICATE)
+        f[:] = cv2.resize(big, (W, H), interpolation=cv2.INTER_AREA)
     return view
 
 
@@ -777,6 +780,7 @@ def render(storyboard, durations, out_path, captions=True, voice_lead=0.3, voice
     brand = text("KISSA FILES", 30, AMBER, "bold")
     fileno = text(storyboard.get("file_no", ""), 30, MUTED, "semi") if storyboard.get("file_no") else None
     mini = mascot(54, 1.0)
+    plate = box(brand.shape[1] + 86, 72, (8, 14, 24), 12, 0.6)  # keeps the logo readable on bright pictures
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
            "-pix_fmt", "yuv420p", str(out_path)]
@@ -799,6 +803,7 @@ def render(storyboard, durations, out_path, captions=True, voice_lead=0.3, voice
                 f = bg[oy:oy + H, ox:ox + W].copy()
                 ambient(f, T)
             draw(f, t)
+            blit(f, plate, W - 44, 30, anchor="tr")
             blit(f, brand, W - 60, 40, alpha=0.9, anchor="tr")
             blit(f, mini, W - 70 - brand.shape[1] + 6, 48, alpha=0.9, anchor="tr")
             for (a, b, txt) in caps:
