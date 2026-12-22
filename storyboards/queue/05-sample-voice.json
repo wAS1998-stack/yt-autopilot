@@ -1,0 +1,47 @@
+{
+ "title": "Ambassador कैसे खत्म हुई? | voice sample",
+ "title_options": [
+  "Ambassador कैसे खत्म हुई? | voice sample"
+ ],
+ "thumbnail_text": "Ambassador कैसे खत्म हुई?",
+ "thumbnail_hl": [
+  "खत्म"
+ ],
+ "summary": "Voice and picture test.",
+ "tags": [
+  "kissa files"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Hindustan_Ambassador"
+ ],
+ "hero": "Bhola, a friendly 45-year-old Indian taxi driver with curly black hair, a thin black moustache and a round face, wearing a khaki half-sleeve uniform shirt, dark brown trousers and a red checked cotton scarf around his neck",
+ "hero_name": "Bhola bhaiya",
+ "scenes": [
+  {
+   "type": "image",
+   "label": {
+    "title": "KOLKATA",
+    "sub": "Bhola bhaiya की taxi"
+   },
+   "shots": [
+    "{hero} proudly leaning on his bright yellow rounded vintage sedan taxi on a busy Kolkata street, an old tram and colonial buildings behind, people walking, warm morning light, wide shot",
+    "{hero} happily driving a yellow rounded vintage sedan taxi, seen from the front through the windshield, two passengers in the back seat, rainy Kolkata street with shop lights"
+   ],
+   "narration": "सोचिए। Kolkata की सड़कों पर, Bhola bhaiya की पीली taxi बरसों तक दौड़ती रही। गाड़ी थी, Ambassador।"
+  },
+  {
+   "type": "image",
+   "kick": "twist",
+   "label": {
+    "title": "FILE 01",
+    "sub": "Ambassador कैसे खत्म हुई?"
+   },
+   "shots": [
+    "A wide 1980s Indian city street seen from above, crowded with identical rounded vintage sedans in white, black and yellow, people and cycle rickshaws between them",
+    "{hero} sitting worried on the bonnet of his old dusty yellow rounded vintage taxi at an empty taxi stand, modern small cars rushing past in a blur",
+    "A white rounded vintage sedan seen from behind, driving away into a golden sunset on an empty Indian highway, a long dust trail behind it"
+   ],
+   "narration": "एक time था, जब India में बनने वाली हर तीन cars में से दो, यही थीं! फिर ऐसा क्या हुआ, कि सड़कों का King, सड़कों से ही गायब हो गया?"
+  }
+ ]
+}
