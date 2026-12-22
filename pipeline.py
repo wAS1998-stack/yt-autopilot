@@ -771,7 +771,7 @@ def package(sb, durs, sources, cfg, out_dir):
             lines.append(f"{int(t // 60)}:{int(t % 60):02d} {s['chapter']}")
         t += d
     if lines and not lines[0].startswith("0:00"):
-        lines.insert(0, "0:00 शुरुआत")
+        lines.insert(0, "0:00 Intro")
     ch = cfg["channel"]
     desc = "\n".join([sb.get("summary", ""), "", *lines, "", f"{ch['name_hi']} | {ch['name_en']}", ch["tagline"], "",
                       "स्रोत / Sources:", *sources, "", ch["disclaimer"]])
