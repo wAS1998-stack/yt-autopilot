@@ -10,10 +10,9 @@ import pipeline as P
 
 TEXT = ("सोचिए, Kolkata की सड़कों पर Bhola bhaiya की पीली taxi बरसों तक दौड़ती रही। "
         "लेकिन फिर ऐसा क्या हुआ, कि सड़कों का King, सड़कों से ही गायब हो गया?")
-VOICES = [("bulbul:v4-flash", "anand_hi_documentary"), ("bulbul:v4-flash", "ratan_hi_documentary"),
-          ("bulbul:v4-flash", "shubh_hi_stories_dramatic"), ("bulbul:v4-flash", "shubh_hi_stories_mixed"),
-          ("bulbul:v4-flash", "ratan_hi_latenight"), ("bulbul:v4-flash", "ashok_hi_news"),
-          ("bulbul:v4-flash", "zz_list_all")]  # the last one is not a voice: the refusal names the valid ones
+VOICES = [("bulbul:v4-flash", "shubh_hi_stories_dramatic"), ("bulbul:v4-flash", "mukul_hi_suspense"),
+          ("bulbul:v4-flash", "anand_hi_documentary"), ("bulbul:v4-flash", "mahesh_hi_documentary"),
+          ("bulbul:v4-flash", "ratan_hi_documentary"), ("bulbul:v4-flash", "shubh_hi_stories_mixed")]
 
 
 def main():
