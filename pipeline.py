@@ -24,7 +24,7 @@ import yaml
 import engine as E
 
 ROOT = Path(__file__).resolve().parent
-SR = 24000
+SR = 48000
 UA = {"User-Agent": "KissaFilesBot/1.0 (YouTube documentary pipeline)"}
 
 
@@ -321,11 +321,21 @@ _kokoro = None
 
 
 def _decode(path_or_bytes):
-    """Any audio file -> mono float32 at 24 kHz."""
+    """Any audio file -> mono float32 at the working sample rate."""
     args = ["ffmpeg", "-loglevel", "error", "-i", "pipe:0" if isinstance(path_or_bytes, bytes) else str(path_or_bytes),
             "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"]
     raw = subprocess.run(args, input=path_or_bytes if isinstance(path_or_bytes, bytes) else None,
                          capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
+def _to_sr(x, sr):
+    """Raw mono float32 at `sr` -> working sample rate."""
+    if int(sr) == SR:
+        return np.asarray(x, np.float32)
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ac", "1", "-ar", str(int(sr)), "-i", "pipe:0",
+                          "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                         input=np.asarray(x, np.float32).tobytes(), capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
 
 
@@ -362,7 +372,7 @@ def _kokoro_say(text, cfg):
     for sent in [s.strip() for s in re.split(r"(?<=[।?!.])\s+", text) if s.strip()]:
         samples, sr = _kokoro.create(sent, voice=cfg["voice"].get("kokoro_voice", "hm_omega"),
                                      speed=cfg["voice"].get("speed", 1.0), lang="hi")
-        out += [np.asarray(samples, dtype=np.float32), gap]
+        out += [_to_sr(samples, sr), gap]
     return np.concatenate(out[:-1]) if out else np.zeros(SR, np.float32)
 
 
@@ -372,7 +382,7 @@ def _eleven_say(text, cfg):
                       json={"text": text, "model_id": cfg["voice"].get("elevenlabs_model", "eleven_multilingual_v2")},
                       timeout=300)
     r.raise_for_status()
-    return np.frombuffer(r.content, dtype=np.int16).astype(np.float32) / 32768
+    return _to_sr(np.frombuffer(r.content, dtype=np.int16).astype(np.float32) / 32768, 24000)
 
 
 def _sarvam_say(text, cfg):
@@ -380,13 +390,19 @@ def _sarvam_say(text, cfg):
     out = []
     parts = re.findall(r".{1,1400}(?:[।?!.]|$)\s*", text, re.S) or [text]  # stay well under the per-request limit
     for part in [p.strip() for p in parts if p.strip()]:
-        r = requests.post("https://api.sarvam.ai/text-to-speech", timeout=300,
-                          headers={"api-subscription-key": os.environ["SARVAM_API_KEY"]},
-                          json={"text": part, "target_language_code": "hi-IN", "model": v.get("sarvam_model", "bulbul:v3"),
-                                "speaker": v.get("sarvam_speaker", "shubh"), "pace": float(v.get("sarvam_pace", 1.0)),
-                                "speech_sample_rate": 24000})
+        body = {"text": part, "target_language_code": "hi-IN", "model": v.get("sarvam_model", "bulbul:v3"),
+                "speaker": v.get("sarvam_speaker", "shubh"), "pace": float(v.get("sarvam_pace", 1.0)),
+                "speech_sample_rate": 48000, "enable_preprocessing": True}
+        if v.get("sarvam_temperature") is not None:
+            body["temperature"] = float(v["sarvam_temperature"])
+        for extra in ("temperature", "enable_preprocessing", None):  # drop an option the chosen model refuses, then try again
+            r = requests.post("https://api.sarvam.ai/text-to-speech", timeout=300,
+                              headers={"api-subscription-key": os.environ["SARVAM_API_KEY"]}, json=body)
+            if r.status_code != 400 or extra is None or extra not in body or extra not in r.text:
+                break
+            body.pop(extra)
         if r.status_code >= 400:
-            raise RuntimeError(f"sarvam {r.status_code}: {r.text[:300]}")
+            raise RuntimeError(f"sarvam {r.status_code}: {r.text[:6000]}")
         audios = r.json().get("audios") or []
         if not audios:
             raise RuntimeError(f"sarvam returned no audio: {r.text[:200]}")

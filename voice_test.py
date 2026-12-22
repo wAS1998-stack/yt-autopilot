@@ -10,28 +10,33 @@ import pipeline as P
 
 TEXT = ("सोचिए, Kolkata की सड़कों पर Bhola bhaiya की पीली taxi बरसों तक दौड़ती रही। "
         "लेकिन फिर ऐसा क्या हुआ, कि सड़कों का King, सड़कों से ही गायब हो गया?")
-VOICES = [("bulbul:v3", "shubh"), ("bulbul:v3", "anand"), ("bulbul:v3", "ratan"), ("bulbul:v3", "aditya"),
-          ("bulbul:v3", "kabir"), ("bulbul:v3", "varun"), ("bulbul:v4-flash", "shubh_enhi_ads")]
+VOICES = [("bulbul:v4-flash", "anand_hi_documentary"), ("bulbul:v4-flash", "ratan_hi_documentary"),
+          ("bulbul:v4-flash", "shubh_hi_stories_dramatic"), ("bulbul:v4-flash", "shubh_hi_stories_mixed"),
+          ("bulbul:v4-flash", "ratan_hi_latenight"), ("bulbul:v4-flash", "ashok_hi_news"),
+          ("bulbul:v4-flash", "zz_list_all")]  # the last one is not a voice: the refusal names the valid ones
 
 
 def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "output/voice-test")
     out.mkdir(parents=True, exist_ok=True)
     cfg = P.load_config()
+    cfg["voice"]["sarvam_temperature"] = 0.75
     scenes, clips, durs = [], [], []
     for n, (model, speaker) in enumerate(VOICES, 1):
         cfg["voice"].update(sarvam_model=model, sarvam_speaker=speaker)
         try:
             v = P._sarvam_say(TEXT, cfg)
         except Exception as e:
-            print(f"voice {n} {speaker} failed: {str(e)[:300]}")
+            print(f"voice {n} {speaker} failed: {str(e)[:6000]}")
             continue
         v = v * (0.9 / max(1e-6, float(np.max(np.abs(v)))))
         clip = np.concatenate([np.zeros(int(P.SR * 0.5), np.float32), v, np.zeros(int(P.SR * 0.7), np.float32)])
         clips.append(clip)
         durs.append(len(clip) / P.SR)
-        scenes.append({"type": "text", "kicker": model, "lines": [f"Voice {n}", speaker.split("_")[0]], "hl": [str(n)]})
-        print(f"voice {n} {speaker}: {len(v) / P.SR:.1f}s")
+        letter = "ABCDEFGH"[len(scenes)]
+        scenes.append({"type": "text", "kicker": speaker.split("_", 2)[-1].replace("_", " "),
+                       "lines": [f"Voice {letter}", speaker.split("_")[0]], "hl": [letter]})
+        print(f"voice {letter} {speaker}: {len(v) / P.SR:.1f}s")
     if not clips:
         raise SystemExit("no voice worked")
     silent = out / "silent.mp4"

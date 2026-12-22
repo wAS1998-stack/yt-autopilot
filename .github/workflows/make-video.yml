@@ -64,7 +64,7 @@ jobs:
           D=$(ls -d output/*/ | head -1)
           mkdir -p /tmp/preview
           ffmpeg -loglevel error -y -i "$D/video.mp4" -vf "fps=1/3,scale=480:-2,tile=4x6" -frames:v 3 -q:v 4 /tmp/preview/sheet_%d.jpg
-          ffmpeg -loglevel error -y -i "$D/video.mp4" -vf scale=640:-2 -c:v libx264 -crf 31 -preset veryfast -c:a aac -b:a 64k /tmp/preview/preview.mp4
+          ffmpeg -loglevel error -y -i "$D/video.mp4" -vf scale=640:-2 -c:v libx264 -crf 31 -preset veryfast -c:a aac -b:a 192k /tmp/preview/preview.mp4
           cp "$D"/thumbnail_*.png "$D"/storyboard.json "$D"/description.txt /tmp/preview/
           cd /tmp/preview && git init -q -b previews && git add -A
           git -c user.name="kissa-files-bot" -c user.email="bot@users.noreply.github.com" commit -qm "Preview of run ${{ github.run_number }}"
