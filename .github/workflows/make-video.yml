@@ -58,7 +58,7 @@ jobs:
         run: |
           D=$(ls -d output/*/ | head -1)
           TITLE=$(head -1 "$D/titles.txt")
-          gh release create "video-${{ github.run_number }}" "$D"/video.mp4 "$D"/thumbnail_*.png "$D"/titles.txt "$D"/description.txt "$D"/tags.txt "$D"/storyboard.json --title "$TITLE" --notes "Download video.mp4 and a thumbnail, then copy the title, description and tags from the text files."
+          gh release create "video-${{ github.run_number }}" "$D"/video*.mp4 "$D"/thumbnail_*.png "$D"/*.txt "$D"/storyboard.json --title "$TITLE" --notes "Download video.mp4 and a thumbnail, then copy the title, description and tags from the text files."
       - name: Small preview for checking
         run: |
           D=$(ls -d output/*/ | head -1)

@@ -20,9 +20,10 @@ voice:
   provider: auto                # auto = sarvam when SARVAM_API_KEY is set, else elevenlabs (key + voice id), else edge
                                 # or force one: sarvam | edge | elevenlabs | kokoro (offline, pure Hindi only) | silent
   sarvam_model: "bulbul:v4-flash"   # story voices live here; bulbul:v3 uses short names such as shubh
-  sarvam_speaker: mukul_hi_suspense # others made for stories: shubh_hi_stories_dramatic, anand_hi_documentary, mahesh_hi_documentary
+  sarvam_speaker: shubh_hi_stories_dramatic # others made for stories: mukul_hi_suspense, anand_hi_documentary, mahesh_hi_documentary
   sarvam_pace: 1.0
   sarvam_temperature: 0.75      # 0.01 flat ... 1.0 most expressive (Sarvam's default is 0.6)
+  fallback: false               # false = stop if the chosen voice fails; true = finish the scene with the free Edge voice
   edge_voice: hi-IN-MadhurNeural   # male. Female: hi-IN-SwaraNeural
   edge_rate: "+8%"
   edge_pitch: "-2Hz"
@@ -42,8 +43,11 @@ images:
 
 audio:
   effects: light                # none | light (soft whoosh on scene changes) | full (adds impact hits and risers)
-  music: none                   # none | drone (built in) | a licensed music file such as assets/music/bed.mp3
-  music_gain: 0.08              # only for a music file
+  music: bed                    # none | bed (soft music made by this tool, no copyright claim possible) | drone
+                                # | a licensed music file such as assets/music/track.mp3
+  bed_gain: 0.055               # loudness of the built-in bed next to the voice
+  music_gain: 0.08              # loudness of a music file
+  music_credit: ""              # credit line a music file's licence asks for; added to the description
 
 upload:
   enabled: false                # keep false until the YouTube API audit passes

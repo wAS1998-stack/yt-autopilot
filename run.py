@@ -65,17 +65,20 @@ def main():
 
     out = Path(a.out or P.ROOT / "output" / f"{P.today()}-{slug}")
     out.mkdir(parents=True, exist_ok=True)
+    print("voice:", P.voice_provider(cfg))  # the voice comes first: it is cheap, and if it fails nothing is spent on pictures
+    audio, durs, ends, plain = P.build_audio(sb, cfg)
+    print(f"voice done: {len(sb['scenes'])} scenes, {sum(durs):.0f} seconds")
     print("pictures:", P.image_provider(cfg))
     P.add_pictures(sb, out, cfg)
 
-    print("voice:", P.voice_provider(cfg))
-    audio, durs, ends = P.build_audio(sb, cfg)
     print(f"render: {len(sb['scenes'])} scenes, {sum(durs):.0f} seconds")
     silent = out / "video_silent.mp4"
     E.render(sb, durs, silent, captions=cfg["video"].get("captions", True) and not a.no_captions, voice_ends=ends,
              log=lambda m: None)
     final = out / "video.mp4"
     P.mux(silent, audio, final)
+    if cfg["audio"].get("music", "none") != "none":
+        P.mux(silent, plain, out / "video_no_music.mp4")  # same video, voice only, in case the music is not wanted
     silent.unlink()
     meta = P.package(sb, durs, sources, cfg, out)
     for f in out.glob("art_*.jpg"):  # keep the package small

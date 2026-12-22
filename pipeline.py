@@ -427,13 +427,21 @@ def speak(narration, cfg):
     prov = voice_provider(cfg)
     if prov == "silent":
         return np.zeros(int(SR * max(2.0, len(narration) / 15)), np.float32)
-    try:
-        return {"edge": _edge_say, "kokoro": _kokoro_say, "elevenlabs": _eleven_say, "sarvam": _sarvam_say}[prov](narration, cfg)
-    except Exception as e:
-        if prov == "edge":
-            raise
-        print(f"  {prov} voice failed ({str(e)[:300]}); using the free Edge voice for this scene")
-        return _edge_say(narration, cfg)
+    say = {"edge": _edge_say, "kokoro": _kokoro_say, "elevenlabs": _eleven_say, "sarvam": _sarvam_say}[prov]
+    err = None
+    for attempt in range(4):
+        try:
+            return say(narration, cfg)
+        except Exception as e:
+            err = e
+            if prov == "edge":
+                raise
+            print(f"  {prov} voice retry {attempt + 1}: {str(e)[:300]}")
+            time.sleep(8 * (attempt + 1))
+    if not cfg["voice"].get("fallback", False):  # one video, one voice: stop here, before any picture is paid for
+        raise RuntimeError(f"{prov} voice failed: {str(err)[:300]}")
+    print(f"  {prov} voice failed; using the free Edge voice for this scene")
+    return _edge_say(narration, cfg)
 
 
 # ---------- picture providers ----------
@@ -514,14 +522,17 @@ def image_provider(cfg):
     return prov
 
 
+_no_credit = [False]
+
+
 def make_picture(prompt, dest, cfg, seed, quality="low", ref=None):
     prov = image_provider(cfg)
-    if prov == "none":
+    if prov == "none" or _no_credit[0]:
         return False
     full = f"{cfg['images']['style']}. {prompt}"
     if ref:
         full += " The man is the same character as in the reference image: same face, hair, moustache and clothes."
-    for attempt in range(5 if prov == "pollinations" else 3):
+    for attempt in range(3 if prov == "cloudflare" else 5):
         try:
             if prov == "openai":
                 try:
@@ -542,7 +553,14 @@ def make_picture(prompt, dest, cfg, seed, quality="low", ref=None):
             cv2.imwrite(str(dest), img, [cv2.IMWRITE_JPEG_QUALITY, 93])
             return True
         except Exception as e:
-            print(f"  picture retry {attempt + 1} ({prov}): {str(e)[:200 if prov == 'openai' else 60]}")
+            msg = str(e)
+            print(f"  picture retry {attempt + 1} ({prov}): {msg[:200 if prov == 'openai' else 60]}")
+            if prov == "openai" and ("insufficient_quota" in msg or "billing" in msg):
+                _no_credit[0] = True  # the account is out of credit: stop asking, finish with the pictures already made
+                print("  the picture account has no credit left; no more pictures will be requested")
+                return False
+            if prov == "openai" and msg.startswith("openai 400"):
+                return False  # the picture was refused as written; asking again gives the same answer
             time.sleep((10 if prov == "cloudflare" else 25) * (attempt + 1))
     return False
 
@@ -591,7 +609,15 @@ def add_pictures(sb, work, cfg, log=print):
             nxt = s["images"]
         elif nxt and s.get("type") == "image":
             s["images"] = nxt[:1]
-    log(f"  pictures: {ok} made, {fail} failed ({image_provider(cfg)})")
+    thumbs = []
+    for k, pr in enumerate((sb.get("thumbnail_shots") or [])[:3]):  # thumbnails get pictures drawn for them
+        dest = work / f"art_thumb_{k}.jpg"
+        has_hero = "{hero}" in str(pr)
+        if make_picture(str(pr).replace("{hero}", hero), dest, cfg, 7 + k, im.get("key_quality", "medium"),
+                        sheet if has_hero else None):
+            thumbs.append(str(dest))
+    sb["thumbnail_images"] = thumbs
+    log(f"  pictures: {ok} made, {fail} failed ({image_provider(cfg)}); thumbnail pictures: {len(thumbs)}")
     return ok
 
 
@@ -629,6 +655,47 @@ def _drone(n):
     return (out + pulse) * fade * 0.012
 
 
+def _bed(n):
+    """Soft music bed made here from plain notes (slow minor chords and a quiet plucked pattern), so nobody can claim it."""
+    chords = [(38, 50, 57, 62, 65), (34, 46, 53, 58, 62), (31, 43, 50, 55, 58), (33, 45, 52, 57, 61)]  # Dm, Bb, Gm, A
+    bar, xf = 6.0, 1.5
+    L, X = int(SR * bar), int(SR * xf)
+    loop = np.zeros(L * len(chords), np.float32)
+    t = np.arange(L + X, dtype=np.float32) / SR
+    env = np.ones(L + X, np.float32)
+    ramp = (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, X))).astype(np.float32)
+    env[:X], env[-X:] = ramp, ramp[::-1]
+    hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)
+    pt = np.arange(int(SR * 1.4), dtype=np.float32) / SR
+    order = (2, 3, 4, 3, 2, 4, 3, 1)
+    for c, notes in enumerate(chords):
+        pad = np.zeros(L + X, np.float32)
+        for k, m in enumerate(notes):
+            f, w = hz(m), (0.22, 0.55, 0.6, 0.55, 0.5)[k]  # light bass, so it also carries on phone speakers
+            pad += w * (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 1.004 * t + k)
+                        + 0.3 * np.sin(4 * np.pi * f * t + 1.0) + 0.1 * np.sin(6 * np.pi * f * t))
+        pad *= env * (0.85 + 0.15 * np.sin(2 * np.pi * 0.17 * t))
+        seg = pad * 0.16
+        for step, pick in enumerate(order):  # one soft plucked note every three quarters of a second
+            f = hz(notes[pick] + 12)
+            pl = (np.sin(2 * np.pi * f * pt) * np.exp(-pt * 4.5) + 0.3 * np.sin(4 * np.pi * f * pt) * np.exp(-pt * 8)) * 0.30
+            for echo, g in ((0.0, 1.0), (0.375, 0.35), (0.75, 0.14)):
+                a = int(SR * (step * 0.75 + echo))
+                m2 = min(len(pl), len(seg) - a)
+                if m2 > 0:
+                    seg[a:a + m2] += pl[:m2] * g * env[a:a + m2]
+        a = c * L
+        idx = (a + np.arange(L + X)) % len(loop)  # the tail of each chord flows into the next, and the last into the first
+        np.add.at(loop, idx, seg)
+    loop /= max(1e-6, float(np.max(np.abs(loop))))
+    out = np.tile(loop, n // len(loop) + 1)[:n].copy()
+    fade = int(SR * 2.5)
+    if n > 2 * fade:
+        out[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)
+        out[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
+    return out
+
+
 def _add(audio, clip, at):
     a = int(max(0, at) * SR)
     n = min(len(clip), len(audio) - a)
@@ -637,7 +704,7 @@ def _add(audio, clip, at):
 
 
 def build_audio(sb, cfg, log=print):
-    """Speaks every scene. Returns (audio, scene durations, voice end time inside each scene)."""
+    """Speaks every scene. Returns (audio, scene durations, voice end time inside each scene, the same audio without music)."""
     lead, tail = 0.3, 0.4
     clips, durs, ends = [], [], []
     for i, s in enumerate(sb["scenes"]):
@@ -668,7 +735,10 @@ def build_audio(sb, cfg, log=print):
                         _add(audio, _riser(), pos - 1.4)
             pos += d
     music = cfg["audio"].get("music", "none")
-    if music == "drone":
+    plain = np.clip(audio, -1, 1).copy()
+    if music == "bed":
+        audio += _bed(len(audio)) * float(cfg["audio"].get("bed_gain", 0.055))
+    elif music == "drone":
         audio += _drone(len(audio))
     elif music and music != "none" and (ROOT / music).exists():
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-i", str(ROOT / music), "-t",
@@ -676,7 +746,7 @@ def build_audio(sb, cfg, log=print):
                              capture_output=True, check=True).stdout
         bed = np.frombuffer(raw, np.float32)[:len(audio)]
         audio[:len(bed)] += bed * float(cfg["audio"].get("music_gain", 0.08))
-    return np.clip(audio, -1, 1), durs, ends
+    return np.clip(audio, -1, 1), durs, ends, plain
 
 
 def mux(video, audio, out):
@@ -712,8 +782,17 @@ def package(sb, durs, sources, cfg, out_dir):
     (out_dir / "storyboard.json").write_text(json.dumps(sb, ensure_ascii=False, indent=1), encoding="utf-8")
     arts = [p for s in sb["scenes"] for p in E.scene_pictures(s)]
     picks = [arts[0], arts[len(arts) // 3], arts[len(arts) // 2]] if arts else [None] * 3
-    thumbs = [E.thumbnail(sb.get("thumbnail_text") or sb.get("title", ""), out_dir / f"thumbnail_{v + 1}.png", v,
+    own = [p for p in sb.get("thumbnail_images", []) if Path(p).exists()]
+    picks = (own + picks)[:3]
+    words = sb.get("thumbnail_texts") or [sb.get("thumbnail_text") or sb.get("title", "")]
+    thumbs = [E.thumbnail(words[v % len(words)], out_dir / f"thumbnail_{v + 1}.png", v,
                           hl=sb.get("thumbnail_hl", ()), image=picks[v]) for v in range(3)]
+    if sb.get("pinned_comment"):
+        (out_dir / "pinned_comment.txt").write_text(sb["pinned_comment"], encoding="utf-8")
+    credit = cfg["audio"].get("music_credit")
+    if credit:
+        desc += "\n\n" + credit
+        (out_dir / "description.txt").write_text(desc, encoding="utf-8")
     return {"title": titles[0], "description": desc, "tags": sb.get("tags", []), "thumbnail": str(thumbs[0])}
 
 
