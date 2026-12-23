@@ -61,6 +61,7 @@ jobs:
           TOPIC: ${{ github.event.inputs.topic }}
         run: |
           if [ "${{ github.event.inputs.mode }}" = "voices" ]; then python voice_test.py; exit 0; fi
+          if [ "${{ github.event.inputs.mode }}" = "record" ]; then python record_voice.py "$TOPIC" output/pictures 4; exit 0; fi
           if [ "${{ github.event.inputs.mode }}" = "pictures" ]; then python make_pictures.py "$TOPIC" "$MINUTES_ONLY"; exit 0; fi
           ARGS=(--minutes "$MINUTES")
           if [ -n "$TOPIC" ]; then ARGS+=(--topic "$TOPIC"); fi
@@ -79,13 +80,13 @@ jobs:
             gh release upload picture-library "$Z" --clobber
           fi
       - name: Hand over single pictures
-        if: github.event.inputs.mode == 'pictures'
+        if: github.event.inputs.mode == 'pictures' || github.event.inputs.mode == 'record'
         run: |
           cd output/pictures && git init -q -b pictures && git add -A
           git -c user.name="kissa-files-bot" -c user.email="bot@users.noreply.github.com" commit -qm "Pictures of run ${{ github.run_number }}"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" pictures
       - name: Publish the package as a release
-        if: github.event.inputs.mode != 'pictures'
+        if: github.event.inputs.mode != 'pictures' && github.event.inputs.mode != 'record'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -93,7 +94,7 @@ jobs:
           TITLE=$(head -1 "$D/titles.txt")
           gh release create "video-${{ github.run_number }}" "$D"/video*.mp4 "$D"/thumbnail_*.png "$D"/*.txt "$D"/storyboard.json --title "$TITLE" --notes "Download video.mp4 and a thumbnail, then copy the title, description and tags from the text files."
       - name: Small preview for checking
-        if: github.event.inputs.mode != 'pictures'
+        if: github.event.inputs.mode != 'pictures' && github.event.inputs.mode != 'record'
         run: |
           D=$(ls -d output/*/ | head -1)
           mkdir -p /tmp/preview

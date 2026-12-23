@@ -1,0 +1,43 @@
+"""Turns a caption line into the exact words the Hindi voice should say: numbers in Hindi words, English words in Hindi letters."""
+import re
+
+PHRASES = [(r"BS 4", "बी एस फ़ोर"), (r"Mark 1\b", "मार्क वन"), (r"Mark 2\b", "मार्क टू"), (r"Mark 3\b", "मार्क थ्री"), (r"Mark 4\b", "मार्क फ़ोर"),
+           (r"Mark 10\b", "मार्क टेन"), (r"Series 3\b", "सीरीज़ थ्री"), (r"Hindustan 10\b", "हिंदुस्तान टेन"), (r"Maruti 800\b", "मारुति एट हंड्रेड"),
+           (r"B\. M\. Birla", "बी एम बिड़ला"), (r"\b1 April\b", "एक अप्रैल"), (r"1980 और 90 के दशक", "अस्सी और नब्बे के दशक"),
+           (r"1980 के दशक", "अस्सी के दशक"), (r"1950 के दशक", "पचास के दशक"), (r"\b1800 cc\b", "अठारह सौ सी सी"), (r"\b800 cc\b", "आठ सौ सी सी"),
+           (r"\bAC\b", "ए सी")]
+U = ("शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस "
+     "सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस "
+     "छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ "
+     "सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी "
+     "छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे").split()
+WORDS = dict(a.split("=") for a in """Kolkata=कोलकाता Howrah=हावड़ा Bridge=ब्रिज Bhola=भोला bhaiya=भैया Ambassador=एंबेसडर taxi=टैक्सी school=स्कूल India=इंडिया
+King=किंग cars=कार्स company=कंपनी crore=करोड़ Kissa=किस्सा Files=फ़ाइल्स file=फ़ाइल Britain=ब्रिटेन Morris=मॉरिस Motors=मोटर्स Hindustan=हिंदुस्तान plant=प्लांट
+Gujarat=गुजरात Port=पोर्ट Okha=ओखा West=वेस्ट Bengal=बंगाल Uttarpara=उत्तरपाड़ा Landmaster=लैंडमास्टर Oxford=ऑक्सफ़ोर्ड body=बॉडी sofa=सोफ़ा seat=सीट tank=टैंक
+mechanic=मैकेनिक companies=कंपनियाँ car=कार waiting=वेटिंग rival=राइवल Premier=प्रीमियर Padmini=पद्मिनी phone=फ़ोन order=ऑर्डर stand=स्टैंड Amby=ऐंबी set=सेट
+number=नंबर version=वर्ज़न Mark=मार्क grill=ग्रिल lights=लाइट्स dashboard=डैशबोर्ड line=लाइन mileage=माइलेज quality=क्वालिटी garage=गैराज December=दिसंबर
+lucky=लकी draw=ड्रॉ Harpal=हरपाल Singh=सिंह Maruti=मारुति modern=मॉडर्न design=डिज़ाइन technology=टेक्नोलॉजी front=फ़्रंट wheel=व्हील drive=ड्राइव engine=इंजन
+booking=बुकिंग black=ब्लैक market=मार्केट percent=परसेंट factory=फ़ैक्ट्री Nova=नोवा Japan=जापान Isuzu=इसुज़ु horsepower=हॉर्सपावर gear=गियर model=मॉडल
+features=फ़ीचर्स power=पावर steering=स्टीयरिंग choice=चॉइस option=ऑप्शन Classic=क्लासिक Grand=ग्रैंड Avigo=एविगो Fullbore=फ़ुलबोर heater=हीटर belt=बेल्ट
+diesel=डीज़ल show=शो Top=टॉप Gear=गियर March=मार्च May=मई production=प्रोडक्शन February=फ़रवरी trademark=ट्रेडमार्क France=फ़्रांस Peugeot=पूज़ो
+monopoly=मोनोपॉली career=करियर Internet=इंटरनेट video=वीडियो official=ऑफ़िशियल launch=लॉन्च comment=कमेंट Sunday=संडे subscribe=सब्सक्राइब""".split())
+
+
+def number(n):
+    if n < 100:
+        return U[n]
+    if n < 1000:
+        return U[n // 100] + " सौ" + (" " + U[n % 100] if n % 100 else "")
+    if 1100 <= n < 2000:
+        return U[n // 100] + " सौ" + (" " + U[n % 100] if n % 100 else "")
+    return U[n // 1000] + " हज़ार" + (" " + number(n % 1000) if n % 1000 else "")
+
+
+def say(text):
+    for a, b in PHRASES:
+        text = re.sub(a, b, text)
+    text = re.sub(r"\d[\d,]*\d|\d", lambda m: number(int(m[0].replace(",", ""))), text)
+    left = [w for w in re.findall(r"[A-Za-z]+", text) if w not in WORDS]
+    if left:
+        print("  not in the spoken word list, left as written:", sorted(set(left)))
+    return re.sub(r"[A-Za-z]+", lambda m: WORDS.get(m[0], m[0]), text)
