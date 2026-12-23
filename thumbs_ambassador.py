@@ -36,7 +36,10 @@ g=np.clip(1-(np.linspace(0,1,W)-.30)/.28,.14,1)[None,:,None]; o=np.clip((o-np.fl
 a=np.uint8(o[0:512,0:700]); a=cv2.resize(a,None,fx=1.43,fy=1.43,interpolation=cv2.INTER_LANCZOS4); a=cv2.addWeighted(a,1.5,cv2.GaussianBlur(a,(0,0),2),-.5,0)
 m=cut(a); m=np.clip((m-.35)/.3,0,1)
 car=np.zeros(m.shape,np.uint8); cv2.fillPoly(car,[np.int32([(0,352),(70,345),(190,345),(270,318),(330,330),(420,400),(560,520),(620,a.shape[0]),(0,a.shape[0])])],255); m=np.maximum(m,cv2.GaussianBlur(car,(0,0),1.5)/255.)
-m[:226,:298]=0; m[:262,228:285]=0; m[:236,60:150]=0; m[215:300,:62]*=(np.arange(215,300)>268)[:,None];  m=cv2.GaussianBlur(m,(0,0),.8)
+K=lambda x,y:(int(x/4*1.43),int((90+y/4)*1.43))   # the bonnet, hand and arm, traced by eye
+top=[K(0,336),K(200,346),K(310,358),K(370,338),K(440,330),K(500,306),K(560,292),K(620,293),K(660,304),K(705,330),K(780,340),K(862,350)]
+z=np.zeros(m.shape,np.uint8); cv2.fillPoly(z,[np.int32(top+[K(880,760),K(0,1000)])],255); xr=K(862,0)[0]
+m[:K(0,760)[1],:xr]=z[:K(0,760)[1],:xr]/255.; m=np.maximum(m,z/255.); m=cv2.GaussianBlur(m,(0,0),.8)
 n_,lb,st_,_=cv2.connectedComponentsWithStats((m>.4).astype(np.uint8)); m=m*cv2.GaussianBlur((lb==1+np.argmax(st_[1:,4])).astype(np.float32),(0,0),1)
 m=m*np.clip((925-np.arange(a.shape[1]))/70.,0,1)[None]
 f=paste(rays((18,16,120),(30,34,205),420,330),pop(a),m,-16,H-a.shape[0]+4)
