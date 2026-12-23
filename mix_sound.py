@@ -24,6 +24,7 @@ def main(job_path, voice_path, out):
     D, V = R.load(job), R.views(job, sb)
     for v in V:
         v["twist"] = sb["scenes"][v["s"]].get("kick") == "twist"
+        v["hard"] = f"{v['s']}.{v['p']}" in job.get("hard", [])
     v0, sr = sf.read(voice_path, dtype="float32")
     assert sr == SR
     n = int(job["frames"] / 30 * SR)
@@ -100,6 +101,10 @@ def main(job_path, voice_path, out):
             put("whoosh-slow-medium", t - .45, .4)
         elif st == "depth":
             put("whoosh-medium-medium", t - .22, .4, .2)
+        if v.get("hard"):
+            put("cinematic-drum-big", t, .75)
+        if v["first"] and "slam" in sc:
+            put("cinematic-slam-big", t + sc["slam"]["at"], 1.1)
         if v["first"]:
             d0 = R.CHAP - .35 if sc.get("chapter") else 1.25 if v["twist"] else 0
             put("foley-card-slide", t + d0 + .2, .35, -.6)
@@ -115,6 +120,17 @@ def main(job_path, voice_path, out):
     fx *= P.duck(np.ones(n, np.float32), voice, 2.5)[:, None]
     mus = P.duck(bed, voice, 7.0)
     mr = np.roll(mus, int(.013 * SR))
+    if job.get("score"):                                     # music written to the story, played by real instruments
+        import score
+        sc_ = score.Score(n / SR)
+        import importlib.util as iu
+        sp = iu.spec_from_file_location("d", job["direction"])
+        dm = iu.module_from_spec(sp)
+        sp.loader.exec_module(dm)
+        dm.SCORE(sc_, [x[0] / 30 for x in job["scenes"]], n / SR)
+        q = sc_.done() * job["score"]
+        amb += q * P.duck(np.ones(n, np.float32), voice, job.get("score_duck", 5.0))[:, None]
+        mus, mr = mus * 0, mr * 0
     mix = np.stack([voice + mus * .9 + mr * .25, voice + mus * .25 + mr * .9], 1) + amb + fx
     k = int(.8 * SR)
     mix[-k:] *= np.linspace(1, 0, k)[:, None] ** .7

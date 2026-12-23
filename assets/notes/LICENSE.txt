@@ -1,0 +1,1 @@
+Notes in this folder: FluidR3 GM soundfont by Frank Wen, MIT licence, via github.com/gleitz/midi-js-soundfonts

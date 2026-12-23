@@ -27,6 +27,11 @@ def views(job, sb):
     out = []
     for s, (a, b, n) in enumerate(job["scenes"]):
         m = len(sb["scenes"][s]["images"])
+        cut = job.get("cuts", {}).get(str(s))                 # [[second, picture], ...]: a picture for each spoken name
+        if cut:
+            at = [a + round(x[0] * FPS) for x in cut] + [b]
+            out += [dict(s=s, p=x[1], sub=0, i0=at[k], i1=at[k + 1], first=k == 0) for k, x in enumerate(cut)]
+            continue
         for k in range(n):
             i0, i1 = int(np.ceil(a + (b - a) * k / n - 1e-6)), int(np.ceil(a + (b - a) * (k + 1) / n - 1e-6))
             out.append(dict(s=s, p=k * m // n, sub=k - (k * m // n) * n // m, i0=i0, i1=i1, first=k == 0))
@@ -36,7 +41,7 @@ def views(job, sb):
 def style(V, n):
     """How shot n arrives."""
     v = V[n]
-    if n == 0:
+    if n == 0 or v.get("hard"):
         return "cut"
     if v["first"]:
         return "zoom" if v["twist"] else ("leak", "whip")[v["s"] % 2]
@@ -52,6 +57,7 @@ def main(job_path, i0, i1, out, stills=None):
     wide_only = set(job.get("wide_only", []))
     for v in V:
         v["twist"] = sb["scenes"][v["s"]].get("kick") == "twist"
+        v["hard"] = f"{v['s']}.{v['p']}" in job.get("hard", [])
     cache, deps = {}, {}
 
     def shot(n):
@@ -96,8 +102,9 @@ def main(job_path, i0, i1, out, stills=None):
                 while E.text(sc["chapter"], size, E.CREAM, "bold").shape[1] > 1560:
                     size -= 6
                 ui["chap"] = (E.text(f"CHAPTER {num}", 44, E.AMBER, "bold"), E.text(sc["chapter"], size, E.CREAM, "bold"))
-            elif v["twist"]:
+            elif v["twist"] or "slam" in sc:
                 size = 190
+                lab = sc.get("slam", lab)
                 while E.text(lab["title"], size, E.CREAM, "bold", stroke=10).shape[1] > 1600:
                     size -= 10
                 ui["slam"] = E.text(lab["title"], size, E.AMBER, "bold", stroke=12)
@@ -113,14 +120,17 @@ def main(job_path, i0, i1, out, stills=None):
                 ui["stat"] = (bx, sl, fmt, v1, col)
         d0 = 0.0
         if "slam" in ui:                                     # the twist is announced across the whole screen first
-            d0 = 1.25
-            if t < 1.5:
+            late = sc.get("slam", {}).get("at", 0)               # or exactly when the voice says it
+            d0 = 0 if late else 1.25
+            t -= late
+            if 0 <= t < (1.5 if not late else 1.5):
                 k = float(M.ss(0, .16, t)) * (1 - float(M.ss(1.2, 1.45, t)))
                 f[:] = cv2.convertScaleAbs(f, alpha=1 - .5 * k)
                 q = 1 + 1.4 * max(0, 1 - t / .17) ** 2 + .035 * t - .5 * float(M.ss(1.2, 1.45, t))
                 sh = max(0, 1 - (t - .17) / .25) * 9 if t > .17 else 0
                 E.blit(f, ui["slam"], W / 2 + sh * np.sin(t * 90), 455 + sh * np.cos(t * 77), alpha=k, scale=q, anchor="c")
                 E.blit(f, ui["sub"], W / 2, 610, alpha=k * float(M.ss(.3, .5, t)), anchor="c")
+            t += late
         if "chap" in ui:                                     # a new part of the story opens with its own card
             d0 = CHAP - .35
             if t < CHAP:
@@ -138,7 +148,7 @@ def main(job_path, i0, i1, out, stills=None):
                 if L > 4 and k > .5:
                     y = int(500 + 112 * z)
                     cv2.line(f, (W // 2 - L, y), (W // 2 + L, y), E.AMBER[::-1], 6, cv2.LINE_AA)
-        a_ = E.ease(E.prog(t, d0 + .2, .35))
+        a_ = E.ease(E.prog(t, d0 + sc.get("label_at", .2), .35))
         E.blit(f, ui["card"], 70 - 90 * (1 - a_), 120, alpha=a_)
         gone = 0.0
         if s in job.get("stat_first", []):                   # the number leaves when it would cover a face
