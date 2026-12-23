@@ -20,7 +20,12 @@ lucky=लकी draw=ड्रॉ Harpal=हरपाल Singh=सिंह Maru
 booking=बुकिंग black=ब्लैक market=मार्केट percent=परसेंट factory=फ़ैक्ट्री Nova=नोवा Japan=जापान Isuzu=इसुज़ु horsepower=हॉर्सपावर gear=गियर model=मॉडल
 features=फ़ीचर्स power=पावर steering=स्टीयरिंग choice=चॉइस option=ऑप्शन Classic=क्लासिक Grand=ग्रैंड Avigo=एविगो Fullbore=फ़ुलबोर heater=हीटर belt=बेल्ट
 diesel=डीज़ल show=शो Top=टॉप Gear=गियर March=मार्च May=मई production=प्रोडक्शन February=फ़रवरी trademark=ट्रेडमार्क France=फ़्रांस Peugeot=पूज़ो
-monopoly=मोनोपॉली career=करियर Internet=इंटरनेट video=वीडियो official=ऑफ़िशियल launch=लॉन्च comment=कमेंट Sunday=संडे subscribe=सब्सक्राइब""".split())
+monopoly=मोनोपॉली career=करियर Internet=इंटरनेट video=वीडियो official=ऑफ़िशियल launch=लॉन्च comment=कमेंट Sunday=संडे subscribe=सब्सक्राइब
+Raju=राजू VCR=वी-सी-आर CD=सी-डी DVD=डी-वी-डी TV=टी-वी Shutter=शटर shutter=शटर cassette=कैसेट Cassette=कैसेट cassettes=कैसेट्स Film=फ़िल्म film=फ़िल्म films=फ़िल्में
+Police=पुलिस police=पुलिस Suspect=सस्पेक्ट suspect=सस्पेक्ट Asian=एशियन Games=गेम्स channel=चैनल Doordarshan=दूरदर्शन cinema=सिनेमा hall=हॉल Hall=हॉल ticket=टिकट
+button=बटन hero=हीरो parlour=पार्लर library=लाइब्रेरी study=स्टडी release=रिलीज़ copy=कॉपी report=रिपोर्ट lab=लैब projection=प्रोजेक्शन room=रूम delivery=डिलीवरी
+truck=ट्रक print=प्रिंट producer=प्रोड्यूसर Bombay=बॉम्बे Mumbai=मुंबई research=रिसर्च license=लाइसेंस satellite=सैटेलाइट July=जुलाई August=अगस्त Funai=फ़ुनाई screen=स्क्रीन
+uncle=अंकल picture=पिक्चर engineer=इंजीनियर register=रजिस्टर second=सेकंड Bollywood=बॉलीवुड Shooting=शूटिंग""".split())
 
 
 def number(n):

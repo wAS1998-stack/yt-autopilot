@@ -1,0 +1,13 @@
+{
+ "hero": "Raju, a cheerful slim 35-year-old Indian video shop owner with wavy side-parted black hair, large square black-framed glasses, a neat moustache, wearing a bright orange half-sleeve shirt with a pen in the pocket and brown bell-bottom trousers",
+ "pictures": {
+  "0.0": "A small closed Indian street shop at night in light rain, its old rusty rolling metal shutter pulled down with one big padlock, a single flickering yellow street lamp, wet empty lane, mysterious thriller mood, the padlock in the middle, no signs or lettering",
+  "0.1": "Inside a dark abandoned video rental shop, tall shelves on both sides packed with hundreds of dusty black video cassettes with plain blank spines, cobwebs, one old video cassette recorder on the counter, a single beam of light through a hole in the shutter, thriller mood",
+  "1.0": "{hero} walking proudly down a 1980s Indian lane carrying a big silver video cassette recorder in both arms, excited children running and jumping around him, neighbours waving from balconies, warm golden evening",
+  "1.1": "A 1980s Indian courtyard at night, about thirty neighbours of all ages sitting on the ground and on cots, all watching one small glowing television set on a wooden table, faces lit blue by the screen, children laughing, strings of small bulbs, seen from behind the television",
+  "2.0": "Overhead view of a 1980s Indian town at night, hundreds of tiny shops glowing with warm yellow light along winding lanes, but half of the town is falling into complete darkness as the lights go out one after another, dramatic",
+  "2.1": "A crime scene inside a dark shop: an old video cassette recorder lying broken on the floor inside a white chalk outline, tape pulled out like ribbon, small plain yellow evidence markers around it, a detective's torch beam falling on it, no numbers or lettering",
+  "3.0": "Four mysterious suspects standing in a police line-up against a plain wall in dramatic shadow: a fat film producer in a white suit holding a film reel, a 1980s Indian policeman with a wooden stick, a man wearing a giant shiny silver compact disc as a mask, and a tall man completely hidden in black shadow with a coil of black cable on his shoulder",
+  "3.1": "{hero} smiling innocently and handing one black video cassette across his shop counter to a stranger who is only a dark silhouette with a thick coil of black cable on his shoulder, red light behind the stranger, thriller mood"
+ }
+}
