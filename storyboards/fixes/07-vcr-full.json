@@ -12,7 +12,7 @@
   "7.1": "Extreme close view of a hand pushing a black video cassette into the glowing slot of a silver 1980s video cassette recorder, small green lights, dramatic light",
   "7.2": "An Indian man standing in front of a luxury electronics shop window, a silver video cassette recorder on a velvet pedestal inside, he turns out his empty trouser pockets, sad and funny, night",
   "8.0": "{hero} in his video shop having a bright idea, one finger raised, eyes shining behind his glasses, a light bulb hanging just above him glowing strongly, shelves of plain video cassettes behind him",
-  "8.1": "Close view of a shop counter: a silver video cassette recorder with a stack of old Indian rupee notes being counted by hand beside it, a plain open account register and a pen, warm lamp light",
+  "8.1": "{hero} sitting at his shop counter happily counting a fan of old Indian rupee notes, a silver video cassette recorder and an open plain account register in front of him, one customer waiting, warm lamp light",
   "9.0": "1980s Indian neighbours of all ages dropping coins and small notes into a steel bowl held by an excited boy in a lane, laughing, evening light",
   "9.1": "Four strong young Indian men carrying a big heavy television set on their shoulders like a procession through a 1980s lane at dusk, children dancing in front, festive",
   "9.2": "Late night in an Indian courtyard at 4 am, neighbours watching a glowing television, half of them fallen asleep on each other's shoulders, others with red wide-open eyes holding tea glasses, funny scene, blue light",
@@ -51,7 +51,7 @@
   "25.0": "A wooden courtroom, a giant shiny compact disc sitting in the witness box like an accused person, a judge raising his hand to let it go, funny symbolic scene, no emblems",
   "25.1": "{hero} standing in his nearly empty shop among full shelves, looking at the empty street outside through the open shutter, long shadows, lonely mood",
   "26.0": "{hero} bending over a thick old account register under a lamp at night, turning pages, his finger stopping suddenly, eyes wide behind his glasses, thriller mood",
-  "26.1": "Close view of an old open account register with rows of unreadable faded handwriting scribbles, one line on every page circled in red ink, a finger pointing at it, magnifying glass, lamp light",
+  "26.1": "{hero} at night leaning over a giant open old account register that fills the lower half of the picture, unreadable faded scribbles in rows, one line on each page circled in red ink, he points at a red circle with a trembling finger, sweat on his forehead, a magnifying glass, lamp light, thriller mood",
   "27.0": "An empty dark interrogation room, one hanging lamp over a chair, a tall man who is only a pure black silhouette with a hat and a coil of black cable on his shoulder sitting calmly on the chair, smoke, thriller mood",
   "27.1": "{hero} happily serving tea in his shop to a tall man who is only a pure black silhouette with a hat and a coil of black cable on his shoulder, who holds one plain black video cassette, warm light on Raju, cold blue light behind the stranger",
   "28.0": "Close view of a tall man who is only a pure black silhouette with a hat and a coil of black cable on his shoulder putting money on a shop counter, only his hand with a gold ring visible in the light, {hero} smiling and handing over a cassette in the background",
@@ -65,9 +65,9 @@
   "32.1": "A lean 35-year-old Indian man with slicked-back oily hair, a thin pencil moustache, a gold chain and a shiny dark red shirt, a thick coil of black cable on his shoulder, sitting on a throne made of old television sets on a rooftop at night, cables running from his hands to all the houses, money flying toward him, villain mood",
   "33.0": "A wall of a small 1990s cable control room, one operator seen from behind in front of three small televisions and three video recorders, stacks of plain cassettes, cables everywhere, night",
   "33.1": "A lean 35-year-old Indian man with slicked-back oily hair, a thin pencil moustache, a gold chain and a shiny dark red shirt, a thick coil of black cable on his shoulder, returning a stack of plain black video cassettes to a shop counter with a sly wink, {hero} behind the counter looking at him in shock",
-  "34.0": "A giant satellite shining in space above India at night seen from far above the clouds, colourful light beams falling down on thousands of small rooftop dish antennas, no map lines or borders",
-  "34.1": "A happy 1990s Indian family in their own living room changing channels with a remote control, colourful light from the television on their faces, outside the window {hero}'s small shop stands dark and empty",
-  "34.2": "{hero}, older with some grey hair, sitting alone on the step of his closed dusty shop in the evening holding one old cassette, people walking past without looking",
+  "34.0": "A huge satellite shining in the starry night sky above a sea of thick clouds, colourful beams of light falling from it through the clouds onto a town of rooftops full of dish antennas, amazed people on the rooftops looking up, no globe, no planet, no map",
+  "34.1": "A happy 1990s Indian family, a fat bald father in a blue shirt, a mother in a yellow sari and two children, on their sofa changing channels with a remote control, colourful television light on their faces, a dusty unused video cassette recorder forgotten in a corner",
+  "34.2": "{hero}, now older with grey hair at the sides, tears in his eyes and a very sad face, sitting alone on the step of his closed dusty shop in the evening, holding one old black video cassette against his heart, people walking past without looking at him",
   "35.0": "A big 1990s Indian film studio completely stopped: covered cameras, switched-off lights, an empty director's chair, workers sitting on the ground with folded arms, sad light",
   "35.1": "A large peaceful protest march of 1990s Indian film workers walking down a wide Mumbai street with raised fists and plain blank banners, seen from slightly above",
   "36.0": "The last silver video cassette recorder moving alone on a long conveyor belt in a dark factory in Japan, two workers in blue uniforms bowing to it, a single spotlight, sad respectful mood",
@@ -76,6 +76,8 @@
   "37.1": "A comfortable Indian family lying on a sofa choosing a film with a remote while a heavy video recorder gathers dust in the corner, warm light",
   "37.2": "An older {hero} with some grey hair, wise and smiling, sitting at a tea stall and explaining something with one raised finger to three young shopkeepers who listen carefully, morning light",
   "38.0": "A lean 35-year-old Indian man with slicked-back oily hair, a thin pencil moustache, a gold chain and a shiny dark red shirt, a thick coil of black cable on his shoulder, sitting proudly in his control room full of cables, suddenly turning in fear toward a door where a strong white light shines through the gap, thriller mood",
-  "38.1": "A dark hand holding a glowing modern smartphone in front of a wall of old cables, the cables near the light falling apart and burning away, red and blue light, thriller mood, plain blank screen"
+  "38.1": "A dark hand holding a glowing modern smartphone in front of a wall of old cables, the cables near the light falling apart and burning away, red and blue light, thriller mood, plain blank screen",
+  "T.0": "{hero} crying dramatically with big tears and an open mouth, hugging a broken silver video cassette recorder with black tape spilling out of it, a huge pure black silhouette of a man with a hat and a coil of cable on his shoulder looming right behind him, both fill the left half of the picture, the right half is plain dark red empty background, very expressive face, bold dramatic lighting",
+  "T.1": "{hero} with a terrified shocked face, both hands on his cheeks, mouth wide open, very large in the left half of the picture, seen from the chest up, behind him a dark wall of video cassettes, the right half is plain dark empty background, strong yellow and red rim light"
  }
 }
