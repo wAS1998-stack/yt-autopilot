@@ -1,0 +1,363 @@
+"""Sound design: a background place for every picture, real recorded effects on the action, and hits on the twists.
+All recordings are CC0 (free for commercial use, no credit needed); a few sounds are made here from plain waves."""
+import glob
+import os
+import subprocess
+
+import numpy as np
+from scipy.signal import butter, sosfilt
+
+SR = 48000
+ROOTS = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "sfx")]
+_files, _mem = {}, {}
+
+
+def _index():
+    for r in ROOTS:
+        for f in sorted(glob.glob(r + "/**/*.*", recursive=True)):
+            if f.rsplit(".", 1)[-1].lower() in ("ogg", "wav", "flac", "mp3"):
+                _files.setdefault(os.path.basename(f).rsplit(".", 1)[0], f)
+
+
+def flt(x, lo=None, hi=None, o=2):
+    if lo and hi:
+        return sosfilt(butter(o, [lo, hi], "band", fs=SR, output="sos"), x).astype(np.float32)
+    return sosfilt(butter(o, lo or hi, "high" if lo else "low", fs=SR, output="sos"), x).astype(np.float32)
+
+
+def env(n, a=.01, r=.1):
+    e = np.ones(n, np.float32)
+    A, R = min(n, int(a * SR)), min(n, int(r * SR))
+    e[:A] *= np.linspace(0, 1, A)
+    e[n - R:] *= np.linspace(1, 0, R)
+    return e
+
+
+def norm(x, peak=.8):
+    return np.float32(x / max(1e-6, np.abs(x).max()) * peak)
+
+
+def noise(n, seed=0):
+    return np.random.default_rng(seed).standard_normal(n).astype(np.float32)
+
+
+def room(x, wet=.25, sec=.7, seed=1):
+    k = int(sec * SR)
+    ir = noise(k, seed) * np.exp(-np.arange(k) / SR * 6.5 / sec)
+    ir = flt(ir, 250, 5200)
+    n = len(x) + k
+    f = np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n).astype(np.float32)
+    out = np.zeros(n, np.float32)
+    out[:len(x)] = x
+    return out + norm(f, np.abs(x).max()) * wet
+
+
+def T(s):
+    return np.arange(int(s * SR), dtype=np.float32) / SR
+
+
+def load(name):
+    if name in _mem:
+        return _mem[name]
+    if not _files:
+        _index()
+    x = MADE[name]() if name in MADE else None
+    if x is None:
+        if name not in _files:
+            raise KeyError(name)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", _files[name], "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, np.float32).copy()
+        a = np.abs(x) > .004 * max(1e-6, np.abs(x).max())
+        if a.any():
+            x = x[max(0, int(np.argmax(a)) - 200):]
+    _mem[name] = norm(x)
+    return _mem[name]
+
+
+# ---------------------------------------------------------------- made here
+def _horn(f1, f2, blips):
+    out = []
+    for d, gap in blips:
+        t = T(d)
+        w = sum(np.sin(2 * np.pi * f * k * t + k) / k ** .9 for f in (f1, f2) for k in range(1, 9))
+        out += [flt(np.tanh(w * .9), 280, 3600) * env(len(t), .012, .05), np.zeros(int(gap * SR), np.float32)]
+    return flt(room(np.concatenate(out), .5, .9), hi=3000)
+
+
+def _shiphorn():
+    t = T(2.6)
+    w = sum(np.sin(2 * np.pi * f * k * t * (1 + .0008 * np.sin(5 * t)) + k) / k for f in (87, 110, 131) for k in range(1, 8))
+    return room(flt(np.tanh(w * .7), 70, 1400) * env(len(t), .25, .6), .7, 2.4)
+
+
+def _carpass():
+    t = T(3.0)
+    p = np.exp(-((t - 1.3) / .55) ** 2)
+    f = 92 * (1.06 - .12 / (1 + np.exp(-(t - 1.3) * 5)))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    e = sum(np.sin(ph * k + k * k) / k ** .8 for k in range(1, 12)) * .25
+    return (flt(noise(len(t), 3), 180, 3800) * .8 + flt(np.tanh(e), hi=1400)) * p
+
+
+def _engine(d=8.0):                                # an old four-cylinder at idle
+    t = T(d)
+    f = 23.5 * (1 + .012 * np.sin(2 * np.pi * .7 * t) + .008 * np.sin(2 * np.pi * 2.3 * t))
+    ph = np.cumsum(f) / SR
+    q = ph % 1
+    j = (np.floor(ph).astype(int) * 7919 % 13) / 13
+    puff = np.exp(-q * 7) * (.75 + .5 * j)
+    a = flt(puff * np.sin(2 * np.pi * 74 * t) + puff * flt(noise(len(t), 5), 60, 900) * 2.2, 45, 1500)
+    tick = flt(np.exp(-((ph * 2) % 1) * 40) * noise(len(t), 6), 2200, 6000) * .12
+    return a + tick
+
+
+def _snore():
+    t = T(2.6)
+    a = np.exp(-((t - .7) / .42) ** 2)
+    r = flt(noise(len(t), 8), 90, 900) * (.35 + .65 * (np.sin(2 * np.pi * 31 * t) > .1)) * a
+    return room(r + flt(noise(len(t), 9), 900, 3500) * np.exp(-((t - 1.8) / .35) ** 2) * .16, .2, .4)
+
+
+def _heart():
+    t = T(3.4)
+    x = np.zeros(len(t), np.float32)
+    for b in (0, .85, 1.7, 2.55):
+        for o, g in ((0, 1), (.2, .7)):
+            q = t - b - o
+            x += np.where(q > 0, np.sin(2 * np.pi * (58 * q - 14 * q * q)) * np.exp(-np.maximum(q, 0) * 17), 0) * g
+    return x + flt(np.tanh(x * 3), 100, 420) * .5
+
+
+def _crack():
+    x = np.zeros(int(1.3 * SR), np.float32)
+    for i, (a, g) in enumerate(((0, 1), (.035, .6), (.09, .8), (.17, .35), (.3, .3), (.42, .15))):
+        n = noise(int(.09 * SR), 20 + i) * np.exp(-np.arange(int(.09 * SR)) / SR * 75)
+        k = int(a * SR)
+        x[k:k + len(n)] += flt(n, 500 + 300 * i, 7000) * g
+    return room(x, .4, .9)
+
+
+def _gavel():
+    w, b = load("wood_hit_03"), load("impact-heavy-hard")
+    x = np.zeros(int(1.0 * SR), np.float32)
+    x[:min(len(w), len(x))] += w[:len(x)]
+    x[:len(b)] += b[:len(x)] * .9
+    return room(x, .6, 1.3)
+
+
+def _steam():
+    t = T(2.4)
+    return flt(noise(len(t), 12), 1800, 9000) * (np.exp(-t * 1.3) + .15) * env(len(t), .03, .7)
+
+
+def _weld():
+    t = T(1.8)
+    rng = np.random.default_rng(3)
+    g = np.repeat((rng.random(int(1.8 * 90)) > .35).astype(np.float32), int(SR / 90))[:len(t)]
+    g = np.pad(g, (0, len(t) - len(g)))
+    return (flt(noise(len(t), 13), 1500, 9000) * flt(g, hi=300) + np.sign(np.sin(2 * np.pi * 100 * t)) * .05 * g) * env(len(t), .02, .2)
+
+
+def _whistle():
+    out = []
+    for d in (.22, .75):
+        t = T(d)
+        f = 2850 + 90 * np.sin(2 * np.pi * 42 * t)
+        out += [(np.sin(2 * np.pi * np.cumsum(f) / SR) * (.7 + .3 * np.sin(2 * np.pi * 42 * t)) + flt(noise(len(t), 14), 2300, 4500) * .25) * env(len(t), .015, .05), np.zeros(int(.09 * SR), np.float32)]
+    return room(np.concatenate(out), .4, .8)
+
+
+def _brake():
+    t = T(.95)
+    f = 1450 - 420 * t
+    return room((np.tanh(np.sin(2 * np.pi * np.cumsum(f) / SR) + .7 * np.sin(2 * np.pi * np.cumsum(f * 1.51) / SR)) * .35 + flt(noise(len(t), 15), 700, 4200) * .7) * env(len(t), .02, .3), .3, .6)
+
+
+def _bicycle():
+    x = np.zeros(int(1.3 * SR), np.float32)
+    for i in range(9):
+        a = int((i * .042 + (.3 if i > 4 else 0)) * SR)
+        t = T(.6)
+        n = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k) * g for f, k, g in ((2350, 9, 1), (3870, 12, .6), (5630, 18, .3)))
+        m = min(len(n), len(x) - a)
+        x[a:a + m] += n[:m] * .4
+    return room(x, .3, .6)
+
+
+def _tram():
+    x = np.zeros(int(1.9 * SR), np.float32)
+    for a in (0, .32):
+        t = T(1.5)
+        n = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k) * g for f, k, g in ((880, 3.2, 1), (1410, 4.5, .55), (2270, 7, .4), (3300, 10, .2)))
+        k = int(a * SR)
+        x[k:k + len(n)] += n[:len(x) - k]
+    return room(x, .45, .9)
+
+
+def _power(up=False):
+    t = T(1.9)
+    f = 210 * np.exp(-t * 1.5) + 22
+    f = f[::-1] if up else f
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return (sum(np.sin(ph * k) / k for k in range(1, 9)) * .4 + flt(noise(len(t), 16), 200, 2600) * .3 * f / 230) * env(len(t), .03, .4)
+
+
+def _ac():
+    t = T(2.8)
+    return flt(noise(len(t), 17), 350, 3200) * env(len(t), .6, 1.0)
+
+
+def _roller():
+    t = T(1.2)
+    return flt(noise(len(t), 18), 700, 4200) * (.6 + .4 * np.sin(2 * np.pi * 13 * t)) * np.sin(np.pi * t / 1.2) ** .7
+
+
+def _crow():
+    out = []
+    for i in range(3):
+        t = T(.3)
+        f = 620 - 160 * (t / .3) + 45 * np.sin(np.pi * t / .3)
+        w = np.tanh(3 * np.sin(2 * np.pi * np.cumsum(f) / SR) + 1.5 * np.sin(2 * np.pi * np.cumsum(f * .5) / SR))
+        out += [flt(w + noise(len(t), 30 + i) * .5, 800, 3600) * np.sin(np.pi * t / .3) ** .6, np.zeros(int(.2 * SR), np.float32)]
+    return room(np.concatenate(out), .9, 1.6)
+
+
+def _cloth():
+    t = T(.5)
+    return flt(noise(len(t), 19), 300, 4500) * np.exp(-((t - .16) / .09) ** 2) + flt(noise(len(t), 21), 120, 900) * np.exp(-((t - .22) / .12) ** 2)
+
+
+MADE = {"horn": lambda: _horn(415, 523, ((.38, .0),)), "horn2": lambda: _horn(392, 494, ((.13, .07), (.3, 0))), "shiphorn": _shiphorn,
+        "carpass": _carpass, "engine": _engine, "snore": _snore, "heartbeat": _heart, "crack": _crack, "gavel": _gavel, "steam": _steam,
+        "weld": _weld, "whistle": _whistle, "brake": _brake, "bicycle": _bicycle, "tram": _tram, "powerdown": _power,
+        "machine_start": lambda: _power(True), "ac": _ac, "roller": _roller, "crow": _crow, "clothflap": _cloth,
+        "thunder": lambda: load("cinematic-thunder-big"), "cello": lambda: load("D3 - Sustain 1"),
+        "Slide": lambda: load("Slow Fall Rise")}
+
+
+# ---------------------------------------------------------------- places
+def loop(x, n, xf=.6):
+    x = np.asarray(x, np.float32)
+    k = min(int(xf * SR), len(x) // 3)
+    if len(x) - k < SR // 4:
+        return np.resize(x, n)
+    ramp = np.sin(np.linspace(0, np.pi / 2, k)).astype(np.float32)
+    y = x[:len(x) - k].copy()
+    y[:k] = y[:k] * ramp + x[len(x) - k:] * ramp[::-1]
+    return np.resize(y, n)
+
+
+class Places:
+    """Continuous beds; each is made once at full length and faded in and out where needed."""
+
+    def __init__(self, n, voice):
+        self.n, self.voice, self.c = n, voice, {}
+
+    def babble(self, k=16, lo=250, hi=2400, seed=5):
+        """A murmuring crowd, layered from many pieces of the narrator at other speeds: words cannot be made out."""
+        rng = np.random.default_rng(seed)
+        m = int(16 * SR)
+        y = np.zeros(m, np.float32)
+        for i in range(k * 3):
+            sp = rng.choice([.72, .8, .9, 1.12, 1.25, 1.4, 1.55])
+            L = int(rng.uniform(2.5, 5) * SR)
+            a = int(rng.integers(0, len(self.voice) - 2 * L))
+            s = self.voice[a:a + L]
+            s = np.interp(np.arange(0, L - 1, sp), np.arange(L), s).astype(np.float32)
+            s /= np.sqrt(np.mean(s ** 2)) + 1e-4
+            s *= env(len(s), .4, .4)
+            b = int(rng.integers(0, m))
+            idx = (b + np.arange(len(s))) % m
+            y[idx] += s * rng.uniform(.4, 1)
+        y = flt(np.concatenate([y, y]), lo, hi)[m:]
+        r = room(y, .8, 1.2)
+        r[:len(r) - m] += r[m:]
+        return norm(r[:m], .6)
+
+    def get(self, name):
+        if name in self.c:
+            return self.c[name]
+        n = self.n
+        L = lambda x, g=1.0, **k: loop(norm(load(x) if isinstance(x, str) else x), n, **k) * g
+        nz = lambda lo, hi, seed: norm(flt(noise(20 * SR, seed), lo, hi), .8)
+
+        def gust(x, per, lo=.35):
+            t = np.arange(n, dtype=np.float32) / SR
+            return x * (lo + (1 - lo) * (.5 + .3 * np.sin(2 * np.pi * t / per) + .2 * np.sin(2 * np.pi * t / per * 2.7 + 1)))
+
+        def birds():
+            rng = np.random.default_rng(2)
+            m = 24 * SR
+            y = np.zeros(m, np.float32)
+            for _ in range(26):
+                b, f0 = int(rng.integers(0, m - SR)), rng.uniform(2400, 5200)
+                for c in range(int(rng.integers(2, 7))):
+                    t = T(rng.uniform(.05, .13))
+                    f = f0 * (1 + rng.uniform(-.25, .25) * t / t[-1] + .06 * np.sin(2 * np.pi * 28 * t))
+                    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / t[-1]) * rng.uniform(.2, 1) * .5
+                    a = b + int(c * rng.uniform(.1, .17) * SR)
+                    y[a:a + len(s)] += s[:max(0, m - a)]
+            r = room(y, .5, 1.0)[:m]
+            return norm(r, .7)
+
+        def crickets():
+            t = T(12)
+            a = (np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 27 * t) > 0) * (np.sin(2 * np.pi * .9 * t) > -.2)
+                 + .6 * np.sin(2 * np.pi * 3650 * t) * (np.sin(2 * np.pi * 22 * t) > .1) * (np.sin(2 * np.pi * .63 * t + 1) > 0))
+            return norm(flt(a.astype(np.float32), 2500, 7000), .5)
+
+        def hits(names, per, seed, m=16):
+            rng = np.random.default_rng(seed)
+            y = np.zeros(m * SR, np.float32)
+            t = .3
+            while t < m - 2:
+                s = load(names[int(rng.integers(len(names)))]) * rng.uniform(.25, .8)
+                a = int(t * SR)
+                k = min(len(s), len(y) - a)
+                y[a:a + k] += s[:k]
+                t += per * rng.uniform(.5, 1.5)
+            return norm(room(flt(y, hi=3200), .9, 1.6)[:m * SR], .7)
+
+        tr = lambda: L("sfx100v2_loop_highway", .8) + L(nz(70, 420, 1), .25)
+        made = {
+            "river": lambda: gust(L("loop_water_02", .55), 7) + L(birds(), .30) + L(nz(80, 500, 2), .08),
+            "street": lambda: tr() * .55 + L(birds(), .22) + L(self.babble(8, 250, 1500, 7), .25),
+            "traffic": lambda: tr() + L(self.babble(8, 250, 1500, 7), .18),
+            "babble": lambda: L(self.babble(), .75),
+            "babble_low": lambda: L(self.babble(9, 180, 900, 11), .7),
+            "crowd": lambda: L(self.babble(26, 280, 3600, 9), 1.0) + gust(L(nz(500, 2500, 5), .16), 5),
+            "eerie": lambda: gust(L(nz(110, 420, 3), .5), 9) + L("ambient_02", .30) + L(nz(40, 90, 4), .35),
+            "wind": lambda: gust(L(nz(180, 750, 6), .75), 6.5, .2) + gust(L(nz(900, 2200, 7), .12), 4.1, .1),
+            "room": lambda: L(nz(60, 260, 8), .22),
+            "office": lambda: L(nz(60, 320, 9), .20) + L("Large Fan", .22) + L(self.babble(6, 200, 1000, 13), .10),
+            "clock": lambda: L(nz(60, 260, 10), .2) + L("time-clock", .22, xf=.02),
+            "workshop": lambda: L("machine_03", .20) + L(hits(["hammer_01", "hammer_03", "metal_hit_01", "metal_hit_03", "tools_04"], 1.1, 3), .5) + L(nz(70, 400, 12), .15),
+            "factory": lambda: L("sfx100v2_loop_machine_02", .40) + L(hits(["metal_hit_02", "metal_slam_01", "hammer_02", "metal_hit_05"], 1.3, 4), .5) + L(nz(60, 300, 13), .25),
+            "factory_off": lambda: L(nz(60, 260, 14), .30) + gust(L(nz(200, 700, 15), .25), 8),
+            "engine": lambda: L("engine", .55) + L(nz(80, 600, 16), .14) + tr() * .18,
+            "rain": lambda: L("rain", .75) + L(nz(900, 7000, 17), .16) + L("loop_water_03", .15),
+            "birds": lambda: L(birds(), .65) + gust(L(nz(300, 1500, 18), .10), 6),
+            "dock": lambda: gust(L("loop_water_01", .5), 6) + L(hits(["metal_hit_04", "metal_sheet_03", "chain_02"], 2.6, 6), .35) + L(self.babble(6, 200, 1200, 15), .15) + L(nz(60, 300, 19), .15),
+            "night": lambda: L(crickets(), .22) + L(nz(70, 350, 20), .2) + tr() * .12,
+            "steps": lambda: L(hits(["footstep_concrete_000", "footstep_concrete_001", "footstep_concrete_002", "footstep_concrete_003", "footstep_concrete_004"], .21, 8), .6) + L(self.babble(6, 180, 800, 17), .25) + gust(L(nz(200, 700, 21), .2), 7),
+            "band": lambda: L(self.babble(22, 280, 3200, 19), .7) + L(dhol(), .8),
+            "bandfar": lambda: flt(L(dhol(), .55), hi=900) + tr() * .2 + L(birds(), .15),
+        }
+        self.c[name] = np.float32(made[name]())
+        return self.c[name]
+
+
+def dhol():
+    """A wedding drum beat."""
+    m = int(4 * 4 * 60 / 128 * SR)
+    y = np.zeros(m + SR, np.float32)
+    t = T(.35)
+    low = np.sin(2 * np.pi * (70 * t + 26 * (1 - np.exp(-t * 28)) / 28 * 10)) * np.exp(-t * 11)
+    hi_ = flt(noise(len(t), 40), 900, 4200) * np.exp(-t * 48) * .8 + np.sin(2 * np.pi * 330 * t) * np.exp(-t * 32) * .4
+    st = 60 / 128 / 4
+    for b in range(4):
+        for s, k, g in ((0, 0, 1), (3, 1, .7), (4, 1, .8), (6, 0, .8), (7, 1, .6), (8, 0, 1), (10, 1, .8), (11, 1, .5), (12, 0, .9), (14, 1, .8), (15, 1, .6)):
+            a = int((b * 16 + s) * st * SR)
+            y[a:a + len(t)] += (hi_ if k else low) * g
+    y[:SR] += y[m:]
+    return norm(room(y[:m], .4, .8)[:m], .7)

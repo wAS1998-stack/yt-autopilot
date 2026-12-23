@@ -1,0 +1,2 @@
+All recordings in this folder are CC0 1.0 (public domain dedication).
+Sources: github.com/lavenderdotpet/CC0-Public-Domain-Sounds and the npm package @fastmotion/sfx (LICENSE-SOUNDS: CC0 1.0).

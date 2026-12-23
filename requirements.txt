@@ -7,3 +7,5 @@ PyYAML
 edge-tts
 kokoro-onnx
 soundfile
+scipy
+onnxruntime
