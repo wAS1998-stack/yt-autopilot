@@ -42,12 +42,19 @@ z=np.zeros(m.shape,np.uint8); cv2.fillPoly(z,[np.int32(top+[K(880,760),K(0,1000)
 m[:K(0,760)[1],:xr]=z[:K(0,760)[1],:xr]/255.; m=np.maximum(m,z/255.); m=cv2.GaussianBlur(m,(0,0),.8)
 n_,lb,st_,_=cv2.connectedComponentsWithStats((m>.4).astype(np.uint8)); m=m*cv2.GaussianBlur((lb==1+np.argmax(st_[1:,4])).astype(np.float32),(0,0),1)
 m=m*np.clip((925-np.arange(a.shape[1]))/70.,0,1)[None]
-f=paste(rays((18,16,120),(30,34,205),420,330),pop(a),m,-16,H-a.shape[0]+4)
+f=paste(rays((18,16,120),(30,34,205),330,330),pop(a),m,-128,H-a.shape[0]+4,edge=760)
 f=np.ascontiguousarray(np.uint8(np.clip(f,0,255)))
 np.save('/tmp/rel/m1.npy',m)
-# YouTube prints the running time over the bottom right corner: keep words out of x > 1030, y > 575
-E.blit(f,fit("AMBASSADOR",500,104,WHT),1262,-30,anchor="tr")
-E.blit(f,fit("₹80",470,250,Y,20),1250,-30,anchor="tr"); E.blit(f,fit("CRORE",450,150,Y,16),1250,195,anchor="tr"); E.blit(f,fit("में बिक गई?",430,124,WHT),1256,352,anchor="tr")
+# YouTube prints the running time over the bottom right corner and trims the sides in small previews:
+# keep words inside x < 1190, and out of x > 1030, y > 575
+def ink(t,w,col,st):                       # the word itself, no empty border, scaled to an exact width
+    z=E.text(t,300,col,"bold",stroke=st); al=z[...,3]; y=np.where(al.max(1)>0)[0]; x=np.where(al.max(0)>0)[0]
+    z=z[y[0]:y[-1]+1,x[0]:x[-1]+1]; return np.ascontiguousarray(cv2.resize(z,(w,int(z.shape[0]*w/z.shape[1])),interpolation=cv2.INTER_AREA))
+cx=962
+z=ink("सिर्फ़",176,WHT,30); y=26; E.blit(f,z,cx,y,anchor="tc"); y+=z.shape[0]+2
+z=ink("₹80",412,Y,26); E.blit(f,z,cx,y,anchor="tc"); y+=z.shape[0]-6
+z=ink("CRORE",412,Y,34); E.blit(f,z,cx,y,anchor="tc"); y+=z.shape[0]+8
+z=ink("में बिक गई?",340,(200,16,16),0); b=E.box(408,z.shape[0]+26,WHT,14); E.blit(b,z,204,b.shape[0]/2,anchor="c"); E.blit(f,b,cx,y,anchor="tc"); print("words end at",y+b.shape[0])
 A=fin(f,'/home/claude/Ambassador thumbnail A.png')
 
 # 2: then and now
