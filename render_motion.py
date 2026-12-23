@@ -69,6 +69,8 @@ def main(job_path, i0, i1, out, stills=None):
             img = cv2.imread(f"{job['pictures']}/{key}.jpg")
             if key not in deps:
                 deps[key] = M.depth(img)
+            if v["sub"] and key in job.get("close_y", {}):    # the close view may look at another height, so heads stay whole
+                foc = (foc[0], job["close_y"][key])
             z = (1.0, 1.05 if key in wide_only else 1.2)[min(1, v["sub"])]
             z *= job.get("zoom", {}).get(key, 1.0)
             cache[n] = M.Shot(img, mv[min(v["sub"], len(mv) - 1)], foc, z, 1.0, wp, fx, seed=n % 17, dep=deps[key])
