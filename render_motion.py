@@ -30,7 +30,7 @@ def views(job, sb):
         cut = job.get("cuts", {}).get(str(s))                 # [[second, picture], ...]: a picture for each spoken name
         if cut:
             at = [a + round(x[0] * FPS) for x in cut] + [b]
-            out += [dict(s=s, p=x[1], sub=0, i0=at[k], i1=at[k + 1], first=k == 0) for k, x in enumerate(cut)]
+            out += [dict(s=s, p=x[1], sub=x[2] if len(x) > 2 else 0, i0=at[k], i1=at[k + 1], first=k == 0) for k, x in enumerate(cut)]
             continue
         for k in range(n):
             i0, i1 = int(np.ceil(a + (b - a) * k / n - 1e-6)), int(np.ceil(a + (b - a) * (k + 1) / n - 1e-6))
@@ -154,8 +154,11 @@ def main(job_path, i0, i1, out, stills=None):
         if s in job.get("stat_first", []):                   # the number leaves when it would cover a face
             i2 = next(x["i0"] for x in V if x["s"] == s and x["p"] == 1)
             gone = float(M.ss(-10, 0, i - i2))
+        if "stat_until" in sc:
+            gone = float(M.ss(sc["stat_until"] - .3, sc["stat_until"], t))
         if "stat" in ui and gone < 1:
             bx, sl, fmt, v1, col = ui["stat"]
+            d0 += sc.get("stat_at", 0)
             a_ = E.ease(E.prog(t, d0 + .5, .35)) * (1 - gone)
             y = 120 + ui["card"].shape[0] + 16
             E.blit(f, bx, 70 - 90 * (1 - a_), y, alpha=a_)

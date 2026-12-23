@@ -34,9 +34,10 @@ def note(inst, m):
 class Score:
     def __init__(self, seconds):
         self.y = np.zeros((int(seconds * SR), 2), np.float32)
+        self.k = 0                                       # moods can be moved up or down so scenes do not sound the same
 
     def play(self, inst, m, t, g=.5, pan=0.0, dur=None):
-        x = note(inst, m)
+        x = note(inst, m if inst in ("timpani", "taiko_drum") else m + self.k)
         if dur:
             x = x[:int(dur * SR)].copy()
             k = min(len(x), int(.25 * dur * SR) + 1)
@@ -71,6 +72,25 @@ class Score:
             if i % 8 == 6:
                 self.play("music_box", tune[i % 16] + 24, t, .22, .5)
             t += beat; i += 1
+
+    def sneak(self, a, b, beat=.42):                      # tiptoe: slow low strings with holes in them
+        pat = (50, 0, 53, 52, 0, 49, 50, 0)
+        i, t = 0, a
+        while t < b - .15:
+            if pat[i % 8]:
+                self.play("pizzicato_strings", pat[i % 8], t, .55, (-.3, .3)[i % 2])
+                self.play("pizzicato_strings", pat[i % 8] + 12, t, .22, (.3, -.3)[i % 2])
+            if i % 8 == 4:
+                self.play("music_box", 74 if i % 16 < 8 else 73, t, .22, .5)
+            t += beat; i += 1
+
+    def sad(self, a, b):                                  # a slow piano alone in an empty shop
+        ch = ((50, 65, 69, 74), (46, 62, 65, 70), (43, 58, 62, 67), (45, 61, 64, 69))
+        t, i = a, 0
+        while t < b - .3:
+            c = ch[i // 4 % 4]
+            self.play("acoustic_grand_piano", c[i % 4], t, .5 if i % 4 == 0 else .36, (i % 4 - 1.5) * .25)
+            t += .62; i += 1
 
     def chase(self, a, b, beat=.19, lift=1.0):            # evidence closes in: fast low strings, drums, growing louder
         pat = (50, 50, 57, 50, 53, 50, 56, 50)

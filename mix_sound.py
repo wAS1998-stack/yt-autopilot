@@ -77,7 +77,7 @@ def main(job_path, voice_path, out):
             d = R.CHAP - .3
         L = (p["i1"] - p["i0"]) / 30
         for i, (t, name, g) in enumerate(spots):
-            if name in DROP | NOISY or i > 1:              # the opening stays clean: at most two effects a picture
+            if name in DROP | NOISY or i >= job.get("spots", 2):              # the opening stays clean: at most two effects a picture
                 continue
             if t + d < L - .25:
                 put(name, p["i0"] / 30 + t + d, g, pan=(-.45, .4, -.15, .5, 0)[(i + s) % 5])
@@ -111,6 +111,7 @@ def main(job_path, voice_path, out):
             if sc.get("stat"):
                 dur = (job["scenes"][v["s"]][1] - job["scenes"][v["s"]][0]) / 30
                 e = min(1.8, dur * .4)
+                d0 += sc.get("stat_at", 0)
                 put("data-countup-medium", t + d0 + .7, .4, -.5)
                 put("data-number-land", t + d0 + .7 + e, .9, -.4)
     # everything makes room for the voice
