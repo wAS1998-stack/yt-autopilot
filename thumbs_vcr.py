@@ -39,20 +39,34 @@ def fin(f, n):
 
 
 u8 = lambda f: np.ascontiguousarray(np.uint8(np.clip(f, 0, 255)))
-# A: the victim cries, the killer stands right behind him
-f = u8(pop(crop("T.0", 0, 0, 1190), 1.15, 1.12, 132))
-E.blit(f, fit("VCR वाला", 560, 150, WHT, 15), 1256, -36, anchor="tr")
-E.blit(f, fit("कहाँ", 520, 180, Y, 16), 1250, 52, anchor="tr"); E.blit(f, fit("गया?", 520, 190, Y, 16), 1250, 215, anchor="tr")
-tag(f, "90,000 दुकानें ग़ायब!", 1256, 482, 54, (12, 12, 16), WHT); A = fin(f, "A")
+# YouTube prints the running time over the bottom right corner and trims the sides in small previews:
+# keep words inside 60 < x < 1190, and out of x > 1030, y > 575
+def ink(s, w, col, st):                    # the word itself, no empty border, scaled to an exact width
+    z = E.text(s, 300, col, "bold", stroke=st); al = z[..., 3]
+    y = np.where(al.max(1) > 0)[0]; x = np.where(al.max(0) > 0)[0]
+    z = z[y[0]:y[-1] + 1, x[0]:x[-1] + 1]
+    return np.ascontiguousarray(cv2.resize(z, (w, int(z.shape[0] * w / z.shape[1])), interpolation=cv2.INTER_AREA))
+
+
+def stack(f, cx, y, rows, strip):
+    for s, w, col, st, gap in rows:
+        z = ink(s, w, col, st); E.blit(f, z, cx, y, anchor="tc"); y += z.shape[0] + gap
+    s, w, fg, bg = strip
+    z = ink(s, w, fg, 0); b = E.box(w + 44, z.shape[0] + 26, bg, 14)
+    E.blit(b, z, b.shape[1] / 2, b.shape[0] / 2, anchor="c"); E.blit(f, b, cx, y, anchor="tc"); print("words end at", y + b.shape[0])
+
+
+# A: Raju cries, a shadow stands behind him
+f = u8(pop(crop("T.0", 70, 0, 1190), 1.15, 1.12, 132))
+stack(f, 968, 24, [("VCR वाला", 400, WHT, 24, 0), ("कहाँ", 335, Y, 20, -8), ("गया?", 370, Y, 20, 6)], ("90,000 दुकानें ग़ायब!", 380, (200, 16, 16), WHT)); A = fin(f, "A")
 # B: shock, with the words people already search for
-c = crop("T.1", 0, 30, 1420).astype(np.float32); x = np.linspace(0, 1, W)[None, :, None]
+c = crop("T.1", 60, 30, 1420).astype(np.float32); x = np.linspace(0, 1, W)[None, :, None]
 f = u8(pop(c, 1.2, 1.12, 130) + np.clip((x - .5) / .4, 0, 1) * np.float32((14, 10, 95)))
-E.blit(f, fit("VCR वाला", 560, 170, Y, 16), 1250, -40, anchor="tr"); E.blit(f, fit("कैसे बर्बाद", 540, 140, WHT, 15), 1250, 95, anchor="tr"); E.blit(f, fit("हुआ?", 540, 150, WHT, 15), 1250, 212, anchor="tr")
-tag(f, "90,000 दुकानें ग़ायब!", 1256, 474, 58, R, WHT); B = fin(f, "B")
+stack(f, 975, 24, [("VCR वाला", 410, Y, 24, 2), ("कैसे बर्बाद", 410, WHT, 24, 2), ("हुआ?", 340, WHT, 24, 8)], ("90,000 दुकानें ग़ायब!", 380, (200, 16, 16), WHT)); B = fin(f, "B")
 # C: four suspects
 f = pop(crop("3.0", 0, 40, 1536).astype(np.float32), 1.2, 1.18, 134); yy = np.linspace(0, 1, H)[:, None, None]
 f = u8(f * (1 - .85 * np.clip((yy - .62) / .25, 0, 1)))
-E.blit(f, fit("असली गुनहगार कौन?", 1010, 190, Y, 18), 20, H - 16, anchor="bl"); tag(f, "VCR वाला ख़त्म!", 16, 12, 50, R, WHT, "tl"); C = fin(f, "C")
+z = ink("असली गुनहगार कौन?", 900, Y, 26); E.blit(f, z, 70, H - 24, anchor="bl"); C = fin(f, "C")
 sm = np.zeros((H, W, 3), np.uint8)
 for k, z in enumerate((A, B, C)):
     sm[80:80 + 174, 20 + k * 415:20 + k * 415 + 310] = cv2.resize(z, (310, 174), interpolation=cv2.INTER_AREA)
