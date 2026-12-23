@@ -41,18 +41,18 @@ def fin(f, n):
 u8 = lambda f: np.ascontiguousarray(np.uint8(np.clip(f, 0, 255)))
 # A: the victim cries, the killer stands right behind him
 f = u8(pop(crop("T.0", 0, 0, 1190), 1.15, 1.12, 132))
-E.blit(f, fit("VCR वाले को", 560, 120, WHT), 1256, 0, anchor="tr")
-E.blit(f, fit("किसने", 520, 210, Y, 18), 1250, 88, anchor="tr"); E.blit(f, fit("मारा?", 520, 230, Y, 18), 1250, 262, anchor="tr")
-tag(f, "90,000 दुकानें ग़ायब!", 1256, 528, 56, (12, 12, 16), WHT); A = fin(f, "A")
+E.blit(f, fit("VCR वाला", 560, 150, WHT, 15), 1256, -36, anchor="tr")
+E.blit(f, fit("कहाँ", 520, 180, Y, 16), 1250, 52, anchor="tr"); E.blit(f, fit("गया?", 520, 190, Y, 16), 1250, 215, anchor="tr")
+tag(f, "90,000 दुकानें ग़ायब!", 1256, 482, 54, (12, 12, 16), WHT); A = fin(f, "A")
 # B: shock, with the words people already search for
 c = crop("T.1", 0, 30, 1420).astype(np.float32); x = np.linspace(0, 1, W)[None, :, None]
 f = u8(pop(c, 1.2, 1.12, 130) + np.clip((x - .5) / .4, 0, 1) * np.float32((14, 10, 95)))
-E.blit(f, fit("VCR वाला", 560, 170, Y, 16), 1250, 6, anchor="tr"); E.blit(f, fit("कैसे बर्बाद", 540, 140, WHT, 15), 1250, 155, anchor="tr"); E.blit(f, fit("हुआ?", 540, 150, WHT, 15), 1250, 282, anchor="tr")
-tag(f, "90,000 दुकानें ग़ायब!", 1256, 548, 58, R, WHT); B = fin(f, "B")
+E.blit(f, fit("VCR वाला", 560, 170, Y, 16), 1250, -40, anchor="tr"); E.blit(f, fit("कैसे बर्बाद", 540, 140, WHT, 15), 1250, 95, anchor="tr"); E.blit(f, fit("हुआ?", 540, 150, WHT, 15), 1250, 212, anchor="tr")
+tag(f, "90,000 दुकानें ग़ायब!", 1256, 474, 58, R, WHT); B = fin(f, "B")
 # C: four suspects
 f = pop(crop("3.0", 0, 40, 1536).astype(np.float32), 1.2, 1.18, 134); yy = np.linspace(0, 1, H)[:, None, None]
 f = u8(f * (1 - .85 * np.clip((yy - .62) / .25, 0, 1)))
-E.blit(f, fit("असली क़ातिल कौन?", 1200, 190, Y, 18), W / 2, H - 18, anchor="bc"); tag(f, "VCR वाला ख़त्म!", 16, 12, 50, R, WHT, "tl"); C = fin(f, "C")
+E.blit(f, fit("असली गुनहगार कौन?", 1010, 190, Y, 18), 20, H - 16, anchor="bl"); tag(f, "VCR वाला ख़त्म!", 16, 12, 50, R, WHT, "tl"); C = fin(f, "C")
 sm = np.zeros((H, W, 3), np.uint8)
 for k, z in enumerate((A, B, C)):
     sm[80:80 + 174, 20 + k * 415:20 + k * 415 + 310] = cv2.resize(z, (310, 174), interpolation=cv2.INTER_AREA)

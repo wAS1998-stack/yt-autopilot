@@ -45,8 +45,9 @@ m=m*np.clip((925-np.arange(a.shape[1]))/70.,0,1)[None]
 f=paste(rays((18,16,120),(30,34,205),420,330),pop(a),m,-16,H-a.shape[0]+4)
 f=np.ascontiguousarray(np.uint8(np.clip(f,0,255)))
 np.save('/tmp/rel/m1.npy',m)
-E.blit(f,fit("AMBASSADOR",500,104,WHT),1262,30,anchor="tr")
-E.blit(f,fit("₹80",470,250,Y,20),1250,140,anchor="tr"); E.blit(f,fit("CRORE",450,150,Y,16),1250,365,anchor="tr"); E.blit(f,fit("में बिक गई?",450,104,WHT),1250,530,anchor="tr")
+# YouTube prints the running time over the bottom right corner: keep words out of x > 1030, y > 575
+E.blit(f,fit("AMBASSADOR",500,104,WHT),1262,-30,anchor="tr")
+E.blit(f,fit("₹80",470,250,Y,20),1250,-30,anchor="tr"); E.blit(f,fit("CRORE",450,150,Y,16),1250,195,anchor="tr"); E.blit(f,fit("में बिक गई?",430,124,WHT),1256,352,anchor="tr")
 A=fin(f,'/home/claude/Ambassador thumbnail A.png')
 
 # 2: then and now
@@ -61,7 +62,7 @@ bar=np.clip(1-np.abs(x-edge)/9,0,1)[...,None]>0; f=np.where(bar,255.,f)
 yy=np.linspace(0,1,H)[:,None,None]; f=f*(1-.72*np.clip((yy-.66)/.3,0,1))
 f=np.ascontiguousarray(np.uint8(np.clip(f,0,255)))
 tag(f,"1957",28,26,84,Y,(20,20,24)); tag(f,"2014",W-28,26,84,R,WHT,"tr")
-E.blit(f,fit("KING कैसे ख़त्म हुई?",1130,170,Y,17),610,H-26,anchor="bc")
+E.blit(f,fit("KING कैसे ख़त्म हुई?",1000,170,Y,17),20,H-20,anchor="bl")
 B=fin(f,'/home/claude/Ambassador thumbnail B.png')
 
 # 3: the cracked crown
@@ -69,7 +70,7 @@ i=cv2.imread(P+'11.2.jpg'); h,wd=i.shape[:2]; cw=int(h*W/H*.93); x0=wd-cw-0; c=c
 f=pop(c.astype(np.float32),1.3,1.15)
 sh=np.clip((np.linspace(0,1,H)-.58)/.3,0,1)[:,None,None]; f=f*(1-.8*sh)
 f=np.ascontiguousarray(np.uint8(np.clip(f,0,255)))
-E.blit(f,fit("3 गलतियाँ, KING ख़त्म!",1200,170,Y,17),W/2,H-24,anchor="bc"); tag(f,"AMBASSADOR",28,26,74,R,WHT)
+E.blit(f,fit("3 गलतियाँ, KING ख़त्म!",1010,170,Y,17),20,H-20,anchor="bl"); tag(f,"AMBASSADOR",28,26,74,R,WHT)
 C=fin(f,'/home/claude/Ambassador thumbnail C.png')
 big=[cv2.resize(z,(960,540)) for z in (A,B,C)]; sm=np.zeros((540,960,3),np.uint8)
 for k,z in enumerate((A,B,C)): sm[60:60+130,20+k*310:20+k*310+231]=cv2.resize(z,(231,130),interpolation=cv2.INTER_AREA)
