@@ -11,11 +11,11 @@ def rays(c1,c2,cx,cy,n=15):
     s=1/(1+np.exp(-9*np.sin(a*n)))
     c=np.float32(c1)*(1-s[...,None])+np.float32(c2)*s[...,None]
     return np.clip(c*np.clip(1.18-.62*r,0,1.2)[...,None],0,255)
-def paste(f,a,m,x,y,line=9,glow=26):
+def paste(f,a,m,x,y,line=9,glow=26,edge=870):
     B=np.zeros((H,W,3),np.float32);M=np.zeros((H,W),np.float32); h,w=a.shape[:2]
     x0,y0=max(0,x),max(0,y);x1,y1=min(W,x+w),min(H,y+h); B[y0:y1,x0:x1]=a[y0-y:y1-y,x0-x:x1-x];M[y0:y1,x0:x1]=m[y0-y:y1-y,x0-x:x1-x]
     k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*line+1,)*2); O=cv2.GaussianBlur(cv2.dilate(M,k),(0,0),1.2)
-    S=cv2.GaussianBlur(cv2.dilate(M,k),(0,0),glow)*.75
+    O=np.maximum(O*np.clip((edge-np.arange(W))/50.,0,1)[None],0); S=cv2.GaussianBlur(cv2.dilate(M,k),(0,0),glow)*.75
     f=f*(1-S[...,None]); f=f*(1-O[...,None])+255*O[...,None]; return f*(1-M[...,None])+B*M[...,None]
 def pop(a,s=1.22,c=1.08):
     h=cv2.cvtColor(np.uint8(np.clip(a,0,255)),cv2.COLOR_BGR2HSV).astype(np.float32); h[...,1]=np.clip(h[...,1]*s,0,255); a=cv2.cvtColor(np.uint8(h),cv2.COLOR_HSV2BGR).astype(np.float32)
@@ -36,9 +36,9 @@ g=np.clip(1-(np.linspace(0,1,W)-.30)/.28,.14,1)[None,:,None]; o=np.clip((o-np.fl
 a=np.uint8(o[0:512,0:700]); a=cv2.resize(a,None,fx=1.43,fy=1.43,interpolation=cv2.INTER_LANCZOS4); a=cv2.addWeighted(a,1.5,cv2.GaussianBlur(a,(0,0),2),-.5,0)
 m=cut(a); m=np.clip((m-.35)/.3,0,1)
 car=np.zeros(m.shape,np.uint8); cv2.fillPoly(car,[np.int32([(0,352),(70,345),(190,345),(270,318),(330,330),(420,400),(560,520),(620,a.shape[0]),(0,a.shape[0])])],255); m=np.maximum(m,cv2.GaussianBlur(car,(0,0),1.5)/255.)
-m[:232,:298]=0; m[215:300,:62]*=(np.arange(215,300)>268)[:,None]; m[540:,905:]=0; m=cv2.GaussianBlur(m,(0,0),.8)
+m[:226,:298]=0; m[:262,228:285]=0; m[:236,60:150]=0; m[215:300,:62]*=(np.arange(215,300)>268)[:,None];  m=cv2.GaussianBlur(m,(0,0),.8)
 n_,lb,st_,_=cv2.connectedComponentsWithStats((m>.4).astype(np.uint8)); m=m*cv2.GaussianBlur((lb==1+np.argmax(st_[1:,4])).astype(np.float32),(0,0),1)
-m=m*np.clip((a.shape[1]-np.arange(a.shape[1]))/60.,0,1)[None]
+m=m*np.clip((925-np.arange(a.shape[1]))/70.,0,1)[None]
 f=paste(rays((18,16,120),(30,34,205),420,330),pop(a),m,-16,H-a.shape[0]+4)
 f=np.ascontiguousarray(np.uint8(np.clip(f,0,255)))
 np.save('/tmp/rel/m1.npy',m)
