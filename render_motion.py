@@ -89,7 +89,7 @@ def main(job_path, i0, i1, out, stills=None):
         if ui.get("s") != s:
             ui.clear()
             lab, st = sc["label"], sc.get("stat")
-            ui.update(s=s, card=E.corner_card(lab["title"], lab.get("sub")), caps=E.caption_chunks(sc["narration"], 0.3, dur - 0.4))
+            ui.update(s=s, card=E.corner_card(lab["title"], lab.get("sub")), caps=job["captions"][s] if "captions" in job else E.caption_chunks(sc["narration"], 0.3, dur - 0.4))
             if sc.get("chapter"):
                 num = sum(1 for x in sb["scenes"][:s + 1] if x.get("chapter"))
                 size = 118

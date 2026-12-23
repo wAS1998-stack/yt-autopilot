@@ -320,21 +320,24 @@ class Places:
 
         tr = lambda: L("sfx100v2_loop_highway", .8) + L(nz(70, 420, 1), .25)
         made = {
-            "river": lambda: gust(L("loop_water_02", .55), 7) + L(birds(), .30) + L(nz(80, 500, 2), .08),
-            "street": lambda: tr() * .55 + L(birds(), .22) + L(self.babble(8, 250, 1500, 7), .25),
-            "traffic": lambda: tr() + L(self.babble(8, 250, 1500, 7), .18),
+            "river": lambda: gust(flt(L("loop_water_02", .55), 500), 7) + L(birds(), .30),
+            "street": lambda: flt(tr(), 500) * .8 + L(birds(), .30),
+            "traffic": lambda: flt(tr(), 350),
+            "leaves": lambda: gust(L(nz(1500, 6500, 6), .5), 6.5, .3) + L(birds(), .15),
+            "drums": lambda: L(dhol(), .8),
+            "steps2": lambda: L(hits(["footstep_concrete_000", "footstep_concrete_001", "footstep_concrete_002", "footstep_concrete_003", "footstep_concrete_004"], .21, 8), .6),
             "babble": lambda: L(self.babble(), .75),
             "babble_low": lambda: L(self.babble(9, 180, 900, 11), .7),
             "crowd": lambda: L(self.babble(26, 280, 3600, 9), 1.0) + gust(L(nz(500, 2500, 5), .16), 5),
             "eerie": lambda: gust(L(nz(110, 420, 3), .5), 9) + L("ambient_02", .30) + L(nz(40, 90, 4), .35),
             "wind": lambda: gust(L(nz(180, 750, 6), .75), 6.5, .2) + gust(L(nz(900, 2200, 7), .12), 4.1, .1),
-            "room": lambda: L(nz(60, 260, 8), .22),
+            "room": lambda: L(nz(2500, 8000, 8), .10),
             "office": lambda: L(nz(60, 320, 9), .20) + L("Large Fan", .22) + L(self.babble(6, 200, 1000, 13), .10),
-            "clock": lambda: L(nz(60, 260, 10), .2) + L("time-clock", .22, xf=.02),
+            "clock": lambda: L("time-clock", .3, xf=.02),
             "workshop": lambda: L("machine_03", .20) + L(hits(["hammer_01", "hammer_03", "metal_hit_01", "metal_hit_03", "tools_04"], 1.1, 3), .5) + L(nz(70, 400, 12), .15),
             "factory": lambda: L("sfx100v2_loop_machine_02", .40) + L(hits(["metal_hit_02", "metal_slam_01", "hammer_02", "metal_hit_05"], 1.3, 4), .5) + L(nz(60, 300, 13), .25),
             "factory_off": lambda: L(nz(60, 260, 14), .30) + gust(L(nz(200, 700, 15), .25), 8),
-            "engine": lambda: L("engine", .55) + L(nz(80, 600, 16), .14) + tr() * .18,
+            "engine": lambda: L("engine", .55) + flt(tr(), 500) * .2,
             "rain": lambda: L("rain", .75) + L(nz(900, 7000, 17), .16) + L("loop_water_03", .15),
             "birds": lambda: L(birds(), .65) + gust(L(nz(300, 1500, 18), .10), 6),
             "dock": lambda: gust(L("loop_water_01", .5), 6) + L(hits(["metal_hit_04", "metal_sheet_03", "chain_02"], 2.6, 6), .35) + L(self.babble(6, 200, 1200, 15), .15) + L(nz(60, 300, 19), .15),
@@ -345,6 +348,32 @@ class Places:
         }
         self.c[name] = np.float32(made[name]())
         return self.c[name]
+
+
+def music(n):
+    """Quiet plucked notes with short tails over a soft low pulse. No held tones: held tones hum under a voice."""
+    beat = 60 / 84
+    bars = [(50, 57, 62, 65), (46, 53, 58, 62), (43, 50, 58, 62), (45, 52, 57, 61)]     # D minor, B flat, G minor, A
+    L = int(16 * beat * SR)
+    y = np.zeros(L + 2 * SR, np.float32)
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    t = T(1.1)
+
+    def pluck(m, g):
+        f = hz(m)
+        w = sum(np.sin(2 * np.pi * f * k * t) * np.exp(-t * (5.5 + 3.5 * k)) / k ** 1.1 for k in range(1, 7))
+        return np.float32(w * g * np.minimum(1, t / .003))
+
+    low = lambda m, g: np.float32(np.sin(2 * np.pi * hz(m) * t) * np.exp(-t * 5) * np.minimum(1, t / .008) * g)
+    for b, ch in enumerate(bars):
+        for s, (i, g) in enumerate(((0, 1), (2, .5), (3, .7), (1, .5), (2, .8), (3, .5), (1, .6), (2, .4))):
+            a = int((b * 4 + s * .5) * beat * SR)
+            y[a:a + len(t)] += pluck(ch[i] + 12, g * .5)
+        for s in (0, 2):
+            a = int((b * 4 + s) * beat * SR)
+            y[a:a + len(t)] += low(ch[0] - 12 if ch[0] > 45 else ch[0], .5 if s == 0 else .3)
+    y[:2 * SR] += y[L:]
+    return norm(np.resize(y[:L], n), .8)
 
 
 def dhol():
