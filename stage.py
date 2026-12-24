@@ -175,6 +175,57 @@ def steam(c, x, y, t, n=5, k=1.0, a=.22):
         c.restore()
 
 
+def light(c, s, x, y, k, a):
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    c.translate(-100, -100)
+    c.set_operator(cairo.OPERATOR_ADD)
+    P.put(c, s, 1, max(0, a))
+    c.restore()
+
+
+def rubble(c, x, y, t, k=1.0, n=22, w=420, floor=1200, rate=.62, seed=0, shade=(.27, .235, .215)):
+    """Small pieces keep breaking off along the crack."""
+    for i in range(n):
+        ph = (t * rate * (.7 + .6 * ((i * 37 + seed) % 10) / 10) + ((i * 53 + seed) % 97) / 97) % 1.35
+        u = ph * 1.05
+        x0 = x + (((i * 71 + seed) % 100) / 100 - .5) * w
+        xx, yy = x0 + (((i * 29) % 100) / 100 - .5) * 160 * u * k, y + (30 * u + 760 * u * u) * k
+        if yy > floor:
+            continue
+        r = (3 + (i * 31 + seed) % 11) * k
+        c.save()
+        c.translate(xx, yy)
+        c.rotate(u * (4 + i % 6) * (1 if i % 2 else -1))
+        m = 5 + i % 3
+        pt = [(r * (.55 + .5 * ((i * 7 + j * j * 5) % 9) / 8) * math.cos(j * 2 * math.pi / m), r * (.5 + .45 * ((i * 5 + j * 11) % 7) / 6) * math.sin(j * 2 * math.pi / m)) for j in range(m)]
+        for j, q in enumerate(pt):
+            (c.move_to if j == 0 else c.line_to)(*q)
+        c.close_path()
+        g = cairo.LinearGradient(-r, 0, r, 0)                        # cold on one side, warm on the other
+        g.add_color_stop_rgba(0, shade[0] * .7, shade[1] * .9, shade[2] * 1.5, 1)
+        g.add_color_stop_rgba(1, shade[0] * 1.9, shade[1] * 1.4, shade[2] * .9, 1)
+        c.set_source(g)
+        c.fill_preserve()
+        c.set_source_rgba(.05, .035, .03, 1)
+        c.set_line_width(max(1.0, r * .12))
+        c.stroke()
+        c.restore()
+
+
+def dustfall(c, x, y, t, k=1.0, n=12, w=420, a=.16):
+    for i in range(n):
+        q = (t * (.22 + (i % 5) * .05) + i * .37) % 1
+        c.save()
+        c.translate(x + (((i * 61) % 100) / 100 - .5) * w + 18 * math.sin(t + i), y + 420 * q * k)
+        s = (.4 + 1.5 * q) * k
+        c.scale(s, s * 1.3)
+        c.translate(-100, -100)
+        P.put(c, PUFF, 1, a * math.sin(math.pi * q))
+        c.restore()
+
+
 @lru_cache(None)
 def txt(s, size, col="#ffffff", edge="#1a0d08", ew=8, kind="ExtraBold"):
     f = ImageFont.truetype(str(ROOT / f"assets/fonts/Anek-{kind}.ttf"), size, layout_engine=ImageFont.Layout.RAQM)
