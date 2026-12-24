@@ -58,7 +58,7 @@ for i, sc in enumerate(sb["scenes"]):
                 x = P._sarvam_say(want, cfg)
                 break
             except Exception as e:
-                print("retry", i, str(e)[:200])
+                print("retry", i, str(e)[:9000], flush=True)
         else:
             raise SystemExit("voice failed")
         check(x, f"{i:02d}_{k}", want)
