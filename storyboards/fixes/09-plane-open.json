@@ -1,0 +1,16 @@
+{
+ "raw": true,
+ "style": "Flat 2D Indian cartoon style for a cut-out animated series: clean bold dark-brown ink outlines of even thickness, flat colours with one simple shadow tone, no texture. No text, no letters, no numbers, no logo, no watermark, no flags. Dark suspense film lighting.",
+ "pictures": {
+  "scrape": {
+   "prompt": "Extreme close-up at night, seen exactly from the side: the smooth curved white metal roof of an old aeroplane body pushes up hard from below against the rough flat underside of a heavy dark concrete bridge. The contact is one thin line across the middle of the picture. The metal is bent and dented at the contact, deep cracks run through the concrete above it, small pieces and dust fall, hard orange light from the right, cold blue light from the left, deep black shadows. No people, no windows, no writing.",
+   "size": "1536x1024",
+   "quality": "medium"
+  },
+  "photo": {
+   "prompt": "Close-up at night: one old wrinkled hand of an Indian man with gold rings and a maroon sleeve holds one small old faded photograph with torn white edges, seen from the BACK side only: we see only the blank yellowed paper back of the photograph with a fold and a brown stain, never the picture on it. Behind it a dark blurred road with blue police light and warm headlight glow, soft rain drops. Mysterious thriller mood.",
+   "size": "1536x1024",
+   "quality": "medium"
+  }
+ }
+}
