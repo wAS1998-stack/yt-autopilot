@@ -14,6 +14,8 @@ BASE = "https://generativelanguage.googleapis.com/v1beta/models/"
 
 
 def ask(model, voice, lines):
+    if "2.5" in model:                                # the older voices take one instruction in plain words
+        lines = [{"text": "Read these Hindi lines aloud as a professional story film voice, warm, expressive and natural, with a pause of two seconds between lines. " + (lines[0].get("lead") or "") + "\n\n" + "\n\n".join(l["text"] for l in lines)}]
     parts = [{"text": l["text"], "speechMetadata": {"style": l["style"]}} if l.get("style") else {"text": l["text"]} for l in lines]
     body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
@@ -60,6 +62,9 @@ def main(job, out):
         raise SystemExit("GEMINI_API_KEY is not saved in the repository secrets yet")
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    if job.get("models"):
+        r = requests.get(BASE[:-1] + "?pageSize=300", headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=60)
+        print("voice models:", [m["name"] for m in r.json().get("models", []) if "tts" in m["name"] or "audio" in m["name"]], flush=True)
     rep, made = [], []
     if job.get("from_run"):                       # recordings already made: take them from that run, ask for nothing again
         subprocess.run(["gh", "run", "download", str(job["from_run"]), "-D", "/tmp/old", "-R", os.environ["GITHUB_REPOSITORY"]], check=True,
