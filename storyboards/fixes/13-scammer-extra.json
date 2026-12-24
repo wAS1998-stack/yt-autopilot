@@ -1,0 +1,12 @@
+{
+ "style": "Modern premium 2D animated series style for cut-out animation: clean bold dark-brown ink outlines of even thickness, flat colours with one simple shadow tone, no texture, natural adult proportions, appealing expressive Indian faces, not childish, not a caricature. No text, no letters, no numbers, no logo, no badge, no watermark.",
+ "raw": true,
+ "pictures": {
+  "school": {
+   "prompt": "Sheet of separate full-body figures for cut-out animation, all standing on the same floor line in each row, wide empty space between them, nothing overlapping, nothing cut off at the edges. Transparent background. Two rows. Top row: (1) an 9 year old Indian school girl with two black plaits, white shirt and navy blue pinafore, sitting sadly on a small wooden stool with her school bag on her lap, looking down, three-quarter view facing right; (2) the same girl standing and smiling brightly, school bag on her back, waving one hand, three-quarter view facing right; (3) the same girl running happily to the right with her school bag. Bottom row: (4) a wide group of eight ordinary Indian townspeople, men and women, seen from BEHIND, sitting close together on the ground as an audience, only backs and heads, two of them raising clapping hands; (5) a simple thick gold necklace chain lying in a loop in an open small red velvet box; (6) a small old fashioned brass weighing scale for gold with two pans.",
+   "size": "1536x1024",
+   "quality": "medium",
+   "background": "transparent"
+  }
+ }
+}
