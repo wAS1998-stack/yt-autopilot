@@ -56,7 +56,7 @@ def main(job, out):
                        env={**os.environ, "GH_TOKEN": os.environ["GITHUB_TOKEN"]})
     for n, t in enumerate(job["takes"]):
         lines = [l for l in job["lines"] if l["who"] == t["who"] and (not t.get("ids") or l["id"] in t["ids"])]
-        name = f"{t['who']}_{t['voice']}"
+        name = t.get("name") or f"{t['who']}_{t['voice']}"
         mime = "kept"
         if job.get("from_run"):
             old = next(Path("/tmp/old").rglob(name + ".flac"), None)
@@ -64,7 +64,7 @@ def main(job, out):
                 continue
             (out / (name + ".flac")).write_bytes(old.read_bytes())
         else:
-            data, mime = ask(job["gemini"], t["voice"], lines)
+            data, mime = ask(t.get("model") or job["gemini"], t["voice"], lines)
             if n < len(job["takes"]) - 1:
                 time.sleep(21)
             if not data:

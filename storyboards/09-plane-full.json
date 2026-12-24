@@ -1,0 +1,470 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "10",
+   "who": "narrator",
+   "text": "चार महीने पहले तक, सेठ दीनानाथ सिर्फ़ बिरयानी बेचते थे। हाईवे के किनारे, बारह टेबल की दुकान। पर सामने तीन नई दुकानें खुल गईं। वही चावल, वही मसाला... और दाम, बीस रुपये कम।",
+   "style": "warm storyteller, nostalgic, easy pace"
+  },
+  {
+   "id": "11",
+   "who": "narrator",
+   "text": "सौ रुपये की प्लेट में, क़रीब पैंतीस रुपये खाने में जाते। फिर स्टाफ़, किराया, गैस, बिजली। सेठ के हाथ में बचते... मुश्किल से दस रुपये।",
+   "style": "matter of fact, then regretful"
+  },
+  {
+   "id": "12",
+   "who": "seth",
+   "text": "गोलू... लोग मेरी बिरयानी नहीं छोड़ रहे। लोग मुझे भूल रहे हैं।",
+   "style": "old man, deep, sad, tired, hurt"
+  },
+  {
+   "id": "13",
+   "who": "narrator",
+   "text": "गोलू दुकान का मैनेजर था। पहले इसी हाईवे पर पंचर लगाता था। रिश्तेदार आज भी उसे पंचर वाला ही बुलाते थे। ये बात याद रखना... आगे काम आएगी।",
+   "style": "warm, then secretive"
+  },
+  {
+   "id": "14",
+   "who": "narrator",
+   "text": "फिर एक दिन सेठ एक नीलामी में पहुँचे। सामान था... एक रिटायर्ड हवाई जहाज़। इंजन नहीं, पंख कटे हुए। बस ख़ाली ढाँचा।",
+   "style": "curious, intriguing"
+  },
+  {
+   "id": "15",
+   "who": "narrator",
+   "text": "बाक़ी सब उसे किलो में तौल रहे थे। सेठ ने उसे... सीटों में गिना।",
+   "style": "clever, knowing smile"
+  },
+  {
+   "id": "16",
+   "who": "narrator",
+   "text": "आख़िरी बोली लगी। पचहत्तर लाख! पूरा हॉल हँस पड़ा। सबसे ज़ोर से हँसा, उनका अपना साला, मुकेश।",
+   "style": "excited, then mocking laughter in the voice"
+  },
+  {
+   "id": "17",
+   "who": "mukesh",
+   "text": "जीजाजी, अब बिरयानी में पंख भी डालोगे?",
+   "style": "loud mocking man, laughing, teasing"
+  },
+  {
+   "id": "18",
+   "who": "narrator",
+   "text": "जहाज़ पचहत्तर लाख का। उसे लाने के पच्चीस लाख। अंदर रेस्टोरेंट बनाने के पचास लाख। कुल... डेढ़ करोड़!",
+   "style": "counting up, weight growing with every number"
+  },
+  {
+   "id": "19",
+   "who": "narrator",
+   "text": "इतना पैसा आया कहाँ से? रात को पत्नी सावित्री ने मेज़ पर रखे काग़ज़ देखे... और सब समझ गईं। घर, गिरवी था।",
+   "style": "quiet, suspenseful, heavy"
+  },
+  {
+   "id": "20",
+   "who": "savitri",
+   "text": "आपको पता है ना... ये जहाज़ उड़ेगा नहीं?",
+   "style": "middle aged Indian wife, hurt, worried, quiet"
+  },
+  {
+   "id": "21",
+   "who": "narrator",
+   "text": "सेठ के पास जवाब था। पर उन्होंने दिया नहीं।",
+   "style": "mysterious, soft"
+  },
+  {
+   "id": "22",
+   "who": "narrator",
+   "text": "अगली सुबह से ब्याज का मीटर चालू। रोज़... क़रीब पाँच हज़ार रुपये। जहाज़ चले या ना चले।",
+   "style": "tense, ticking"
+  },
+  {
+   "id": "23",
+   "who": "narrator",
+   "text": "छब्बीस पहियों का ट्रेलर, और उस पर पूरा जहाज़। हर गाँव में बच्चे पीछे दौड़ते... अंकल, ये कब उड़ेगा?",
+   "style": "cheerful, light, playful"
+  },
+  {
+   "id": "24",
+   "who": "narrator",
+   "text": "चौथी रात, सामने बोर्ड दिखा। रास्ता बंद। ड्राइवर ने ट्रक दूसरी सड़क पर मोड़ दिया। उस सड़क पर एक पुल था... जिसकी ऊँचाई, किसी ने नहीं नापी।",
+   "style": "suspenseful, slower and slower"
+  },
+  {
+   "id": "25",
+   "who": "narrator",
+   "text": "ड्राइवर उतरा। टॉर्च मारी। बोला... निकल जाएगा सेठ, एक इंच बच रहा है। और वो एक इंच... उसने अंदाज़े से बताया था।",
+   "style": "whispering suspense"
+  },
+  {
+   "id": "26",
+   "who": "narrator",
+   "text": "धड़ाम!",
+   "style": "sudden loud shock"
+  },
+  {
+   "id": "27",
+   "who": "narrator",
+   "text": "रात के ग्यारह बजे। पीछे दो किलोमीटर लंबा जाम। और सामने... इंस्पेक्टर।",
+   "style": "tense, dark"
+  },
+  {
+   "id": "28",
+   "who": "inspector",
+   "text": "सुबह छह बजे यहाँ से स्कूल की बसें निकलेंगी। तब तक जहाज़ हटाओ... वरना मैं इसे कटवा दूँगा।",
+   "style": "stern police inspector, cold, commanding"
+  },
+  {
+   "id": "29",
+   "who": "narrator",
+   "text": "कटवा दूँगा। मतलब पचहत्तर लाख का जहाज़... कबाड़ के भाव।",
+   "style": "grim, low"
+  },
+  {
+   "id": "30",
+   "who": "narrator",
+   "text": "पहली कोशिश। पीछे से दूसरे ट्रक ने खींचा। रस्सी तनी... और टूट गई।",
+   "style": "tense, then disappointed"
+  },
+  {
+   "id": "31",
+   "who": "narrator",
+   "text": "दूसरी कोशिश। क्रेन आई। पर क्रेन ख़ुद इतनी ऊँची थी... कि पुल के नीचे घुसी ही नहीं।",
+   "style": "hopeful, then disappointed"
+  },
+  {
+   "id": "32",
+   "who": "narrator",
+   "text": "तभी सेठ का फ़ोन बजा। घर से था।",
+   "style": "quiet, uneasy"
+  },
+  {
+   "id": "33",
+   "who": "savitri",
+   "text": "घर कब आओगे?",
+   "style": "middle aged Indian wife on the phone, anxious, soft"
+  },
+  {
+   "id": "34",
+   "who": "narrator",
+   "text": "सेठ ने पुल को देखा। जहाज़ को देखा। और धीरे से कहा... सुबह पता चलेगा, कि घर है भी, या नहीं।",
+   "style": "heartbroken, very slow, quiet"
+  },
+  {
+   "id": "35",
+   "who": "narrator",
+   "text": "इधर जाम में बच्चे भूख से रोने लगे। सेठ ने अपनी सबसे बड़ी देग उतरवाई।",
+   "style": "compassionate, warm"
+  },
+  {
+   "id": "36",
+   "who": "seth",
+   "text": "जो मेरी वजह से फँसा है... वो आज मेरा मेहमान है। किसी से पैसा मत लेना।",
+   "style": "old man, deep, firm, dignified, generous"
+  },
+  {
+   "id": "37",
+   "who": "narrator",
+   "text": "मुकेश ने सिर पीट लिया। डूबता आदमी, मुफ़्त खाना बाँट रहा था! पर यही बिरयानी... सुबह सब कुछ बदलने वाली थी।",
+   "style": "amused, then mysterious"
+  },
+  {
+   "id": "38",
+   "who": "narrator",
+   "text": "तभी पुल से कंक्रीट का टुकड़ा टूटकर गिरा। रात के दो बज चुके थे। अब बचे थे... चार घंटे।",
+   "style": "sudden alarm, urgent"
+  },
+  {
+   "id": "39",
+   "who": "narrator",
+   "text": "और यहीं, सेठ ने गोलू के हाथ में वो तस्वीर रखी। एक आदमी... और उसकी उँगली पकड़े एक बच्चा। दोनों आसमान में जाते जहाज़ को देख रहे थे।",
+   "style": "tender, hushed"
+  },
+  {
+   "id": "40",
+   "who": "narrator",
+   "text": "गोलू उस आदमी को पहचानता था। वो उसके पापा थे। और वो बच्चा... वो ख़ुद था।",
+   "style": "emotional, choked, slow"
+  },
+  {
+   "id": "41",
+   "who": "seth",
+   "text": "रघु। मेरा यार। एयरपोर्ट की कैंटीन में, हम दोनों साथ बर्तन धोते थे।",
+   "style": "old man, deep, nostalgic, soft"
+  },
+  {
+   "id": "42",
+   "who": "seth",
+   "text": "उस दिन तूने पूछा था... पापा, जहाज़ अंदर से कैसा होता है? रघु बोला, एक दिन तुझे जहाज़ में बैठाकर खाना खिलाऊँगा।",
+   "style": "old man, deep, tender memory, voice trembling"
+  },
+  {
+   "id": "43",
+   "who": "narrator",
+   "text": "पर रघु वो दिन देख नहीं पाए। जाने से पहले, अपनी पूरी बचत सेठ को दे गए। बारह हज़ार रुपये। उसी से लगा था... सेठ की बिरयानी का पहला ठेला।",
+   "style": "tearful, tender, slow"
+  },
+  {
+   "id": "44",
+   "who": "seth",
+   "text": "इस जहाज़ में आधा हिस्सा तेरा है, गोलू। मैं धंधा नहीं... तेरे बाप का वादा ढो रहा हूँ।",
+   "style": "old man, deep, very emotional, voice breaking"
+  },
+  {
+   "id": "45",
+   "who": "narrator",
+   "text": "गोलू कुछ बोल पाता... उससे पहले, पीछे एक गाड़ी रुकी। जहाज़ काटने वाले आ चुके थे।",
+   "style": "sudden threat, tense"
+  },
+  {
+   "id": "46",
+   "who": "narrator",
+   "text": "सुबह के साढ़े चार। सब ऊपर देख रहे थे, जहाँ जहाज़ फँसा था। अकेला गोलू... नीचे देख रहा था।",
+   "style": "hushed suspense"
+  },
+  {
+   "id": "47",
+   "who": "golu",
+   "text": "सेठ जी! जहाज़ ऊँचा नहीं है... पहिये ऊँचे हैं! हवा निकाल दो!",
+   "style": "young man, shouting with sudden excitement"
+  },
+  {
+   "id": "48",
+   "who": "narrator",
+   "text": "जिस हुनर पर सब हँसते थे... आज वही आख़िरी उम्मीद था। छब्बीस पहिये। एक-एक की हवा निकली। और जहाज़ झुकने लगा। एक इंच... दो इंच... तीन इंच!",
+   "style": "rising excitement, faster and faster"
+  },
+  {
+   "id": "49",
+   "who": "narrator",
+   "text": "ट्रक सरका। नाक निकली। पेट निकला। लोग चिल्लाने लगे। और फिर... चर्र्र्र! पूँछ अटक गई।",
+   "style": "thrilled, then sudden shock"
+  },
+  {
+   "id": "50",
+   "who": "narrator",
+   "text": "कितने से? बस... एक इंच से।",
+   "style": "stunned, very quiet"
+  },
+  {
+   "id": "51",
+   "who": "narrator",
+   "text": "हवा ख़त्म। घड़ी में पाँच बजकर बीस मिनट। इंस्पेक्टर ने हाथ उठाया... काट दो।",
+   "style": "urgent, desperate"
+  },
+  {
+   "id": "52",
+   "who": "seth",
+   "text": "रुको! मुझे हवा नहीं... वज़न चाहिए!",
+   "style": "old man, deep, shouting urgently, sudden idea"
+  },
+  {
+   "id": "53",
+   "who": "narrator",
+   "text": "जाम में सीमेंट से लदा एक ट्रक खड़ा था। पर दो सौ बोरियाँ उठाएगा कौन?",
+   "style": "tense question"
+  },
+  {
+   "id": "54",
+   "who": "narrator",
+   "text": "तब वो लोग उठे... जिन्होंने रात को सेठ की बिरयानी खाई थी। पचास लोग। एक लंबी क़तार। बोरी के बाद बोरी... ट्रेलर पर।",
+   "style": "moved, proud, building"
+  },
+  {
+   "id": "55",
+   "who": "narrator",
+   "text": "दस हज़ार किलो। पहिये दबे। जहाज़ दबा। और... पाँच बजकर पचपन मिनट पर... पूरा जहाज़, पुल के बाहर!",
+   "style": "explosive triumph, breathless"
+  },
+  {
+   "id": "56",
+   "who": "narrator",
+   "text": "उस रात का वीडियो हर फ़ोन पर था। सेठ को लगा, अब लाइन लगेगी। लाइन लगी भी। लोग आए... फ़ोटो खींची... और बिना खाए चले गए।",
+   "style": "happy, then puzzled disappointment"
+  },
+  {
+   "id": "57",
+   "who": "narrator",
+   "text": "ख़र्चा और ब्याज निकालने के लिए, रोज़ एक सौ अस्सी लोगों का खाना ज़रूरी था। खा रहे थे... सिर्फ़ सत्तर। हर महीने, छह लाख का नुक़सान।",
+   "style": "serious, worried"
+  },
+  {
+   "id": "58",
+   "who": "narrator",
+   "text": "तीसरे महीने, बैंक का नोटिस आ गया। पुल से जहाज़ बच गया था... अब घर जाने वाला था।",
+   "style": "grim, heavy"
+  },
+  {
+   "id": "59",
+   "who": "narrator",
+   "text": "तब गोलू ने दरवाज़े पर एक छोटी सी मेज़ लगाई। बोर्डिंग पास... सौ रुपये। और वही सौ रुपये, खाने के बिल में वापस!",
+   "style": "clever, hopeful"
+  },
+  {
+   "id": "60",
+   "who": "narrator",
+   "text": "अब जो सिर्फ़ फ़ोटो लेने आता... वो खाकर जाता। सत्तर से एक सौ बीस। एक सौ बीस से एक सौ अस्सी। और फिर... दो सौ चालीस!",
+   "style": "rising excitement, triumphant"
+  },
+  {
+   "id": "61",
+   "who": "narrator",
+   "text": "और मुकेश? वो आजकल दरवाज़े पर बैठता है... बोर्डिंग पास काटने।",
+   "style": "amused, chuckling"
+  },
+  {
+   "id": "62",
+   "who": "narrator",
+   "text": "तीन साल बाद, बैंक से फिर एक लिफ़ाफ़ा आया। इस बार नोटिस नहीं था। घर के काग़ज़ थे। सावित्री ने उन्हें सीने से लगाया... और मुस्कुराईं।",
+   "style": "gentle, suspenseful, then relieved and emotional"
+  },
+  {
+   "id": "63",
+   "who": "savitri",
+   "text": "मैं ग़लत थी। आपका जहाज़... सच में उड़ गया।",
+   "style": "middle aged Indian wife, crying with joy, proud, soft"
+  },
+  {
+   "id": "64",
+   "who": "narrator",
+   "text": "उस जहाज़ में एक सीट, आज तक किसी को नहीं बेची गई। खिड़की वाली। उस पर रखी है... वही पुरानी तस्वीर।",
+   "style": "soft, reverent, slow"
+  },
+  {
+   "id": "65",
+   "who": "narrator",
+   "text": "पहले दिन, पहली प्लेट लेकर, गोलू उसी के सामने बैठा था। देर तक चुप रहा। फिर धीरे से बोला...",
+   "style": "very tender, quiet, close to tears"
+  },
+  {
+   "id": "66",
+   "who": "golu",
+   "text": "पापा... अंदर से ऐसा होता है।",
+   "style": "young man, whispering through tears, very soft"
+  },
+  {
+   "id": "67",
+   "who": "narrator",
+   "text": "सेठ और गोलू काल्पनिक हैं। पर ऐसी रातें सच हैं। दो हज़ार उन्नीस से दो हज़ार तेईस के बीच, भारत में कम से कम चार बार, पुराने जहाज़ पुल के नीचे फँसे। दुर्गापुर, दिल्ली, आंध्र प्रदेश, और मोतिहारी।",
+   "style": "serious, honest, clear"
+  },
+  {
+   "id": "68",
+   "who": "narrator",
+   "text": "और पहियों की हवा वाली तरकीब? दो हज़ार उन्नीस में, चीन के एक ड्राइवर ने सच में यही किया था।",
+   "style": "intrigued, clear"
+  },
+  {
+   "id": "69",
+   "who": "narrator",
+   "text": "तीन बातें याद रखना। एक... जब सब एक जैसा बेचें, तो अनुभव बेचो। दो... भीड़ कमाई नहीं है, बिल कमाई है। तीन... जिस हुनर पर लोग हँसते हैं, वही एक दिन सबको बचाता है।",
+   "style": "wise, warm, clear"
+  },
+  {
+   "id": "70",
+   "who": "narrator",
+   "text": "अब आप बताओ। सेठ की जगह आप होते, तो क्या बचाते? घर... या वादा? एक शब्द में लिखो।",
+   "style": "direct, warm, personal question to a friend"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "10",
+    "11",
+    "13",
+    "14",
+    "15",
+    "16",
+    "18",
+    "19",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "29"
+   ],
+   "name": "n1"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "30",
+    "31",
+    "32",
+    "34",
+    "35",
+    "37",
+    "38",
+    "39",
+    "40",
+    "43",
+    "45",
+    "46",
+    "48",
+    "49",
+    "50",
+    "51"
+   ],
+   "name": "n2"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "64",
+    "65",
+    "67",
+    "68",
+    "69",
+    "70"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "seth",
+   "voice": "Algenib",
+   "name": "seth"
+  },
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu"
+  },
+  {
+   "who": "savitri",
+   "voice": "Gacrux",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "savitri"
+  },
+  {
+   "who": "mukesh",
+   "voice": "Sadachbia",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "mukesh"
+  },
+  {
+   "who": "inspector",
+   "voice": "Orus",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "inspector"
+  }
+ ]
+}

@@ -26,7 +26,10 @@ Police=पुलिस police=पुलिस Suspect=सस्पेक्ट s
 button=बटन hero=हीरो parlour=पार्लर library=लाइब्रेरी study=स्टडी release=रिलीज़ copy=कॉपी report=रिपोर्ट lab=लैब projection=प्रोजेक्शन room=रूम delivery=डिलीवरी
 truck=ट्रक print=प्रिंट producer=प्रोड्यूसर Bombay=बॉम्बे Mumbai=मुंबई research=रिसर्च license=लाइसेंस satellite=सैटेलाइट July=जुलाई August=अगस्त Funai=फ़ुनाई screen=स्क्रीन
 uncle=अंकल picture=पिक्चर engineer=इंजीनियर register=रजिस्टर second=सेकंड Bollywood=बॉलीवुड Shooting=शूटिंग
-Unlimited=अनलिमिटेड unlimited=अनलिमिटेड Golu=गोलू plate=प्लेट restaurant=रेस्टोरेंट kitchen=किचन bill=बिल buffet=बुफ़े Buffet=बुफ़े plane=प्लेन airline=एयरलाइन""".split())
+Unlimited=अनलिमिटेड unlimited=अनलिमिटेड Golu=गोलू plate=प्लेट restaurant=रेस्टोरेंट kitchen=किचन bill=बिल buffet=बुफ़े Buffet=बुफ़े plane=प्लेन airline=एयरलाइन
+road=रोड table=टेबल staff=स्टाफ़ gas=गैस manager=मैनेजर puncture=पंचर Puncture=पंचर retired=रिटायर्ड Engine=इंजन seats=सीटों meter=मीटर trailer=ट्रेलर board=बोर्ड Driver=ड्राइवर driver=ड्राइवर
+Truck=ट्रक jam=जाम Jam=जाम inspector=इंस्पेक्टर Inspector=इंस्पेक्टर buses=बसें Crane=क्रेन crane=क्रेन Airport=एयरपोर्ट airport=एयरपोर्ट canteen=कैंटीन Line=लाइन photo=फ़ोटो bank=बैंक
+notice=नोटिस Boarding=बोर्डिंग boarding=बोर्डिंग pass=पास China=चीन""".split())
 
 
 def number(n):
