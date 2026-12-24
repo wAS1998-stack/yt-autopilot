@@ -1,0 +1,30 @@
+{
+ "raw": true,
+ "style": "Style: clean modern 2D documentary cartoon illustration, even medium-weight black ink outlines, flat colours with one soft shadow tone, bright and clearly readable even in evening scenes, warm natural palette, natural adult proportions, simple expressive Indian faces, detailed real Indian location behind the people, everything in focus, eye-level camera, wide 16:9 film composition with nothing important near the top and bottom edges. Original invented people. No text, no letters, no numbers, no logo, no watermark, no flags.",
+ "pictures": {
+  "a1": {
+   "prompt": "An evening highway in India under an orange and blue sky. A huge old white aeroplane body without wings, tied on a long orange truck trailer, is jammed under a low concrete road bridge, its roof pressed against the bridge. In the foreground SETH (the left man of the reference: 52, thick salt-and-pepper moustache, greying black hair, maroon band-collar shirt) holds his head with both hands in shock and GOLU (the middle man of the reference: 26, chubby, wavy black hair, short beard, open mustard-yellow shirt over white t-shirt, jeans) points up at the jammed roof while shouting. Behind them truck drivers, villagers and children point and take photos with phones, cars wait in a long queue.",
+   "ref": "assets/cast/cast.png",
+   "size": "1536x1024",
+   "quality": "low"
+  },
+  "a2": {
+   "prompt": "Inside a small Indian bank office in daylight: SETH (the left man of the reference: 52, thick salt-and-pepper moustache, greying black hair, maroon band-collar shirt) sits at a wooden desk and with a heavy heart pushes a bundle of old house papers and a house key across the desk to a bank manager in a white shirt and glasses, who holds a rubber stamp. Files, a ceiling fan and a barred window behind.",
+   "ref": "assets/cast/cast.png",
+   "size": "1536x1024",
+   "quality": "low"
+  },
+  "a3": {
+   "prompt": "A modest Indian family dining table at night under a warm lamp: the food on the plates is untouched. SETH's wife, 48, in a green cotton sari, looks at him with worried eyes and her hand on his arm; SETH (the left man of the reference: 52, thick salt-and-pepper moustache, greying black hair, maroon band-collar shirt) looks down and cannot answer; a school-age daughter with two plaits watches from the kitchen door.",
+   "ref": "assets/cast/cast.png",
+   "size": "1536x1024",
+   "quality": "low"
+  },
+  "a4": {
+   "prompt": "Evening on the same highway beside the orange truck: the INSPECTOR (the right man of the reference: lean, black moustache, plain khaki uniform) points angrily at his wrist watch with one hand and at the long traffic jam with the other; GOLU (the middle man of the reference: 26, chubby, wavy black hair, short beard, open mustard-yellow shirt over white t-shirt, jeans) begs him with folded hands, sweating; behind them SETH (the left man of the reference: 52, thick salt-and-pepper moustache, greying black hair, maroon band-collar shirt) stands still, looking up at the cracked bridge above the white aeroplane roof.",
+   "ref": "assets/cast/cast.png",
+   "size": "1536x1024",
+   "quality": "low"
+  }
+ }
+}
