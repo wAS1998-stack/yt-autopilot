@@ -1,0 +1,519 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "11",
+   "who": "narrator",
+   "text": "एक हफ़्ता पहले। यही नंबर... मास्टर जी के फ़ोन पर आया था।",
+   "style": "low, secretive, going back in time"
+  },
+  {
+   "id": "12",
+   "who": "pintu",
+   "text": "आपके नाम पर केस है! दो घंटे में सोलह हज़ार... वरना पुलिस घर आएगी!",
+   "style": "loud, threatening fake officer on the phone, fast"
+  },
+  {
+   "id": "13",
+   "who": "master",
+   "text": "बेटा... मैंने तो कभी किसी का बुरा नहीं किया।",
+   "style": "frightened, trembling, gentle old man"
+  },
+  {
+   "id": "14",
+   "who": "narrator",
+   "text": "चालीस साल बच्चों को पढ़ाया। कभी थाने का मुँह नहीं देखा। वो डर गए।",
+   "style": "soft, respectful, sad"
+  },
+  {
+   "id": "15",
+   "who": "narrator",
+   "text": "घर में पूरे सोलह हज़ार ही थे। पोती मीरा की स्कूल की फ़ीस। उन्होंने... सब भेज दिए।",
+   "style": "quiet, painful, slowing at the end"
+  },
+  {
+   "id": "16",
+   "who": "narrator",
+   "text": "अगली सुबह वो नंबर बंद था। और स्कूल से चिट्ठी आई... शुक्रवार तक फ़ीस, वरना नाम कट जाएगा।",
+   "style": "serious, the stakes rise"
+  },
+  {
+   "id": "17",
+   "who": "golu",
+   "text": "मास्टर जी... आपने पुलिस को क्यों नहीं बताया?",
+   "style": "worried, caring young man"
+  },
+  {
+   "id": "18",
+   "who": "master",
+   "text": "शर्म आती है, गोलू। लोग कहेंगे... पढ़ा-लिखा आदमी ठगा गया।",
+   "style": "ashamed, broken, almost whispering"
+  },
+  {
+   "id": "19",
+   "who": "narrator",
+   "text": "यही चुप्पी... ठग की सबसे बड़ी कमाई है।",
+   "style": "firm, meaningful, slow"
+  },
+  {
+   "id": "20",
+   "who": "narrator",
+   "text": "और आज वही ठग, वही नंबर... गोलू के फ़ोन पर था।",
+   "style": "tense, building"
+  },
+  {
+   "id": "21",
+   "who": "narrator",
+   "text": "गोलू कॉल काट सकता था। पर उसने वो किया, जो उसे सबसे अच्छा आता था। एक्टिंग!",
+   "style": "playful, a grin in the voice, big finish on the last word"
+  },
+  {
+   "id": "22",
+   "who": "golu",
+   "text": "साहब, पैसे तो नहीं हैं। पर दादी की सोने की चेन है! दुकान पर गिरवी रखी है।",
+   "style": "pretending to cry, slightly overacted, comic"
+  },
+  {
+   "id": "23",
+   "who": "pintu",
+   "text": "चेन? कितने की?",
+   "style": "suddenly interested, greedy, lower voice"
+  },
+  {
+   "id": "24",
+   "who": "golu",
+   "text": "चालीस हज़ार की, साहब! बस तीन हज़ार देकर छुड़ानी है। फिर पूरे पैसे आपके!",
+   "style": "innocent, eager, pretending to be simple"
+  },
+  {
+   "id": "25",
+   "who": "narrator",
+   "text": "ठग के कान खड़े हो गए। सोलह हज़ार माँगे थे... यहाँ तो चालीस हज़ार दिख रहे थे!",
+   "style": "amused, conspiratorial"
+  },
+  {
+   "id": "26",
+   "who": "narrator",
+   "text": "लालच ने दिमाग़ का दरवाज़ा बंद किया... और जेब का खोल दिया।",
+   "style": "witty, slow, enjoying it"
+  },
+  {
+   "id": "27",
+   "who": "narrator",
+   "text": "और फिर... गोलू के खाते में आए तीन हज़ार रुपये।",
+   "style": "surprised, delighted"
+  },
+  {
+   "id": "28",
+   "who": "narrator",
+   "text": "ज़रा सोचिए। जो पैसे लेने आया था... वो पैसे दे रहा था!",
+   "style": "laughing slightly, amazed"
+  },
+  {
+   "id": "29",
+   "who": "narrator",
+   "text": "अब फ़ोन के उस पार चलिए। ये है पिंटू। ऊपर अफ़सर की जैकेट... नीचे पजामा।",
+   "style": "funny introduction, dry humour"
+  },
+  {
+   "id": "30",
+   "who": "narrator",
+   "text": "छह फ़ोन, एक पंखा, और सिर पर एक बॉस। जिसे हर शाम हिसाब चाहिए।",
+   "style": "storyteller, a little ominous at the end"
+  },
+  {
+   "id": "31",
+   "who": "boss",
+   "text": "पिंटू! तीन हज़ार किसको भेजे?",
+   "style": "gruff angry gang boss over a phone speaker"
+  },
+  {
+   "id": "32",
+   "who": "pintu",
+   "text": "बॉस, इन्वेस्टमेंट है! कल चालीस हज़ार आएँगे!",
+   "style": "nervous, over-confident, trying to please"
+  },
+  {
+   "id": "33",
+   "who": "boss",
+   "text": "नहीं आए... तो तेरी जेब से कटेंगे।",
+   "style": "cold, slow, threatening"
+  },
+  {
+   "id": "34",
+   "who": "narrator",
+   "text": "अब पिंटू के पास पीछे हटने का रास्ता नहीं था। और यही बात... गोलू समझ चुका था।",
+   "style": "clever, quiet suspense"
+  },
+  {
+   "id": "35",
+   "who": "narrator",
+   "text": "अगले दिन गोलू पहुँचा सेठ दीनानाथ के पास। वही... बिरयानी वाले।",
+   "style": "warm, a wink to the audience"
+  },
+  {
+   "id": "36",
+   "who": "golu",
+   "text": "सेठ जी, दस मिनट के लिए जौहरी बन जाओ।",
+   "style": "cheeky, excited, half whisper"
+  },
+  {
+   "id": "37",
+   "who": "seth",
+   "text": "बेटा, मैंने ज़िंदगी भर चावल तौले हैं... आज सोना भी तौल देता हूँ!",
+   "style": "warm proud older man, amused"
+  },
+  {
+   "id": "38",
+   "who": "seth",
+   "text": "हैलो! चेन असली है। पर पुराना ब्याज बाक़ी है... चार हज़ार चार सौ अस्सी रुपये।",
+   "style": "acting as a strict jeweller, dry and businesslike"
+  },
+  {
+   "id": "39",
+   "who": "pintu",
+   "text": "ब्याज? ये तो पहले नहीं बताया!",
+   "style": "annoyed, suspicious"
+  },
+  {
+   "id": "40",
+   "who": "seth",
+   "text": "तो रहने दो। चेन मैं किसी और को बेच देता हूँ।",
+   "style": "cool, not caring, bluffing"
+  },
+  {
+   "id": "41",
+   "who": "pintu",
+   "text": "नहीं नहीं! रुको! भेज रहा हूँ!",
+   "style": "panicking, fast, comic"
+  },
+  {
+   "id": "42",
+   "who": "narrator",
+   "text": "और तभी... दरवाज़ा धड़ाम से खुला।",
+   "style": "sudden tension"
+  },
+  {
+   "id": "43",
+   "who": "mukesh",
+   "text": "अरे गोलू! यहाँ बैठकर कौन सा नाटक कर रहा है?",
+   "style": "loud careless mocking man"
+  },
+  {
+   "id": "44",
+   "who": "narrator",
+   "text": "कमरे में सन्नाटा। फ़ोन चालू था। पिंटू ने सब सुन लिया था।",
+   "style": "very tense, low, slow"
+  },
+  {
+   "id": "45",
+   "who": "pintu",
+   "text": "ये... नाटक कौन बोला?",
+   "style": "suspicious, dangerous, slow"
+  },
+  {
+   "id": "46",
+   "who": "narrator",
+   "text": "गोलू की साँस रुक गई। एक ग़लत शब्द... और पूरा खेल ख़त्म।",
+   "style": "whispered suspense"
+  },
+  {
+   "id": "47",
+   "who": "golu",
+   "text": "साहब... वो मेरे मामा हैं। कहते हैं, रोने का नाटक मत कर... चेन बेच दे!",
+   "style": "quick thinking, fake crying"
+  },
+  {
+   "id": "48",
+   "who": "narrator",
+   "text": "एक सेकंड... दो सेकंड... तीन सेकंड...",
+   "style": "slow countdown, breath held"
+  },
+  {
+   "id": "49",
+   "who": "pintu",
+   "text": "मामा सही बोलता है। ले, भेज दिए!",
+   "style": "convinced, impatient, greedy"
+  },
+  {
+   "id": "50",
+   "who": "narrator",
+   "text": "चार हज़ार चार सौ अस्सी और! कुल... सात हज़ार चार सौ अस्सी रुपये।",
+   "style": "relieved, triumphant"
+  },
+  {
+   "id": "51",
+   "who": "narrator",
+   "text": "उस रात मोहल्ले में समोसे बँटे। सबको लगा... खेल पूरा हो गया।",
+   "style": "happy, light, then a small doubt"
+  },
+  {
+   "id": "52",
+   "who": "narrator",
+   "text": "पर रात के ग्यारह बजे... गोलू के फ़ोन पर एक मैसेज आया।",
+   "style": "sudden suspense, low"
+  },
+  {
+   "id": "53",
+   "who": "narrator",
+   "text": "\"मैं तुम्हारे दरवाज़े पर हूँ।\"",
+   "style": "slow, chilling whisper"
+  },
+  {
+   "id": "54",
+   "who": "narrator",
+   "text": "दिल की धड़कन तेज़। और फिर... दरवाज़े पर दस्तक।",
+   "style": "horror story voice"
+  },
+  {
+   "id": "55",
+   "who": "narrator",
+   "text": "गोलू ने काँपते हाथ से कुंडी खोली...",
+   "style": "very slow, breath held"
+  },
+  {
+   "id": "56",
+   "who": "savitri",
+   "text": "कब से मैसेज कर रही हूँ! खाना ठंडा हो रहा है!",
+   "style": "scolding, loving Indian aunt, loud"
+  },
+  {
+   "id": "57",
+   "who": "narrator",
+   "text": "सावित्री चाची थीं। नया नंबर, पुरानी डाँट!",
+   "style": "bursting into relief, funny"
+  },
+  {
+   "id": "58",
+   "who": "narrator",
+   "text": "पर उस डर ने गोलू को एक बात सिखा दी। बस एक आख़िरी दाँव... और फिर सीधा पुलिस।",
+   "style": "serious, determined"
+  },
+  {
+   "id": "59",
+   "who": "golu",
+   "text": "साहब, ख़ुशख़बरी! जौहरी चेन पर एक लाख दस हज़ार का लोन दे रहा है! बस फ़ाइल के तीन हज़ार चाहिए।",
+   "style": "thrilled, innocent, pretending"
+  },
+  {
+   "id": "60",
+   "who": "narrator",
+   "text": "एक लाख दस हज़ार! पिंटू ने कैलकुलेटर भी नहीं खोला।",
+   "style": "amused, punchy"
+  },
+  {
+   "id": "61",
+   "who": "pintu",
+   "text": "भेज दिए! अब मेरे पैसे कब आएँगे?",
+   "style": "greedy, desperate, excited"
+  },
+  {
+   "id": "62",
+   "who": "narrator",
+   "text": "तीन हज़ार... चार हज़ार चार सौ अस्सी... और फिर तीन हज़ार। कुल दस हज़ार चार सौ अस्सी रुपये। और गोलू ने फ़ोन... बंद कर दिया।",
+   "style": "counting slowly, triumphant, final beat"
+  },
+  {
+   "id": "63",
+   "who": "narrator",
+   "text": "एक दिन। दो दिन। पिंटू के फ़ोन पर बस एक ही आवाज़... यह नंबर अभी बंद है।",
+   "style": "dry humour, slow"
+  },
+  {
+   "id": "64",
+   "who": "boss",
+   "text": "पिंटू! चालीस हज़ार कहाँ हैं?",
+   "style": "furious shouting gang boss"
+  },
+  {
+   "id": "65",
+   "who": "narrator",
+   "text": "और तीसरे दिन... कॉल लग गई।",
+   "style": "tense, soft"
+  },
+  {
+   "id": "66",
+   "who": "pintu",
+   "text": "भाई, मेरे पैसे लौटा दे! बॉस मुझे नहीं छोड़ेगा!",
+   "style": "sobbing, begging, comic and pitiful"
+  },
+  {
+   "id": "67",
+   "who": "golu",
+   "text": "कितने पैसे थे, साहब?",
+   "style": "calm, cold, no longer acting"
+  },
+  {
+   "id": "68",
+   "who": "pintu",
+   "text": "दस हज़ार चार सौ अस्सी! पूरे महीने की कमाई थी!",
+   "style": "crying loudly, wailing"
+  },
+  {
+   "id": "69",
+   "who": "golu",
+   "text": "कमाई? एक नाम सुनो, साहब... मास्टर दयाशंकर। केस नंबर चार चार सात एक।",
+   "style": "quiet anger, steady, strong"
+  },
+  {
+   "id": "70",
+   "who": "narrator",
+   "text": "उस पार... पहली बार ख़ामोशी थी।",
+   "style": "hushed, powerful"
+  },
+  {
+   "id": "71",
+   "who": "golu",
+   "text": "वो सोलह हज़ार एक बच्ची की फ़ीस थी। अब पता चला... लुटने पर कैसा लगता है?",
+   "style": "emotional, controlled anger"
+  },
+  {
+   "id": "72",
+   "who": "pintu",
+   "text": "कौन... कौन है तू?",
+   "style": "scared, stammering whisper"
+  },
+  {
+   "id": "73",
+   "who": "golu",
+   "text": "एक नौटंकीबाज़। और ये कॉल... रिकॉर्ड हो रही है।",
+   "style": "confident, slow, a smile at the end"
+  },
+  {
+   "id": "74",
+   "who": "narrator",
+   "text": "गोलू ने एक रुपया नहीं रखा। दस हज़ार चार सौ अस्सी रुपये, वो नंबर, और हर रिकॉर्डिंग... सब पुलिस की मेज़ पर।",
+   "style": "proud, respectful"
+  },
+  {
+   "id": "75",
+   "who": "inspector",
+   "text": "हिम्मत का काम किया। पर अगली बार कॉल काटो... और उन्नीस सौ तीस लगाओ।",
+   "style": "kind firm police inspector"
+  },
+  {
+   "id": "76",
+   "who": "narrator",
+   "text": "मास्टर जी ने भी पहली बार शिकायत लिखवाई। शर्म अब ठग के हिस्से थी... उनके नहीं।",
+   "style": "warm, moving, strong"
+  },
+  {
+   "id": "77",
+   "who": "narrator",
+   "text": "पर एक मुश्किल बाक़ी थी। अगले दिन शुक्रवार था। और मीरा की फ़ीस... अब भी नहीं थी।",
+   "style": "worried, tension returns"
+  },
+  {
+   "id": "78",
+   "who": "narrator",
+   "text": "तो गोलू ने वही किया... जिस पर सब हँसते थे। नाटक!",
+   "style": "rising excitement"
+  },
+  {
+   "id": "79",
+   "who": "narrator",
+   "text": "नाम रखा... ठग को ठगा। टिकट, सिर्फ़ चालीस रुपये।",
+   "style": "showman, cheerful"
+  },
+  {
+   "id": "80",
+   "who": "mukesh",
+   "text": "पहला टिकट मुझे दे! और आज गेट... मैं सँभालूँगा।",
+   "style": "proud, a little ashamed, warm"
+  },
+  {
+   "id": "81",
+   "who": "narrator",
+   "text": "चार सौ लोग आए। चार सौ गुणा चालीस... पूरे सोलह हज़ार!",
+   "style": "joyful, building to a triumph"
+  },
+  {
+   "id": "82",
+   "who": "master",
+   "text": "मैंने तुझे गणित पढ़ाया था, गोलू... आज तूने मुझे हिम्मत पढ़ा दी।",
+   "style": "deeply moved, tears of pride, gentle"
+  },
+  {
+   "id": "83",
+   "who": "narrator",
+   "text": "और शुक्रवार की सुबह... मीरा स्कूल में थी।",
+   "style": "soft, happy, emotional"
+  },
+  {
+   "id": "84",
+   "who": "narrator",
+   "text": "अब सच क्या है? ये कहानी मार्च दो हज़ार पच्चीस की एक सच्ची घटना से प्रेरित है। शहर था... कानपुर।",
+   "style": "clear, honest, documentary tone"
+  },
+  {
+   "id": "85",
+   "who": "narrator",
+   "text": "वहाँ नकली अफ़सर ने एक नौजवान से सोलह हज़ार माँगे। उसने सोने की चेन का क़िस्सा बनाया... और ठग से क़रीब दस हज़ार रुपये निकलवा लिए।",
+   "style": "clear documentary storyteller"
+  },
+  {
+   "id": "86",
+   "who": "narrator",
+   "text": "फिर उसने सब कुछ पुलिस को बताया। और पुलिस ने उसे साइबर जागरूकता का चेहरा बनाया।",
+   "style": "respectful, clear"
+  },
+  {
+   "id": "87",
+   "who": "narrator",
+   "text": "गोलू, मास्टर जी और बाक़ी किरदार काल्पनिक हैं। पर वो कॉल... आज भी रोज़ किसी न किसी को आ रही है।",
+   "style": "honest, then serious"
+  },
+  {
+   "id": "88",
+   "who": "narrator",
+   "text": "आप ये खेल मत खेलिए। कोई अफ़सर फ़ोन पर पैसे नहीं माँगता। कॉल काटिए... और उन्नीस सौ तीस मिलाइए।",
+   "style": "firm, caring, clear advice"
+  },
+  {
+   "id": "89",
+   "who": "narrator",
+   "text": "क्या आपको कभी ऐसा कॉल आया है? कमेंट में सिर्फ़ हाँ या नहीं लिखिए।",
+   "style": "friendly, inviting"
+  },
+  {
+   "id": "90",
+   "who": "narrator",
+   "text": "और घर में जो अकेले फ़ोन उठाता है... ये वीडियो उसे आज ही भेज दीजिए।",
+   "style": "warm, sincere, closing"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "74",
+    "76",
+    "77",
+    "78",
+    "79",
+    "81",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87",
+    "88",
+    "89",
+    "90"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "seth",
+   "voice": "Algenib",
+   "name": "seth"
+  },
+  {
+   "who": "inspector",
+   "voice": "Orus",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "inspector"
+  }
+ ]
+}
