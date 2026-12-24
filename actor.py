@@ -54,13 +54,23 @@ class Actor(P.Puppet):
             self.eyes.append((q[::2], q.min(0), q.max(0)))
         dark = a[..., :3].astype(int).sum(2)
         for pts in C["brows"]:
-            m = ((dark < 300) & (_mask(a, o, pts) > 120)).astype(np.uint8)
+            grey = np.ptp(a[..., :3].astype(int), axis=2) < 62
+            m = (((dark < 300) | (grey if C.get("white") else False)) & (_mask(a, o, pts) > 120)).astype(np.uint8)
             m = cv2.dilate(m, np.ones((3, 3), np.uint8))
             b = a.copy()
             b[..., 3] = cv2.GaussianBlur(m * 255, (3, 3), 0)
             ys, xs = np.nonzero(m)
             x0, x1, y0, y1 = xs.min() - 3, xs.max() + 4, ys.min() - 3, ys.max() + 4
-            a[..., :3] = cv2.inpaint(a[..., :3].copy(), cv2.dilate(m, np.ones((5, 5), np.uint8)), 4, cv2.INPAINT_TELEA)
+            if C.get("clean"):                                   # the skin under the brow comes only from real skin around it, never from hair or line
+                r = cv2.dilate(_mask(a, o, pts), np.ones((7, 7), np.uint8)) > 60
+                v = a[..., :3].astype(np.float32)
+                ok = ((v.sum(2) > C["clean"]) & (~grey if C.get("white") else True) & (a[..., 3] > 250) & (cv2.dilate(m, np.ones((7, 7), np.uint8)) == 0)).astype(np.float32)
+                w = cv2.GaussianBlur(ok, (0, 0), 7) + 1e-4
+                skin = cv2.GaussianBlur(v * ok[..., None], (0, 0), 7) / w[..., None]
+                h = cv2.GaussianBlur(((r & (ok == 0) & (a[..., 3] > 200)) * 255).astype(np.uint8), (3, 3), 0)[..., None] / 255.
+                a[..., :3] = np.clip(v * (1 - h) + skin * h, 0, 255).astype(np.uint8)
+            else:
+                a[..., :3] = cv2.inpaint(a[..., :3].copy(), cv2.dilate(m, np.ones((5, 5), np.uint8)), 4, cv2.INPAINT_TELEA)
             self.brows.append((surf(grow(b[y0:y1, x0:x1])), (x0 + o[0], y0 + o[1]), ((x0 + x1) / 2 + o[0], (y0 + y1) / 2 + o[1])))
         self.tash = None
         if "tash" in C:
