@@ -1,0 +1,26 @@
+{
+ "raw": true,
+ "style": "Premium semi-realistic Indian 2D illustration for an animated documentary: natural adult body proportions, believable handsome Indian faces with character, clean confident dark ink outlines, smooth cel shading with two or three tones, detailed expressive eyes, individually drawn hair, realistic hands. Not childish, not a caricature, no exaggerated noses, no big heads. Original invented people, not resembling any real or famous person. No text, no letters, no numbers, no logo, no watermark, no flags.",
+ "pictures": {
+  "golu": {
+   "ref": "assets/cast/cast.png",
+   "prompt": "Draw only the MIDDLE man of the reference picture, exactly the same face, hair, beard and clothes, from the belly up, body turned slightly to the right, face in three-quarter view toward the right and fully visible. He is terrified and shouting into a mobile phone which his right hand, on the left side of the picture, holds at his ear. His mouth is wide open, upper and lower teeth visible with clear dark space between them. Eyes wide open, eyebrows raised, sweat drops on the forehead. His other arm is raised, open palm, pointing back. One single person cut out on a fully transparent background, nothing else in the picture. Suspense lighting: warm orange light from the right side, cold blue rim light on the left edge. The complete head and hair are visible with clear empty space above.",
+   "size": "1024x1536",
+   "quality": "medium",
+   "background": "transparent"
+  },
+  "seth": {
+   "ref": "assets/cast/cast.png",
+   "prompt": "Draw only the LEFT man of the reference picture, exactly the same face, moustache, hair and maroon shirt, from the chest up, face in three-quarter view toward the right and fully visible, large in the picture. He is speaking quietly with deep fear and pain: his mouth is clearly open below the moustache, lower teeth and dark inside visible. Eyes wet, open and looking to the right, brows drawn together. Shoulders heavy, arms hanging. One single person cut out on a fully transparent background, nothing else in the picture. Suspense lighting: warm orange light from the right side, cold blue rim light on the left edge. The complete head and hair are visible with clear empty space above.",
+   "size": "1024x1536",
+   "quality": "medium",
+   "background": "transparent"
+  },
+  "wide": {
+   "ref": "assets/cast/scene.png",
+   "prompt": "The same place and the same drawing style as the reference picture, but without the two men in front. Wide night shot from a low camera on the road: a massive dark concrete road bridge crosses the whole upper half of the picture, very heavy, with cracks. Under it, in the middle, the huge bare white aeroplane body without wings and without engines, on a long truck trailer, its rounded nose toward us, its roof jammed hard against the cracked concrete, dust and small stones falling. Small people stand far away and look up, a police jeep with blue lights at the left, warm truck headlights, wet empty asphalt in the foreground with long reflections, light rain.",
+   "size": "1536x1024",
+   "quality": "medium"
+  }
+ }
+}
