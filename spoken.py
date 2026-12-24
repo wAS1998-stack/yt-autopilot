@@ -29,10 +29,14 @@ uncle=अंकल picture=पिक्चर engineer=इंजीनियर 
 Unlimited=अनलिमिटेड unlimited=अनलिमिटेड Golu=गोलू plate=प्लेट restaurant=रेस्टोरेंट kitchen=किचन bill=बिल buffet=बुफ़े Buffet=बुफ़े plane=प्लेन airline=एयरलाइन
 road=रोड table=टेबल staff=स्टाफ़ gas=गैस manager=मैनेजर puncture=पंचर Puncture=पंचर retired=रिटायर्ड Engine=इंजन seats=सीटों meter=मीटर trailer=ट्रेलर board=बोर्ड Driver=ड्राइवर driver=ड्राइवर
 Truck=ट्रक jam=जाम Jam=जाम inspector=इंस्पेक्टर Inspector=इंस्पेक्टर buses=बसें Crane=क्रेन crane=क्रेन Airport=एयरपोर्ट airport=एयरपोर्ट canteen=कैंटीन Line=लाइन photo=फ़ोटो bank=बैंक
-notice=नोटिस Boarding=बोर्डिंग boarding=बोर्डिंग pass=पास China=चीन""".split())
+notice=नोटिस Boarding=बोर्डिंग boarding=बोर्डिंग pass=पास China=चीन
+Case=केस case=केस Acting=एक्टिंग call=कॉल Call=कॉल Pintu=पिंटू jacket=जैकेट boss=बॉस Boss=बॉस investment=इन्वेस्टमेंट minute=मिनट Phone=फ़ोन message=मैसेज loan=लोन calculator=कैलकुलेटर
+record=रिकॉर्ड recording=रिकॉर्डिंग Ticket=टिकट ticket=टिकट gate=गेट Kanpur=कानपुर cyber=साइबर Comment=कमेंट hacker=हैकर Line=लाइन""".split())
 
 
 def number(n):
+    if n >= 100000:
+        return number(n // 100000) + " लाख" + (" " + number(n % 100000) if n % 100000 else "")
     if n < 100:
         return U[n]
     if n < 1000:
