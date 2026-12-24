@@ -39,8 +39,8 @@ def scene_(c, x, z, cx, cy, sky=ROAD_L):
     c.restore()
 
 
-def shocked(q, x=400, y=1330, k=1.92):
-    SETH.draw(q, x, y, k, {"legs": False, "head": -5, "lean": -2, "arm_n": {"hand": (612, -92)}, "arm_f": {"up": 14, "bend": 26}, "face": {"look": (.55, -.35), "brow": (18, -13), "wide": 1.42, "iris": .82, "mouth": {"open": .95, "wide": .95, "smile": -.35}, "sweat": 3, "t": 1.4}})
+def shocked(q, x=500, y=1335, k=1.86):
+    SETH.draw(q, x, y, k, {"legs": False, "head": -5, "lean": -2, "arm_n": {"hand": (644, -138), "elbow": -1}, "arm_f": {"up": 14, "bend": 26}, "face": {"look": (.55, -.35), "brow": (18, -13), "wide": 1.42, "iris": .82, "mouth": {"open": .95, "wide": .95, "smile": -.35}, "sweat": 3, "t": 1.4}})
 
 
 def big(c, s, x, y, size, col, edge, rot=0, ew=22):
@@ -63,13 +63,13 @@ def A2(c):
     scene_(c, -330, 1.58, 700, 690)
     rim(c, shocked)
     big(c, "सिर्फ़ 1 इंच!", 1330, 175, 230, "#ffe027", "#7a0a08", -3)
-    c.save(); c.translate(1500, 930); c.rotate(-.05); c.scale(1.35, 1.35); tag(c, "₹75 लाख", 0, 0, 1, 0); c.restore()
+    c.save(); c.translate(1400, 915); c.rotate(-.05); c.scale(1.35, 1.35); tag(c, "₹75 लाख", 0, 0, 1, 0); c.restore()
 
 
 def A3(c):
     scene_(c, -330, 1.42, 860, 700)
     rim(c, lambda q: MUK.draw(q, 1660, 1340, 1.56, {"legs": False, "flip": True, "head": -7, "arm_n": {"hand": (1000, 190), "shape": "point"}, "arm_f": {"up": 8, "bend": 40}, "face": {"look": (.6, .1), "brow": (11, 5), "lid": .22, "mouth": {"open": 1, "wide": 1.15, "smile": .9}}}))
-    rim(c, lambda q: shocked(q, 350, 1340, 1.76))
+    rim(c, lambda q: shocked(q, 440, 1345, 1.66))
     big(c, "घर गिरवी...", 1010, 140, 210, "#ffffff", "#c1120e", -2); big(c, "जहाज़ फँसा!", 1000, 930, 190, "#ffe027", "#7a0a08", -3)
 
 
