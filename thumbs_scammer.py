@@ -15,7 +15,7 @@ MEERA_SAD = _figs("school_kids", [(157, 96, 237, 464)])[0]
 
 def bgd(c, n, x0, x1, dx=0, col=None, blur=6):
     s = place(n, blur)
-    c.save(); c.rectangle(x0, 0, x1 - x0, H); c.clip(); c.translate(dx, 0); c.save(); c.scale(1 / 1.25, 1 / 1.25); c.set_source_surface(s, 0, 0); c.paint(); c.restore(); c.restore()
+    c.save(); c.rectangle(x0, 0, x1 - x0, H); c.clip(); c.translate(dx, 0); c.save(); c.scale(1 / 1.235, 1 / 1.235); c.set_source_surface(s, 0, 0); c.paint(); c.restore(); c.restore()
     if col:
         c.rectangle(x0, 0, x1 - x0, H); c.set_source_rgba(*col); c.fill()
 

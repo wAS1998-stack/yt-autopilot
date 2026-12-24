@@ -309,7 +309,7 @@ def shot_guide(t, c, k):
     gx, p, go = run(1330, 1455, CUT[1] - .3, 3.4, t, .50, 15)
     wave = math.sin(t * 9.5)
     tint(c, lambda: GOLU.draw(c, gx, 1085, .52, {**p, **life(t, 1), "flip": True, "lean": -5, "head": -3 + 3 * wave,
-         "arm_n": {"up": 58 + 8 * wave, "bend": 46 + 34 * wave}, "arm_f": {"up": 92 + 9 * wave, "bend": 50 + 42 * wave},
+         "arm_n": {"up": -118 - 10 * wave, "bend": -24 - 14 * wave}, "arm_f": {"up": 112 + 10 * wave, "bend": 28 + 16 * wave},
          "face": {"look": (.6, -.5), "brow": (6, -6), "lid": blink(t, 2.3), "mouth": {"open": .25 + .35 * max(0, wave), "smile": -.2}, "sweat": 2, "t": t}}), DUSK)
     c.restore()
 
@@ -321,7 +321,7 @@ def shot_price(t, c, k):
         q = over((t - CUT[2] - .15) / .35)
         rub = math.sin(t * 9)
         cast(c, SETH, 1230, 1000, 1.02, {**life(t, 3), "legs": False, "flip": True, "lean": 2 + math.sin(t * 2), "head": -2 + 2 * math.sin(t * 3.1),
-             "arm_n": {"hand": (735 + 10 * rub, 330 + 6 * rub), "shape": "fist"}, "arm_f": {"hand": (765 - 10 * rub, 300 - 6 * rub)},
+             "arm_n": {"hand": (640 + 5 * rub, 235 + 8 * rub), "short": .94}, "arm_f": {"up": 8 + 2 * rub, "bend": 18 + 4 * rub},
              "face": {"look": (.55 + .1 * math.sin(t * 5), -.55), "lid": max(.10, blink(t, 4.0, 4.75)), "brow": (3, -11), "sweat": 3, "t": t}})
     scene(c, STALL, 1010, 545, z * 1.08, 0, d)
     q = pop(t, w_(0, 2) + .43)                                   # on the word 75
@@ -407,7 +407,7 @@ def shot_beg(t, c, k):
         cast(c, SETH, 1290, 1030, .60, {**life(t, 5), "flip": True, "head": -2 - 8 * g, "neck": (0, 0), "arm_n": {"up": -6, "bend": 18}, "arm_f": {"up": 8, "bend": 20},
              "face": {"look": (.5, -.2 - .5 * g), "lid": blink(t, 13.3), "brow": (2 + 5 * g, -9), "sweat": 2, "t": t}})
         cast(c, GOLU, x, 1030 - j, .60, {**p, **life(t, 1), "lean": 8 * go + 3 * g, "head": 3 * math.sin(t * 7) - 5 * g,
-             "arm_f": {"up": up, "bend": mix(p["arm_f"]["bend"], 8, f), "shape": "point" if t > w_(3, 1) else "open"}, "arm_n": {"up": mix(p["arm_n"]["up"], 42, f), "bend": mix(p["arm_n"]["bend"], 88 + 14 * math.sin(t * 8), f)},
+             "arm_f": {"up": up, "bend": mix(p["arm_f"]["bend"], 8, f), "shape": "point" if t > w_(3, 1) else "open"}, "arm_n": {"up": mix(p["arm_n"]["up"], -10, f), "bend": mix(p["arm_n"]["bend"], 22 + 6 * math.sin(t * 8), f)},
              "face": {"look": (.7, -.1 - .5 * g), "lid": blink(t, 13.5), "brow": (8 + 5 * VO.loud(t), -10), "wide": 1.12 + .2 * g, "mouth": talk(3, t, -.3), "sweat": 3, "t": t}})
     qx, qy = quake(t, 10)
     scene(c, UNDER, mix(960, 1010, ez(u, .3, 2)) + qx, 590 + qy, z, 0, d)
@@ -440,7 +440,7 @@ def shot_tail(t, c, k):
     wave = math.sin(t * 15)
     x, p, go = run(1010, 800, CUT[8] - .1, CUT[8] + .9, t, .50, 34)
     cast(c, GOLU, x, 1040, .50, {**p, **life(t, 4), "flip": True, "lean": 6 * go, "head": 4 * wave * .6,
-         "arm_n": {"up": 74 - 14 * wave, "bend": 26}, "arm_f": {"up": 124 + 20 * wave, "bend": 26},
+         "arm_n": {"up": -14 - 6 * wave, "bend": 18}, "arm_f": {"up": 124 + 20 * wave, "bend": 26},
          "face": {"look": (.7, -.5), "brow": (11, -9), "wide": 1.35, "mouth": talk(3, t, -.5), "sweat": 3, "t": t}})
     c.restore()
 
@@ -481,7 +481,7 @@ def shot_cop(t, c, k):
         def d():
             honk(c, t)
             sad = 1.5 * math.sin(t * 5)
-            cast(c, GOLU, 1440, 1035, .60, {**life(t, 7), "flip": True, "lean": 5 + sad, "head": 4 + 2 * sad, "arm_n": {"hand": (800, 250 + 9 * sad)}, "arm_f": {"hand": (815, 252 + 9 * sad)},
+            cast(c, GOLU, 1440, 1035, .60, {**life(t, 7), "flip": True, "lean": 5 + sad, "head": 4 + 2 * sad, "arm_n": {"up": -5 + sad, "bend": 16}, "arm_f": {"up": 32 + 2 * sad, "bend": 92 + 4 * sad},
                  "face": {"look": (.6, -.35), "brow": (7, -12), "lid": blink(t, 22.4), "mouth": {"open": .2 + .2 * abs(math.sin(t * 8)), "smile": -.5}, "sweat": 3, "t": t}})
             cast(c, COP, x, 1035, .62, {**p, **life(t, 8, .6), "lean": 3 * go + 3 * tap, "head": 3 * b * tap,
                  "arm_f": arms(p["arm_f"], {"up": 62, "bend": 66, "shape": "fist"}, tap), "arm_n": arms(p["arm_n"], {"up": 52, "bend": 62 - 14 * b, "shape": "point"}, tap),
