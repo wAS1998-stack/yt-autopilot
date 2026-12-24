@@ -102,7 +102,7 @@ def s58b(c, t, u, d):                                           # the plane was 
     q = T(58, "अब घर")
     def go():
         act(c, SETH, 420, 1190, 1.26, t, WARM, (.5, .4), (3, -14), .24, legs=False, tears=1, head=6, arm_n={"up": 4, "bend": 14}, arm_f={"up": 4, "bend": 14})
-        act(c, SAV, 1500, 1190, 1.26, t, WARM, (.5, .3), (5, -15), .15, legs=False, flip=True, tears=2, arm_n={"hand": (690, 60)}, arm_f={"up": 6, "bend": 30})
+        act(c, SAV, 1500, 1190, 1.26, t, WARM, (.5, .3), (5, -15), .15, legs=False, flip=True, tears=2, **Q.chest_n(SAV, t), arm_f={"up": 6, "bend": 30})
     loc(c, "home", 960, 550, mix(1.04, 1.12, u / d), go, 0, 5, .75)
     k = pop(t, q)
     if k > .02:
@@ -116,7 +116,7 @@ def s58b(c, t, u, d):                                           # the plane was 
 def s59a(c, t, u, d):                                           # Golu's little table
     def go():
         x, p, g = walk_in(420, 1050, T(59) - .3, T(59, "छोटी"), t, .58, 24)
-        act(c, GOLU, x, 1010, .58, t, (.20, .10, .22, .12), (.6, .2), (6, 0), smile=.4, **{**p, "arm_n": {"up": 62, "bend": 44}, "arm_f": {"up": 58, "bend": 50}})
+        act(c, GOLU, x, 1010, .58, t, (.20, .10, .22, .12), (.6, .2), (6, 0), smile=.4, **{**p, "arm_n": {"up": 40, "bend": 26}, "arm_f": {"up": 56, "bend": 12}})
         fig(c, DESK, x + 230, 1030 - 40 * g, .92, 0, 0, sway=0)
     loc(c, "rest", mix(1100, 1280, u / d), 620, mix(1.15, 1.35, u / d), go)
 
@@ -203,7 +203,7 @@ def s61(c, t, u, d):                                            # and Mukesh?
     def go():
         x = mix(-200, 560, ez(u, 1.0, 3.2))
         tint(c, lambda: carry(c, FAMILY, x, 1060, 1.12, t, 0, 7), (.20, .10, .22, .12))
-        act(c, MUK, 1190, 1140, 1.14, t, (.20, .10, .22, .12), (.5, .3), (2, -6), .14, smile=.35, legs=False, flip=True, arm_n={"hand": (430 - 40 * j, 20), "elbow": -1}, arm_f={"hand": (935, 150 - 10 * j)})
+        act(c, MUK, 1190, 1140, 1.14, t, (.20, .10, .22, .12), (.5, .3), (2, -6), .14, smile=.35, legs=False, flip=True, **Q.chest_n(MUK, t), arm_f={"up": 20, "bend": 60 + 8 * j})
         fig(c, DESK, 1020, 1120, 1.35, 0, 0, sway=0)
         bpass(c, 830, 745 - 12 * j, .34, -8, j)
     loc(c, "rest", mix(1120, 1060, u / d), 640, mix(1.22, 1.32, u / d), go, 0, 2)
@@ -213,7 +213,7 @@ def s61(c, t, u, d):                                            # and Mukesh?
 def s62a(c, t, u, d):
     def go():
         act(c, SETH, 440, 1190, 1.28, t, WARM, (.6, .2), (10, -10), .05, wide=1.1, legs=False, arm_n={"up": 4, "bend": 14}, arm_f={"up": 4, "bend": 14})
-        act(c, SAV, 1400, 1190, 1.30, t, WARM, (.5, .6), (9, -12), .10, legs=False, flip=True, arm_n={"hand": (900, 190), "shape": "fist"}, arm_f={"hand": (870, 210)}, hold_n=lambda q: (q.save(), q.scale(-1, 1), envelope(q, 60, -50, .55, "BANK", -4), q.restore()))
+        act(c, SAV, 1400, 1190, 1.30, t, WARM, (.5, .6), (9, -12), .10, legs=False, flip=True, arm_n={"up": 4, "bend": 14}, arm_f={"hand": (960, 200), "shape": "fist"}, hold_f=lambda q: (q.save(), q.scale(-1, 1), envelope(q, 60, -50, .55, "BANK", -4), q.restore()))
     loc(c, "home", 960, 550, mix(1.04, 1.14, u / d), go, 0, 4)
     cap_card(c, "3 साल बाद", u, 2.6, 960, 150, 90)
 
@@ -293,7 +293,7 @@ def sit(c, t, **k):
 def s65a(c, t, u, d):                                           # the first plate, on the first day
     def go():
         seat_photo(c, t)
-        sit(c, t, look=(.6, .1), brow=(9, -12), lid=.12, arm_n={"hand": (900, 400)}, arm_f={"hand": (880, 380)})
+        sit(c, t, look=(.6, .1), brow=(9, -12), lid=.12, arm_n={"hand": (850, 415)}, arm_f={"hand": (945, 370)})
         table2(c); light(c, GLOW, 880, 330, 6, .3); fig(c, BIRYANI, 760, 640, .50, 0, 0, sway=0); steam(c, 760, 540, t, 4, .8, .3)
     loc(c, "window", mix(960, 1000, u / d), 560, mix(1.02, 1.12, u / d), go)
 
@@ -325,7 +325,7 @@ def s66b(c, t, u, d):                                           # and for a mome
         g = c.pop_group(); c.save(); c.set_source(g); m = cairo.LinearGradient(0, 470, 0, 690); m.add_color_stop_rgba(0, 0, 0, 0, .55 * q); m.add_color_stop_rgba(1, 0, 0, 0, 0); c.mask(m); c.restore()
         light(c, GLOW, 1600, 420, 4, .5 * q)
         seat_photo(c, t)
-        sit(c, t, look=(.6, .05), brow=(9, -8), lid=.10, smile=.7, tears=1, arm_n={"hand": (900, 400)}, arm_f={"hand": (880, 380)})
+        sit(c, t, look=(.6, .05), brow=(9, -8), lid=.10, smile=.7, tears=1, arm_n={"hand": (850, 415)}, arm_f={"hand": (945, 370)})
         table2(c); light(c, GLOW, 880, 330, 7, .4 + .3 * q); fig(c, BIRYANI, 760, 640, .50, 0, 0, sway=0); steam(c, 760, 540, t, 4, .8, .3)
     loc(c, "window", 960, 560, mix(1.04, 1.12, u / d), go)
     dark(c, ez(u, d - .45, d))

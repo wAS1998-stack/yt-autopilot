@@ -13,6 +13,7 @@ import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import actor as AC
+import poses as Q
 import assemble_voice as AV
 import engine as E
 import puppet as P

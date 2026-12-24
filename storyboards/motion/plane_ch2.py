@@ -32,7 +32,7 @@ def s10a(c, t, u, d):                                           # the little sho
 @shot(10, "हाईवे")
 def s10b(c, t, u, d):                                           # twelve tables
     def go():
-        act(c, GOLU, 800, 1030, .56, t, WARM, (.5, .5), smile=.1, lean=9, arm_n={"hand": (900 + 70 * math.sin(t * 6), 300)}, arm_f={"up": 20, "bend": 60})
+        act(c, GOLU, 800, 1030, .56, t, WARM, (.5, .5), smile=.1, lean=9, arm_n={"up": 4, "bend": 14}, arm_f={"hand": (940 + 60 * math.sin(t * 6), 270)})
         act(c, SETH, 1440, 990, .55, t, WARM, (.3, .3), flip=True, **stir(t))
     loc(c, "inside", mix(760, 980, ez(u, 0, d)), 600, mix(1.25, 1.12, u / d), go)
     chip(c, "12 table", 1340, 180, pop(u, .5), RED, 84)
@@ -89,15 +89,15 @@ def s11b(c, t, u, d):                                           # what is left i
     z = mix(1.05, 1.22, u / d)
     k = pop(t, T(11, "दस") - .12)
     def go():
-        act(c, SETH, 880, 1560, 2.0, t, WARM, (.45, .75), (4, -13), .28, legs=False, head=8, arm_n={"hand": (960, 100), "wrist": 0}, arm_f={"up": 4, "bend": 10}, hold_n=lambda q: coin(q, 10, -86, 66 * max(k, .02), "₹10", math.cos(min(1, k) * 6.28 * 1)) if k > .02 else None)
+        act(c, SETH, 880, 1560, 2.0, t, WARM, (.45, .75), (4, -13), .28, legs=False, head=8, arm_n={"up": 4, "bend": 14}, arm_f={"hand": (960, 100), "wrist": 0}, hold_f=lambda q: coin(q, 10, -128, 66 * max(k, .02), "₹10", math.cos(min(1, k) * 6.28 * 1)) if k > .02 else None)
     loc(c, "inside", 960, 560, z, go, 0, 7, .7)
 
 
 @shot(12)
 def s12a(c, t, u, d):                                           # two men in an empty shop
     def go():
-        act(c, GOLU, 540, 1190, 1.24, t, WARM, (.6, -.1), (4, -8), legs=False, arm_n={"up": 10, "bend": 60}, arm_f={"up": 6, "bend": 20})
-        act(c, SETH, 1340, 1200, 1.36, t, WARM, (.4, .2), (3, -12), .15, say=12, legs=False, flip=True, arm_n={"up": 24 + 14 * VO.loud(t), "bend": 70}, arm_f={"up": 8, "bend": 24})
+        act(c, GOLU, 430, 1190, 1.24, t, WARM, (.6, -.1), (4, -8), legs=False, arm_n={"up": 10, "bend": 60}, arm_f={"up": 6, "bend": 20})
+        act(c, SETH, 1430, 1200, 1.36, t, WARM, (.4, .2), (3, -12), .15, say=12, legs=False, flip=True, arm_n={"up": 4, "bend": 14}, **Q.give_f(t, .4))
     loc(c, "inside", mix(980, 1040, u / d), 560, mix(1.08, 1.18, u / d), go, 0, 3, .85)
 
 
@@ -232,8 +232,8 @@ def s16c(c, t, u, d):
 def s17(c, t, u, d):                                            # will you put wings in the biryani?
     f = math.sin(t * 10) * ez(t, T(17, "पंख"), T(17, "पंख") + .3)
     def go():
-        act(c, SETH, 360, 1190, 1.26, t, DAY, (.6, 0), (-2, -4), .12, legs=False, arm_n={"up": 4, "bend": 14}, arm_f={"up": 4, "bend": 14})
-        act(c, MUK, 1250, 1200, 1.36, t, DAY, (.5, 0), (9, 3), .15, say=17, smile=.7, legs=False, flip=True, lean=4, arm_n={"hand": (345, 80 - 130 * f), "elbow": -1}, arm_f={"hand": (1010, 90 - 140 * f)})
+        act(c, SETH, 300, 1190, 1.26, t, DAY, (.6, 0), (-2, -4), .12, legs=False, arm_n={"up": 4, "bend": 14}, arm_f={"up": 4, "bend": 14})
+        act(c, MUK, 1370, 1200, 1.36, t, DAY, (.5, 0), (9, 3), .15, say=17, smile=.7, legs=False, flip=True, lean=4, arm_n={"up": -62 + 22 * f, "bend": -64}, arm_f={"up": 62 - 22 * f, "bend": 64})
     loc(c, "auction", 900, 560, mix(1.05, 1.12, u / d), go, 0, 5)
 
 
@@ -287,8 +287,8 @@ def s19a(c, t, u, d):                                           # he comes home 
 @shot(19, "रात को")
 def s19b(c, t, u, d):
     def go():
-        act(c, SAV, 960, 1010, 1.55, t, WARM, (.35, mix(.7, 0, ez(t, T(19, "सब समझ"), T(19, "सब समझ") + .3))), (mix(0, 10, ez(t, T(19, "सब समझ"), T(19, "सब समझ") + .3)), -10), .08, wide=1 + .2 * ez(t, T(19, "सब समझ"), T(19, "सब समझ") + .3), legs=False, head=5, arm_n={"hand": (930, 330)}, arm_f={"hand": (980, 310)},
-            hold_n=lambda q: (q.save(), q.translate(30, -40), q.rotate(.1), q.scale(.42, .42), letter(q, 0, 0, 1, "घर के काग़ज़", []), q.restore()))
+        act(c, SAV, 960, 1010, 1.55, t, WARM, (.35, mix(.7, 0, ez(t, T(19, "सब समझ"), T(19, "सब समझ") + .3))), (mix(0, 10, ez(t, T(19, "सब समझ"), T(19, "सब समझ") + .3)), -10), .08, wide=1 + .2 * ez(t, T(19, "सब समझ"), T(19, "सब समझ") + .3), legs=False, head=5, arm_n={"up": 4, "bend": 14}, arm_f={"hand": (960, 250)},
+            hold_f=lambda q: (q.save(), q.translate(30, -40), q.rotate(.1), q.scale(.42, .42), letter(q, 0, 0, 1, "घर के काग़ज़", []), q.restore()))
     loc(c, "home", 960, 470, mix(1.2, 1.35, u / d), go, 0, 3)
 
 
@@ -305,7 +305,7 @@ def s19c(c, t, u, d):
 def s20a(c, t, u, d):
     def go():
         act(c, SETH, 470, 1190, 1.30, t, WARM, (.5, .3), (0, -12), .28, legs=False, head=5, arm_n={"up": 4, "bend": 14}, arm_f={"up": 4, "bend": 14})
-        act(c, SAV, 1370, 1190, 1.34, t, WARM, (.5, 0), (6, -13), .05, say=20, legs=False, flip=True, arm_n={"up": 20 + 10 * VO.loud(t), "bend": 90}, arm_f={"up": 6, "bend": 30})
+        act(c, SAV, 1370, 1190, 1.34, t, WARM, (.5, 0), (6, -13), .05, say=20, legs=False, flip=True, **Q.belly_n(SAV, t), **Q.give_f(t, .3))
     loc(c, "home", 940, 540, mix(1.06, 1.14, u / d), go, 0, 3)
 
 

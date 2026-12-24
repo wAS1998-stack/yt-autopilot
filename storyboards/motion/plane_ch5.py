@@ -42,7 +42,7 @@ def s28a(c, t, u, d):                                           # the inspector'
         lamps_blink(c, t)
         act(c, GOLU, 330, 1210, 1.16, t, NIGHT_, (.6, 0), (8, -10), sweat=2, legs=False, wide=1.1, arm_n={"up": 8, "bend": 40}, arm_f={"up": 6, "bend": 20})
         act(c, SETH, 660, 1200, 1.26, t, NIGHT_, (.6, 0), (2, -11), .12, legs=False, arm_n={"up": 4, "bend": 14}, arm_f={"up": 4, "bend": 14})
-        act(c, COP, 1420, 1200, 1.40, t, NIGHT_, (.5, 0), (0, 7), .15, say=28, legs=False, flip=True, arm_n={"up": 58 + 6 * VO.loud(t), "bend": 62, "shape": "point"}, arm_f={"up": 4, "bend": 20})
+        act(c, COP, 1490, 1200, 1.40, t, NIGHT_, (.5, 0), (0, 7), .15, say=28, legs=False, flip=True, arm_n={"up": 4, "bend": 14}, **Q.finger_f(t, .4))
     loc(c, "jam@n", 960, 560, mix(1.04, 1.10, u / d), go, 0, 3)
     k = pop(t, T(28, "छह"))
     clock(c, 960, 210, 130, 360, k)
@@ -52,7 +52,7 @@ def s28a(c, t, u, d):                                           # the inspector'
 def s28b(c, t, u, d):
     h = ez(u, .3, .55)
     def go():
-        act(c, COP, 1000, 1530, 2.0, t, NIGHT_, (.45, .05), (-2, 9), .12, say=28, legs=False, flip=True, lean=3, arm_n={"up": mix(10, 96, h), "bend": mix(30, 60, h), "shape": "point"}, arm_f={"up": 4, "bend": 20})
+        act(c, COP, 1000, 1530, 2.0, t, NIGHT_, (.45, .05), (-2, 9), .12, say=28, legs=False, flip=True, lean=3, arm_n={"up": 4, "bend": 14}, arm_f={"up": mix(10, 52, h), "bend": mix(30, 98, h), "shape": "point"})
     loc(c, "jam@n", 960, 540, mix(1.1, 1.25, u / d), go, 0, 7)
     light(c, BLUE, 300, 300, 10, .22 * (math.sin(t * 9) > 0))
 
@@ -140,7 +140,7 @@ def phone_ring(t):
 @shot(32)
 def s32(c, t, u, d):
     def go():
-        act(c, SETH, 880, 1540, 1.95, t, NIGHT_, (.55, .75), (4, -13), .20, legs=False, head=7, arm_n={"hand": (930, 90), "shape": "fist", "over": True}, arm_f={"up": 4, "bend": 14}, hold_n=phone_ring(t))
+        act(c, SETH, 880, 1540, 1.95, t, NIGHT_, (.55, .75), (4, -13), .20, legs=False, head=7, arm_n={"up": 4, "bend": 14}, arm_f={"hand": (960, 90), "shape": "fist", "over": True}, hold_f=phone_ring(t))
         light(c, GLOW, 1420, 760, 3, .25)
     loc(c, "stall@n", 960, 540, mix(1.1, 1.25, u / d), go, 0, 7)
 
@@ -152,10 +152,10 @@ def ear(k=1.1):
 @shot(33, None, -.35)
 def s33(c, t, u, d):                                            # when are you coming home?
     c.save(); c.rectangle(0, 0, 956, H); c.clip(); c.translate(-480, 0)
-    loc(c, "home", 960, 520, 1.12, lambda: act(c, SAV, 960, 1290, 1.62, t, WARM, (.4, .1), (6, -14), .10, say=33, tears=1, legs=False, head=3, arm_n={"hand": (592, 18), "shape": "fist"}, arm_f={"up": 8, "bend": 70}, hold_n=ear()), 0, 3)
+    loc(c, "home", 960, 520, 1.12, lambda: act(c, SAV, 960, 1290, 1.62, t, WARM, (.4, .1), (6, -14), .10, say=33, tears=1, legs=False, head=3, **Q.phone_arm(SAV, t, lambda q: (q.save(), q.translate(-10, -34), hold_phone(-6)(q), q.restore())), arm_f={"up": 8, "bend": 20}), 0, 3)
     c.restore()
     c.save(); c.rectangle(964, 0, 956, H); c.clip(); c.translate(480, 0)
-    loc(c, "stall@n", 960, 540, 1.1, lambda: act(c, SETH, 960, 1300, 1.62, t, NIGHT_, (.4, .6), (3, -14), .24, legs=False, flip=True, head=6, arm_n={"hand": (618, 4), "shape": "fist"}, arm_f={"up": 4, "bend": 14}, hold_n=ear()), 0, 6)
+    loc(c, "stall@n", 960, 540, 1.1, lambda: act(c, SETH, 960, 1300, 1.62, t, NIGHT_, (.4, .6), (3, -14), .24, legs=False, flip=True, head=6, **Q.phone_arm(SETH, t, hold_phone(-4)), arm_f={"up": 4, "bend": 14}), 0, 6)
     c.restore()
     c.rectangle(954, 0, 12, H); c.set_source_rgb(1, .95, .85); c.fill()
 
@@ -172,7 +172,7 @@ def s34a(c, t, u, d):
 def s34b(c, t, u, d):
     s = T(34, "सुबह")
     def go():
-        act(c, SETH, 900, 1600, 2.1, t, NIGHT_, (.4, mix(.1, .55, ez(t, s, s + 2))), (3, -15), .26, legs=False, tears=2 if t > s + .8 else 0, head=mix(2, 9, ez(t, s, s + 2)), mouth={"open": .55 * VO.loud(t) if t > s else 0, "wide": .85, "smile": -.4}, arm_n={"hand": (618, 4), "shape": "fist"}, arm_f={"up": 4, "bend": 14}, hold_n=ear())
+        act(c, SETH, 900, 1600, 2.1, t, NIGHT_, (.4, mix(.1, .55, ez(t, s, s + 2))), (3, -15), .26, legs=False, tears=2 if t > s + .8 else 0, head=mix(2, 9, ez(t, s, s + 2)), mouth={"open": .55 * VO.loud(t) if t > s else 0, "wide": .85, "smile": -.4}, **Q.phone_arm(SETH, t, hold_phone(-4)), arm_f={"up": 4, "bend": 14})
     loc(c, "stall@n", 960, 540, mix(1.08, 1.30, u / d), go, 0, 7)
     a = T(34, "कि घर")
     if t > a:
@@ -223,7 +223,7 @@ def s35b(c, t, u, d):                                           # the biggest po
 def s36a(c, t, u, d):                                           # tonight he is my guest
     def go():
         light(c, GLOW, 960, 900, 8, .25)
-        act(c, SETH, 900, 1130, 1.34, t, WARM, (.5, 0), (3, -6), .10, say=36, legs=False, lean=5, arm_n={"hand": (850 + 40 * math.sin(t * 3.2), 95 + 12 * math.cos(t * 3.2)), "shape": "fist"}, arm_f={"hand": (1010, 40 - 50 * VO.loud(t))}, hold_n=ladle)
+        act(c, SETH, 900, 1130, 1.34, t, WARM, (.5, 0), (3, -6), .10, say=36, legs=False, lean=5, arm_n={"hand": (850 + 40 * math.sin(t * 3.2), 225 + 12 * math.cos(t * 3.2)), "shape": "fist"}, arm_f={"up": 76 + 8 * VO.loud(t) * 0, "bend": 44}, hold_n=ladle)
         fig(c, DEGH, 1225, 1200, 1.45, 0, 0, sway=0); steam(c, 1225, 700, t, 8, 2.0, .3)
     loc(c, "stall@n", 960, 540, mix(1.05, 1.14, u / d), go, 0, 3)
 
@@ -317,8 +317,8 @@ def give(c):
 def s39a(c, t, u, d):
     h = ez(t, T(39, "Golu"), T(39, "Golu") + .8)
     def go():
-        act(c, SETH, 1290, 1190, 1.30, t, NIGHT_, (.4, .4), (2, -13), .26, legs=False, flip=True, head=5, arm_n={"hand": (mix(760, 960, h), mix(330, 230, h)), "shape": "fist"}, arm_f={"up": 4, "bend": 14}, hold_n=lambda q: (q.save(), q.scale(-1, 1), give(q), q.restore()))
-        act(c, GOLU, 560, 1190, 1.24, t, NIGHT_, (.5, mix(0, .5, h)), (6, -8), legs=False, head=4 * h, arm_n={"hand": (mix(700, 930, h), mix(420, 270, h))}, arm_f={"up": 6, "bend": 20})
+        act(c, SETH, 1290, 1190, 1.30, t, NIGHT_, (.4, .4), (2, -13), .26, legs=False, flip=True, head=5, arm_n={"up": 4, "bend": 14}, arm_f={"hand": (mix(880, 1010, h), mix(330, 170, h)), "shape": "fist"}, hold_f=lambda q: (q.save(), q.scale(-1, 1), give(q), q.restore()))
+        act(c, GOLU, 560, 1190, 1.24, t, NIGHT_, (.5, mix(0, .5, h)), (6, -8), legs=False, head=4 * h, arm_n={"up": 4, "bend": 14}, arm_f={"hand": (mix(870, 1000, h), mix(420, 250, h))})
     loc(c, "stall@n", 940, 550, mix(1.05, 1.2, u / d), go, 0, 4)
 
 
@@ -508,7 +508,7 @@ def s43c(c, t, u, d):                                           # the first cart
 def s44a(c, t, u, d):
     def go():
         act(c, GOLU, 520, 1200, 1.26, t, NIGHT_, (.6, -.05), (13, -13), .06, tears=2, wide=1.12, legs=False, mouth={"open": .2, "wide": .8, "smile": -.5}, arm_n={"up": 6, "bend": 50}, arm_f={"up": 4, "bend": 14})
-        act(c, SETH, 1290, 1190, 1.38, t, NIGHT_, (.55, .05), (4, -13), .16, say=44, legs=False, flip=True, arm_n={"hand": (1130, 210)}, arm_f={"up": 4, "bend": 14})
+        act(c, SETH, 1430, 1190, 1.38, t, NIGHT_, (.55, .05), (4, -13), .16, say=44, legs=False, flip=True, arm_n={"up": 4, "bend": 14}, **Q.give_f(t, .4, 8))
     loc(c, "stall@n", 940, 550, mix(1.05, 1.15, u / d), go, 0, 4)
 
 
@@ -608,7 +608,7 @@ def s48a(c, t, u, d):                                           # what they laug
         loc(c, "shop", 900, 560, 1.12, go, 0, 4); dark(c, .45, (.35, .33, .36))
     else:
         v = u - 1.75
-        act_bg = lambda: act(c, GOLU, 960, 1500, 1.9, t, NIGHT_, (.45, .3), (2, 6), .12, smile=.1, legs=False, lean=4, arm_n={"hand": (930, 130 + 10 * math.sin(t * 9)), "shape": "fist"}, arm_f={"up": 10, "bend": 60})
+        act_bg = lambda: act(c, GOLU, 960, 1500, 1.9, t, NIGHT_, (.45, .3), (2, 6), .12, smile=.1, legs=False, lean=4, arm_n={"up": 4, "bend": 14}, arm_f={"up": 50, "bend": 104 + 8 * math.sin(t * 9), "shape": "fist"})
         loc(c, "under@n", 960, 540, mix(1.1, 1.22, v / max(.1, d - 1.75)), act_bg, 0, 6); flash(c, v, .8, .12)
 
 
@@ -707,14 +707,14 @@ def s52a(c, t, u, d):                                           # stop!
     def go():
         for i, X in enumerate((1420, 1660)):
             tint(c, lambda X=X, i=i: fig(c, CUTTER, X, 1060, .98, t, i, True), NIGHT_)
-        act(c, SETH, x, 1060, .60, t, NIGHT_, (.6, 0), (10, -4), wide=1.2, say=52, sweat=3, **{**p, "arm_n": {"up": 96, "bend": 6}, "arm_f": {"up": 118, "bend": 6}})
+        act(c, SETH, x, 1060, .60, t, NIGHT_, (.6, 0), (10, -4), wide=1.2, say=52, sweat=3, **{**p, "arm_n": {"up": -40, "bend": 20}, "arm_f": {"up": 116, "bend": 6}})
     loc(c, "under@h", mix(820, 980, u / d), 590, 1.12, go)
 
 
 @shot(52, "मुझे")
 def s52b(c, t, u, d):
     def go():
-        act(c, SETH, 900, 1570, 2.05, t, NIGHT_, (.55, -.05), (9, 3), .02, wide=1.15, say=52, sweat=2, legs=False, lean=3, arm_n={"hand": (960, 120 - 40 * VO.loud(t)), "shape": "fist"}, arm_f={"up": 4, "bend": 14})
+        act(c, SETH, 900, 1570, 2.05, t, NIGHT_, (.55, -.05), (9, 3), .02, wide=1.15, say=52, sweat=2, legs=False, lean=3, arm_n={"up": 4, "bend": 14}, arm_f={"up": 50, "bend": 100 + 10 * math.sin(t * 8), "shape": "fist"})
     loc(c, "under@h", 960, 540, mix(1.1, 1.25, u / d), go, 0, 7)
     chip(c, "वज़न!", 1500, 260, pop(t, T(52, "वज़न")), RED, 140, "#ffffff", -5)
 
