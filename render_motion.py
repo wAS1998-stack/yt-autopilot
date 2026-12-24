@@ -73,7 +73,7 @@ def main(job_path, i0, i1, out, stills=None):
                 foc = (foc[0], job["close_y"][key])
             z = (1.0, 1.05 if key in wide_only else 1.2)[min(1, v["sub"])]
             z *= job.get("zoom", {}).get(key, 1.0)
-            cache[n] = M.Shot(img, mv[min(v["sub"], len(mv) - 1)], foc, z, 1.0, wp, fx, seed=n % 17, dep=deps[key])
+            cache[n] = M.Shot(img, mv[min(v["sub"], len(mv) - 1)], foc, z, 1.0, wp, fx, seed=(n + job.get("seed_shift", 0)) % 17, dep=deps[key])
             for o in [o for o in cache if o < n - 1]:
                 del cache[o]
         return cache[n]

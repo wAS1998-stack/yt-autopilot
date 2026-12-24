@@ -71,3 +71,18 @@ sm = np.zeros((H, W, 3), np.uint8)
 for k, z in enumerate((A, B, C)):
     sm[80:80 + 174, 20 + k * 415:20 + k * 415 + 310] = cv2.resize(z, (310, 174), interpolation=cv2.INTER_AREA)
 cv2.imwrite("/tmp/vcr/th.jpg", cv2.resize(np.vstack([np.hstack([A, B]), np.hstack([C, sm])]), None, fx=.75, fy=.75, interpolation=cv2.INTER_AREA))
+
+# D: the whole VCR is visible and the words fill half the picture, like the videos that win now
+f = u8(pop(crop("T.0", 0, 60, 1536), 1.2, 1.14, 134))
+stack(f, 905, 40, [("VCR वाला", 560, Y, 30, 4), ("कैसे खत्म", 520, WHT, 28, -4), ("हुआ?", 330, WHT, 28, 10)], ("90,000 दुकानें ग़ायब!", 500, WHT, (205, 16, 16))); D_ = fin(f, "D")
+# E: he pours tea for the man who will finish him
+i = cv2.imread(f"{P}/27.1.jpg")
+f = pop(cv2.resize(i[90:90 + 864, 0:1536], (W, H), interpolation=cv2.INTER_AREA).astype(np.float32), 1.25, 1.15, 138); yy = np.linspace(0, 1, H)[:, None, None]
+f = u8(f * (1 - .92 * np.clip((yy - .55) / .2, 0, 1)))
+z = ink("VCR वाला", 430, Y, 28); E.blit(f, z, 66, 440, anchor="tl")
+z2 = ink("कैसे खत्म हुआ?", 640, WHT, 28); E.blit(f, z2, 66, 440 + z.shape[0] - 6, anchor="tl")
+E_ = fin(f, "E")
+sm = np.zeros((230, W * 2, 3), np.uint8)
+for k, z in enumerate((D_, E_)):
+    sm[20:194, 40 + k * 400:350 + k * 400] = cv2.resize(z, (310, 174), interpolation=cv2.INTER_AREA); sm[60:154, 1000 + k * 250:1168 + k * 250] = cv2.resize(z, (168, 94), interpolation=cv2.INTER_AREA)
+cv2.imwrite("/tmp/vcr/th2.jpg", cv2.resize(np.vstack([np.hstack([D_, E_]), sm]), None, fx=.7, fy=.7, interpolation=cv2.INTER_AREA))

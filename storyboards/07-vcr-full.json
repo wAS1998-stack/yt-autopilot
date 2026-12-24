@@ -14,14 +14,29 @@
   {
    "type": "image",
    "label": {
-    "title": "एक बंद दुकान",
-    "sub": "मालिक ग़ायब"
+    "title": "RAJU भैया",
+    "sub": "VCR वाले"
    },
    "shots": [
     "A small closed Indian street shop at night in light rain, its old rusty rolling metal shutter pulled down with one big padlock, a single flickering yellow street lamp, wet empty lane, mysterious thriller mood, the padlock in the middle, no signs or lettering",
-    "Inside a dark abandoned video rental shop, tall shelves on both sides packed with hundreds of dusty black video cassettes with plain blank spines, cobwebs, one old video cassette recorder on the counter, a single beam of light through a hole in the shutter, thriller mood"
+    "Inside a dark abandoned video rental shop, tall shelves on both sides packed with hundreds of dusty black video cassettes with plain blank spines, cobwebs, one old video cassette recorder on the counter, a single beam of light through a hole in the shutter, thriller mood",
+    "reuse",
+    "reuse",
+    "reuse"
    ],
-   "narration": "एक बंद दुकान। Shutter पर, सालों पुराना ताला। और अंदर, धूल में दबी, हज़ारों cassettes।"
+   "narration": "इस आदमी की दुकान के बाहर, पूरा मोहल्ला line लगाता था। फिर एक दिन... वो दुकान, हमेशा के लिए बंद हो गई। और जिसने बंद करवाई... वो रोज़ यहीं आकर, मुस्कुराकर, चाय पीता था।",
+   "images": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "slam": {
+    "title": "हमेशा के लिए बंद",
+    "sub": "पर किसने करवाई?",
+    "at": 5.99
+   }
   },
   {
    "type": "image",

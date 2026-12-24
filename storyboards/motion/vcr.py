@@ -1,4 +1,5 @@
-"""Direction for the VCR story (sample: scenes 0 to 3). Same layout as ambassador.py; SCORE writes the music to the story's own times."""
+"""Direction for the VCR story (sample: scenes 0 to 3). Same layout as ambassador.py; SCORE writes the music to the story's own times.
+0.2, 0.3 and 0.4 are copies of 10.0, 7.0 and 27.1, for the opening."""
 R_ = (40, 40, 255)
 
 
@@ -13,6 +14,9 @@ def br(x, y, r=.2, a=.022):
 D = {
 "0.0": ("in left", (.48, .58), [hd(.29, .32, 1.6), hd(.72, .42, -1.6, 2.9), ("water", .93, .75, .3, 1, 2)], [("rain", .8), ("flick", .84, .12, 1.0, .5), ("fog", .4)], "room", [(1.5, "lock_01", 1.0), (2.3, "props-drip", .7)]),
 "0.1": ("vertigo in", (.55, .35), [hd(.56, .28, 2, 2.6), hd(.38, .31, -2), hd(.68, .36, 2.4, 2.2)], [("rays", .62, .1, .5), ("dust", 1.5), ("flick", .5, .57, .5, .5, (190, 230, 255))], "room", [(.35, "creak1", .9), (2.0, "footstep_concrete_001", .7)]),
+"0.2": ("in left", (.5, .1), [hd(.51, .18, 2.4, 1.1, .1), ("rot", .37, .12, .09, .41, .25, 9, .55), ("sway", .8)], [("petals", 1.0), ("rays", .2, -.2, .6)], "street", [(.2, "props-shop-bell", 1.0)]),
+"0.3": ("vertigo in", (.45, .3), [("slide", .47, .55, .13, .04, -.02, 1.4), hd(.46, .16, 2.4, 1.4, .1), hd(.05, .3, 3, 1.1), hd(.7, .22, -3, .9, .08)], [("glow", .62, .62, 1.5, .8), ("rays", .6, .4, .3)], "room", []),
+"0.4": ("in", (.62, .35), [hd(.4, .22, 2, 2.2, .1)], [("smoke", .54, .45, .2, .5, 230, .7, .1), ("glow", .95, .2, 1.4, .35, R_), ("dust", .5)], "room", [(.5, "wood_hit_03", .6)]),
 "1.0": ("in orbit", (.46, .3), [hd(.47, .1, 2.2, 1.6, .1), hd(.17, .48, 5, .55, .09), hd(.29, .45, -5, .6, .09), hd(.65, .47, 5, .5, .09), ("rot", .7, .8, .1, .7, .9, 4, .5), ("rot", .71, .07, .06, .68, .12, 10, .6)], [("birds", .3, .12, 6), ("glow", .19, .25, 1.0, .5), ("dust", .6)], "street", [(.3, "celebration-applause-small", .8), (1.6, "props-shop-bell", .8)]),
 "1.1": ("rise in", (.55, .45), [hd(.38, .54, 3, .8, .07), hd(.51, .55, -3, .7, .07), hd(.62, .56, 3, .75, .07), hd(.48, .42, 2, 1.9, .07), hd(.6, .42, -2, 1.8, .07)], [("flick", .52, .62, 1.3, .55, (255, 170, 90)), ("glow", .43, .03, .5, .5), ("twinkle", .7, .1, 5, .5)], "room", [(.4, "mechanical-shutter-heavy", .8), (1.8, "celebration-applause-big", .7)]),
 "2.0": ("left in", (.45, .5), [("sway", .4)], [("twinkle", .25, .5, 9, .4), ("fog", .5), ("glow", .25, .55, 1.6, .3)], "room", [(.4, "data-countup-medium", .6)]),
@@ -115,7 +119,7 @@ D = {
 
 def SCORE(S, sc, end):
     a, b, c, d = sc[:4]
-    S.mystery(a + .2, b - .1); S.playful(b, c - .1); S.mystery(c, c + 4.5)
+    S.playful(a + .1, a + 3.9); S.mute(a + 3.85, a + 6.0); S.hit(a + 6.1, .9); S.mystery(a + 7.4, b - .1); S.playful(b, c - .1); S.mystery(c, c + 4.5)
     S.mute(c + 4.4, c + 7.1); S.hit(c + 7.2, 1.0)            # the lights go out, and so does the music
     S.chase(d + .3, d + 4.6); S.mute(d + 4.55, d + 5.9)      # the fourth man arrives in silence
     S.chase(d + 5.9, d + 10.45, .17, 1.3); S.mute(d + 10.5, d + 10.55, .02); S.hit(d + 10.6, .9)
