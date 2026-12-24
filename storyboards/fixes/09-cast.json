@@ -1,0 +1,16 @@
+{
+ "raw": true,
+ "style": "Premium semi-realistic Indian 2D illustration for an animated documentary: natural adult body proportions, believable handsome Indian faces with character, clean confident dark ink outlines, smooth cel shading with two or three tones, detailed expressive eyes, individually drawn hair, realistic hands. Not childish, not a caricature, no exaggerated noses, no big heads. Original invented people, not resembling any real or famous person. No text, no letters, no numbers, no logo, no watermark, no flags.",
+ "pictures": {
+  "cast": {
+   "prompt": "Character line-up on a plain dark teal background, three people standing side by side from the knees up, facing slightly right, evenly spaced, dramatic soft light from the right. Left: SETH: a 52-year-old Indian self-made restaurant owner, strong tired face, thick salt-and-pepper moustache, short neatly combed greying black hair, deep warm eyes with dark circles, light wrinkles, broad shoulders, wearing a deep maroon band-collar long-sleeve shirt with small brass buttons and two gold rings. Middle: GOLU: a 26-year-old Indian man, slightly chubby friendly face, messy wavy black hair, short stubble beard, big honest worried eyes, wearing a mustard-yellow half-sleeve shirt open over a white t-shirt, blue jeans. Right: INSPECTOR: a stern 45-year-old Indian highway policeman, lean face, trimmed black moustache, plain khaki shirt without any badges or emblems, holding a torch. Serious suspense mood.",
+   "size": "1536x1024",
+   "quality": "medium"
+  },
+  "scene": {
+   "prompt": "Suspense film still at night under a low concrete road bridge: the big round white nose of an old wingless aeroplane body on a truck is jammed hard against the cracked concrete roof behind them, dust falling, blue police light from the left, warm truck headlights from the right, wet road. In the foreground, large, from the waist up: on the left SETH: a 52-year-old Indian self-made restaurant owner, strong tired face, thick salt-and-pepper moustache, short neatly combed greying black hair, deep warm eyes with dark circles, light wrinkles, broad shoulders, wearing a deep maroon band-collar long-sleeve shirt with small brass buttons and two gold rings, staring up at the crack with silent fear; on the right GOLU: a 26-year-old Indian man, slightly chubby friendly face, messy wavy black hair, short stubble beard, big honest worried eyes, wearing a mustard-yellow half-sleeve shirt open over a white t-shirt, blue jeans, terrified, holding a phone at his ear, mouth open. Cinematic, high contrast, faces clearly lit.",
+   "size": "1536x1024",
+   "quality": "medium"
+  }
+ }
+}
