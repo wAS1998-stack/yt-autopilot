@@ -1,0 +1,35 @@
+{
+ "raw": true,
+ "style": "Flat 2D Indian cartoon style for a cut-out animated series: clean bold dark-brown ink outlines of even thickness, flat colours with one simple shadow tone, no texture. No text, no letters, no numbers, no logo, no watermark, no flags.",
+ "pictures": {
+  "road": {
+   "prompt": "Background painting for animation: an Indian country highway just after sunset seen exactly from the side at eye level, a wide empty dark asphalt road runs flat and horizontal across the whole lower third from the left edge to the right edge, behind it fields, palm trees, a small roadside tea stall with warm bulbs far away, a deep blue and orange evening sky with the first stars and a big moon. Moody cinematic lighting. No vehicles, no people, no bridge.",
+   "size": "1536x1024"
+  },
+  "plane": {
+   "prompt": "One single object for cut-out animation, seen exactly from the side, facing right: a long low flatbed trailer pulled by an orange decorated Indian truck cab, carrying an old retired white passenger aeroplane body with its wings and engines removed, a blue stripe along its row of round windows, rust and dirt marks, a tall tail fin at the left end, the round nose of the aeroplane just behind the truck cab, thick ropes tie it to the trailer. The aeroplane is huge and much taller than the truck cab. Whole object visible with empty space around it. Transparent background.",
+   "size": "1536x1024",
+   "quality": "medium",
+   "background": "transparent"
+  },
+  "bridge": {
+   "prompt": "One single object for cut-out animation, seen exactly from the side of the road that passes below it: a heavy old concrete road bridge crossing overhead, one thick horizontal concrete deck with a low railing on top, standing on two square concrete pillars far apart at the left end and the right end, a wide completely empty opening between the pillars, cracks and stains on the concrete. Transparent background.",
+   "size": "1536x1024",
+   "background": "transparent"
+  },
+  "front": {
+   "prompt": "Dramatic night scene seen from the front at low eye level: the round white nose and cockpit windows of an old passenger aeroplane sticks out of a low concrete road underpass and is jammed tightly against the concrete roof, cracks and dust at the contact, two yellow truck headlights glowing below it, a blue police light glow from the left, light beams in the dust, wet asphalt road in the foreground is empty. Suspense movie mood, strong contrast. No people.",
+   "size": "1536x1024",
+   "quality": "medium"
+  },
+  "field": {
+   "prompt": "Background painting for animation: a bright sunny old airfield seen from the front, an old retired white passenger aeroplane with a blue stripe stands in tall dry grass in the middle distance, flat tyres, faded paint, birds sitting on its wing, a wire fence and an old hangar behind, the lower third is an empty strip of cracked concrete. No people.",
+   "size": "1536x1024"
+  },
+  "crowd": {
+   "prompt": "Sheet of six separate Indian villagers for cut-out animation, full body, standing, seen from behind in three-quarter view, all looking up to the right in amazement, in one row with wide empty space between them, nothing overlapping: an old man with a white turban and dhoti and a stick, a young man in a checked shirt pointing up, a woman in a green sari holding a small child on her hip, a tea seller in a vest with a kettle, a schoolboy in shorts holding up a mobile phone, a fat traffic policeman in white shirt and khaki trousers scratching his head. Transparent background.",
+   "size": "1536x1024",
+   "background": "transparent"
+  }
+ }
+}

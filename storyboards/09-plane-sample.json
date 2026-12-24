@@ -1,0 +1,41 @@
+{
+ "scenes": [
+  {
+   "narration": "शाम ढल चुकी थी... और सड़क पर चला आ रहा था, एक हवाई जहाज़!"
+  },
+  {
+   "narration": "और तभी..."
+  },
+  {
+   "narration": "सेठ जी! सेठ जी! हमारा plane फँस गया!",
+   "voice": {
+    "sarvam_speaker": "chirag_hi_social",
+    "sarvam_temperature": 0.95
+   }
+  },
+  {
+   "narration": "जी हाँ। ये plane किसी airline का नहीं... एक बिरयानी वाले का था!"
+  },
+  {
+   "narration": "75 लाख का plane?! बिरयानी बेचने के लिए?!",
+   "voice": {
+    "sarvam_speaker": "chirag_hi_social",
+    "sarvam_temperature": 0.95
+   }
+  },
+  {
+   "narration": "बेटा... लोग बिरयानी भूल जाते हैं। ये plane, कोई नहीं भूलेगा।",
+   "voice": {
+    "sarvam_speaker": "mukul_hi_suspense",
+    "sarvam_temperature": 0.8,
+    "sarvam_pace": 0.92
+   }
+  },
+  {
+   "narration": "पीछे लगे थे लाखों रुपये... और ऊपर, हज़ारों किलो का पुल।"
+  },
+  {
+   "narration": "तो अब ये plane... निकलेगा कैसे?"
+  }
+ ]
+}

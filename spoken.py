@@ -26,7 +26,7 @@ Police=पुलिस police=पुलिस Suspect=सस्पेक्ट s
 button=बटन hero=हीरो parlour=पार्लर library=लाइब्रेरी study=स्टडी release=रिलीज़ copy=कॉपी report=रिपोर्ट lab=लैब projection=प्रोजेक्शन room=रूम delivery=डिलीवरी
 truck=ट्रक print=प्रिंट producer=प्रोड्यूसर Bombay=बॉम्बे Mumbai=मुंबई research=रिसर्च license=लाइसेंस satellite=सैटेलाइट July=जुलाई August=अगस्त Funai=फ़ुनाई screen=स्क्रीन
 uncle=अंकल picture=पिक्चर engineer=इंजीनियर register=रजिस्टर second=सेकंड Bollywood=बॉलीवुड Shooting=शूटिंग
-Unlimited=अनलिमिटेड unlimited=अनलिमिटेड Golu=गोलू plate=प्लेट restaurant=रेस्टोरेंट kitchen=किचन bill=बिल buffet=बुफ़े Buffet=बुफ़े""".split())
+Unlimited=अनलिमिटेड unlimited=अनलिमिटेड Golu=गोलू plate=प्लेट restaurant=रेस्टोरेंट kitchen=किचन bill=बिल buffet=बुफ़े Buffet=बुफ़े plane=प्लेन airline=एयरलाइन""".split())
 
 
 def number(n):
