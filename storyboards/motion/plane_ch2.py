@@ -50,11 +50,11 @@ def s10d(c, t, u, d):                                           # same rice, twe
     def go():
         act(c, SETH, 940, 1190, 1.22, t, WARM, (.7 * math.sin(u * 1.4), -.1), (4, -10), sweat=1, legs=False, arm_n={"up": 6, "bend": 24}, arm_f={"up": 4, "bend": 20})
     loc(c, "inside", 940, 560, 1.12, go, 0, 5, .8)
-    a, b = pop(u, .1), pop(u, .5)
-    for x, k, s, p, col in ((330, a, "हमारी", "₹100", RED), (1590, b, "उनकी", "₹80", GREEN)):
+    a, b = pop(u, .1), pop(t, T(10, "वही मसाला") - .05)             # their plate comes with its words, its price with the word for price
+    for x, k, s, p, col, pk in ((330, a, "हमारी", "₹100", RED, 1), (1590, b, "उनकी", "₹80", GREEN, pop(t, T(10, "और दाम") + .1))):
         if k > .02:
             c.save(); c.translate(x, 460); c.scale(k, k); box(c, -210, -250, 420, 500, 30, CREAM, INK, 7)
-            fig(c, BIRYANI, 0, 40, .72, 0, 0, sway=0); word(c, txt(s + " plate", 62, "#1b0d08", "#000000", 0), 0, -205); word(c, txt(p, 150, "#%02x%02x%02x" % tuple(int(v * 255) for v in col), "#ffffff", 5), 0, 145); c.restore()
+            fig(c, BIRYANI, 0, 40, .72, 0, 0, sway=0); word(c, txt(s + " plate", 62, "#1b0d08", "#000000", 0), 0, -205); word(c, txt(p, 150, "#%02x%02x%02x" % tuple(int(v * 255) for v in col), "#ffffff", 5), 0, 145, pk); c.restore()
     if t > T(10, "बीस"):
         chip(c, "₹20 कम!", 1590, 760, pop(t, T(10, "बीस")), GREEN, 92, "#ffffff", -6)
 
@@ -129,7 +129,7 @@ def s13b(c, t, u, d):                                           # he once mended
 def s13c(c, t, u, d):                                           # and his relatives still laugh
     def go():
         fig(c, LAUGH2, 1700, 1080, 1.7, t * 2, 2, flip=True, sway=2)
-        act(c, MUK, 1240, 1170, 1.15, t, DAY, (.5, .1), (9, 4), .25, legs=False, flip=True, head=-6 + 4 * math.sin(t * 11), mouth={"open": .55 + .4 * abs(math.sin(t * 11)), "wide": 1.1, "smile": .8}, arm_n={"hand": (1010, 250), "shape": "point"}, arm_f={"up": 10, "bend": 60})
+        act(c, MUK, 1240, 1170, 1.15, t, DAY, (.5, .1), (9, 4), .25, legs=False, flip=True, head=-6 + 4 * math.sin(t * 11), mouth={"open": .55 + .4 * abs(math.sin(t * 11)), "wide": 1.1, "smile": .8}, arm_n={"hand": (690, 285 + 12 * math.sin(t * 11))}, arm_f={"hand": (1045 + 14 * math.sin(t * 5), 120), "shape": "point"})
         act(c, GOLU, 520, 1160, 1.12, t, DAY, (.2, .8), (3, -14), .30, legs=False, head=11, arm_n={"up": 4, "bend": 18}, arm_f={"up": 4, "bend": 14})
     loc(c, "shop", 900, 560, 1.12, go, 0, 4)
     bubble(c, "ए puncture वाले!", 1080, 180, pop(u, .5), 1)
@@ -222,7 +222,7 @@ def s16b(c, t, u, d):
 def s16c(c, t, u, d):
     j = abs(math.sin(t * 12))
     def go():
-        act(c, MUK, 900, 1530, 1.9, t, DAY, (.4, .1), (10, 5), .35, legs=False, head=-9 + 6 * j, neck=(0, -10 * j), mouth={"open": .6 + .4 * j, "wide": 1.15, "smile": .9}, arm_n={"hand": (720, 330 - 20 * j)}, arm_f={"up": 10, "bend": 50})
+        act(c, MUK, 880, 1290, 1.5, t, DAY, (.4, .1), (10, 5), .35, legs=False, head=-9 + 6 * j, neck=(0, -10 * j), mouth={"open": .6 + .4 * j, "wide": 1.15, "smile": .9}, arm_n={"hand": (690, 262 - 18 * j)}, arm_f={"up": 50 + 14 * j, "bend": 84})
     loc(c, "auction", 960, 540, mix(1.05, 1.2, u / d), go, 0, 7)
     chip(c, "मुकेश  •  साला", 1440, 300, pop(t, T(16, "उनका")), (.10, .33, .62), 72, "#ffffff", 4)
 
@@ -231,8 +231,8 @@ def s16c(c, t, u, d):
 def s17(c, t, u, d):                                            # will you put wings in the biryani?
     f = math.sin(t * 10) * ez(t, T(17, "पंख"), T(17, "पंख") + .3)
     def go():
-        act(c, SETH, 420, 1190, 1.26, t, DAY, (.6, 0), (-2, -4), .12, legs=False, arm_n={"up": 4, "bend": 14}, arm_f={"up": 4, "bend": 14})
-        act(c, MUK, 1250, 1200, 1.36, t, DAY, (.5, 0), (9, 3), .15, say=17, smile=.7, legs=False, flip=True, lean=4, arm_n={"up": 74 + 26 * f, "bend": 20 + 10 * f}, arm_f={"up": -74 - 26 * f, "bend": -10})
+        act(c, SETH, 360, 1190, 1.26, t, DAY, (.6, 0), (-2, -4), .12, legs=False, arm_n={"up": 4, "bend": 14}, arm_f={"up": 4, "bend": 14})
+        act(c, MUK, 1250, 1200, 1.36, t, DAY, (.5, 0), (9, 3), .15, say=17, smile=.7, legs=False, flip=True, lean=4, arm_n={"hand": (345, 80 - 130 * f), "elbow": -1}, arm_f={"hand": (1010, 90 - 140 * f)})
     loc(c, "auction", 900, 560, mix(1.05, 1.12, u / d), go, 0, 5)
 
 

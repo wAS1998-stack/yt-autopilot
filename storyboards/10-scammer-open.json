@@ -1,0 +1,89 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "01",
+   "who": "pintu",
+   "text": "सोलह हज़ार भेज... वरना सीधा जेल!",
+   "style": "loud, harsh, bullying fake officer on the phone"
+  },
+  {
+   "id": "02",
+   "who": "narrator",
+   "text": "गोलू काँप रहा था। ठग को पूरा यक़ीन था... शिकार फँस गया।",
+   "style": "tense, low, suspenseful"
+  },
+  {
+   "id": "03",
+   "who": "golu",
+   "text": "साहब... मैं बहुत ग़रीब हूँ साहब!",
+   "style": "pretending to be terrified, trembling, almost crying, slightly overacted"
+  },
+  {
+   "id": "04",
+   "who": "narrator",
+   "text": "पर तीन दिन बाद... फ़ोन पर रो कौन रहा था?",
+   "style": "mysterious, playful question"
+  },
+  {
+   "id": "05",
+   "who": "pintu",
+   "text": "भाई... मेरे पैसे लौटा दे! मैं बर्बाद हो जाऊँगा!",
+   "style": "sobbing, begging, voice cracking, comic"
+  },
+  {
+   "id": "06",
+   "who": "narrator",
+   "text": "ठग! जो सोलह हज़ार लेने आया था... वो दस हज़ार चार सौ अस्सी रुपये देकर जा चुका था।",
+   "style": "triumphant reveal, amused"
+  },
+  {
+   "id": "07",
+   "who": "narrator",
+   "text": "ये लड़का न पुलिस में था, न हैकर। मोहल्ले में नुक्कड़ नाटक करता था। और सब उस पर हँसते थे।",
+   "style": "warm storyteller"
+  },
+  {
+   "id": "08",
+   "who": "mukesh",
+   "text": "नौटंकी से घर नहीं चलता, गोलू!",
+   "style": "loud mocking man, laughing, teasing"
+  },
+  {
+   "id": "09",
+   "who": "narrator",
+   "text": "पर उस दिन गोलू के हाथ में एक काग़ज़ था। ठग का भेजा हुआ। और उस पर एक नंबर... जो उसने पहले भी देखा था।",
+   "style": "secretive, building suspense"
+  },
+  {
+   "id": "10",
+   "who": "narrator",
+   "text": "कहाँ? मास्टर जी के घर। जिनकी पोती की फ़ीस... यही ठग खा चुका था।",
+   "style": "quiet, serious, emotional"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "name": "n1"
+  },
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu"
+  },
+  {
+   "who": "pintu",
+   "voice": "Fenrir",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "pintu"
+  },
+  {
+   "who": "mukesh",
+   "voice": "Sadachbia",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "mukesh"
+  }
+ ]
+}

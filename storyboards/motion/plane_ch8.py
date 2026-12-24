@@ -78,6 +78,10 @@ def s57(c, t, u, d):                                            # 180 needed, 70
         col = (.30, .80, .42) if i < have else (.75, .24, .20) if t > b + .5 else (.75, .78, .88)
         c.arc(x, y - 13, 10, 0, 7); c.set_source_rgb(*col); c.fill(); rr(c, x - 14, y, 28, 32, 10); c.fill()
     word(c, txt("ज़रूरी: 180", 104, "#ffffff", "#140a06", 11), 1590, 300, pop(t, a)); word(c, txt("आ रहे: 70", 104, "#6be08a", "#0a2010", 11), 1590, 460, pop(t, T(57, "सिर्फ़")))
+    q = ez(t, a - .35, a + .1)                                   # the two costs fill the screen while they are named, then make room
+    k1, k2, y = pop(t, T(57) + .05) * mix(2.1, 1, q), pop(t, T(57, "ब्याज") - .05) * mix(2.1, 1, q), mix(500, 140, q)
+    chip(c, "ख़र्चा", mix(520, 400, q), y, k1, (.70, .16, .16), 84)
+    word(c, txt("+", 110, "#ffffff", "#140a06", 10), mix(960, 640, q), y, k2); chip(c, "ब्याज", mix(1400, 880, q), y, k2, (.35, .16, .42), 84)
     if t > e:
         stamp(c, "−₹6 लाख / महीना", 1040, 700, t - T(57, "छह"), -4, RED, 130)
 
@@ -199,9 +203,9 @@ def s61(c, t, u, d):                                            # and Mukesh?
     def go():
         x = mix(-200, 560, ez(u, 1.0, 3.2))
         tint(c, lambda: carry(c, FAMILY, x, 1060, 1.12, t, 0, 7), (.20, .10, .22, .12))
-        act(c, MUK, 1190, 1140, 1.14, t, (.20, .10, .22, .12), (.5, .3), (2, -6), .14, smile=.35, legs=False, flip=True, arm_n={"hand": (900, 350 - 70 * j), "shape": "fist"}, arm_f={"hand": (870, 360)})
+        act(c, MUK, 1190, 1140, 1.14, t, (.20, .10, .22, .12), (.5, .3), (2, -6), .14, smile=.35, legs=False, flip=True, arm_n={"hand": (430 - 40 * j, 20), "elbow": -1}, arm_f={"hand": (935, 150 - 10 * j)})
         fig(c, DESK, 1020, 1120, 1.35, 0, 0, sway=0)
-        bpass(c, 860, 760, .34, -8, j)
+        bpass(c, 830, 745 - 12 * j, .34, -8, j)
     loc(c, "rest", mix(1120, 1060, u / d), 640, mix(1.22, 1.32, u / d), go, 0, 2)
 
 
@@ -434,7 +438,7 @@ def s69e(c, t, u, d):                                           # the bill is
 def s69f(c, t, u, d):                                           # the skill they laughed at
     def go():
         fig(c, LAUGH2, 1700, 1080, 1.7, t * 2, 2, flip=True, sway=2)
-        act(c, MUK, 1240, 1190, 1.25, t, DAY, (.5, .1), (9, 4), .25, legs=False, flip=True, head=-6 + 4 * math.sin(t * 11), mouth={"open": .55 + .4 * abs(math.sin(t * 11)), "wide": 1.1, "smile": .8}, arm_n={"hand": (1010, 250), "shape": "point"}, arm_f={"up": 10, "bend": 60})
+        act(c, MUK, 1240, 1190, 1.25, t, DAY, (.5, .1), (9, 4), .25, legs=False, flip=True, head=-6 + 4 * math.sin(t * 11), mouth={"open": .55 + .4 * abs(math.sin(t * 11)), "wide": 1.1, "smile": .8}, arm_n={"hand": (690, 285 + 12 * math.sin(t * 11))}, arm_f={"hand": (1045 + 14 * math.sin(t * 5), 120), "shape": "point"})
         act(c, GOLU, 520, 1190, 1.22, t, DAY, (.2, .8), (3, -14), .30, legs=False, head=11, arm_n={"up": 4, "bend": 18}, arm_f={"up": 4, "bend": 14})
     loc(c, "shop", 900, 560, 1.12, go, 0, 4)
     lesson(c, 3, "जिस हुनर पर हँसते हैं...", u)
@@ -483,7 +487,7 @@ def s70b(c, t, u, d):                                           # room for the e
 
 
 for a_ in (("whoosh-medium-medium", 56, None, -.7, .6), ("data-countup-medium", 56, None, -.2, .5), ("pop-medium-in", 56, None, -.4, .5), ("pop-medium-in", 56, None, -.2, .5), ("celebration-applause-small", 56, "अब line", 0, .4, 0, 2.5), ("mechanical-shutter-light", 56, "लोग आए...", .3, .9, -.4), ("mechanical-shutter-heavy", 56, "photo", .1, .8, .3), ("mechanical-shutter-light", 56, "photo", .6, .8), ("notification-failure-fall", 56, "और बिना", 0, .6),
-           ("data-countup-medium", 57, "रोज़", 0, .5), ("data-decrease-medium", 57, "खा रहे", 0, .5), ("Hardcover Taps 1", 57, "छह", 0, .9), ("boom-hit-medium", 57, "छह", 0, .8), ("swish-soft", 58, "bank", 0, .8), ("Hardcover Taps 1", 58, "आ गया", .1, .9), ("boom-hit-strong", 58, "आ गया", .1, .8), ("creak3", 58, "अब घर", 0, .7), ("boom-hit-medium", 58, "अब घर", .6, .9),
+           ("pop-medium-in", 57, None, .05, .5, -.3), ("pop-medium-in", 57, "ब्याज", -.05, .5, .1), ("data-countup-medium", 57, "रोज़", 0, .5), ("data-decrease-medium", 57, "खा रहे", 0, .5), ("Hardcover Taps 1", 57, "छह", 0, .9), ("boom-hit-medium", 57, "छह", 0, .8), ("swish-soft", 58, "bank", 0, .8), ("Hardcover Taps 1", 58, "आ गया", .1, .9), ("boom-hit-strong", 58, "आ गया", .1, .8), ("creak3", 58, "अब घर", 0, .7), ("boom-hit-medium", 58, "अब घर", .6, .9),
            ("Good Thunk 1", 59, "छोटी", 0, .9), ("props-shop-bell", 59, "छोटी", .2, .6), ("swish-medium", 59, "Boarding", 0, .7), ("notification-success-warm", 59, "Boarding", .1, .6), ("Hardcover Taps 1", 59, "वापस!", 0, .9), ("money-register", 59, "वापस!", .05, .8), ("props-shop-bell", 60, None, .2, .5), ("celebration-applause-small", 60, None, .3, .3, 0, 3.0),
            ("data-number-land", 60, "70", 0, .6), ("data-number-land", 60, "120।", 0, .7), ("data-number-land", 60, "180।", 0, .9), ("cinematic-slam-big", 60, "240!", 0, .8), ("celebration-popper", 60, "240!", .1, .8), ("Hardcover Taps 1", 61, "boarding", 0, .7), ("Hardcover Taps 1", 61, "boarding", .63, .7), ("swish-soft", 62, "bank", .2, .6), ("shimmer-long-bright", 62, "घर के", 0, .7), ("Hardcover Taps 1", 62, "घर के", .45, .9),
            ("shimmer-long-soft", 62, "और मुस्कुराईं", 0, .5), ("shimmer-long-bright", 63, "सच में", 0, .7), ("shimmer-medium-soft", 64, "खिड़की", 0, .4), ("shimmer-long-soft", 66, "है।", .6, .6), ("Hardcover Taps 1", 67, "काल्पनिक", 0, .7), ("swipe-medium-soft", 67, "भारत", 0, .5), ("swipe-medium-soft", 67, "भारत", .25, .5), ("swipe-medium-soft", 67, "भारत", .5, .5), ("swipe-medium-soft", 67, "भारत", .75, .5),

@@ -249,7 +249,7 @@ def s36b(c, t, u, d):
 def s37a(c, t, u, d):                                           # Mukesh cannot believe it
     h = ez(t, T(37, "सिर"), T(37, "सिर") + .25)
     def go():
-        act(c, MUK, 1180, 1230, 1.55, t, NIGHT_, (.5, -.2), (10, -10), .1 + .5 * h, legs=False, head=10 * h, smile=-.6, mouth={"open": .3 * (1 - h) + .1, "wide": .9, "smile": -.7}, sweat=2, arm_n={"hand": (mix(620, 742, h), mix(420, -70, h))}, arm_f={"up": 10, "bend": 50})
+        act(c, MUK, 1180, 1230, 1.55, t, NIGHT_, (.5, -.2), (10, -10), .1 + .5 * h, legs=False, head=10 * h, smile=-.6, mouth={"open": .3 * (1 - h) + .1, "wide": .9, "smile": -.7}, sweat=2, arm_n={"hand": (mix(400, 560, h), mix(250, -80, h)), "elbow": -1}, arm_f={"hand": (mix(1040, 860, h), mix(200, -90, h))})
     loc(c, "stall@n", 1060, 540, mix(1.1, 1.2, u / d), go, 0, 5)
 
 
@@ -596,7 +596,7 @@ def s47b(c, t, u, d):
 def s48a(c, t, u, d):                                           # what they laughed at
     if u < 1.75:
         def go():
-            act(c, MUK, 1180, 1190, 1.35, t, DAY, (.5, .1), (9, 4), .25, legs=False, flip=True, head=-6 + 4 * math.sin(t * 11), mouth={"open": .55 + .4 * abs(math.sin(t * 11)), "wide": 1.1, "smile": .8}, arm_n={"hand": (1010, 250), "shape": "point"}, arm_f={"up": 10, "bend": 60})
+            act(c, MUK, 1180, 1190, 1.35, t, DAY, (.5, .1), (9, 4), .25, legs=False, flip=True, head=-6 + 4 * math.sin(t * 11), mouth={"open": .55 + .4 * abs(math.sin(t * 11)), "wide": 1.1, "smile": .8}, arm_n={"hand": (690, 285 + 12 * math.sin(t * 11))}, arm_f={"hand": (1045 + 14 * math.sin(t * 5), 120), "shape": "point"})
             act(c, GOLU, 520, 1190, 1.3, t, DAY, (.2, .8), (3, -14), .30, legs=False, head=11, arm_n={"up": 4, "bend": 18}, arm_f={"up": 4, "bend": 14})
         loc(c, "shop", 900, 560, 1.12, go, 0, 4); dark(c, .45, (.35, .33, .36))
     else:

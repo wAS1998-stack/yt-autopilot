@@ -21,7 +21,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 V2 = A / "v2"
 ALL = [s["narration"] for s in json.load(open(ROOT / "storyboards/09-plane-open.json"))["scenes"]]
 START = [.45, 6.30, 9.00, 12.75, 17.60, 21.15, 26.80, 30.05, 34.60, 39.15]
-VO = Voice(REC, list(zip(["00_2", "01_2"] + [f"0{i}_0" for i in range(2, 10)], START)), ALL, 43.2)
+VO = Voice(REC, list(zip(["00_2", "01_2"] + [f"0{i}_0" for i in range(2, 10)], START)), ALL, 43.2, json.load(open(REC / "words.json")) if (REC / "words.json").exists() else None)
 END, OFF = 43.2, 42.35
 w_ = lambda n, k: VO.caps[n][k][0]
 COL = {3: "#ffe27a", 4: "#ffb59a", 6: "#ffe27a"}
@@ -324,7 +324,7 @@ def shot_price(t, c, k):
              "arm_n": {"hand": (735 + 10 * rub, 330 + 6 * rub), "shape": "fist"}, "arm_f": {"hand": (765 - 10 * rub, 300 - 6 * rub)},
              "face": {"look": (.55 + .1 * math.sin(t * 5), -.55), "lid": max(.10, blink(t, 4.0, 4.75)), "brow": (3, -11), "sweat": 3, "t": t}})
     scene(c, STALL, 1010, 545, z * 1.08, 0, d)
-    q = pop(t, w_(0, 2) + .55)
+    q = pop(t, w_(0, 2) + .43)                                   # on the word 75
     if q > 0:
         tag(c, "₹75,00,000", 520, 330, q * (1 + .03 * math.sin(t * 6)))
 
@@ -400,7 +400,7 @@ def shot_beg(t, c, k):
     z = mix(1.0, 1.14, ez(u, .5, 2.2))
     x, p, go = run(150, 800, CUT[7] - .15, CUT[7] + .85, t, .60, 33)
     f = over((t - w_(3, 1) + .05) / .30)                          # his arm shoots forward
-    g = over((t - w_(3, 2)) / .28)                                # and up to the roof
+    g = over((t - w_(3, 2) - .16) / .28)                          # and up to the roof, on that word
     j = 10 * abs(math.sin(t * 9)) * VO.loud(t) * (1 - go)
     def d():
         up = mix(mix(p["arm_f"]["up"], 92, f), 138, g)
@@ -686,9 +686,9 @@ def frame(i):
     return a[..., :3]
 
 
-FX = [("creak1", .05, 1.1, 0), ("rolling", .2, .5, 0, 1.4), ("creak2", 1.3, 1.0, .2), ("whoosh-medium-medium", CUT[2] - .12, .4, 0), ("money-register", w_(0, 2) + .5, .7, -.2), ("reverse-whoosh-medium-strong", SLAM - .72, .5, 0), ("cinematic-slam-big", SLAM, 1.2, 0),
+FX = [("creak1", .05, 1.1, 0), ("rolling", .2, .5, 0, 1.4), ("creak2", 1.3, 1.0, .2), ("whoosh-medium-medium", CUT[2] - .12, .4, 0), ("money-register", w_(0, 2) + .40, .7, -.2), ("reverse-whoosh-medium-strong", SLAM - .72, .5, 0), ("cinematic-slam-big", SLAM, 1.2, 0),
       ("impact-heavy-hard", SLAM, .9, 0), ("metal_falling_01", SLAM + .2, .5, .2), ("bass-rumble-medium", 6.2, .7, 0), ("creak3", 7.2, .9, .2), ("metal_hit_03", 7.9, .4, .3), ("whoosh-slow-medium", 8.8, .5, 0), ("reverse-whoosh-medium-strong", CUT[6] - .72, .7, 0),
-      ("boom-hit-strong", CUT[6] + .05, 1.0, 0), ("digital-scan-clear", 11.6, .15, .3), ("whoosh-fast-medium", CUT[7] - .05, .5, -.3), ("swish-medium", w_(3, 1) - .02, .5, .2), ("swish-medium", w_(3, 2), .5, .3), ("whoosh-medium-hard", CUT[8] - .1, .6, -.2), ("creak2", CUT[8] + .5, 1.0, -.2),
+      ("boom-hit-strong", CUT[6] + .05, 1.0, 0), ("digital-scan-clear", 11.6, .15, .3), ("whoosh-fast-medium", CUT[7] - .05, .5, -.3), ("swish-medium", w_(3, 1) - .02, .5, .2), ("swish-medium", w_(3, 2) + .16, .5, .3), ("whoosh-medium-hard", CUT[8] - .1, .6, -.2), ("creak2", CUT[8] + .5, 1.0, -.2),
       ("metal_hit_05", CUT[8] + 1.95, 1.1, -.3), ("bass-sub-drop-medium", CUT[9], .7, 0), ("heartbeat", 17.7, .8, 0, 3.1), ("cloth1", w_(4, 1) + .15, .6, 0)] + \
      [("footstep_concrete_00%d" % (i % 5), CUT[10] + .05 + i * .23, .7, -.3 + .1 * i) for i in range(6)] + [("time-clock", 22.4, .8, 0, 1.2), ("swish-medium", CUT[11], .6, .2), ("creak1", CUT[12], 1.2, 0), ("creak3", CUT[12] + .6, .9, 0), ("whoosh-fast-medium", CUT[13] + .2, .5, 0),
       ("impact-heavy-hard", HIT[2], 1.2, 0), ("boom-hit-strong", HIT[2], .8, 0), ("metal_falling_02", HIT[2] + .1, .4, 0), ("footstep_concrete_001", 26.9, .5, -.2), ("footstep_concrete_003", 27.3, .5, -.1), ("bass-sub-drop-medium", CUT[15], .6, 0), ("cloth2", TAKE + .1, .9, 0), ("foley-paper-slide", TAKE + .8, .9, 0),
