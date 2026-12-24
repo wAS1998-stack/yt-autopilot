@@ -86,3 +86,16 @@ def hold_f(t, x, y, f):
 def chest_n(who, t=0):
     J = who.c["J"]
     return {"arm_n": {"hand": (J["neck_b"][0] - 8, J["sh_n"][1] + 80 + 3 * s_(t * 2)), "short": .94}}
+
+
+def arms_mix(a, b, who, u):
+    """A smooth way from an angle pose to a hand pose: returns the near arm part."""
+    a, b = a["arm_n"], b["arm_n"]
+    J, k = who.c["J"], who.c.get("arm_k", 1)
+    if "hand" in a:
+        return a if u < .5 else b
+    L1, L2 = math.dist(J["elbow_u"], J["shoulder_u"]) * k, math.dist(*J["fore_open"]) * k
+    p, q = math.radians(a["up"]), math.radians(a["up"] + a["bend"])
+    x0, y0 = J["sh_n"][0] + L1 * s_(p) + L2 * s_(q), J["sh_n"][1] + L1 * c_(p) + L2 * c_(q)
+    x1, y1 = b["hand"]
+    return {**b, "hand": (x0 + (x1 - x0) * u, y0 + (y1 - y0) * u), "short": 1 + (b.get("short", 1) - 1) * u, "short_f": 1 + (b.get("short_f", 1) - 1) * u}

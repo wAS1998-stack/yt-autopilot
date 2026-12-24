@@ -484,73 +484,9 @@
  ],
  "takes": [
   {
-   "who": "narrator",
-   "voice": "Charon",
-   "ids": [
-    "74",
-    "76",
-    "77",
-    "78",
-    "79",
-    "81",
-    "83",
-    "84",
-    "85",
-    "86",
-    "87",
-    "88",
-    "89",
-    "90"
-   ],
-   "name": "n3_a",
-   "model": "gemini-2.5-flash-preview-tts"
-  },
-  {
-   "who": "narrator",
-   "voice": "Charon",
-   "ids": [
-    "74",
-    "76",
-    "77",
-    "78",
-    "79",
-    "81",
-    "83",
-    "84",
-    "85",
-    "86",
-    "87",
-    "88",
-    "89",
-    "90"
-   ],
-   "name": "n3_b",
-   "model": "gemini-2.5-pro-preview-tts"
-  },
-  {
    "who": "seth",
    "voice": "Algenib",
-   "name": "seth_a",
-   "model": "gemini-2.5-flash-preview-tts"
-  },
-  {
-   "who": "seth",
-   "voice": "Algenib",
-   "name": "seth_b",
-   "model": "gemini-2.5-pro-preview-tts"
-  },
-  {
-   "who": "inspector",
-   "voice": "Orus",
-   "model": "gemini-2.5-flash-preview-tts",
-   "name": "inspector_a"
-  },
-  {
-   "who": "inspector",
-   "voice": "Orus",
-   "model": "gemini-2.5-pro-preview-tts",
-   "name": "inspector_b"
+   "name": "seth"
   }
- ],
- "models": 1
+ ]
 }
