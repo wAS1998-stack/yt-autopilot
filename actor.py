@@ -15,6 +15,9 @@ def _mask(a, o, pts):
     return m
 
 
+TRACE = None                                                     # a list here collects where every arm goes, for the check of crossing hands
+
+
 class Actor(P.Puppet):
     def __init__(self, png, cfg):
         img = cv2.imread(png, -1)
@@ -208,8 +211,9 @@ class Actor(P.Puppet):
         J, k = self.c["J"], self.c["arm_k"]
         sh = "fore_" + spec.get("shape", "open")
         ej, gr = J[sh]
-        L1 = math.dist(J["elbow_u"], J["shoulder_u"]) * k
-        L2 = math.dist(gr, ej) * k
+        sq, sf = spec.get("short", 1), spec.get("short_f", 1)     # an arm that points a little towards us looks shorter
+        L1 = math.dist(J["elbow_u"], J["shoulder_u"]) * k * sq
+        L2 = math.dist(gr, ej) * k * sf
         if "hand" in spec:
             dx, dy = spec["hand"][0] - joint[0], spec["hand"][1] - joint[1]
             d = min(max(math.hypot(dx, dy), abs(L1 - L2) + 2), L1 + L2 - 2)
@@ -224,6 +228,10 @@ class Actor(P.Puppet):
         c.translate(*joint)
         c.scale(k, k)
         c.rotate(-math.radians(up))
+        if TRACE is not None:
+            m = c.get_matrix()
+            u2 = math.radians(bend)
+            TRACE.append((id(self), "far" if shade else "near", m.transform_point(0, 0), m.transform_point(0, L1 / k), m.transform_point(L2 / k * math.sin(u2), L1 / k + L2 / k * math.cos(u2)), abs(k * m.xx + 0 * k) + abs(m.yx)))
         c.save()
         c.translate(0, L1 / k)
         c.rotate(-math.radians(bend))
@@ -235,7 +243,10 @@ class Actor(P.Puppet):
             c.rotate(math.radians(up + bend + spec.get("wrist", 0)))
             hold(c)
             c.restore()
+        c.save()
+        c.scale(1, sf)
         self._p(c, sh, ej, shade, gr)
+        c.restore()
         if hold and spec.get("over"):
             c.save()
             c.translate(0, L2 / k)
@@ -243,6 +254,7 @@ class Actor(P.Puppet):
             hold(c)
             c.restore()
         c.restore()
+        c.scale(1, sq)
         self._p(c, "upper", J["shoulder_u"], shade, J["elbow_u"])
         c.restore()
 

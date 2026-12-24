@@ -7,6 +7,11 @@
    "size": "1536x1024",
    "quality": "medium",
    "background": "transparent"
+  },
+  "plates2": {
+   "size": "3840x2160",
+   "quality": "low",
+   "prompt": "One sheet divided into a grid of 2 columns and 2 rows of equal 16:9 background paintings for 2D animation, separated by straight thin white lines. No people in any of them, no writing anywhere, all signs and boards are blank. Clean bold dark ink outlines and flat colours, eye level. Top left: a small open-air village theatre at night seen straight from the audience, a wide low wooden stage in the middle with deep red velvet curtains drawn open at both sides, a plain painted palace backdrop, warm string lights and two spotlights, dark empty ground in front. Top right: the front of a small-town Indian school on a bright fresh morning, a cream building with a tiled roof, an open iron gate, a banyan tree, flower pots, blank board, wide clear empty ground in front. Bottom left: inside a dark humble room at night in cold blue light, one closed old wooden double door with an iron latch exactly in the middle of the wall, a small window with moonlight, empty floor. Bottom right: exactly the same dark room with the same wooden double door now standing wide open, a moonlit narrow lane with houses visible outside through the doorway, warm lantern glow, empty floor."
   }
  }
 }

@@ -1,0 +1,88 @@
+"""Natural arm positions for the jointed actors. Each returns the arm part of a pose. The near arm stays on its own side of the body, the far arm moves in the free space in front,
+so hands never cross each other, the face or another person. t: seconds, v: how loud the voice is (0 to 1), who: the actor."""
+import math
+
+s_, c_ = math.sin, math.cos
+
+
+def ear(who):
+    """The ear in body places, and the crown of the head."""
+    C = who.c
+    J, k = C["J"], C["head_k"]
+    ex, ey = C["eyes"][0]
+    at = lambda x, y: (J["neck_b"][0] + (x - J["neck"][0]) * k, J["neck_b"][1] + (y - J["neck"][1]) * k)
+    return at(ex - C.get("ear_dx", 82), ey + 38), at(ex + 10, ey - 150)
+
+
+def phone_arm(who, t=0, cell=None, **q):
+    """Phone at the ear: the elbow hangs down in front, the forearm goes straight up."""
+    (x, y), _ = ear(who)
+    return {"arm_n": {"hand": (x - 8 + 2 * s_(t * 2.1), y + 54), "shape": "fist", "short": .66, "short_f": .92, **q}, "hold_n": cell}
+
+
+def rest_n(t):
+    return {"arm_n": {"up": -5 + 2 * s_(t * 1.3), "bend": 13 + 3 * s_(t * 1.1)}}
+
+
+def rest_f(t):
+    return {"arm_f": {"up": 7 + 2 * s_(t * 1.2), "bend": 16 + 3 * s_(t * 1.5)}}
+
+
+def rest(t):
+    return {**rest_n(t), **rest_f(t)}
+
+
+def give_f(t, v=0):
+    """Far hand talks: palm up in front."""
+    return {"arm_f": {"up": 26 + 12 * v + 4 * s_(t * 2.3), "bend": 62 + 14 * v + 5 * s_(t * 3.1)}}
+
+
+def point_f(t, v=0, at=78):
+    return {"arm_f": {"up": at + 6 * v + 2 * s_(t * 3), "bend": 8 + 5 * s_(t * 2.2), "shape": "point"}}
+
+
+def finger_f(t, v=0):
+    """A raised warning finger in front, well away from the face."""
+    return {"arm_f": {"up": 44 + 4 * v, "bend": 96 + 10 * s_(t * 9) * (.3 + v), "shape": "point"}}
+
+
+def fist_f(t, v=0):
+    return {"arm_f": {"up": 30 + 14 * v, "bend": 88 + 12 * s_(t * 7) * (.2 + v), "shape": "fist"}}
+
+
+def hip_n(who, t=0):
+    """Near hand on the hip, elbow out behind."""
+    J = who.c["J"]
+    return {"arm_n": {"hand": (J["hip_n"][0] + 2, J["hip_n"][1] - 60), "short": .9, "short_f": .8, "shape": "fist"}}
+
+
+def belly_n(who, t=0, v=0):
+    J = who.c["J"]
+    return {"arm_n": {"hand": (J["hip"][0] + 4, J["hip"][1] - 175 + 10 * s_(t * 10) * v), "short": .92}}
+
+
+def head_both(who, t=0):
+    """Both hands hold the head."""
+    (x, y), (cx, cy) = ear(who)
+    q = 5 * s_(t * 5)
+    return {"arm_n": {"hand": (x - 34, y - 96 + q), "elbow": -1, "short_f": .84, "short": .9}, "arm_f": {"hand": (cx + 92, y - 92 + q), "elbow": 1, "short": .9, "short_f": .9}}
+
+
+def cheer(t):
+    """Both arms up in a V."""
+    q = 7 * s_(t * 9)
+    return {"arm_n": {"up": -138 + q, "bend": -14}, "arm_f": {"up": 138 - q, "bend": 14}}
+
+
+def shrug(t, v=0):
+    return {"arm_n": {"up": -14 - 4 * v, "bend": 52 + 8 * v, "short": .9, "short_f": .7}, "arm_f": {"up": 28 + 6 * v, "bend": 62 + 8 * v}}
+
+
+def hold_f(t, x, y, f):
+    """Something held out in the far hand; it moves with the hand."""
+    return {"arm_f": {"hand": (x + 3 * s_(t * 1.7), y + 4 * s_(t * 2.2)), "shape": "fist"}, "hold_f": f}
+
+
+def chest_n(who, t=0):
+    J = who.c["J"]
+    return {"arm_n": {"hand": (J["neck_b"][0] - 8, J["sh_n"][1] + 80 + 3 * s_(t * 2)), "short": .94}}
