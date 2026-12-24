@@ -1,0 +1,87 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "00",
+   "who": "narrator",
+   "text": "एक इंच... सिर्फ़ एक इंच और... और पचहत्तर लाख रुपये, मिट्टी।",
+   "style": "slow, hushed, tense, each phrase weighted"
+  },
+  {
+   "id": "01",
+   "who": "narrator",
+   "text": "ऊपर... हज़ारों किलो का पुल।",
+   "style": "low, ominous"
+  },
+  {
+   "id": "02",
+   "who": "narrator",
+   "text": "और नीचे फँसा है... एक हवाई जहाज़।",
+   "style": "low, ominous, building"
+  },
+  {
+   "id": "03",
+   "who": "golu",
+   "text": "सेठ जी... आगे गए, तो छत फटेगी! पीछे गए, तो पूँछ टूटेगी!",
+   "style": "young man in panic, breathless, shouting"
+  },
+  {
+   "id": "04",
+   "who": "seth",
+   "text": "और यहीं खड़े रहे... तो मैं टूट जाऊँगा।",
+   "style": "old man, deep, exhausted, heart breaking, trying not to cry"
+  },
+  {
+   "id": "05",
+   "who": "narrator",
+   "text": "सुबह होने से पहले, रोड खाली चाहिए। और पुल की दरार... बढ़ रही है।",
+   "style": "urgent, tense storyteller"
+  },
+  {
+   "id": "06",
+   "who": "golu",
+   "text": "सेठ जी... आपने ये प्लेन ख़रीदा ही क्यों?",
+   "style": "young man, confused and hurt, quiet voice"
+  },
+  {
+   "id": "07",
+   "who": "narrator",
+   "text": "सेठ जी चुप रहे। बस जेब से निकाली... एक पुरानी तस्वीर।",
+   "style": "quiet, heavy, slow"
+  },
+  {
+   "id": "08",
+   "who": "narrator",
+   "text": "और वो तस्वीर देखते ही... गोलू के हाथ से, फ़ोन गिर गया।",
+   "style": "hushed, shocked"
+  },
+  {
+   "id": "09",
+   "who": "narrator",
+   "text": "उस तस्वीर में... आख़िर था कौन?",
+   "style": "mysterious, almost whispering"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon"
+  },
+  {
+   "who": "narrator",
+   "voice": "Algieba"
+  },
+  {
+   "who": "seth",
+   "voice": "Algenib"
+  },
+  {
+   "who": "golu",
+   "voice": "Puck"
+  },
+  {
+   "who": "golu",
+   "voice": "Fenrir"
+  }
+ ]
+}

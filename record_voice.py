@@ -26,6 +26,10 @@ def bare(t):
 
 
 sb = json.load(open(sys.argv[1], encoding="utf-8"))
+if sb.get("gemini"):
+    import gemini_voice
+    gemini_voice.main(sb, sys.argv[2])
+    raise SystemExit
 out = Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 many = int(sys.argv[3]) if len(sys.argv) > 3 else 0
