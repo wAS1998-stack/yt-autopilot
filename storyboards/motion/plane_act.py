@@ -13,6 +13,7 @@ import actor as AC
 import puppet as P
 import score
 from plane_props import *                                      # noqa
+from plane_kit import night                                    # noqa
 from stage import *                                            # noqa
 
 REC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
@@ -31,6 +32,7 @@ def plate(n, y0=None, y1=None, blur=0):
     a = cv2.imread(str(V2 / f"{n}.png"))[y0:y1, :, :3]
     a = cv2.resize(a, None, fx=1.5, fy=1.5, interpolation=cv2.INTER_CUBIC)
     a = cv2.addWeighted(a, 1.5, cv2.GaussianBlur(a, (0, 0), 2), -.5, 0)
+    a = night(a, .80 if n == "gap" else .92)
     if blur:
         a = cv2.GaussianBlur(a, (0, 0), blur)
     return P.surf(np.dstack([a, np.full(a.shape[:2], 255, np.uint8)]))
@@ -285,7 +287,7 @@ def evening(c, cx, z, dy=-90, par=.8):
 _r = cv2.imread(str(A / "plane/road.png"))[..., :3]
 _r = cv2.LUT(cv2.resize(_r, (2880, 1920), interpolation=cv2.INTER_CUBIC), np.uint8(255 * (np.arange(256) / 255.) ** .78))
 _r = cv2.addWeighted(_r, 1.4, cv2.GaussianBlur(_r, (0, 0), 2), -.4, 0)
-ROAD_L = P.surf(np.dstack([_r, np.full(_r.shape[:2], 255, np.uint8)]))
+ROAD_L = P.surf(np.dstack([night(_r, .92), np.full(_r.shape[:2], 255, np.uint8)]))
 
 
 def back(c, s, cx, cy, z, par=.5, top=-110):                      # the evening road is kept at one and a half size
@@ -716,7 +718,7 @@ def mix_film(out):
     low(38.9, 42, 24, .5)
     q.shiver(40.6, OFF, (50, 51, 57), .16)
     q.hit(OFF - .02, 1.3)
-    sound_mix(out, VO.y, FX, q.done(), END)
+    sound_mix(out, VO.y, FX, np.tanh(2.6 * q.done()) * .60, END, .42, 2.6)
 
 
 if __name__ == "__main__":

@@ -12,6 +12,18 @@ from stage import _g
 ROAD = bg("plane/road")
 TRUCK = cut("plane/plane")
 _tr = cv2.imread(str(A / "plane/plane.png"), -1)
+def _nofin():
+    """The same load with the tail fin taken off, as real lorries carry it."""
+    a = cv2.imread(str(A / "plane/plane.png"), -1)
+    yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]
+    q = (xx < 330) & (yy < 437 - np.clip(xx - 262, 0, 40) * .18)
+    a[q] = 0
+    e = (a[..., 3] > 100) & np.roll(q, 4, 0) & (xx < 326)
+    a[e, :3] = (14, 22, 42)
+    return P.surf(P.grow(a))
+
+
+TRUCK_NF = _nofin()
 WHEELS = [(216, 716, 34), (294, 716, 34), (373, 716, 34), (452, 716, 34), (534, 716, 34), (1167, 712, 39), (1254, 712, 39), (1422, 712, 37)]
 TYRE = []
 for x_, y_, r_ in WHEELS:
@@ -21,6 +33,9 @@ for x_, y_, r_ in WHEELS:
     TYRE.append(P.surf(P.grow(q_)))
 DECK, PIER = cut("plane/bridge", 8, 158, 1530, 306), cut("plane/bridge", 30, 306, 296, 866)
 CROWD = [cut("plane/crowd", x - 4, y - 4, x + w + 4, y + h + 4) for x, y, w, h in ((25, 286, 201, 542), (264, 198, 266, 632), (512, 328, 242, 501), (783, 288, 240, 541), (1032, 334, 184, 496), (1263, 252, 257, 578))]
+_cw = cv2.imread(str(A / "plane/crowd.png"), -1)
+_cw[420:, 498:540] = 0                                          # the hem of the next woman does not belong to the young man
+CROWD[1] = P.surf(P.grow(_cw[194:834, 260:534].copy()))
 OLD, YOUNG, LADY, TEA, BOY, COP_ = range(6)
 _bl = np.zeros((200, 200, 4), np.uint8)
 _bl[..., 0], _bl[..., 1], _bl[..., 2], _bl[..., 3] = 255, 90, 20, (_g * 255).astype(np.uint8)
@@ -38,13 +53,13 @@ def glow(c, s, x, y, k, a):
     c.restore()
 
 
-def truck(c, roll, lamps=1.0, bump=0.0, tilt=0.0):
+def truck(c, roll, lamps=1.0, bump=0.0, tilt=0.0, img=None):
     """In the drawing's own coordinates: ground at y 752, front of the cab at x 1510. roll: metres of road the wheels have turned."""
     c.save()
     c.translate(700, 752)
     c.rotate(math.radians(tilt))
     c.translate(-700, -752 + bump)
-    P.put(c, TRUCK, .5)
+    P.put(c, img or TRUCK, .5)
     c.restore()
     for (x, y, r), s in zip(WHEELS, TYRE):
         c.save()

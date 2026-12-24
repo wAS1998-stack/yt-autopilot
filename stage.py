@@ -272,7 +272,7 @@ def caption(c, caps, t, col="#ffffff"):
             word(c, q, W / 2, 1000 + 14 * (1 - u), .92 + .08 * u, 0, u)
 
 
-def sound_mix(out, voice, fx_list, music, end):
+def sound_mix(out, voice, fx_list, music, end, mg=.30, md=4.0):
     n = int(end * SR)
     v = voice[:n].copy()
     v *= .12 / np.sqrt(np.mean(v[np.abs(v) > .02] ** 2))
@@ -291,7 +291,7 @@ def sound_mix(out, voice, fx_list, music, end):
         fx[k:k + m, 1] += x[:m] * g * math.sin((pan + 1) * math.pi / 4) * 1.41
     fx *= PL.duck(np.ones(n, np.float32), v, 2.5)[:, None]
     mu = music[:n]
-    mu = np.pad(mu, ((0, n - len(mu)), (0, 0))) * .30 * PL.duck(np.ones(n, np.float32), v, 4.0)[:, None]
+    mu = np.pad(mu, ((0, n - len(mu)), (0, 0))) * mg * PL.duck(np.ones(n, np.float32), v, md)[:, None]
     mx = v[:, None] + fx + mu
     mx[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR))[:, None]
     db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)

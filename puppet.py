@@ -5,6 +5,19 @@ import cairocffi as cairo
 import cv2
 import numpy as np
 
+_scale = cairo.Context.scale
+
+
+def _safe_scale(self, sx, sy=None):
+    """A thing that is just appearing has size zero for one frame: cairo refuses that, so it becomes a speck instead."""
+    sy = sx if sy is None else sy
+    _scale(self, sx if abs(sx) > 1e-4 else 1e-4, sy if abs(sy) > 1e-4 else 1e-4)
+
+
+if not getattr(cairo.Context, "_safe", False):
+    cairo.Context.scale, cairo.Context._safe = _safe_scale, True
+
+
 UP = 2                                                   # parts are kept at twice their drawn size so close-ups stay sharp
 
 

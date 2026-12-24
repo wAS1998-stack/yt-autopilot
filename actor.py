@@ -33,7 +33,7 @@ class Actor(P.Puppet):
                 u /= np.hypot(*u)
                 yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]
                 d = (xx + o[0] - p1[0]) * u[0] + (yy + o[1] - p1[1]) * u[1]
-                a[..., 3] = (a[..., 3] * np.clip(1 - (d + 14) / 16, 0, 1)).astype(np.uint8)
+                a[..., 3] = (a[..., 3] * np.clip(1 - (d + cfg.get("melt", 14)) / cfg.get("melt", 14), 0, 1)).astype(np.uint8)
             self.part[n] = (surf(grow(a)), o)
 
     def _face(self, a, o):
@@ -143,6 +143,15 @@ class Actor(P.Puppet):
                 c.set_line_width(4.4)
                 c.set_source_rgba(*hexc(C["ink"]))
                 c.stroke()
+            if lid > .68:                                                  # shut: skin all over, and the lashes lie along the lower edge
+                c.set_source_rgba(*hexc(C["lid"]))
+                c.paint()
+                c.move_to(lo[0] - 3, cy + ry * .10)
+                c.curve_to(cx - rx * .55, hi[1] - ry * .10, cx + rx * .55, hi[1] - ry * .10, hi[0] + 3, cy + ry * .05)
+                c.set_line_width(6.5)
+                c.set_line_cap(cairo.LINE_CAP_ROUND)
+                c.set_source_rgba(*hexc(C["ink"]))
+                c.stroke()
             c.restore()
         for i, (s, (x, y), (mx, my)) in enumerate(self.brows):
             b = f.get("brow", (0, 0))
@@ -162,6 +171,21 @@ class Actor(P.Puppet):
                 c.translate(o[0], o[1] - 3 * min(1, m["open"]))
                 put(c, s)
                 c.restore()
+        for i in range(int(f.get("tears", 0))):                  # slow drops from the eye down the cheek
+            q, lo, hi = self.eyes[i % len(self.eyes)]
+            u = (f["t"] * .30 + i * .43) % 1
+            x0, y0 = lo[0] + (hi[0] - lo[0]) * (.42 if i % 2 == 0 else .55), hi[1] - 2
+            y1 = y0 + 92 * u ** 1.5
+            a_ = min(1, 6 * u, 4 * (1 - u))
+            c.move_to(x0, y0)
+            c.curve_to(x0 - 3, y0 + (y1 - y0) * .4, x0 - 5, y0 + (y1 - y0) * .7, x0 - 4, y1)
+            c.set_line_width(5)
+            c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.set_source_rgba(.85, .95, 1, .45 * a_)
+            c.stroke()
+            c.arc(x0 - 4, y1, 5.5, 0, 7)
+            c.set_source_rgba(.85, .95, 1, .95 * a_)
+            c.fill()
         for i in range(int(f.get("sweat", 0))):
             u = (f["t"] * (.35 + .08 * i) + i * .37) % 1
             sx, sy = C["sweat"][i % len(C["sweat"])]
