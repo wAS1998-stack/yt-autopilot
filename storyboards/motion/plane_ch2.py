@@ -7,7 +7,7 @@ def stir(t, y=250):
 
 
 def ladle(c):
-    c.save(); c.rotate(.25); c.rectangle(-9, -60, 18, 330); c.set_source_rgb(.62, .40, .18); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke(); c.restore()
+    c.save(); c.rotate(.25); c.rectangle(-9, -60, 18, 440); c.set_source_rgb(.62, .40, .18); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke(); c.restore()
 
 
 @shot(None)
@@ -18,8 +18,9 @@ def s10a(c, t, u, d):                                           # the little sho
         for i, (v, sp_, s, o) in enumerate(((CAR, 260, .42, -500), (BUS, 200, .52, -1500))):
             x = o + sp_ * t
             c.save(); c.translate(x, 640 - CARS[v].get_height() / 2 * s + 60); c.scale(s, s); P.put(c, CARS[v], .5); c.restore() if x < 560 else c.restore()
-        act(c, SETH, 1010, 985, .56, t, DAY, (.5, .5), lid=.2, smile=.2, **stir(t), hold_n=ladle)
-        fig(c, DEGH, 1150, 1000, .62, 0, 0, sway=0); steam(c, 1150, 760, t, 6, 1.0)
+        r = t * 3.4                                             # he stands behind the fire and really stirs
+        act(c, SETH, 1100, 700, .56, t, DAY, (.45, .95), (0, -2), .22, smile=.25, legs=False, head=9, lean=5 + 2 * math.sin(r), arm_n={"hand": (735 + 60 * math.sin(r), 300 + 14 * math.cos(r)), "shape": "fist"}, arm_f={"hand": (775 + 60 * math.sin(r), 262 + 14 * math.cos(r)), "shape": "fist"}, hold_n=ladle)
+        shadow(c, 1130, 1002, 200, .4); fig(c, DEGH, 1130, stove(c, 1130, 1004, .78, t) + 8, .62, 0, 0, sway=0); steam(c, 1130, 690, t, 6, 1.0); light(c, GLOW, 1130, 970, 1.6, .30 + .08 * math.sin(t * 12))
         x, p, go_ = walk_in(1760, 1430, 1.0, 3.6, t, .53, 22)
         act(c, GOLU, x, 985, .53, t, DAY, (.5, .1), smile=.4, **{**p, "flip": True, "arm_n": {"up": 40, "bend": 96}}, hold_n=lambda q: (q.save(), q.translate(0, -30), prop(q, 0, 0, 0, .8, 0, False, [BIRYANI]), q.restore()))
     loc(c, "shop", mix(960, 1100, u / d), mix(545, 560, u / d), z, go)

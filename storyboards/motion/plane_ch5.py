@@ -197,19 +197,25 @@ LADY_ = CROWD[LADY]
 
 @shot(35, "सेठ ने")
 def s35b(c, t, u, d):                                           # the biggest pot comes down
-    y = mix(120, 1010, ez(t, T(35, "सेठ ने") + .1, T(35, "उतरवाई") + .1))
-    v = t - T(35, "उतरवाई") - .1
+    t1 = T(35, "उतरवाई")                                         # the two of them carry it in and set it down on that word
+    go_ = 1 - ez(t, t1 - .35, t1 - .15)
+    dn = ez(t, t1 - .1, t1 + .3)
+    X = mix(-620, 0, min(1, max(0, (u + .25) / (t1 - .15 - T(35, "सेठ ने") + .25))))
+    y = 915 + 95 * dn - 7 * abs(math.sin(t * 7)) * go_
+    v = t - t1 - .3
+    w1, w2 = P.walk(t * 7, 15), P.walk(-t * 7, 15)
+    leg = lambda w: {n: tuple(mix(r, q, go_) for r, q in zip(rest, w[n])) for n, rest in (("near", (2, 4)), ("far", (-3, 4)))}
     def go():
-        c.set_source_rgb(.72, .55, .32); c.set_line_width(9)
-        for x in (840, 1080):
-            c.move_to(960, -200); c.line_to(x, y - 330); c.stroke()
-        act(c, GOLU, 420, 1040, .58, t, NIGHT_, (.6, -.3 + .5 * ez(v, -.6, 0)), (6, -4), arm_n={"up": 100, "bend": 30}, arm_f={"up": 112, "bend": 24})
-        act(c, SETH, 1500, 1040, .60, t, NIGHT_, (.6, -.3), (3, -6), flip=True, arm_n={"up": 104, "bend": 26}, arm_f={"up": 90, "bend": 30})
+        rim = y - 215 * 1.05
+        shadow(c, 960 + X, 1012, 260, .4)
+        fig(c, DEGH, 960 + X, y, 1.05, 0, 0, sway=0)
+        for who, x, k, flip, L in ((GOLU, 700, .60, False, w1), (SETH, 1222, .62, True, w2)):
+            J = who.c["J"]; hy = 1040 - 575 * k
+            h = J["hip"][1] + (rim - hy) / k
+            act(c, who, x + X, 1040, k, t, NIGHT_, (.6, .5), (4, -6), sweat=2, flip=flip, lean=4 + 16 * dn * (1 - ez(t, t1 + .7, t1 + 1.1)), head=4, **leg(L), arm_n={"hand": (850, h), "shape": "fist"}, arm_f={"hand": (900, h - 16), "shape": "fist"})
         if v > 0:
             dust(c, 960, 1010, v, 14, 1.5)
-        shadow(c, 960, 1010, 330 * (y / 1010), .45)
-        fig(c, DEGH, 960, y, 1.05, 0, 0, sway=0)
-        steam(c, 960, y - 400, t, 8, 1.8, .34); light(c, GLOW, 960, y - 330, 4, .22)
+        steam(c, 960 + X, y - 330, t, 8, 1.8, .34); light(c, GLOW, 960 + X, y - 330, 4, .22)
     loc(c, "stall@n", 960, mix(560, 600, u / d), 1.08, go)
 
 
@@ -217,8 +223,8 @@ def s35b(c, t, u, d):                                           # the biggest po
 def s36a(c, t, u, d):                                           # tonight he is my guest
     def go():
         light(c, GLOW, 960, 900, 8, .25)
-        act(c, SETH, 900, 1130, 1.34, t, WARM, (.5, 0), (3, -6), .10, say=36, legs=False, arm_n={"up": 30 + 14 * VO.loud(t), "bend": 74}, arm_f={"up": 8, "bend": 30})
-        fig(c, DEGH, 1420, 1190, 1.45, 0, 0, sway=0); steam(c, 1420, 620, t, 8, 2.0, .3)
+        act(c, SETH, 900, 1130, 1.34, t, WARM, (.5, 0), (3, -6), .10, say=36, legs=False, lean=5, arm_n={"hand": (850 + 40 * math.sin(t * 3.2), 95 + 12 * math.cos(t * 3.2)), "shape": "fist"}, arm_f={"hand": (1010, 40 - 50 * VO.loud(t))}, hold_n=ladle)
+        fig(c, DEGH, 1225, 1200, 1.45, 0, 0, sway=0); steam(c, 1225, 700, t, 8, 2.0, .3)
     loc(c, "stall@n", 960, 540, mix(1.05, 1.14, u / d), go, 0, 3)
 
 
@@ -238,9 +244,10 @@ def serving(c, t, n=6, blur=0):
 def s36b(c, t, u, d):
     def go():
         light(c, GLOW, 700, 850, 8, .28)
-        act(c, SETH, 330, 1050, .58, t, WARM, (.6, .1), (4, -4), smile=.2, say=36, arm_n={"up": 60 + 14 * math.sin(t * 5), "bend": 40}, arm_f={"up": 40, "bend": 50})
-        fig(c, DEGH, 560, 1050, .74, 0, 0, sway=0); steam(c, 560, 760, t, 7, 1.3, .3)
-        serving(c, t)
+        q = .5 + .5 * math.sin(t * 5)
+        act(c, SETH, 395, 1050, .60, t, WARM, (.6, .3), (4, -4), smile=.2, say=36, lean=4, arm_n={"hand": (840 + 70 * q, 330 - 110 * q), "shape": "fist"}, arm_f={"hand": (980, 200)}, hold_n=ladle)
+        fig(c, DEGH, 535, stove(c, 535, 1056, .72, t) + 8, .66, 0, 0, sway=0); steam(c, 535, 720, t, 7, 1.3, .3)
+        c.save(); c.translate(130, 0); serving(c, t); c.restore()
     loc(c, "stall@n", mix(880, 1040, u / d), 640, 1.14, go)
     stamp(c, "FREE", 1500, 300, t - T(36, "पैसा"), -10, GREEN, 150)
 
@@ -743,9 +750,10 @@ def s54a(c, t, u, d):                                           # then they stoo
 def s54b(c, t, u, d):
     def go():
         light(c, GLOW, 700, 850, 8, .3)
-        act(c, SETH, 330, 1050, .58, t, WARM, (.6, .1), (4, -4), smile=.3, arm_n={"up": 60 + 14 * math.sin(t * 5), "bend": 40}, arm_f={"up": 40, "bend": 50})
-        fig(c, DEGH, 560, 1050, .74, 0, 0, sway=0); steam(c, 560, 760, t, 7, 1.3, .3)
-        serving(c, t)
+        q = .5 + .5 * math.sin(t * 5)
+        act(c, SETH, 395, 1050, .60, t, WARM, (.6, .3), (4, -4), smile=.3, lean=4, arm_n={"hand": (840 + 70 * q, 330 - 110 * q), "shape": "fist"}, arm_f={"hand": (980, 200)}, hold_n=ladle)
+        fig(c, DEGH, 535, stove(c, 535, 1056, .72, t) + 8, .66, 0, 0, sway=0); steam(c, 535, 720, t, 7, 1.3, .3)
+        c.save(); c.translate(130, 0); serving(c, t); c.restore()
     loc(c, "stall@n", mix(900, 1000, u / d), 640, 1.2, go)
     memory(c, t, .12); flash(c, u, .8, .25)
 
@@ -834,7 +842,7 @@ def s55d(c, t, u, d):                                           # the two of the
 for a_ in ((("bell_02", 27, None, -.4, .8), ("bell_02", 27, None, .4, .6), ("horn2", 27, "पीछे", .1, .5, -.4), ("horn2", 27, "पीछे", .9, .4, .5), ("footstep_concrete_000", 27, "और सामने", .1, .7), ("footstep_concrete_001", 27, "और सामने", .5, .7), ("footstep_concrete_002", 27, "और सामने", .9, .7), ("sting-bold-short", 27, "inspector", 0, .5),
             ("bell_01", 28, "छह", 0, .5), ("bass-sub-drop-medium", 28, "वरना", 0, .8), ("money-register", 29, "75", 0, .5), ("weld", 29, None, .1, .5, -.3, 4.0), ("notification-failure-fall", 29, "कबाड़", 0, .5), ("Hardcover Taps 1", 29, "कबाड़", .15, .9), ("metal_falling_02", 29, "कबाड़", .3, .7),
             ("engine", 30, "पीछे", 0, .7, -.4, 4.0), ("creak2", 30, "रस्सी", 0, 1.0, -.2), ("creak1", 30, "रस्सी", .7, .9, -.2), ("creak2", 30, "और टूट", 0, 1.0, -.2), ("clothflap", 30, "टूट", .02, 1.2, -.2), ("impact-heavy-hard", 30, "टूट", .04, .8, -.2), ("digital-denied", 30, "टूट", .5, .6), ("machine_03", 31, "Crane", 0, .5, .3, 3.0), ("metal_hit_05", 31, "कि पुल", 0, 1.2), ("cinematic-metal-big", 31, "कि पुल", 0, .7), ("digital-denied", 31, "घुसी", 0, .6),
-            ("notification-attention-soft", 32, None, .05, .6), ("notification-attention-soft", 32, None, .95, .6), ("heartbeat", 34, "और धीरे", 0, .6, 0, 5.0), ("creak3", 34, None, .3, .6), ("chain_01", 35, "सेठ ने", .1, .7), ("metal_slam_01", 35, "उतरवाई", .1, .9), ("steam", 35, "उतरवाई", .2, .4, 0, 2.0),
+            ("notification-attention-soft", 32, None, .05, .6), ("notification-attention-soft", 32, None, .95, .6), ("heartbeat", 34, "और धीरे", 0, .6, 0, 5.0), ("creak3", 34, None, .3, .6), ("footstep_concrete_000", 35, "सेठ ने", .0, .6), ("footstep_concrete_001", 35, "सेठ ने", .35, .6), ("footstep_concrete_002", 35, "सेठ ने", .7, .6), ("footstep_concrete_003", 35, "सेठ ने", 1.05, .6), ("metal_slam_01", 35, "उतरवाई", .1, .9), ("steam", 35, "उतरवाई", .2, .4, 0, 2.0),
             ("Ceramic Bowl 1", 36, "किसी से", .1, .5), ("Ceramic Bowl 3", 36, "पैसा", .3, .5), ("Good Thunk 1", 37, "सिर", .22, .9), ("Ceramic Bowl 1", 37, "डूबता", .2, .5, .3), ("Ceramic Bowl 3", 37, "डूबता", 1.1, .5, -.3), ("shimmer-long-soft", 37, "पर यही", 0, .6), ("riser-2s-soft", 37, "पर यही", .6, .5),
             ("creak3", 38, None, -.2, 1.0), ("impact-heavy-hard", 38, "टूटकर", .55, 1.3), ("cinematic-slam-big", 38, "टूटकर", .55, 1.0), ("bell_02", 38, "रात के", .8, .7), ("time-clock-fast", 38, "रात के", .1, .7, 0, 1.0), ("boom-hit-strong", 38, "चार", 0, 1.0),
             ("foley-paper-slide", 39, "तस्वीर", .2, .8), ("shimmer-medium-soft", 39, "दोनों", -.1, .7), ("shimmer-medium-soft", 40, "वो उसके", -.1, .5), ("bass-sub-drop-medium", 40, "ख़ुद", -.1, .8), ("water_flowing", 41, "Airport", 0, .5, 0, 4.0), ("Ceramic Bowl 1", 41, "Airport", .8, .4), ("shimmer-medium-sparkle", 42, "पापा, जहाज़", 0, .4), ("shimmer-long-bright", 42, "एक दिन", 0, .6),

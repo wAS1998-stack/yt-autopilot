@@ -120,3 +120,28 @@ def place(n, blur=0, k=1.0):
     if k != 1:
         a = cv2.convertScaleAbs(a, alpha=k)
     return P.surf(np.dstack([a, np.full(a.shape[:2], 255, np.uint8)]))
+
+
+def stove(c, x, y, s, t):
+    """A brick stove with burning logs, its floor at y; returns the height of its top."""
+    w, h = 330 * s, 150 * s
+    c.save(); c.translate(x - w / 2, y - h)
+    c.rectangle(0, 0, w, h); c.set_source_rgb(.62, .29, .20); c.fill_preserve(); c.set_source_rgb(.13, .07, .05); c.set_line_width(6 * s + 1); c.stroke()
+    c.set_line_width(3 * s + .5); c.set_source_rgba(.13, .07, .05, .6)
+    for r in range(1, 4):
+        c.move_to(0, h * r / 4); c.line_to(w, h * r / 4); c.stroke()
+    for r in range(4):
+        for i in range(1, 6):
+            q = w * (i - .5 * (r % 2)) / 5.5
+            c.move_to(q, h * r / 4); c.line_to(q, h * (r + 1) / 4); c.stroke()
+    c.move_to(w * .22, h); c.line_to(w * .22, h * .5); c.curve_to(w * .22, h * .12, w * .78, h * .12, w * .78, h * .5); c.line_to(w * .78, h); c.close_path(); c.set_source_rgb(.10, .05, .04); c.fill()
+    for i in range(5):
+        fx_, f = w * (.32 + .09 * i), h * (.48 + .12 * math.sin(t * 13 + i * 2.1))
+        for col, m in (((.96, .42, .08), 1), ((1, .82, .28), .55)):
+            c.move_to(fx_ - w * .06 * m, h * .94); c.curve_to(fx_ - w * .08 * m, h * .94 - f * .5 * m, fx_, h * .94 - f * .6 * m, fx_ + w * .012 * math.sin(t * 9 + i), h * .94 - f * m)
+            c.curve_to(fx_ + w * .02, h * .94 - f * .6 * m, fx_ + w * .08 * m, h * .94 - f * .5 * m, fx_ + w * .06 * m, h * .94); c.close_path(); c.set_source_rgb(*col); c.fill()
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for a, b in ((.14, .60), (.86, .40)):
+        c.move_to(w * a, h * 1.0); c.line_to(w * b, h * .86); c.set_source_rgb(.13, .07, .05); c.set_line_width(26 * s); c.stroke(); c.move_to(w * a, h * 1.0); c.line_to(w * b, h * .86); c.set_source_rgb(.45, .27, .14); c.set_line_width(17 * s); c.stroke()
+    c.restore()
+    return y - h
