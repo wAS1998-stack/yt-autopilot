@@ -46,6 +46,16 @@ def words(rep, out):
 
 
 def main(job, out):
+    if job.get("check"):                          # listens to lines that are already cut
+        out = Path(out)
+        out.mkdir(parents=True, exist_ok=True)
+        rep = []
+        for f in sorted(Path(job["check"]).glob("*.flac")):
+            (out / f.name).write_bytes(f.read_bytes())
+            rep.append({"name": f.stem})
+        words(rep, out)
+        json.dump(rep, open(out / "report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return
     if not os.environ.get("GEMINI_API_KEY"):
         raise SystemExit("GEMINI_API_KEY is not saved in the repository secrets yet")
     out = Path(out)
