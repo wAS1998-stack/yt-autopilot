@@ -12,6 +12,7 @@ import soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 
 import assemble_voice as AV
+import engine as E
 import pipeline as PL
 import puppet as P
 import sound as S
@@ -24,11 +25,13 @@ W, H, FPS, SR = 1920, 1080, 30, 48000
 class Voice:
     """Puts recorded lines [(file, start second)] on one track, lines captions up with the real pauses, and moves mouths."""
 
-    def __init__(self, rec, lines, texts, end):
+    def __init__(self, rec, lines, texts, end, words=None):
+        """words: {file name: start second of every written word}; with them every phrase appears exactly when it is said."""
         self.y, self.caps, self.span = np.zeros(int(end * SR), np.float32), [], []
         for (n, t), text in zip(lines, texts):
             x, _ = sf.read(Path(rec) / f"{n}.flac", dtype="float32")
             on = np.nonzero(np.abs(x) > .012)[0]
+            r0 = max(0, on[0] - 500) / SR
             x = x[max(0, on[0] - 500):on[-1] + 3000]
             raw = sp.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", "48000", "-ac", "1", "-i", "-", "-af", AV.EQ, "-f", "f32le", "-"], input=x.tobytes(), capture_output=True, check=True).stdout
             x = np.frombuffer(raw, np.float32).copy()
@@ -38,8 +41,16 @@ class Voice:
             k = int(t * SR)
             self.y[k:k + len(x)] += x[:len(self.y) - k]
             d = len(x) / SR
-            xs, ys, _, _ = AV.align(text, AV.gaps(x), d)
-            self.caps.append([(t + float(np.interp(a, xs, ys)), t + float(np.interp(b, xs, ys)), w) for a, b, w in AV.even(text, d)])
+            if words and n in words:
+                w, ch, i = [max(0, v - r0) for v in words[n]], [], 0
+                for _, _, c in E.caption_chunks(text, 0, 1):
+                    ch.append((i, c))
+                    i += len(c.split())
+                assert i == len(w), (n, i, len(w))
+                self.caps.append([(t + max(0, w[a] - .04), t + (w[ch[j + 1][0]] - .04 if j + 1 < len(ch) else d + .12), c) for j, (a, c) in enumerate(ch)])
+            else:
+                xs, ys, _, _ = AV.align(text, AV.gaps(x), d)
+                self.caps.append([(t + float(np.interp(a, xs, ys)), t + float(np.interp(b, xs, ys)), w) for a, b, w in AV.even(text, d)])
             self.span.append((round(t, 2), round(t + d, 2)))
         h = SR // FPS
         q = self.y[:len(self.y) // h * h].reshape(-1, h)
