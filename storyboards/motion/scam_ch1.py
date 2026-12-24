@@ -28,7 +28,7 @@ def a3(c, t, u, d):                                             # and then the w
         if t < e:
             man(c, GOLU, 900 + 3 * TREM(t), 1330, 1.7, t, "fear", ph(GOLU, t), Q.rest_f(t), say=3)
         else:
-            man(c, GOLU, 900, 1330, 1.7, t, "sly", Q.chest_n(GOLU, t), Q.rest_f(t), head=7, lid=.9 * w, look=(.1, 0), hold_n=lambda q: (q.save(), q.translate(6, -20), q.rotate(.3), cell(q, 1.15, back_=True), q.restore()))
+            man(c, GOLU, 900, 1330, 1.7, t, "sly", Q.near(GOLU, Q.phone_arm(GOLU, t), Q.chest_n(GOLU, t), ez(t, e, e + .24)), Q.rest_f(t), head=7, lid=.9 * w, look=(.1, 0), hold_n=lambda q: (q.save(), q.translate(6, -20), q.rotate(.3), cell(q, 1.15, back_=True), q.restore()))
     loc(c, "g_room", 960, 560, 1.18 + .12 * ez(t, e, e + .3), go, 0, 5)
 
 
@@ -54,7 +54,7 @@ def a5(c, t, u, d):                                             # it is the thie
 def a6(c, t, u, d):                                             # the money went the other way
     a, b, e = T(6, "जो"), T(6, "वो"), T(6, "10,480")
     s = abs(math.sin(t * 6))
-    two(c, t, u / d, lambda: man(c, GOLU, 930, 1180, 1.12, t, "happy", Q.cheer(t) if t > b else Q.rest(t), head=4 * math.sin(t * 3)), lambda: man(c, PIN, 1000, 1180 + 6 * s, 1.12, t, "cry", Q.head_both(PIN, t), col=COLD, flip=True, head=6))
+    two(c, t, u / d, lambda: man(c, GOLU, 930, 1180, 1.12, t, "happy", Q.mixp(Q.rest(t), Q.cheer(t), ez(t, b - .05, b + .22)), head=4 * math.sin(t * 3)), lambda: man(c, PIN, 1000, 1180 + 6 * s, 1.12, t, "cry", Q.head_both(PIN, t), col=COLD, flip=True, head=6))
     if t < a:
         stamp(c, "ठग!", 1440, 260, t - T(6), -8, RED, 210)
     elif t < b:
@@ -73,10 +73,10 @@ def a7(c, t, u, d):                                             # not police, no
             if t > a - .1:
                 fig(c, f, x, 1010, 1.1 * pop(t, a - .1 + .1 * i), t * 1.6, i, flip=x > 960)
         s = math.sin(t * 3.2)
-        man(c, GOLU, 1000 + 40 * math.sin(t * 1.2), 1020 - 12 * abs(s), .66, t, "happy", *((Q.hip_n(GOLU, t), Q.point_f(t, .5 + .5 * s, 84)) if (t - a) % 2.4 < 1.2 else (Q.cheer(t),)), col=DAY, legs=True, mouth={"open": .4 + .4 * abs(s), "wide": 1, "smile": .6})
+        man(c, GOLU, 1000 + 40 * math.sin(t * 1.2), 1020 - 12 * abs(s), .66, t, "happy", Q.mixp({**Q.rest_n(t), **Q.point_f(t, .5 + .5 * s, 84)}, Q.cheer(t), .5 - .5 * math.cos(math.pi * min(1, max(0, 2.6 * abs(((t - a) / 2.6) % 1 - .5) * 2 - .8)))) , col=DAY, legs=True, mouth={"open": .4 + .4 * abs(s), "wide": 1, "smile": .6})
     loc(c, "street", mix(900, 1010, u / d), 640, mix(1.06, 1.2, u / d), go)
     if t < a:
-        for s, x, q in (("Police", 640, "police"), ("Hacker", 1280, "hacker")):
+        for s, x, q in (("Police", 500, "police"), ("Hacker", 1440, "hacker")):
             k = pop(t, T(7, q)); chip(c, s, x, 250, k, (.10, .33, .62), 96)
             if k > .5:
                 c.move_to(x - 210, 330); c.line_to(x + 210, 170); c.set_source_rgb(.86, .1, .1); c.set_line_width(22); c.stroke()
@@ -87,8 +87,8 @@ def a7(c, t, u, d):                                             # not police, no
 @shot(8)
 def a8(c, t, u, d):                                             # acting does not run a house
     def go():
-        man(c, GOLU, 460, 1190, 1.25, t, "sad", Q.rest(t), col=DAY, tears=0, head=7)
-        man(c, MUK, 1400, 1200, 1.32, t, "sly", Q.belly_n(MUK, t), Q.give_f(t, lv(t)), say=8, col=DAY, flip=True, lean=3)
+        man(c, GOLU, 370, 1190, 1.25, t, "sad", Q.rest(t), col=DAY, tears=0, head=7)
+        man(c, MUK, 1510, 1200, 1.32, t, "sly", Q.belly_n(MUK, t), Q.give_f(t, lv(t)), say=8, col=DAY, flip=True, lean=3)
     loc(c, "street", 960, 560, mix(1.05, 1.14, u / d), go, 0, 5)
 
 
@@ -134,9 +134,9 @@ def a11t(c, t, u, d):                                           # title
 @shot(11)
 def b11(c, t, u, d):
     def go():
-        man(c, MAS, 1010, 1040, .74, t, "calm", Q.rest_n(t), Q.hold_f(t, 930, 200, lambda q: (q.save(), q.rotate(-.12), box(q, -70, -100, 140, 170, 6, (.55, .20, .16), INK, 5), q.restore())), col=(.6, .45, .25, .08), legs=True, look=(.6, .5), head=5, smile=.3)
+        man(c, MAS, 1010, 1040, .63, t, "calm", Q.rest_n(t), Q.hold_f(t, 930, 200, lambda q: (q.save(), q.rotate(-.12), box(q, -70, -100, 140, 170, 6, (.55, .20, .16), INK, 5), q.restore())), col=(.6, .45, .25, .08), legs=True, look=(.6, .5), head=5, smile=.3)
     loc(c, "m_home", mix(900, 980, u / d), 600, mix(1.04, 1.14, u / d), go)
-    cap_card(c, "एक हफ़्ता पहले", u, d, 960, 170, 96)
+    cap_card(c, "एक हफ़्ता पहले", u, d, 470, 190, 96)
 
 
 @shot(11, "यही number")
@@ -202,8 +202,8 @@ def b15(c, t, u, d):                                            # the last money
 @shot(15, "पोती")
 def b15b(c, t, u, d):
     def go():
-        man(c, MAS, 640, 1040, .74, t, "warm", Q.rest(t), col=(.6, .45, .25, .08), legs=True)
-        fig(c, MEERA, 1180, 1040, .98, t, 1); chip(c, "मीरा", 1180, 480, pop(t, T(15, "मीरा")), (.10, .33, .62), 72)
+        man(c, MAS, 660, 1040, .63, t, "warm", Q.rest(t), col=(.6, .45, .25, .08), legs=True)
+        fig(c, MEERA, 1150, 1040, .86, t, 1); chip(c, "मीरा", 1150, 545, pop(t, T(15, "मीरा")), (.10, .33, .62), 72)
     loc(c, "m_home", mix(880, 960, u / d), 620, mix(1.10, 1.2, u / d), go)
     chip(c, "फ़ीस ₹16,000", 1500, 180, pop(t, T(15, "फ़ीस")), RED, 80, "#ffffff", 3)
 
@@ -228,15 +228,15 @@ def b16(c, t, u, d):
 @shot(16, "और school")
 def b16b(c, t, u, d):
     loc(c, "school", 960, 540, 1.25, None, 0, 9, .75)
-    sletter(c, 960, 520 + 700 * (1 - ez(u, 0, .35)), 1.35, "SCHOOL", ("फ़ीस बाक़ी: ₹16,000", "आख़िरी दिन: शुक्रवार"), (.10, .33, .62), -2 + math.sin(t))
+    sletter(c, 960, 480 + 700 * (1 - ez(u, 0, .35)), 1.02, "SCHOOL", ("फ़ीस बाक़ी: ₹16,000", "आख़िरी दिन: शुक्रवार"), (.10, .33, .62), -2 + math.sin(t))
 
 
 @shot(16, "वरना")
 def b16c(c, t, u, d):
     def go():
-        man(c, MAS, 560, 1040, .74, t, "sad", Q.rest(t), col=GREY, legs=True)
-        tint(c, lambda: fig(c, MEERA_SAD, 1160, 1030, .98, t, 0, True), GREY)
-    loc(c, "m_home", mix(940, 1040, u / d), 640, mix(1.12, 1.3, u / d), go)
+        man(c, MAS, 600, 1040, .63, t, "sad", Q.rest(t), col=GREY, legs=True)
+        tint(c, lambda: fig(c, MEERA_SAD, 1130, 1030, .90, t, 0, True), GREY)
+    loc(c, "m_home", mix(940, 1000, u / d), 640, mix(1.10, 1.22, u / d), go)
     stamp(c, "नाम कटेगा!", 1420, 260, t - T(16, "कट"), -8, RED, 130)
 
 
@@ -251,7 +251,7 @@ def b17(c, t, u, d):
 @shot(18)
 def b18(c, t, u, d):
     h = ez(t, T(18, "लोग") - .2, T(18, "लोग") + .4)
-    loc(c, "m_home", 960, 540, mix(1.06, 1.24, u / d), lambda: man(c, MAS, 960, 1320, 1.65, t, "sad", {"arm_n": {**Q.arms_mix(Q.rest_n(t), Q.belly_n(MAS, t), MAS, h)}}, Q.rest_f(t), say=18, col=GREY, flip=True, head=10 - 4 * h), 0, 6)
+    loc(c, "m_home", 960, 540, mix(1.06, 1.24, u / d), lambda: man(c, MAS, 960, 1320, 1.65, t, "sad", {"arm_n": {**Q.arms_mix(Q.rest_n(t), Q.chest_n(MAS, t), MAS, h)}}, Q.rest_f(t), say=18, col=GREY, flip=True, head=10 - 4 * h), 0, 6)
 
 
 @shot(19)

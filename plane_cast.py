@@ -95,6 +95,8 @@ CROWD_V3 = [LAUGH1, POINTER, LAUGH2, MOTHER, JUMP, CLAP, SELFIE, FAMILY]
 
 def fig(c, s, x, y, k, t=0.0, seed=0, flip=False, rot=0.0, sway=1.0, sy=1.0, alpha=1.0):
     """A whole figure standing at x, y (its feet), breathing a little."""
+    if k < .03:
+        return
     w, h = s.get_width() / 2, s.get_height() / 2                   # grow() doubles the size
     c.save()
     c.translate(x, y)

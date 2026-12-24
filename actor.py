@@ -229,9 +229,16 @@ class Actor(P.Puppet):
         c.scale(k, k)
         c.rotate(-math.radians(up))
         if TRACE is not None:
-            m = c.get_matrix()
-            u2 = math.radians(bend)
-            TRACE.append((id(self), "far" if shade else "near", m.transform_point(0, 0), m.transform_point(0, L1 / k), m.transform_point(L2 / k * math.sin(u2), L1 / k + L2 / k * math.cos(u2)), abs(k * m.xx + 0 * k) + abs(m.yx)))
+            m, u2, r = c.get_matrix(), math.radians(bend), math.radians(up)
+
+            def at(x, y):                                        # a place of the body, seen on the screen
+                x, y = (x - joint[0]) / k, (y - joint[1]) / k
+                return m.transform_point(x * math.cos(r) - y * math.sin(r), x * math.sin(r) + y * math.cos(r))
+            C = self.c
+            q = C["head_k"]
+            hc = at(J["neck_b"][0] + (C["eyes"][0][0] - J["neck"][0]) * q, J["neck_b"][1] + (C["eyes"][0][1] + 30 - J["neck"][1]) * q)
+            TRACE.append(dict(who=id(self), arm="far" if shade else "near", s=m.transform_point(0, 0), e=m.transform_point(0, L1 / k), h=m.transform_point(L2 / k * math.sin(u2), L1 / k + L2 / k * math.cos(u2)),
+                              head=hc, chest=[at(*J["sh_n"]), at(*J["sh_f"]), at(*J["hip_f"]), at(*J["hip_n"])], size=math.dist(at(0, 0), at(100, 0)) / 100))
         c.save()
         c.translate(0, L1 / k)
         c.rotate(-math.radians(bend))

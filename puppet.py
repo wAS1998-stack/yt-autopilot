@@ -49,7 +49,9 @@ def put(c, s, k=1.0 / UP, alpha=1.0):
     c.scale(k, k)
     c.set_source_surface(s, 0, 0)
     c.get_source().set_filter(cairo.FILTER_GOOD)
-    c.paint_with_alpha(alpha) if alpha < 1 else c.paint()
+    q = c.get_matrix()
+    if abs(q.xx * q.yy - q.xy * q.yx) > 2e-5:                    # too small to see
+        c.paint_with_alpha(alpha) if alpha < 1 else c.paint()
     c.restore()
 
 
