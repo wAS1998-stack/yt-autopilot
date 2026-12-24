@@ -61,7 +61,7 @@ jobs:
           TOPIC: ${{ github.event.inputs.topic }}
         run: |
           if [ "${{ github.event.inputs.mode }}" = "voices" ]; then python voice_test.py; exit 0; fi
-          if [ "${{ github.event.inputs.mode }}" = "record" ]; then python record_voice.py "$TOPIC" output/pictures 4; exit 0; fi
+          if [ "${{ github.event.inputs.mode }}" = "record" ]; then python record_voice.py "$TOPIC" output/pictures "${MINUTES_ONLY:-4}"; exit 0; fi
           if [ "${{ github.event.inputs.mode }}" = "pictures" ]; then python make_pictures.py "$TOPIC" "$MINUTES_ONLY"; exit 0; fi
           ARGS=(--minutes "$MINUTES")
           if [ -n "$TOPIC" ]; then ARGS+=(--topic "$TOPIC"); fi
