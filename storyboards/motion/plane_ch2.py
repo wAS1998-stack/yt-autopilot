@@ -167,7 +167,7 @@ def s14a(c, t, u, d):
 @shot(14, "एक retired")
 def s14b(c, t, u, d):
     q = ez(u, 0, 1.2)
-    loc(c, "auction", mix(1300, 1560, q), mix(540, 500, q), mix(1.3, 2.3, q))
+    loc(c, "auction", mix(1300, 1560, q) - 36 * u / d, mix(540, 500, q), mix(1.3, 2.18, q) + .34 * u / d, lambda: birds(c, t, 1330, 292, 6, .55))
     a, b = T(14, "Engine"), T(14, "पंख")
     for s, y, w_ in (("Engine", 230, a), ("पंख", 400, b)):
         k = pop(t, w_)

@@ -38,7 +38,17 @@ def chip(c, s, x, y, k=1.0, fill=RED, size=64, col="#ffffff", rot=0, alpha=1.0):
     c.restore()
 
 
-def clock(c, x, y, r, minutes, k=1.0):
+def birds(c, t, x, y, n=5, k=1.0, col=(.16, .12, .14)):
+    """A few birds crossing the sky."""
+    for i in range(n):
+        X, Y = x + (t * (46 + 7 * (i % 3)) + i * 83) % 700, y + 34 * k * (i % 3) + 10 * k * math.sin(t * 1.3 + i)
+        f = math.sin(t * 9 + i * 1.7) * 9 * k
+        w = (15 + 3 * (i % 2)) * k
+        c.move_to(X - w, Y - f); c.curve_to(X - w * .5, Y - f * .9 - 5 * k, X - w * .2, Y - 2 * k, X, Y); c.curve_to(X + w * .2, Y - 2 * k, X + w * .5, Y - f * .9 - 5 * k, X + w, Y - f)
+        c.set_source_rgba(*col, .85); c.set_line_width(3.2 * k); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+
+
+def clock(c, x, y, r, minutes, k=1.0, sec=None):
     if k <= .02:
         return
     c.save(); c.translate(x, y); c.scale(k, k)
@@ -51,6 +61,9 @@ def clock(c, x, y, r, minutes, k=1.0):
         c.set_line_width(r * (.05 if i % 3 == 0 else .025)); c.set_source_rgb(*INK); c.stroke()
     for a, l, w in ((minutes / 720 * 2 * math.pi, .48, .075), (minutes / 60 * 2 * math.pi, .72, .05)):
         c.move_to(0, 0); c.line_to(math.sin(a) * r * l, -math.cos(a) * r * l); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_width(r * w); c.set_source_rgb(*INK); c.stroke()
+    if sec is not None:                                          # a red hand that never rests
+        a = sec * 2.1
+        c.move_to(-math.sin(a) * r * .16, math.cos(a) * r * .16); c.line_to(math.sin(a) * r * .80, -math.cos(a) * r * .80); c.set_line_width(r * .022); c.set_source_rgb(*RED); c.stroke()
     c.arc(0, 0, r * .06, 0, 7); c.set_source_rgb(*RED); c.fill()
     c.restore()
 

@@ -216,7 +216,7 @@ def s62a(c, t, u, d):
 
 @shot(62, "इस बार")
 def s62b(c, t, u, d):
-    loc(c, "home", 960, 600, 1.4, None, 0, 8, .8)
+    loc(c, "home", 960, 600, mix(1.35, 1.62, u / d), None, 0, 8, .8)
     q = T(62, "घर के")
     if t < q:
         envelope(c, 960, 480, 1.5 + .05 * math.sin(t * 6), "BANK", -3 + 2 * math.sin(t * 9))
@@ -276,7 +276,7 @@ def s64a(c, t, u, d):
 @shot(64, "खिड़की")
 def s64b(c, t, u, d):                                           # one seat is never sold
     q = ez(t, T(64, "उस पर") - .3, T(64, "पुरानी"))
-    loc(c, "window", mix(960, 1500, q), mix(560, 620, q), mix(1.05, 2.0, q), lambda: (seat_photo(c, t), chip(c, "Reserved", 1205, 584, pop(u, .3), (.45, .30, .12), 38, "#ffe9b0"), light(c, GLOW, 880, 330, 5, .25)))
+    loc(c, "window", mix(960, 1500, q), mix(560, 620, q), mix(1.05, 1.95, q) + .16 * u / d, lambda: (seat_photo(c, t), chip(c, "Reserved", 1205, 584, pop(u, .3), (.45, .30, .12), 38, "#ffe9b0"), light(c, GLOW, 880, 330, 5, .25)))
     for i in range(14):
         light(c, GLOW, (i * 197 + 12 * t) % 1920, (i * 131 + 18 * math.sin(t * .6 + i)) % 900, .16, .5 + .3 * math.sin(t * 2 + i))
 

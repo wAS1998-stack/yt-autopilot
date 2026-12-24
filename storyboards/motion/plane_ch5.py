@@ -116,13 +116,13 @@ def s31(c, t, u, d):                                            # second try: a 
     v = t - hit
     sh = 9 * math.exp(-v * 5) * math.sin(v * 70) if v > 0 else 0
     evening(c, 900, 1.05, 20, .3, ROAD_N)
-    c.save(); cam(c, mix(1400, 1330, ez(u, 0, 3)), 620, mix(1.02, 1.18, ez(t, hit - .5, hit + .4)))
+    c.save(); cam(c, mix(1400, 1330, ez(u, 0, 3)), 620, mix(1.02, 1.18, ez(t, hit - .5, hit + .4)) + .035 * max(0, t - hit))
     c.save(); c.translate(-760, 0)
     for px in (1020,):
         c.save(); c.translate(px, 676); c.scale(1.2, .51); tint(c, lambda: P.put(c, PIER, .5), (.04, .04, .16, .45)); c.restore()
     deck_at(c, 140, 503, 1.25, sh * .4); c.restore()
     shadow(c, x + 40, 1000, 480, .4)
-    tint(c, lambda: fig(c, CRANE, x + 30, 1012, 1.62, 0, 0, flip=True, rot=(-1.2 * math.exp(-v * 4) if v > 0 else 0), sway=0), NIGHT_)
+    tint(c, lambda: fig(c, CRANE, x + 30, 1012, 1.62, 0, 0, flip=True, rot=(-1.2 * math.exp(-v * 4) if v > 0 else 0) + .16 * math.sin(t * 2.2), sway=0), NIGHT_)
     if v > 0:
         spark(c, x - 340, 560, t, math.exp(-v * 1.2), 30, 1.0); dust(c, x - 340, 580, v, 14, 1.4)
     c.restore()
@@ -294,9 +294,9 @@ def s38a(c, t, u, d):                                           # a piece of the
 
 @shot(38, "रात के")
 def s38b(c, t, u, d):
-    loc(c, "stall@n", 960, 540, 1.1, None, 0, 9, .45)
+    loc(c, "stall@n", 960 + 40 * u / d, 540, mix(1.08, 1.30, u / d), None, 0, 9, .45)
     m = mix(11 * 60, 14 * 60, ez(u, .1, 1.2))
-    clock(c, 560, 470, 270, m, pop(u, .02)); word(c, txt("रात 2:00", 104, "#ffffff", "#140a06", 11), 560, 850, pop(u, .8))
+    clock(c, 560, 470, 270, m, pop(u, .02), t); word(c, txt("रात 2:00", 104, "#ffffff", "#140a06", 11), 560, 850, pop(u, .8))
     k = pop(t, T(38, "चार"))
     word(c, txt("4 घंटे", 260, "#ff5a3a", "#200604", 18), 1370, 440, k * (1 + .03 * math.sin(t * 8))); word(c, txt("बाक़ी", 110, "#ffffff", "#140a06", 10), 1370, 650, k)
 
@@ -678,10 +678,10 @@ def s50(c, t, u, d):
 
 @shot(51)
 def s51a(c, t, u, d):
-    loc(c, "under26", 956, 600, 1.12, lambda: (wheel(c, 640, 760, 1.5, 1.5), wheel(c, 1270, 760, 1.5, 1.5)))
+    loc(c, "under26", 956, 600, mix(1.08, 1.26, u / d), lambda: (wheel(c, 640, 760, 1.5, 1.5), wheel(c, 1270, 760, 1.5, 1.5)))
     k = pop(t, T(51, "घड़ी"))
     if k > .02:
-        dark(c, .45 * min(1, k)); clock(c, 960, 420, 240, 320, k); word(c, txt("5:20", 150, "#ff5a3a", "#200604", 14), 960, 790, k)
+        dark(c, .45 * min(1, k)); clock(c, 960, 420, 240, 320, k, t); word(c, txt("5:20", 150, "#ff5a3a", "#200604", 14), 960, 790, k)
 
 
 @shot(51, "Inspector")
@@ -714,13 +714,13 @@ def s52b(c, t, u, d):
 
 @shot(53)
 def s53a(c, t, u, d):
-    loc(c, "jam@h", mix(900, 1010, ez(u, 0, 1)), mix(560, 680, ez(u, 0, 1)), mix(1.05, 1.35, ez(u, 0, 1)), lambda: (shadow(c, 960, 1000, 520, .4), tint(c, lambda: fig(c, CEMENT, 960, 1005, 1.7, 0, 0, sway=0), (.05, .06, .24, .12))))
+    loc(c, "jam@h", mix(900, 1010, ez(u, 0, 1)), mix(560, 680, ez(u, 0, 1)), mix(1.05, 1.32, ez(u, 0, 1)) + .10 * u / d, lambda: (lamps_blink(c, t), shadow(c, 960, 1000, 520, .4), tint(c, lambda: fig(c, CEMENT, 960, 1005, 1.7, 0, 0, sway=0), (.05, .06, .24, .12))))
     chip(c, "सीमेंट", 420, 200, pop(t, T(53, "सीमेंट")), (.35, .35, .40), 100, "#ffffff", -4)
 
 
 @shot(53, "पर दो सौ")
 def s53b(c, t, u, d):
-    loc(c, "jam@h", 960, 560, 1.1, None, 0, 8, .5)
+    loc(c, "jam@h", 960 + 50 * u / d, 560, mix(1.08, 1.28, u / d), None, 0, 8, .5)
     for i in range(10):
         k = pop(u, .05 * i, .22)
         r = 0 if i < 4 else 1 if i < 7 else 2 if i < 9 else 3
