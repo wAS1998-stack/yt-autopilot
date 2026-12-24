@@ -1,0 +1,36 @@
+{
+ "raw": true,
+ "style": "Flat 2D Indian cartoon style for a cut-out animated series: clean bold dark-brown ink outlines of even thickness, flat colours with one simple shadow tone, no gradients, no texture, appealing exaggerated proportions. No text, no letters, no numbers, no logo, no watermark.",
+ "pictures": {
+  "golu": {
+   "prompt": "Cut-out animation puppet parts sheet of ONE character, all parts at the same scale, drawn in three-quarter view facing right, each part completely separate with wide empty space between the parts, nothing overlapping, nothing touching the edges. Exactly six parts, in two rows. Top row from left to right: (1) the head with hair, ears and a short neck, the eyes are completely blank white with NO pupils, and there is NO mouth at all, only smooth empty skin between nose and chin; (2) the torso from shoulders to hips WITHOUT head, WITHOUT arms and WITHOUT legs; (3) one complete upper arm with short sleeve hanging straight down, with a rounded end at the elbow. Bottom row from left to right: (4) one forearm with a relaxed open hand hanging straight down, rounded end at the elbow; (5) one thigh in trousers hanging straight down, rounded end at the knee; (6) one lower leg in trousers with shoe, straight down, shoe pointing right, rounded end at the knee. Transparent background. The character: Golu, a chubby cheerful 28-year-old Indian man with round cheeks, a big belly, messy curly black hair, light stubble, thick eyebrows, wearing a mustard-yellow t-shirt, blue jeans and white sneakers.",
+   "size": "1536x1024",
+   "quality": "medium",
+   "background": "transparent"
+  },
+  "owner": {
+   "prompt": "Cut-out animation puppet parts sheet of ONE character, all parts at the same scale, drawn in three-quarter view facing right, each part completely separate with wide empty space between the parts, nothing overlapping, nothing touching the edges. Exactly six parts, in two rows. Top row from left to right: (1) the head with hair, ears and a short neck, the eyes are completely blank white with NO pupils, and there is NO mouth at all, only smooth empty skin between nose and chin; (2) the torso from shoulders to hips WITHOUT head, WITHOUT arms and WITHOUT legs; (3) one complete upper arm with long sleeve hanging straight down, with a rounded end at the elbow. Bottom row from left to right: (4) one forearm with a relaxed open hand hanging straight down, rounded end at the elbow; (5) one thigh in trousers hanging straight down, rounded end at the knee; (6) one lower leg in trousers with shoe, straight down, shoe pointing right, rounded end at the knee. Transparent background. The character: a thin sly 55-year-old Indian restaurant owner with slicked-back grey hair, a long nose, a thin pencil moustache, sharp arched eyebrows, small round gold spectacles pushed up on his forehead, wearing a maroon band-collar suit with gold buttons, gold rings, maroon trousers and black shoes; his sleeves are long down to the wrist.",
+   "size": "1536x1024",
+   "quality": "medium",
+   "background": "transparent"
+  },
+  "hall": {
+   "prompt": "Background painting for animation: inside a warm busy Indian family buffet restaurant in the evening, seen straight from the front at eye level. A long buffet counter with many shining steel dishes and steaming food runs along the back wall in the middle distance, hanging yellow lamps above it, red curtains, wooden pillars, a wide empty wooden floor fills the whole lower third. No people at all.",
+   "size": "1536x1024"
+  },
+  "kitchen": {
+   "prompt": "Background painting for animation: a dark restaurant kitchen at night seen straight from the front, big pots on burning stoves on the left, hanging ladles, steam, deep blue shadows, on the right a swinging door with a round window through which strong warm orange light from the dining hall shines in. Mysterious thriller mood. The middle and the floor are empty. No people at all.",
+   "size": "1536x1024"
+  },
+  "props": {
+   "prompt": "Sheet of separate cartoon objects in a neat grid, 4 columns and 3 rows, wide empty space between them, nothing overlapping: a steel plate heaped with rice, curry and bread seen from a low side angle; the same steel plate empty and dirty seen from a low side angle; a big glass of orange soft drink with ice; a golden fried samosa; a roasted chicken leg; a round puffed bread; a bowl of orange curry; a plate of fried noodles; a bowl of white rice; a slice of pizza; two orange sweet syrup balls in a small bowl; a steel spoon full of rice held upright. Transparent background.",
+   "size": "1536x1024",
+   "background": "transparent"
+  },
+  "table": {
+   "prompt": "One long wooden restaurant dining table with a red table cloth seen straight from the front at seated eye level, the table top is a thin strip and the cloth hangs down in front, filling the full width of the picture from the left edge to the right edge, placed in the lower half, nothing on the table, empty above it. Transparent background.",
+   "size": "1536x1024",
+   "background": "transparent"
+  }
+ }
+}

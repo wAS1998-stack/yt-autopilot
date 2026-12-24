@@ -30,6 +30,7 @@ out = Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 many = int(sys.argv[3]) if len(sys.argv) > 3 else 0
 cfg = P.load_config()
+VOICE = dict(cfg["voice"])
 rep = []
 
 
@@ -49,8 +50,9 @@ def check(x, name, want):
 
 for i, sc in enumerate(sb["scenes"]):
     want = spoken.say(sc["narration"])
+    cfg["voice"].update({**VOICE, **sc.get("voice", {})})
     for k, temp in enumerate((0.6, 0.45, 0.75) if i < many else (0.6,)):
-        cfg["voice"]["sarvam_temperature"] = temp
+        cfg["voice"]["sarvam_temperature"] = sc.get("voice", {}).get("sarvam_temperature", temp)
         for attempt in range(3):
             try:
                 x = P._sarvam_say(want, cfg)

@@ -1,0 +1,41 @@
+{
+ "scenes": [
+  {
+   "narration": "399 रुपये... और खाना Unlimited! Golu सुबह से भूखा बैठा था।",
+   "show": "₹399... और खाना Unlimited! Golu सुबह से भूखा बैठा था।"
+  },
+  {
+   "narration": "पहली plate... तीसरी plate... सातवीं plate!",
+   "show": "पहली plate... तीसरी plate... सातवीं plate!"
+  },
+  {
+   "narration": "आज तो मैंने पूरा restaurant ही लूट लिया!",
+   "show": "आज तो मैंने पूरा restaurant ही लूट लिया!",
+   "voice": {
+    "sarvam_speaker": "amit_hi_conversational",
+    "sarvam_temperature": 0.9
+   }
+  },
+  {
+   "narration": "लेकिन kitchen के अंधेरे में खड़ा मालिक... मुस्कुरा रहा है।",
+   "show": "लेकिन kitchen के अंधेरे में खड़ा मालिक... मुस्कुरा रहा है।"
+  },
+  {
+   "narration": "खाओ बेटा... और खाओ।",
+   "show": "खाओ बेटा... और खाओ।",
+   "voice": {
+    "sarvam_speaker": "mukul_hi_suspense",
+    "sarvam_temperature": 0.8,
+    "sarvam_pace": 0.9
+   }
+  },
+  {
+   "narration": "क्योंकि एक बड़ी buffet company के अपने हिसाब में, सौ रुपये के bill में से खाने पर लगते हैं... सिर्फ़ 35 रुपये!",
+   "show": "क्योंकि एक बड़ी buffet company के अपने हिसाब में, ₹100 के bill में से खाने पर लगते हैं... सिर्फ़ ₹35!"
+  },
+  {
+   "narration": "तो असल में... लुटा कौन?",
+   "show": "तो असल में... लुटा कौन?"
+  }
+ ]
+}

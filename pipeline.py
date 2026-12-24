@@ -456,12 +456,12 @@ def _img_cloudflare(prompt, seed):
     return base64.b64decode(r.json()["result"]["image"])
 
 
-def _openai_image(prompt, cfg, quality, ref=None):
+def _openai_image(prompt, cfg, quality, ref=None, **extra):
     """One picture from OpenAI. With ref (a PNG path), the hero in that picture is kept the same."""
     im = cfg["images"]
     auth = {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]}
     base = {"model": im.get("openai_model", "gpt-image-2.5-sunburst"), "prompt": prompt,
-            "size": im.get("openai_size", "1536x1024"), "quality": quality}
+            "size": im.get("openai_size", "1536x1024"), "quality": quality, **extra}
     if ref:
         with open(ref, "rb") as fh:
             r = requests.post("https://api.openai.com/v1/images/edits", headers=auth, data=base,
