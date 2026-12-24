@@ -32,37 +32,57 @@ def ask(model, voice, lines):
         time.sleep(wait)
 
 
+def words(rep, out):
+    """Writes down what was really said, and when."""
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"], check=True)
+    import numpy as np
+    from faster_whisper import WhisperModel
+    m = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+    for r in rep:
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out / (r["name"] + ".flac")), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], check=True, capture_output=True).stdout
+        seg, _ = m.transcribe(np.frombuffer(pcm, np.float32), language="hi", word_timestamps=True)
+        r["words"] = [[round(w.start, 2), round(w.end, 2), w.word.strip()] for s in seg for w in s.words]
+        print(r["name"], " ".join(w[2] for w in r["words"]), flush=True)
+
+
 def main(job, out):
     if not os.environ.get("GEMINI_API_KEY"):
         raise SystemExit("GEMINI_API_KEY is not saved in the repository secrets yet")
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rep, made = [], []
+    if job.get("from_run"):                       # recordings already made: take them from that run, ask for nothing again
+        subprocess.run(["gh", "run", "download", str(job["from_run"]), "-D", "/tmp/old", "-R", os.environ["GITHUB_REPOSITORY"]], check=True,
+                       env={**os.environ, "GH_TOKEN": os.environ["GITHUB_TOKEN"]})
     for n, t in enumerate(job["takes"]):
         lines = [l for l in job["lines"] if l["who"] == t["who"] and (not t.get("ids") or l["id"] in t["ids"])]
-        data, mime = ask(job["gemini"], t["voice"], lines)
-        if n < len(job["takes"]) - 1:
-            time.sleep(21)
-        if not data:
-            continue
         name = f"{t['who']}_{t['voice']}"
-        raw = out / (name + ".bin")
-        raw.write_bytes(data)
-        fmt = [] if data[:4] == b"RIFF" else ["-f", "s16le", "-ar", "24000", "-ac", "1"]
-        subprocess.run(["ffmpeg", "-y", "-v", "error", *fmt, "-i", str(raw), "-c:a", "flac", str(out / (name + ".flac"))], check=True)
-        raw.unlink()
+        mime = "kept"
+        if job.get("from_run"):
+            old = next(Path("/tmp/old").rglob(name + ".flac"), None)
+            if not old:
+                continue
+            (out / (name + ".flac")).write_bytes(old.read_bytes())
+        else:
+            data, mime = ask(job["gemini"], t["voice"], lines)
+            if n < len(job["takes"]) - 1:
+                time.sleep(21)
+            if not data:
+                continue
+            raw = out / (name + ".bin")
+            raw.write_bytes(data)
+            fmt = [] if data[:4] == b"RIFF" else ["-f", "s16le", "-ar", "24000", "-ac", "1"]
+            subprocess.run(["ffmpeg", "-y", "-v", "error", *fmt, "-i", str(raw), "-c:a", "flac", str(out / (name + ".flac"))], check=True)
+            raw.unlink()
         made.append(name)
         rep.append({"name": name, "mime": mime, "lines": [l["id"] for l in lines], "want": [l["text"] for l in lines]})
         print("made", name, mime, flush=True)
     if not made:
         raise SystemExit("no voice was recorded")
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"], check=True)
-    from faster_whisper import WhisperModel
-    m = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
-    for r in rep:
-        seg, _ = m.transcribe(str(out / (r["name"] + ".flac")), language="hi", word_timestamps=True)
-        r["words"] = [[round(w.start, 2), round(w.end, 2), w.word.strip()] for s in seg for w in s.words]
-        print(r["name"], " ".join(w[2] for w in r["words"]), flush=True)
+    try:
+        words(rep, out)
+    except Exception as e:                        # a failed check must never lose the recordings
+        print("check failed:", repr(e)[:600], flush=True)
     json.dump(rep, open(out / "report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
