@@ -1,0 +1,303 @@
+"""Second generation cut-out actors: natural Indian faces with real irises, moustaches that lie over a speaking mouth, three hand shapes, and a neck that sits inside the collar."""
+import math
+
+import cairocffi as cairo
+import cv2
+import numpy as np
+
+import puppet as P
+from puppet import grow, hexc, put, surf
+
+
+def _mask(a, o, pts):
+    m = np.zeros(a.shape[:2], np.uint8)
+    cv2.fillPoly(m, [np.round(np.array(pts, float) - o).astype(np.int32)], 255, cv2.LINE_AA)
+    return m
+
+
+class Actor(P.Puppet):
+    def __init__(self, png, cfg):
+        img = cv2.imread(png, -1)
+        self.c, self.part = cfg, {}
+        for n, (x, y, w, h) in cfg["box"].items():
+            p = 6
+            o = (max(0, x - p), max(0, y - p))
+            a = img[o[1]:y + h + p, o[0]:x + w + p].copy()
+            if n == "head":
+                self._face(a, o)
+                continue
+            if n in ("upper", "thigh"):                          # its far end melts into the next part: no line across elbow and knee
+                J = cfg["J"]
+                p0, p1 = (J["shoulder_u"], J["elbow_u"]) if n == "upper" else (J["hip_t"], J["knee_t"])
+                u = np.array(p1, float) - p0
+                u /= np.hypot(*u)
+                yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]
+                d = (xx + o[0] - p1[0]) * u[0] + (yy + o[1] - p1[1]) * u[1]
+                a[..., 3] = (a[..., 3] * np.clip(1 - (d + 14) / 16, 0, 1)).astype(np.uint8)
+            self.part[n] = (surf(grow(a)), o)
+
+    def _face(self, a, o):
+        C = self.c
+        for q in C.get("wipe", []):
+            a[_mask(a, o, q) > 90] = 0
+        self.eyes, self.brows = [], []
+        for ex, ey in C["eyes"]:
+            m = (a[..., :3].min(2) > 215).astype(np.uint8)
+            _, l = cv2.connectedComponents(m)
+            m = (l == l[ey - o[1], ex - o[0]]).astype(np.uint8)
+            q, _ = cv2.findContours(cv2.dilate(m, np.ones((3, 3), np.uint8)), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            q = max(q, key=cv2.contourArea)[:, 0].astype(float) + o
+            q = np.stack([np.convolve(np.r_[q[-3:, k], q[:, k], q[:3, k]], np.ones(7) / 7, "valid") for k in (0, 1)], 1)
+            self.eyes.append((q[::2], q.min(0), q.max(0)))
+        dark = a[..., :3].astype(int).sum(2)
+        for pts in C["brows"]:
+            m = ((dark < 300) & (_mask(a, o, pts) > 120)).astype(np.uint8)
+            m = cv2.dilate(m, np.ones((3, 3), np.uint8))
+            b = a.copy()
+            b[..., 3] = cv2.GaussianBlur(m * 255, (3, 3), 0)
+            ys, xs = np.nonzero(m)
+            x0, x1, y0, y1 = xs.min() - 3, xs.max() + 4, ys.min() - 3, ys.max() + 4
+            a[..., :3] = cv2.inpaint(a[..., :3].copy(), cv2.dilate(m, np.ones((5, 5), np.uint8)), 4, cv2.INPAINT_TELEA)
+            self.brows.append((surf(grow(b[y0:y1, x0:x1])), (x0 + o[0], y0 + o[1]), ((x0 + x1) / 2 + o[0], (y0 + y1) / 2 + o[1])))
+        self.tash = None
+        if "tash" in C:
+            m = ((dark < 330) | (np.ptp(a[..., :3].astype(int), axis=2) < 45)) & (_mask(a, o, C["tash"]) > 120)
+            b = a.copy()
+            b[..., 3] = cv2.GaussianBlur(cv2.morphologyEx(m.astype(np.uint8) * 255, cv2.MORPH_CLOSE, np.ones((5, 5))), (3, 3), 0)
+            self.tash = (surf(grow(b)), o)
+        neck = a.copy()
+        nm = _mask(a, o, C["neck_cut"])
+        neck[..., 3] = np.minimum(neck[..., 3], nm)
+        h = len(neck)
+        low = h - 1 - np.argmax(neck[::-1, :, 3] > 60, axis=0)
+        f = np.clip((low[None] - np.arange(h)[:, None] - 6) / 16., 0, 1)
+        neck[..., 3] = (neck[..., 3] * f).astype(np.uint8)
+        self.part["neck"] = (surf(grow(neck)), o)
+        fc = a.copy()
+        fc[..., 3] = np.minimum(fc[..., 3], 255 - cv2.erode(nm, np.ones((3, 3), np.uint8)))
+        self.part["face"] = (surf(grow(fc)), o)
+
+    def head(self, c, f):
+        J, C = self.c["J"], self.c
+        self._p(c, "face", J["neck"])
+        c.save()
+        c.translate(-J["neck"][0], -J["neck"][1])
+        lx, ly = f.get("look", (0, 0))
+        big = f.get("wide", 1.0)
+        for i, (q, lo, hi) in enumerate(self.eyes):
+            cx, cy, rx, ry = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (hi[0] - lo[0]) / 2, (hi[1] - lo[1]) / 2
+            c.save()
+            if big != 1:
+                c.translate(cx, cy)
+                c.scale(1 + (big - 1) * .35, big)
+                c.translate(-cx, -cy)
+                c.move_to(*q[0])
+                for p in q[1:]:
+                    c.line_to(*p)
+                c.close_path()
+                c.set_source_rgba(*hexc(C["ink"]))
+                c.set_line_width(6)
+                c.stroke_preserve()
+                c.set_source_rgba(1, 1, 1, 1)
+                c.fill()
+            c.move_to(*q[0])
+            for p in q[1:]:
+                c.line_to(*p)
+            c.close_path()
+            c.clip()
+            r = ry * 1.02 * f.get("iris", 1) / (big ** .8)
+            px, py = cx + lx * (rx - r * .7), cy + ly * ry * .45
+            c.save()
+            c.translate(px, py)
+            c.scale(1, 1 / big)
+            for rr, col in ((r, "#1c0d07"), (r * .84, "#5a2f16"), (r * .50, "#0c0503")):
+                c.arc(0, 0, rr * (1 if big == 1 else 1.12), 0, 7)
+                c.set_source_rgba(*hexc(col))
+                c.fill()
+            c.arc(r * .30, -r * .36, r * .26, 0, 7)
+            c.set_source_rgba(1, 1, 1, .95)
+            c.fill()
+            c.restore()
+            g = cairo.LinearGradient(0, lo[1], 0, lo[1] + ry)              # soft shadow of the upper lid
+            g.add_color_stop_rgba(0, .15, .05, .05, .42)
+            g.add_color_stop_rgba(1, .15, .05, .05, 0)
+            c.set_source(g)
+            c.paint()
+            lid = min(1, max(0, f.get("lid", 0)))
+            for level, sgn in ((lid, 1), (f.get("low", 0), -1)):
+                if level <= 0:
+                    continue
+                e = lo[1] - 3 + (hi[1] - lo[1] + 6) * level if sgn > 0 else hi[1] + 3 - (hi[1] - lo[1] + 6) * level
+                bend = ry * .30 * sgn * (1 if sgn < 0 else (level - .35) * 1.6)
+
+                def edge():
+                    c.move_to(lo[0] - 4, e)
+                    c.curve_to(cx - rx * .4, e + bend, cx + rx * .4, e + bend, hi[0] + 4, e)
+                edge()
+                c.line_to(hi[0] + 4, lo[1] - 9 if sgn > 0 else hi[1] + 9)
+                c.line_to(lo[0] - 4, lo[1] - 9 if sgn > 0 else hi[1] + 9)
+                c.close_path()
+                c.set_source_rgba(*hexc(C["lid"]))
+                c.fill()
+                edge()
+                c.set_line_width(4.4)
+                c.set_source_rgba(*hexc(C["ink"]))
+                c.stroke()
+            c.restore()
+        for i, (s, (x, y), (mx, my)) in enumerate(self.brows):
+            b = f.get("brow", (0, 0))
+            b = b[i] if isinstance(b[0], (tuple, list)) else b
+            c.save()
+            c.translate(mx, my - b[0])
+            c.rotate(math.radians(b[1] * (1 if i == 0 else -1)))
+            c.translate(x - mx, y - my)
+            put(c, s)
+            c.restore()
+        m = {**{"open": 0, "wide": 1, "smile": .1}, **f.get("mouth", {})}
+        if m["open"] > .10 or not self.tash:                    # a closed mouth is already in the drawing of men with a moustache
+            self.mouth(c, **m)
+            if self.tash:
+                s, o = self.tash
+                c.save()
+                c.translate(o[0], o[1] - 3 * min(1, m["open"]))
+                put(c, s)
+                c.restore()
+        for i in range(int(f.get("sweat", 0))):
+            u = (f["t"] * (.35 + .08 * i) + i * .37) % 1
+            sx, sy = C["sweat"][i % len(C["sweat"])]
+            c.save()
+            c.translate(sx, sy + 95 * u * u)
+            c.scale(.8 + .2 * math.sin(math.pi * u), 1)
+            c.move_to(0, -11)
+            c.curve_to(7, 0, 7, 9, 0, 9)
+            c.curve_to(-7, 9, -7, 0, 0, -11)
+            c.set_source_rgba(.75, .92, 1, .9 * min(1, 5 * u, 5 * (1 - u)))
+            c.fill_preserve()
+            c.set_source_rgba(.15, .3, .45, .8 * min(1, 5 * u, 5 * (1 - u)))
+            c.set_line_width(2)
+            c.stroke()
+            c.restore()
+        c.restore()
+
+    def _arm(self, c, joint, spec, shade, hold):
+        """spec: angles {"up","bend"} forward from hanging, or {"hand": (x, y)} in body places; "shape": open, point, fist; "elbow": -1 bends the other way."""
+        J, k = self.c["J"], self.c["arm_k"]
+        sh = "fore_" + spec.get("shape", "open")
+        ej, gr = J[sh]
+        L1 = math.dist(J["elbow_u"], J["shoulder_u"]) * k
+        L2 = math.dist(gr, ej) * k
+        if "hand" in spec:
+            dx, dy = spec["hand"][0] - joint[0], spec["hand"][1] - joint[1]
+            d = min(max(math.hypot(dx, dy), abs(L1 - L2) + 2), L1 + L2 - 2)
+            base = math.degrees(math.atan2(dx, dy))
+            sg = spec.get("elbow", 1)
+            a = math.degrees(math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)))
+            up = base - a * sg
+            bend = sg * (180 - math.degrees(math.acos((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2))))
+        else:
+            up, bend = spec["up"], spec["bend"]
+        c.save()
+        c.translate(*joint)
+        c.scale(k, k)
+        c.rotate(-math.radians(up))
+        c.save()
+        c.translate(0, L1 / k)
+        c.rotate(-math.radians(bend))
+        if spec.get("mirror"):                                   # the other side of the hand
+            c.scale(-1, 1)
+        if hold and not spec.get("over"):
+            c.save()
+            c.translate(0, L2 / k)
+            c.rotate(math.radians(up + bend + spec.get("wrist", 0)))
+            hold(c)
+            c.restore()
+        self._p(c, sh, ej, shade, gr)
+        if hold and spec.get("over"):
+            c.save()
+            c.translate(0, L2 / k)
+            c.rotate(math.radians(up + bend + spec.get("wrist", 0)))
+            hold(c)
+            c.restore()
+        c.restore()
+        self._p(c, "upper", J["shoulder_u"], shade, J["elbow_u"])
+        c.restore()
+
+    def draw(self, c, x, y, k, p):
+        """x, y: the floor point under the hips (or the hips when legs are off); k: size; p: pose."""
+        J, C = self.c["J"], self.c
+        n, f = p.get("near", (2, 4)), p.get("far", (-3, 4))
+        hip, legs = J["hip"], p.get("legs", True)
+        down = max(self.foot(*n), self.foot(*f)) if legs else 0
+        c.save()
+        c.translate(x, y)
+        c.scale(-k if p.get("flip") else k, k)
+        c.translate(-hip[0], -hip[1] - (down + J["hip_n"][1] - hip[1] if legs else 0))
+        if legs:
+            self._leg(c, J["hip_f"], *f, .30)
+        c.translate(*hip)
+        c.rotate(math.radians(p.get("lean", 0)))
+        q = 1 + p.get("breath", 0)
+        c.scale(1 / math.sqrt(q), q)
+        c.translate(-hip[0], -hip[1])
+        sf, sn = p.get("shrug_f", 0), p.get("shrug", 0)
+        self._arm(c, (J["sh_f"][0], J["sh_f"][1] - sf), p.get("arm_f", {"up": 4, "bend": 10}), .26, p.get("hold_f"))
+        if legs:
+            self._leg(c, J["hip_n"], *n, 0)
+        self._p(c, "torso", (0, 0))
+
+        def hd(name):
+            c.save()
+            c.translate(J["neck_b"][0] + p.get("neck", (0, 0))[0], J["neck_b"][1] + p.get("neck", (0, 0))[1])
+            c.rotate(math.radians(p.get("head", 0)))
+            if p.get("head_flip"):
+                c.translate(C.get("flip_dx", 0), 0)
+                c.scale(-1, 1)
+            c.scale(C["head_k"], C["head_k"])
+            self._p(c, "neck", J["neck"]) if name == "neck" else self.head(c, p.get("face", {}))
+            c.restore()
+        c.save()
+        for z in C["collar"]:
+            c.line_to(*z)
+        c.close_path()
+        c.clip()
+        hd("neck")
+        c.restore()
+        hd("face")
+        self._arm(c, (J["sh_n"][0], J["sh_n"][1] - sn), p.get("arm_n", {"up": -4, "bend": 12}), 0, p.get("hold_n"))
+        c.restore()
+
+
+SETH = dict(
+    box=dict(head=(83, 48, 318, 443), torso=(493, 40, 331, 465), upper=(948, 61, 149, 423), fore_open=(1280, 68, 153, 438), fore_point=(124, 559, 142, 413), fore_fist=(517, 560, 141, 374),
+             thigh=(865, 564, 190, 408), shin=(1250, 538, 232, 438)),
+    wipe=[[(80, 366), (118, 370), (121, 397), (158, 429), (204, 441), (218, 455), (222, 500), (80, 500)], [(273, 445), (290, 420), (297, 409), (316, 409), (316, 492), (270, 492)]],
+    eyes=[(275, 228), (358, 232)],
+    brows=[[(232, 216), (250, 194), (270, 184), (298, 189), (324, 201), (324, 213), (300, 212), (270, 207), (250, 212)], [(345, 217), (351, 200), (377, 194), (378, 209), (360, 215)]],
+    tash=[(260, 347), (268, 322), (300, 299), (330, 297), (353, 305), (365, 330), (367, 344), (354, 344), (346, 333), (326, 325), (305, 330), (285, 343)],
+    neck_cut=[(122, 372), (129, 335), (157, 324), (165, 350), (180, 374), (205, 387), (260, 403), (300, 412), (302, 500), (85, 500), (85, 372)],
+    collar=[(622, 43), (640, 64), (684, 85), (688, 99), (697, 113), (706, 95), (712, 70), (722, 50), (780, -500), (500, -500)],
+    mouth=(328, 334), mouth_w=66, mouth_h=52, tilt=5, ink="#24110c", lid="#a9623c", head_k=.66, arm_k=.76, leg_k=.92, sweat=[(230, 170), (372, 250), (200, 300)],
+    J=dict(neck=(210, 440), neck_b=(679, 74), sh_n=(530, 165), sh_f=(806, 165), shoulder_u=(1022, 125), elbow_u=(1035, 425), fore_open=((1335, 110), (1366, 420)), fore_point=((184, 600), (198, 860)), fore_fist=((578, 600), (590, 868)),
+           hip=(660, 470), hip_n=(598, 440), hip_f=(728, 440), hip_t=(958, 622), knee_t=(960, 925), knee_s=(1316, 582), sole=(1316, 970)))
+GOLU = dict(
+    box=dict(head=(73, 40, 321, 406), torso=(490, 28, 369, 484), upper=(974, 50, 141, 424), fore_open=(1296, 88, 145, 405), fore_point=(146, 558, 121, 420), fore_fist=(483, 559, 173, 373),
+             thigh=(833, 542, 192, 425), shin=(1219, 527, 274, 448)),
+    eyes=[(260, 212), (333, 212)],
+    brows=[[(210, 206), (214, 185), (245, 166), (300, 167), (304, 187), (262, 187), (240, 189), (222, 208)], [(317, 188), (321, 168), (342, 165), (350, 178), (348, 183), (336, 181), (322, 191)]],
+    neck_cut=[(158, 352), (165, 312), (176, 318), (190, 341), (220, 361), (260, 375), (298, 374), (312, 362), (316, 455), (130, 455), (130, 352)],
+    collar=[(634, 44), (640, 75), (648, 92), (665, 100), (700, 102), (729, 92), (724, 70), (718, 46), (790, -500), (520, -500)],
+    mouth=(317, 306), mouth_w=62, mouth_h=42, tilt=-3, ink="#24110c", lid="#c98050", head_k=.68, arm_k=.76, leg_k=.88, sweat=[(225, 175), (345, 240), (190, 270)],
+    J=dict(neck=(235, 405), neck_b=(682, 74), sh_n=(520, 170), sh_f=(836, 170), shoulder_u=(1046, 125), elbow_u=(1056, 420), fore_open=((1350, 125), (1382, 410)), fore_point=((202, 600), (200, 868)), fore_fist=((530, 600), (588, 865)),
+           hip=(695, 480), hip_n=(622, 440), hip_f=(768, 440), hip_t=(928, 600), knee_t=(930, 912), knee_s=(1294, 574), sole=(1294, 970)))
+COP = dict(
+    box=dict(head=(85, 22, 289, 404), torso=(457, 32, 367, 481), upper=(960, 45, 133, 449), fore_open=(1280, 81, 124, 439), fore_point=(154, 556, 112, 428), fore_fist=(517, 556, 117, 396),
+             thigh=(871, 540, 185, 444), shin=(1256, 540, 246, 435)),
+    eyes=[(252, 196), (330, 197)],
+    brows=[[(214, 184), (238, 164), (262, 159), (303, 171), (303, 183), (270, 182), (245, 177)], [(317, 186), (330, 168), (352, 164), (351, 177), (336, 180)]],
+    tash=[(244, 306), (255, 284), (285, 265), (312, 261), (333, 271), (341, 303), (330, 302), (318, 288), (300, 284), (282, 293), (262, 306)],
+    neck_cut=[(125, 345), (138, 330), (141, 285), (153, 285), (160, 305), (180, 325), (225, 344), (275, 361), (294, 362), (294, 435), (118, 435)],
+    collar=[(598, 43), (606, 72), (630, 100), (655, 125), (671, 143), (684, 118), (690, 92), (697, 62), (692, 40), (760, -500), (480, -500)],
+    mouth=(306, 297), mouth_w=58, mouth_h=50, tilt=4, ink="#24110c", lid="#b0713f", head_k=.70, arm_k=.76, leg_k=.92, sweat=[(210, 150)],
+    J=dict(neck=(210, 395), neck_b=(648, 74), sh_n=(490, 175), sh_f=(808, 175), shoulder_u=(1028, 120), elbow_u=(1030, 440), fore_open=((1328, 120), (1350, 430)), fore_point=((206, 600), (212, 872)), fore_fist=((574, 600), (574, 895)),
+           hip=(655, 485), hip_n=(592, 460), hip_f=(718, 460), hip_t=(962, 612), knee_t=(955, 932), knee_s=(1320, 588), sole=(1320, 970)))
+walk = P.walk
