@@ -474,7 +474,10 @@ def _openai_image(prompt, cfg, quality, ref=None, **extra):
         r = requests.post("https://api.openai.com/v1/images/generations", headers=auth, json={**base, "n": 1}, timeout=600)
     if r.status_code >= 400:
         raise RuntimeError(f"openai {r.status_code}: {r.text[:300]}")
-    d = r.json()["data"][0]
+    j = r.json()
+    if j.get("usage"):                                        # what this picture really cost
+        print("  usage", json.dumps(j["usage"]), flush=True)
+    d = j["data"][0]
     return base64.b64decode(d["b64_json"]) if d.get("b64_json") else requests.get(d["url"], timeout=300).content
 
 
