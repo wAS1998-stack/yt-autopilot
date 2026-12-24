@@ -74,7 +74,7 @@ def s29(c, t, u, d):                                            # from treasure 
 
 @shot(30)
 def s30(c, t, u, d):                                            # first try: a rope
-    snap = T(30, "और टूट") + .25
+    snap = T(30, "टूट") + .02                                   # the rope goes on the very word
     pull = ez(t, T(30, "पीछे"), T(30, "रस्सी"))
     v = t - snap
     ten = ez(t, T(30, "रस्सी"), snap)
@@ -833,7 +833,7 @@ def s55d(c, t, u, d):                                           # the two of the
 
 for a_ in ((("bell_02", 27, None, -.4, .8), ("bell_02", 27, None, .4, .6), ("horn2", 27, "पीछे", .1, .5, -.4), ("horn2", 27, "पीछे", .9, .4, .5), ("footstep_concrete_000", 27, "और सामने", .1, .7), ("footstep_concrete_001", 27, "और सामने", .5, .7), ("footstep_concrete_002", 27, "और सामने", .9, .7), ("sting-bold-short", 27, "inspector", 0, .5),
             ("bell_01", 28, "छह", 0, .5), ("bass-sub-drop-medium", 28, "वरना", 0, .8), ("money-register", 29, "75", 0, .5), ("weld", 29, None, .1, .5, -.3, 4.0), ("notification-failure-fall", 29, "कबाड़", 0, .5), ("Hardcover Taps 1", 29, "कबाड़", .15, .9), ("metal_falling_02", 29, "कबाड़", .3, .7),
-            ("engine", 30, "पीछे", 0, .7, -.4, 4.0), ("creak2", 30, "रस्सी", 0, 1.0, -.2), ("creak1", 30, "रस्सी", .7, .9, -.2), ("clothflap", 30, "और टूट", .25, 1.2, -.2), ("impact-heavy-hard", 30, "और टूट", .27, .8, -.2), ("digital-denied", 30, "और टूट", .75, .6), ("machine_03", 31, "Crane", 0, .5, .3, 3.0), ("metal_hit_05", 31, "कि पुल", 0, 1.2), ("cinematic-metal-big", 31, "कि पुल", 0, .7), ("digital-denied", 31, "घुसी", 0, .6),
+            ("engine", 30, "पीछे", 0, .7, -.4, 4.0), ("creak2", 30, "रस्सी", 0, 1.0, -.2), ("creak1", 30, "रस्सी", .7, .9, -.2), ("creak2", 30, "और टूट", 0, 1.0, -.2), ("clothflap", 30, "टूट", .02, 1.2, -.2), ("impact-heavy-hard", 30, "टूट", .04, .8, -.2), ("digital-denied", 30, "टूट", .5, .6), ("machine_03", 31, "Crane", 0, .5, .3, 3.0), ("metal_hit_05", 31, "कि पुल", 0, 1.2), ("cinematic-metal-big", 31, "कि पुल", 0, .7), ("digital-denied", 31, "घुसी", 0, .6),
             ("notification-attention-soft", 32, None, .05, .6), ("notification-attention-soft", 32, None, .95, .6), ("heartbeat", 34, "और धीरे", 0, .6, 0, 5.0), ("creak3", 34, None, .3, .6), ("chain_01", 35, "सेठ ने", .1, .7), ("metal_slam_01", 35, "उतरवाई", .1, .9), ("steam", 35, "उतरवाई", .2, .4, 0, 2.0),
             ("Ceramic Bowl 1", 36, "किसी से", .1, .5), ("Ceramic Bowl 3", 36, "पैसा", .3, .5), ("Good Thunk 1", 37, "सिर", .22, .9), ("Ceramic Bowl 1", 37, "डूबता", .2, .5, .3), ("Ceramic Bowl 3", 37, "डूबता", 1.1, .5, -.3), ("shimmer-long-soft", 37, "पर यही", 0, .6), ("riser-2s-soft", 37, "पर यही", .6, .5),
             ("creak3", 38, None, -.2, 1.0), ("impact-heavy-hard", 38, "टूटकर", .55, 1.3), ("cinematic-slam-big", 38, "टूटकर", .55, 1.0), ("bell_02", 38, "रात के", .8, .7), ("time-clock-fast", 38, "रात के", .1, .7, 0, 1.0), ("boom-hit-strong", 38, "चार", 0, 1.0),

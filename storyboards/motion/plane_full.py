@@ -25,7 +25,8 @@ from plane_gfx import box
 REC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT / "storyboards/motion"))
-from plane_words import CAP, WHO                               # noqa
+from plane_words import CAP, WHO, LATE                         # noqa
+import word_times as WT
 
 WORDS = json.load(open(REC / "words.json"))
 GAP = {10: .9, 13: .4, 14: 1.1, 16: .5, 17: .15, 18: .8, 19: 1.0, 20: .5, 21: .7, 22: 1.1, 23: .5, 24: .8, 25: .5, 26: .30, 27: 1.6, 28: .35, 29: .3, 30: .7, 31: .8, 32: .8, 33: .45, 34: .5, 35: .9, 36: .4, 37: .6, 38: .7, 39: 1.1, 40: .5,
@@ -41,6 +42,9 @@ class Story:
         t, self.caps, self.span, self.map, y = 0.0, {}, {}, {}, []
         for n in sorted(CAP):
             x, _ = sf.read(REC / f"{n:02d}.flac", dtype="float32")
+            said = WT.snap(x, WORDS[str(n)])                     # a word after a pause starts where the voice really returns
+            for i, v in LATE.get(n, {}).items():
+                said[i] = v
             on = np.nonzero(np.abs(x) > .012)[0]
             x = x[max(0, on[0] - 500):on[-1] + 3000]
             rate = "" if WHO[n] != "n" or n in SLOW else "atempo=1.05,"
@@ -51,7 +55,7 @@ class Story:
             x *= .15 / np.sqrt(np.mean(x[np.abs(x) > .02] ** 2))
             t += GAP.get(n, .35)
             d, r0, sp_ = len(x) / SR, max(0, on[0] - 500) / SR, 1.05 if rate else 1.0
-            w = [max(0, (q - r0) / sp_) for q in WORDS[str(n)]]
+            w = [max(0, (q - r0) / sp_) for q in said]
             self.map[n] = (t, w)
             i, q = 0, []
             for _, _, s in E.caption_chunks(CAP[n], 0, 1):

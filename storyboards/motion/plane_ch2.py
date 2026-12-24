@@ -86,7 +86,7 @@ def s11a(c, t, u, d):                                           # where a hundre
 @shot(11, "सेठ के हाथ")
 def s11b(c, t, u, d):                                           # what is left in his hand
     z = mix(1.05, 1.22, u / d)
-    k = pop(t, T(11, "मुश्किल") + .1)
+    k = pop(t, T(11, "दस") - .12)
     def go():
         act(c, SETH, 880, 1560, 2.0, t, WARM, (.45, .75), (4, -13), .28, legs=False, head=8, arm_n={"hand": (960, 100), "wrist": 0}, arm_f={"up": 4, "bend": 10}, hold_n=lambda q: coin(q, 10, -86, 66 * max(k, .02), "₹10", math.cos(min(1, k) * 6.28 * 1)) if k > .02 else None)
     loc(c, "inside", 960, 560, z, go, 0, 7, .7)
@@ -336,8 +336,9 @@ def s22(c, t, u, d):
         light(c, GLOW, x, y, 2.6, 1); c.arc(x, y, 58, 0, 7); c.set_source_rgb(1, .86, .30); c.fill()
     else:
         c.arc(x, y, 50, 0, 7); c.set_source_rgb(.95, .95, .85); c.fill(); dark(c, .25, (.02, .04, .2))
-    days = int(max(0, t - T(22, "रोज़")) * .8) + 1
-    v = 5000 * ez(t, T(22, "रोज़"), T(22, "पाँच") + .4) if days < 3 else 5000 * days
+    t1 = T(22, "हज़ार") + .15
+    days = 1 + int(max(0, t - t1 - .5) / .62)
+    v = 5000 * ez(t, T(22, "रोज़"), t1) if days < 2 else 5000 * days
     meter(c, 960, 500, 1.25 * pop(u, .15), v, t)
     if t > T(22, "रोज़"):
         chip(c, f"दिन {days}", 960, 830, 1, RED, 76)
@@ -517,11 +518,11 @@ def s26b(c, t, u, d):
 
 for a_ in ((("sfx100v2_loop_highway", 10, None, -.5, .5, -.3, 4.0), ("bell_01", 10, "हाईवे", 0, .25, .3), ("whoosh-slow-medium", 10, "पर सामने", -.1, .6), ("pop-medium-in", 10, "पर सामने", 1.0, .5, -.4), ("pop-medium-in", 10, "पर सामने", 1.28, .5), ("pop-medium-in", 10, "पर सामने", 1.56, .5, .4),
             ("swish-medium", 10, "वही चावल", .05, .5, -.3), ("swish-medium", 10, "वही चावल", .45, .5, .3), ("notification-failure-low", 10, "बीस", 0, .5), ("Ceramic Bowl 1", 11, None, 0, .6), ("money-coins-pour", 11, "क़रीब", 0, .5, 0, 1.2), ("swipe-medium-soft", 11, "staff", 0, .6), ("swipe-medium-soft", 11, "किराया", 0, .6), ("swipe-medium-soft", 11, "gas", 0, .6),
-            ("money-coin-drop", 11, "मुश्किल", .1, .9), ("props-shop-bell", 13, None, .1, .4), ("Ratchet Harsh 1", 13, "पहले इसी", .2, .6), ("Ratchet Harsh 2", 13, "पहले इसी", 1.0, .6), ("boom-hit-medium", 13, "ये बात", 0, .7), ("shimmer-medium-soft", 13, "ये बात", .3, .5),
+            ("money-coin-drop", 11, "दस", -.12, .9), ("props-shop-bell", 13, None, .1, .4), ("Ratchet Harsh 1", 13, "पहले इसी", .2, .6), ("Ratchet Harsh 2", 13, "पहले इसी", 1.0, .6), ("boom-hit-medium", 13, "ये बात", 0, .7), ("shimmer-medium-soft", 13, "ये बात", .3, .5),
             ("whoosh-slow-medium", 14, None, -.6, .6), ("whoosh-medium-medium", 14, "एक retired", -.1, .6), ("digital-denied", 14, "Engine", 0, .5), ("digital-denied", 14, "पंख", 0, .5), ("shimmer-long-bright", 15, "सेठ ने", .6, .6), ("wood_hit_03", 16, "75", 0, 1.2), ("impact-heavy-hard", 16, "75", 0, .6),
             ("celebration-applause-small", 16, "पूरा hall", 0, .4, 0, 2.0), ("notification-failure-knock", 17, None, -.1, .4), ("cloth1", 17, "पंख", 0, .7), ("money-register", 18, None, .1, .6), ("money-register", 18, "उसे लाने", .1, .6), ("money-register", 18, "अंदर", .1, .6), ("cinematic-slam-big", 18, "डेढ़", 0, 1.0),
             ("doorClose_1", 19, None, -.5, .7, -.5), ("paper_02", 19, "रात को", .2, .7), ("boom-hit-strong", 19, "गिरवी", 0, 1.0), ("Hardcover Taps 1", 19, "गिरवी", 0, .8), ("time-clock", 20, None, -.3, .5, .2, 3.0), ("bass-sub-drop-medium", 21, "पर", 0, .6),
-            ("digital-scan-clear", 22, None, -.3, .3), ("data-countup-medium", 22, "रोज़", 0, .6), ("money-register", 22, "पाँच", .3, .6), ("rolling", 23, None, 0, .6, 0, 5.0), ("sfx100v2_loop_highway", 23, None, 0, .4, 0, 7.0), ("pop-medium-in", 23, "uncle", 0, .5, -.3),
+            ("digital-scan-clear", 22, None, -.3, .3), ("data-countup-medium", 22, "रोज़", 0, .6), ("money-register", 22, "हज़ार", .15, .6), ("rolling", 23, None, 0, .6, 0, 5.0), ("sfx100v2_loop_highway", 23, None, 0, .4, 0, 7.0), ("pop-medium-in", 23, "uncle", 0, .5, -.3),
             ("whoosh-slow-medium", 24, None, -.4, .6), ("digital-denied", 24, "रास्ता बंद", 0, .5), ("whoosh-medium-hard", 24, "Driver ने", 0, .6), ("bass-rumble-medium", 24, "उस सड़क", 0, .6), ("sting-tech-short", 24, "जिसकी", 0, .4), ("metal_open_01", 25, None, 0, .6), ("creak1", 25, "एक इंच बच", 0, .8), ("heartbeat", 25, "एक इंच बच", 0, .8, 0, 3.2), ("Hardcover Taps 1", 25, "अंदाज़े", 0, .8),
             ("cinematic-slam-big", 26, None, 0, 1.5), ("impact-heavy-hard", 26, None, 0, 1.3), ("metal_falling_01", 26, None, .15, .9, .2), ("cinematic-metal-big", 26, None, .05, .9), ("creak3", 26, None, .9, 1.0, -.2), ("metal_falling_02", 26, None, 1.0, .6))):
     fx(*a_)
