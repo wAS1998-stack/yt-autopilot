@@ -15,13 +15,41 @@ def _mask(a, o, pts):
     return m
 
 
+def _round(a, o, p0, p1, top=False):
+    """Gives a part a round end at the joint p1 (p0 is its other joint). Beyond the joint only a disc stays, in the plain colour beside it."""
+    m = 90
+    b = np.zeros((a.shape[0] + 2 * m, a.shape[1] + 2 * m, 4), np.uint8)
+    b[m:-m, m:-m] = a
+    o = (o[0] - m, o[1] - m)
+    u = np.array(p1, float) - p0
+    u /= np.hypot(*u)
+    yy, xx = np.mgrid[:b.shape[0], :b.shape[1]].astype(np.float32)
+    dx, dy = xx + o[0] - p1[0], yy + o[1] - p1[1]
+    d, side = dx * u[0] + dy * u[1], dy * u[0] - dx * u[1]
+    row = side[(np.abs(d + (16 if not top else 6)) < 1) & (b[..., 3] > 128)]
+    lo, hi = (float(row.min()), float(row.max())) if len(row) > 8 else (-50., 50.)
+    r, mid = (hi - lo) / 2 - 1.5, (hi + lo) / 2                  # the disc sits in the middle of the part, not of the drawn joint
+    far = np.hypot(d, side - mid)
+    pick = (d > -46) & (d < -10) & (np.abs(side - mid) < r * .55) & (b[..., 3] > 250)
+    v = b[..., :3].astype(np.float32)
+    dark = v.sum(2) > np.percentile(v.sum(2)[pick], 25) if pick.any() else pick
+    base = np.median(v[pick & dark], 0) if pick.any() else np.array([90., 120., 180.])
+    w = np.clip((d + 12) / 12, 0, 1)[..., None]
+    v = np.where(b[..., 3:] > 0, v, base) * (1 - w) + base * w
+    al = np.where(d <= 0, b[..., 3].astype(np.float32), 0)
+    disc = np.clip(r - far + .5, 0, 1) * 255
+    al = np.where(d > -r * .2, np.maximum(al * (d <= 0), np.where(d > -2, disc, 0)), al)
+    out = np.dstack([np.clip(v, 0, 255), al]).astype(np.uint8)
+    return out, o, (r, -mid if top else mid, u)
+
+
 TRACE = None                                                     # a list here collects where every arm goes, for the check of crossing hands
 
 
 class Actor(P.Puppet):
     def __init__(self, png, cfg):
         img = cv2.imread(png, -1)
-        self.c, self.part = cfg, {}
+        self.c, self.part, self.cap = cfg, {}, {}
         for n, (x, y, w, h) in cfg["box"].items():
             p = 6
             o = (max(0, x - p), max(0, y - p))
@@ -29,7 +57,13 @@ class Actor(P.Puppet):
             if n == "head":
                 self._face(a, o)
                 continue
-            if n in ("upper", "thigh"):                          # its far end melts into the next part: no line across elbow and knee
+            if n in ("upper", "thigh") and cfg.get("round", True):   # its far end is a round joint in the colour of the cloth or skin
+                J = cfg["J"]
+                a, o, self.cap[n] = _round(a, o, *((J["shoulder_u"], J["elbow_u"]) if n == "upper" else (J["hip_t"], J["knee_t"])))
+            elif (n.startswith("fore_") or n == "shin") and cfg.get("round", True):
+                J = cfg["J"]
+                a, o, self.cap[n] = _round(a, o, *((J[n][1], J[n][0]) if n != "shin" else (J["sole"], J["knee_s"])), top=True)
+            elif n in ("upper", "thigh"):                        # its far end melts into the next part: no line across elbow and knee
                 J = cfg["J"]
                 p0, p1 = (J["shoulder_u"], J["elbow_u"]) if n == "upper" else (J["hip_t"], J["knee_t"])
                 u = np.array(p1, float) - p0
@@ -216,6 +250,34 @@ class Actor(P.Puppet):
             c.restore()
         c.restore()
 
+    def _ring(self, c, n, bend=0.0, sy=1.0):
+        """The outline of a bent elbow or knee: a dark disc behind both parts."""
+        if n in self.cap:
+            r, mid, _ = self.cap[n]
+            c.save()
+            c.rotate(math.radians(bend))
+            c.scale(1, sy)
+            c.arc(-mid, 0, r + 3.2, 0, 2 * math.pi)
+            c.set_source_rgba(*hexc(self.c["ink"]))
+            c.fill()
+            c.restore()
+
+    def _leg(self, c, joint, th, bend, shade):
+        J, k = self.c["J"], self.c.get("leg_k", 1)
+        c.save()
+        c.translate(*joint)
+        c.scale(k, k)
+        c.rotate(-math.radians(th))
+        c.save()
+        c.translate(0, math.dist(J["knee_t"], J["hip_t"]))
+        self._ring(c, "thigh")
+        c.rotate(math.radians(bend))
+        self._ring(c, "shin")
+        self._p(c, "shin", J["knee_s"], shade)
+        c.restore()
+        self._p(c, "thigh", J["hip_t"], shade, J["knee_t"])
+        c.restore()
+
     def _arm(self, c, joint, spec, shade, hold):
         """spec: angles {"up","bend"} forward from hanging, or {"hand": (x, y)} in body places; "shape": open, point, fist; "elbow": -1 bends the other way."""
         J, k = self.c["J"], self.c["arm_k"]
@@ -252,6 +314,8 @@ class Actor(P.Puppet):
         c.save()
         c.translate(0, L1 / k)
         c.rotate(-math.radians(bend))
+        self._ring(c, "upper", bend, sq)
+        self._ring(c, sh, 0, sf)
         if spec.get("mirror"):                                   # the other side of the hand
             c.scale(-1, 1)
         if hold and not spec.get("over"):
