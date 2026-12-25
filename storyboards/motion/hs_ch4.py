@@ -150,29 +150,35 @@ def e40(c, t, u, d):                                            # all together, 
 
 @shot(41)
 def e41(c, t, u, d):                                            # the whistle
-    loc(c, "6:field", 960, 560, mix(1.05, 1.15, u / d), lambda: (man(c, GOLU, 1500, 1220, 1.32, t, "stun", Q.rest(t), col=SUN, flip=True), man(c, BAN, 480, 1230, 1.42, t, "firm", Q.rest_n(t), Q.hold_f(t, 940, 170, lambda q: tool(q, WHISTLE, .95, .45, 1.15, -84)), say=41, col=SUN)), 0, 6)
+    loc(c, "6:field", 960, 560, mix(1.05, 1.15, u / d), lambda: (man(c, GOLU, 1500, 1220, 1.32, t, "stun", Q.rest(t), col=SUN, flip=True), man(c, BAN, 480, 1230, 1.42, t, "firm", Q.rest_n(t), Q.hold_f(t, 940, 170, lambda q: tool(q, WHISTLE, .95, .45, 1.15, 200 + 8 * math.sin(t * 3))), say=41, col=SUN)), 0, 6)
 
 
 @shot(42)
 def e42(c, t, u, d):
     s = 3 * math.sin(t * 41)
-    loc(c, "6:field", 960, 550, mix(1.1, 1.24, u / d), lambda: man(c, GOLU, 860 + .4 * s, 1290, 1.7, t, "fear", Q.rest_n(t), Q.hold_f(t, 930 + s, 130 + .7 * s, lambda q: tool(q, WHISTLE, .95, .45, 1.15, -84)), say=42, col=SUN), 0, 8)
+    loc(c, "6:field", 960, 550, mix(1.1, 1.24, u / d), lambda: man(c, GOLU, 860 + .4 * s, 1290, 1.7, t, "fear", Q.rest_n(t), Q.hold_f(t, 930 + s, 130 + .7 * s, lambda q: tool(q, WHISTLE, .95, .45, 1.15, 200 + 8 * math.sin(t * 3))), say=42, col=SUN), 0, 8)
 
 
-def blow(c, t, x, y, k, a):
+def whistling(who, t):
+    """The near hand holds the whistle at his mouth."""
+    J = who.c["J"]
+    return {"arm_n": {"hand": (J["neck_b"][0] + 78, J["neck_b"][1] - 52 + 2 * math.sin(t * 30)), "shape": "fist"}, "hold_n": lambda q: tool(q, WHISTLE, .45, .5, .62, 12)}
+
+
+def blow(c, t, x, y, k, a, left=False):
     """Rings of sound from the whistle."""
     for i in range(3):
         u = (t - a - .13 * i) / .6
         if 0 < u < 1:
-            c.arc(x, y, k * (60 + 230 * u), -.9, .9); c.set_source_rgba(1, .92, .4, .9 * (1 - u)); c.set_line_width(16 * (1 - .5 * u)); c.stroke()
+            c.arc(x, y, k * (60 + 230 * u), *((math.pi - .9, math.pi + .9) if left else (-.9, .9))); c.set_source_rgba(1, .92, .4, .9 * (1 - u)); c.set_line_width(16 * (1 - .5 * u)); c.stroke()
 
 
 @shot(43)
 def e43(c, t, u, d):                                            # one finger
     a, b = T(43) + .1, T(43, "एक")
     if t < a + .9:
-        loc(c, "6:field", 960, 540, 1.22, lambda: man(c, GOLU, 820, 1290, 1.7, t, "firm", Q.rest_n(t), {"arm_f": {"hand": (742, -60), "shape": "fist", "elbow": 1}, "hold_f": lambda q: tool(q, WHISTLE, .60, .45, .55, 180)}, col=SUN, mouth={"open": 0, "wide": .7, "smile": 0}), 0, 8)
-        blow(c, t, 1120, 420, 1.3, a)
+        loc(c, "6:field", 960, 540, 1.22, lambda: man(c, GOLU, 820, 1290, 1.7, t, "firm", whistling(GOLU, t), Q.rest_f(t), col=SUN, mouth={"open": 0, "wide": .7, "smile": 0}), 0, 8)
+        blow(c, t, 1040, 440, 1.3, a)
     else:
         L = 16 * ez(t, b - .3, b + .7)
         loc(c, "6:field", 960, 640, mix(1.10, 1.22, (t - a - .9) / 2), lambda: under(c, t, L), .10 * math.sin(t * 21) * (t < b + .7))

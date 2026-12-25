@@ -231,7 +231,7 @@ MADE = {"horn": lambda: _horn(415, 523, ((.38, .0),)), "horn2": lambda: _horn(39
         "carpass": _carpass, "engine": _engine, "snore": _snore, "heartbeat": _heart, "crack": _crack, "gavel": _gavel, "steam": _steam,
         "weld": _weld, "whistle": _whistle, "brake": _brake, "bicycle": _bicycle, "tram": _tram, "powerdown": _power,
         "machine_start": lambda: _power(True), "ac": _ac, "roller": _roller, "crow": _crow, "clothflap": _cloth,
-        "thunder": lambda: load("cinematic-thunder-big"), "cello": lambda: load("D3 - Sustain 1"),
+        "dhol4": lambda: dhol(), "rainbed": lambda: loop(load("rain"), int(27 * SR)), "digger": lambda: loop(load("engine"), int(6 * SR)), "thunder": lambda: load("cinematic-thunder-big"), "cello": lambda: load("D3 - Sustain 1"),
         "Slide": lambda: load("Slow Fall Rise")}
 
 

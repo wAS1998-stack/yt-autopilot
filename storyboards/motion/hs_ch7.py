@@ -200,9 +200,9 @@ def h75(c, t, u, d):                                            # every birthday
     n = min(3, max(0, int((t - T(75) - .2) / (max(.8, a + .8 - T(75)) / 3.2))))
     at = [T(75) + .2 + max(.8, a + .8 - T(75)) / 3.2 * i for i in range(4)]
     def go():
-        lines_(c, t, [q + .15 for q in at], False); k = 1.35 * TALL[n] * (1 + .05 * max(0, 1 - 4 * (t - at[n])) * (n > 0)); fig(c, SIDE[0], 960, 800, k, t, 1, sway=.2)
+        lines_(c, t, [q + .15 for q in at], False); k = 1.35 * TALL[n] * (1 + .05 * max(0, 1 - 4 * (t - at[n])) * (n > 0)); fig(c, SIDE[0], 985, 800, k, t, 1, sway=.2)
         yy = MK[1] - MK[2] * TALL[n]
-        man(c, DAY, 520, 1130, 1.28, t, "happy", Q.rest_n(t), {"arm_f": {"hand": ((775 - 520) / 1.28 + 664, 455 + (yy - 1130) / 1.28 + 6), "shape": "fist"}, "hold_f": lambda q: tool(q, PENCIL, .85, .20, .95, 204)}, col=(1, .85, .5, .10))
+        man(c, DAY, 410, 1130, 1.28, t, "happy", Q.rest_n(t), {"arm_f": {"hand": ((775 - 410) / 1.28 + 664, 455 + (yy - 1130) / 1.28 + 6), "shape": "fist"}, "hold_f": lambda q: tool(q, PENCIL, .85, .20, .95, 204)}, col=(1, .85, .5, .10))
         fig(c, CAKE_, 1420, 1010, 1.2, 0, 0, sway=0)
     loc(c, "6:hall", 960, 540, mix(1.10, 1.18, u / d), go, 0, 0, 1.03)
     c.set_source_rgba(1, .80, .40, .13); c.paint()

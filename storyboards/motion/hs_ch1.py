@@ -165,15 +165,16 @@ def slate(c, x, y, k, t, rows, head=None):
     c.restore()
 
 
-SLIDE = ((57, "10", 0, 10), (60, None, 10, 250), (85, None, 250, 450), (86, "आख़िरी 10", 450, 490), (87, None, 490, 500))
-
-
 def feet(t):
-    v = 0.0
-    for n, s, a, b in SLIDE:
-        q = T(n, s); e = VO.span[n][1]
-        if t >= q:
-            v = mix(a, b, min(1, (t - q) / max(.3, e - q)))
+    """Feet on the way, from the words of the story."""
+    e = lambda n: VO.span[n][1]
+    K = ((T(57, "10") - .1, 0), (T(57, "10") + 1, 10), (T(60), 10), (T(60, "ठीक..."), 250), (T(84, "चल"), 250), (T(85), 300), (T(85, "400।"), 400), (T(85, "450।"), 450), (T(86), 470), (T(86, "10"), 490), (e(86) + .3, 492), (T(87, "बैठ") + 1.0, 500))
+    v = 0
+    for (a, x), (b, y) in zip(K, K[1:]):
+        if t >= b:
+            v = y
+        elif t > a:
+            return mix(x, y, (t - a) / (b - a))
     return v
 
 
