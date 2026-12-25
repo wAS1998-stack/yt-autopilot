@@ -1,0 +1,701 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "narrator",
+   "text": "एक पेड़। पेड़ के नीचे लकड़ी का एक बक्सा। और उस बक्से में... असली ट्रेन के टिकट!",
+   "style": "low, mysterious, three simple things"
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "एक आदमी आया। उसकी जेब में महीने का पास था। फिर भी उसने... टिकट ख़रीदा।",
+   "style": "puzzled, slow"
+  },
+  {
+   "id": "3",
+   "who": "narrator",
+   "text": "दूसरा आया। उसके पास भी पास था। उसने भी ख़रीदा!",
+   "style": "more puzzled, amazed"
+  },
+  {
+   "id": "4",
+   "who": "verma",
+   "text": "ये गाँव... झूठ बोल रहा है।",
+   "style": "stern ticket checker, suspicious, low",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "5",
+   "who": "narrator",
+   "text": "देखने में ये पूरा घोटाला था। पर जब उस बक्से का राज़ खुला... तो चेकर की आँखें भर आईं।",
+   "style": "suspense, then soft and moved"
+  },
+  {
+   "id": "6",
+   "who": "narrator",
+   "text": "राजस्थान का एक छोटा सा स्टेशन। ट्रेन रुकी, और उतरे वर्मा जी। टिकट चेकर। बाईस साल की नौकरी में, एक भी चोर... उनसे बचा नहीं था।",
+   "style": "warm storyteller, introducing a strict man"
+  },
+  {
+   "id": "7",
+   "who": "narrator",
+   "text": "पर यहाँ कुछ अजीब था। टिकट खिड़की पर ताला। अंदर धूल। कोई स्टेशन मास्टर नहीं। कोई कुली नहीं। कोई भी नहीं!",
+   "style": "eerie, listing, empty place"
+  },
+  {
+   "id": "8",
+   "who": "narrator",
+   "text": "और बाहर पेड़ के नीचे... लंबी लाइन।",
+   "style": "surprised"
+  },
+  {
+   "id": "9",
+   "who": "golu",
+   "text": "आगे से आइए, आगे से! छुट्टा तैयार रखिए!",
+   "style": "young funny man, shouting like a real ticket seller, proud",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "10",
+   "who": "narrator",
+   "text": "ये था गोलू। उम्र, छब्बीस साल। स्टेशन मास्टर की परीक्षा में... तीन बार फ़ेल।",
+   "style": "affectionate, funny"
+  },
+  {
+   "id": "11",
+   "who": "narrator",
+   "text": "पर हर ट्रेन का टाइम उसे मुँह-ज़बानी याद था। गले में एक सीटी थी। पर बजाता कभी नहीं था। कहता था... स्टेशन मास्टर बनूँगा, तब बजाऊँगा।",
+   "style": "warm, a small dream"
+  },
+  {
+   "id": "12",
+   "who": "narrator",
+   "text": "गाँव वाले चिढ़ाते थे। स्टेशन मास्टर साहब!",
+   "style": "teasing"
+  },
+  {
+   "id": "13",
+   "who": "verma",
+   "text": "ये सारे टिकट नक़ली हैं। मैं अभी साबित करता हूँ।",
+   "style": "strict man, sure of himself",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "14",
+   "who": "narrator",
+   "text": "वर्मा जी ने एक टिकट ख़रीदा। रोशनी में देखा। नंबर मिलाया। मोहर देखी।",
+   "style": "precise, detective work"
+  },
+  {
+   "id": "15",
+   "who": "narrator",
+   "text": "टिकट... बिलकुल असली था।",
+   "style": "surprised, dry"
+  },
+  {
+   "id": "16",
+   "who": "narrator",
+   "text": "और तभी दूधवाला शंभू आया। उसने जेब से महीने का पास निकाला, देखा, वापस रखा... और टिकट ख़रीद लिया!",
+   "style": "step by step, then baffled"
+  },
+  {
+   "id": "17",
+   "who": "verma",
+   "text": "पास है, फिर भी टिकट? क्यों?",
+   "style": "strict man, completely confused",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "18",
+   "who": "shambhu",
+   "text": "साहब... ये तो आप सेठ जी से पूछिए।",
+   "style": "simple village milkman, smiling, hiding something",
+   "lead": "The speaker is SHAMBHU, a simple smiling Indian village milkman of forty-five."
+  },
+  {
+   "id": "19",
+   "who": "narrator",
+   "text": "वर्मा जी ने डायरी निकाली। और लिखा... गाँव झूठ बोल रहा है।",
+   "style": "slow, serious"
+  },
+  {
+   "id": "20",
+   "who": "narrator",
+   "text": "सेठ जी गाँव के सबसे बड़े कंजूस थे। इतने कंजूस, कि चाय में चीनी के दाने... गिनकर डालते थे।",
+   "style": "comic, delighted"
+  },
+  {
+   "id": "21",
+   "who": "seth",
+   "text": "छह... सात... बस! आज मेहमान आया है, इसलिए एक दाना ज़्यादा।",
+   "style": "old miser, very serious, comic",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "22",
+   "who": "verma",
+   "text": "सीधे-सीधे बताइए। ये स्टेशन चलाता कौन है?",
+   "style": "strict, impatient",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "23",
+   "who": "seth",
+   "text": "काग़ज़ पर तो रेलवे का है साहब। पर चलाता... पूरा गाँव है।",
+   "style": "old man, calm, proud",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "24",
+   "who": "verma",
+   "text": "गाँव? गाँव कोई स्टेशन चलाता है?",
+   "style": "laughing in disbelief",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "25",
+   "who": "seth",
+   "text": "हँसिए मत। पहले वो दिन सुनिए... जब यहाँ से आख़िरी ट्रेन गई थी।",
+   "style": "old man, suddenly serious, sad",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "26",
+   "who": "narrator",
+   "text": "साल दो हज़ार पाँच के आसपास की बात है। रेलवे का हिसाब सीधा था। इस स्टेशन से कमाई बहुत कम थी। तो एक दिन काग़ज़ आया... स्टेशन बंद।",
+   "style": "flashback, heavy"
+  },
+  {
+   "id": "27",
+   "who": "narrator",
+   "text": "आख़िरी ट्रेन चली। और उसके पीछे-पीछे पूरा गाँव... प्लेटफ़ॉर्म के आख़िर तक दौड़ा।",
+   "style": "sad, moving"
+  },
+  {
+   "id": "28",
+   "who": "narrator",
+   "text": "अगली सुबह दूध के डिब्बे वहीं खड़े रह गए। प्याज़ की बोरियाँ पड़ी रह गईं। और कॉलेज जाने वाले बच्चे... घर बैठ गए।",
+   "style": "quiet, one loss after another"
+  },
+  {
+   "id": "29",
+   "who": "golu",
+   "text": "उस दिन ट्रेन नहीं रुकी थी साहब... हमारा गाँव रुक गया था।",
+   "style": "young man, soft, hurt",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "30",
+   "who": "narrator",
+   "text": "चार साल गाँव ने चिट्ठियाँ लिखीं। अर्ज़ियाँ दीं। और फिर दो हज़ार नौ में... जवाब आया।",
+   "style": "patient, then hopeful"
+  },
+  {
+   "id": "31",
+   "who": "narrator",
+   "text": "स्टेशन खुल सकता है। पर एक शर्त पर।",
+   "style": "suspense"
+  },
+  {
+   "id": "32",
+   "who": "narrator",
+   "text": "चलाना गाँव को ख़ुद होगा। और हर महीने कमाई होनी चाहिए... चालीस हज़ार रुपये!",
+   "style": "clear, heavy, big number"
+  },
+  {
+   "id": "33",
+   "who": "narrator",
+   "text": "चौपाल में सन्नाटा छा गया। चालीस हज़ार... हर महीने?",
+   "style": "worried whisper"
+  },
+  {
+   "id": "34",
+   "who": "narrator",
+   "text": "और उस सन्नाटे में... कोई हँसा।",
+   "style": "surprised"
+  },
+  {
+   "id": "35",
+   "who": "narrator",
+   "text": "सेठ जी! जिन्हें आज तक... किसी ने हँसते नहीं देखा था।",
+   "style": "comic amazement"
+  },
+  {
+   "id": "36",
+   "who": "seth",
+   "text": "अरे, आस-पास के गाँव मिलाकर हम पच्चीस हज़ार लोग हैं। चालीस हज़ार में पच्चीस हज़ार का भाग दो। कितना आया?",
+   "style": "old miser, clever, excited, doing sums",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "37",
+   "who": "golu",
+   "text": "एक रुपया... साठ पैसे!",
+   "style": "young man, amazed, joyful",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "38",
+   "who": "seth",
+   "text": "एक रुपया साठ पैसे में तो आजकल... मैं किसी को डाँटता भी नहीं!",
+   "style": "old miser, laughing at himself",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "39",
+   "who": "narrator",
+   "text": "बस, फिर क्या था! चंदा हुआ। पाँच लाख रुपये जुटे। किसी ने प्लेटफ़ॉर्म झाड़ा। किसी ने दीवारों पर टाइम-टेबल चिपकाए।",
+   "style": "fast, joyful, everybody works"
+  },
+  {
+   "id": "40",
+   "who": "savitri",
+   "text": "बस से नहीं, ट्रेन से जाना! और बिना टिकट... बिलकुल नहीं!",
+   "style": "village wife, bossy, funny, going door to door",
+   "lead": "The speaker is SAVITRI, an Indian village woman of fifty-five, bossy and funny, with deep warmth."
+  },
+  {
+   "id": "41",
+   "who": "narrator",
+   "text": "टिकट रोज़ शहर से लाता था गोलू। पर उसके पास दफ़्तर नहीं था। तो उसने पेड़ के नीचे... लकड़ी का बक्सा रख लिया।",
+   "style": "warm, simple"
+  },
+  {
+   "id": "42",
+   "who": "golu",
+   "text": "आज से मैं स्टेशन मास्टर! परीक्षा में न सही... पेड़ के नीचे ही सही!",
+   "style": "young man, proud, happy",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "43",
+   "who": "narrator",
+   "text": "और पता है, बिना टिकट सबसे पहले कौन पकड़ा गया? गोलू का जिगरी दोस्त... मुकेश!",
+   "style": "gossiping, laughing"
+  },
+  {
+   "id": "44",
+   "who": "mukesh",
+   "text": "अरे यार, मैं तो अपना आदमी हूँ!",
+   "style": "friend, caught, begging",
+   "lead": "The speaker is MUKESH, a friendly joking Indian man of twenty-eight."
+  },
+  {
+   "id": "45",
+   "who": "golu",
+   "text": "अपना है... इसीलिए डबल!",
+   "style": "young man, strict, funny",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "46",
+   "who": "narrator",
+   "text": "पहला महीना पूरा हुआ। बक्सा खुला। गिनती हुई। और निकले... तैंतालीस हज़ार!",
+   "style": "suspense then joy"
+  },
+  {
+   "id": "47",
+   "who": "narrator",
+   "text": "ढोल बजे! और सेठ जी ने अपनी जेब से जलेबी खिलाई। एक। पूरे गाँव को... एक।",
+   "style": "celebration, then dry comic pause"
+  },
+  {
+   "id": "48",
+   "who": "seth",
+   "text": "पर साहब... ये महीना फ़सल का है। सब खेतों में हैं। ट्रेन ख़ाली जा रही है।",
+   "style": "old man, worried, back to today",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "49",
+   "who": "narrator",
+   "text": "और आज... महीने की आख़िरी तारीख़ थी।",
+   "style": "tense, quiet"
+  },
+  {
+   "id": "50",
+   "who": "narrator",
+   "text": "शाम के छह बजे। गोलू ने बक्सा खोला। तीन बार गिना।",
+   "style": "ticking, close"
+  },
+  {
+   "id": "51",
+   "who": "golu",
+   "text": "अड़तीस हज़ार सात सौ साठ। सेठ जी... बारह सौ चालीस कम हैं।",
+   "style": "young man, voice sinking",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "52",
+   "who": "narrator",
+   "text": "आख़िरी ट्रेन आने में दो घंटे थे। तब तक पैसे पूरे नहीं हुए... तो शर्त टूट जाती। और स्टेशन... फिर बंद।",
+   "style": "deadline, fear"
+  },
+  {
+   "id": "53",
+   "who": "narrator",
+   "text": "गोलू ने स्टेशन की पुरानी घंटी बजाई। टन। टन। टन।",
+   "style": "slow, lonely"
+  },
+  {
+   "id": "54",
+   "who": "narrator",
+   "text": "दस मिनट। कोई नहीं आया।",
+   "style": "empty, sad"
+  },
+  {
+   "id": "55",
+   "who": "narrator",
+   "text": "और फिर खेतों की तरफ़ से... एक लालटेन दिखी। फिर दूसरी। फिर दस। फिर सौ!",
+   "style": "whisper growing into wonder"
+  },
+  {
+   "id": "56",
+   "who": "narrator",
+   "text": "फ़सल छोड़कर... पूरा गाँव आ रहा था।",
+   "style": "deeply moved, proud"
+  },
+  {
+   "id": "57",
+   "who": "narrator",
+   "text": "वर्मा जी पेड़ के पीछे खड़े देख रहे थे। सबसे आगे था, वही दूधवाला शंभू। और उसकी जेब में... वही पास।",
+   "style": "quiet, a secret is about to open"
+  },
+  {
+   "id": "58",
+   "who": "verma",
+   "text": "रुको! तुम्हारे पास तो पास है। फिर टिकट क्यों?",
+   "style": "strict man, but softer now",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "59",
+   "who": "shambhu",
+   "text": "साहब... पास मेरे लिए है। ये टिकट... स्टेशन के लिए है।",
+   "style": "simple milkman, warm, simple truth",
+   "lead": "The speaker is SHAMBHU, a simple smiling Indian village milkman of forty-five."
+  },
+  {
+   "id": "60",
+   "who": "narrator",
+   "text": "वर्मा जी कुछ बोल नहीं पाए।",
+   "style": "hushed, moved"
+  },
+  {
+   "id": "61",
+   "who": "savitri",
+   "text": "मेरा बेटा इसी ट्रेन से फ़ौज में गया था साहब। लौटेगा भी इसी से। ये ट्रेन... रुकनी चाहिए।",
+   "style": "mother, soft, strong, tears held back",
+   "lead": "The speaker is SAVITRI, an Indian village woman of fifty-five, bossy and funny, with deep warmth."
+  },
+  {
+   "id": "62",
+   "who": "narrator",
+   "text": "और फिर आए सेठ जी। जेब से निकाला... सौ का नोट।",
+   "style": "suspense, comic"
+  },
+  {
+   "id": "63",
+   "who": "seth",
+   "text": "छुट्टा... रहने दे।",
+   "style": "old miser, pretending it is nothing",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "64",
+   "who": "narrator",
+   "text": "पूरा गाँव सुन्न! सेठ जी ने... छुट्टा छोड़ दिया!",
+   "style": "comic shock, delighted"
+  },
+  {
+   "id": "65",
+   "who": "narrator",
+   "text": "उनतालीस हज़ार। उनतालीस हज़ार पाँच सौ। उनतालीस हज़ार नौ सौ। और अब बस... एक टिकट की कमी थी। पर लाइन... ख़त्म हो चुकी थी।",
+   "style": "counting up, then stop"
+  },
+  {
+   "id": "66",
+   "who": "narrator",
+   "text": "दूर से ट्रेन की रोशनी दिखने लगी।",
+   "style": "tense whisper"
+  },
+  {
+   "id": "67",
+   "who": "narrator",
+   "text": "तभी एक हाथ आगे आया। काले कोट वाला।",
+   "style": "surprise, slow"
+  },
+  {
+   "id": "68",
+   "who": "verma",
+   "text": "एक टिकट देना।",
+   "style": "strict man, very quiet",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "69",
+   "who": "golu",
+   "text": "कहाँ का, साहब?",
+   "style": "young man, surprised, soft",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "70",
+   "who": "verma",
+   "text": "कहीं का भी। बस... आज ये ट्रेन रुकनी चाहिए।",
+   "style": "strict man, moved, voice nearly breaking",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "71",
+   "who": "narrator",
+   "text": "चालीस हज़ार। पूरे!",
+   "style": "triumph"
+  },
+  {
+   "id": "72",
+   "who": "narrator",
+   "text": "और फिर पूरा गाँव उसी ट्रेन में चढ़ा। अगले स्टेशन पर उतरा। और लालटेन लिए, गाते हुए... पैदल वापस आया।",
+   "style": "joyful, magical, warm"
+  },
+  {
+   "id": "73",
+   "who": "narrator",
+   "text": "वर्मा जी ने डायरी खोली। गाँव झूठ बोल रहा है... ये लाइन काटी। और नीचे लिखा। यहाँ कोई चोर नहीं। यहाँ पूरा गाँव... स्टेशन मास्टर है।",
+   "style": "slow, deeply moved"
+  },
+  {
+   "id": "74",
+   "who": "narrator",
+   "text": "ऐसे ही पाँच साल निकल गए। महीने के चालीस हज़ार के हिसाब से... चौबीस लाख रुपये।",
+   "style": "proud, time passes"
+  },
+  {
+   "id": "75",
+   "who": "narrator",
+   "text": "फिर दो हज़ार पंद्रह में पटरी उखड़ गई। नई, चौड़ी पटरी के लिए। दो साल तक... एक भी ट्रेन नहीं।",
+   "style": "quiet, empty"
+  },
+  {
+   "id": "76",
+   "who": "narrator",
+   "text": "पर गोलू रोज़ सुबह आता। प्लेटफ़ॉर्म झाड़ता। सीटी साफ़ करता... और वापस जेब में रख लेता।",
+   "style": "tender, lonely"
+  },
+  {
+   "id": "77",
+   "who": "mukesh",
+   "text": "किसके लिए झाड़ता है रे? ट्रेन तो आती नहीं!",
+   "style": "friend, teasing, a little sad",
+   "lead": "The speaker is MUKESH, a friendly joking Indian man of twenty-eight."
+  },
+  {
+   "id": "78",
+   "who": "golu",
+   "text": "आएगी... तो गंदा स्टेशन देखेगी क्या?",
+   "style": "young man, simple, stubborn love",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "79",
+   "who": "narrator",
+   "text": "नौ दिसंबर दो हज़ार सत्रह। सुबह-सुबह... दूर से एक आवाज़ आई।",
+   "style": "holding breath"
+  },
+  {
+   "id": "80",
+   "who": "narrator",
+   "text": "आज वहाँ नया स्टेशन है। क़रीब बीस करोड़ का। नौ कर्मचारी। चमकती खिड़की। और लकड़ी के उस बक्से की... अब किसी को ज़रूरत नहीं थी।",
+   "style": "proud, then bittersweet"
+  },
+  {
+   "id": "81",
+   "who": "narrator",
+   "text": "जिस दिन वहाँ से पहली ट्रेन चलनी थी, गोलू भीड़ में सबसे पीछे खड़ा था। हाथ में... वही बक्सा।",
+   "style": "quiet, a little sad"
+  },
+  {
+   "id": "82",
+   "who": "narrator",
+   "text": "तभी भीड़ में से एक बूढ़ा आदमी निकला। वर्मा जी। उन्होंने हरी झंडी ली... और गोलू के हाथ में रख दी।",
+   "style": "slow, rising emotion"
+  },
+  {
+   "id": "83",
+   "who": "verma",
+   "text": "आज की ट्रेन... आप चलाइए। स्टेशन मास्टर साहब।",
+   "style": "old man, deep respect, warm",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "84",
+   "who": "narrator",
+   "text": "गोलू ने जेब से सीटी निकाली। वही सीटी... जो उसने कभी किसी ट्रेन के लिए नहीं बजाई थी।",
+   "style": "holding breath, tears"
+  },
+  {
+   "id": "85",
+   "who": "narrator",
+   "text": "ट्रेन चल पड़ी। और वर्मा जी की जेब में, आज भी... वही पुराना टिकट था।",
+   "style": "warm, smiling through tears"
+  },
+  {
+   "id": "86",
+   "who": "narrator",
+   "text": "अब सच क्या है? राजस्थान का सीकर ज़िला। रशीदपुरा खोरी स्टेशन। कम कमाई की वजह से... ये दो हज़ार चार-पाँच में बंद हुआ था।",
+   "style": "clear honest documentary tone"
+  },
+  {
+   "id": "87",
+   "who": "narrator",
+   "text": "दो हज़ार नौ में रेलवे ने इसे एक शर्त पर खोला। गाँव वाले ख़ुद चलाएँ, और महीने के चालीस हज़ार की आमदनी दें। ख़बरों के मुताबिक़, पाँच लाख चंदा जुटा। और क़रीब पाँच साल... गाँव ने स्टेशन चलाया।",
+   "style": "documentary tone, impressed"
+  },
+  {
+   "id": "88",
+   "who": "narrator",
+   "text": "एक अख़बार के मुताबिक़, टिकट सच में पेड़ के नीचे, लकड़ी के बक्से से बिकते थे। और जिनके पास महीने का पास था... वो भी टिकट ख़रीदते थे।",
+   "style": "documentary tone, warm"
+  },
+  {
+   "id": "89",
+   "who": "narrator",
+   "text": "गोलू, सेठ जी, वर्मा जी, और वो लालटेन वाली रात... ये हमारी कल्पना है। पर चालीस हज़ार की शर्त... असली थी।",
+   "style": "honest, light"
+  },
+  {
+   "id": "90",
+   "who": "narrator",
+   "text": "अब आप बताइए। अपने स्टेशन के लिए, महीने के एक रुपये साठ पैसे... आप देते? कमेंट में बस लिखिए, हाँ या ना।",
+   "style": "friendly, inviting"
+  },
+  {
+   "id": "91",
+   "who": "narrator",
+   "text": "और याद रखिए। कुछ टिकट सफ़र के लिए नहीं होते... घर बचाने के लिए होते हैं।",
+   "style": "soft closing line, warm"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "8",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16",
+    "19",
+    "20",
+    "26",
+    "27",
+    "28",
+    "30",
+    "31",
+    "32"
+   ],
+   "name": "n1"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "33",
+    "34",
+    "35",
+    "39",
+    "41",
+    "43",
+    "46",
+    "47",
+    "49",
+    "50",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "60",
+    "62",
+    "64",
+    "65",
+    "66"
+   ],
+   "name": "n2"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "67",
+    "71",
+    "72",
+    "73",
+    "74",
+    "75",
+    "76",
+    "79",
+    "80",
+    "81",
+    "82",
+    "84",
+    "85",
+    "86",
+    "87",
+    "88",
+    "89",
+    "90",
+    "91"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "seth",
+   "voice": "Algenib",
+   "name": "seth",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "verma",
+   "voice": "Orus",
+   "name": "verma",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "shambhu",
+   "voice": "Achird",
+   "name": "shambhu",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "savitri",
+   "voice": "Gacrux",
+   "name": "savitri",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "mukesh",
+   "voice": "Fenrir",
+   "name": "mukesh",
+   "model": "gemini-3.1-flash-tts-preview"
+  }
+ ]
+}
