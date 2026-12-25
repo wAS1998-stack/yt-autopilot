@@ -227,7 +227,109 @@ def _cloth():
     return flt(noise(len(t), 19), 300, 4500) * np.exp(-((t - .16) / .09) ** 2) + flt(noise(len(t), 21), 120, 900) * np.exp(-((t - .22) / .12) ** 2)
 
 
-MADE = {"horn": lambda: _horn(415, 523, ((.38, .0),)), "horn2": lambda: _horn(392, 494, ((.13, .07), (.3, 0))), "shiphorn": _shiphorn,
+def _wind(d=9.0):                                   # mountain wind that swells and falls
+    t = T(d)
+    a = .55 + .28 * np.sin(2 * np.pi * .17 * t + 1) + .17 * np.sin(2 * np.pi * .41 * t)
+    lo, hi = flt(noise(len(t), 41), 150, 520), flt(noise(len(t), 42), 520, 1500)
+    return (lo * a + hi * .45 * a ** 3) * env(len(t), .8, 1.2)
+
+
+def _propplane(d=9.0):                              # two old piston engines, a little out of step
+    t = T(d)
+    w = np.zeros(len(t), np.float32)
+    for f, g, q in ((41.0, 1, 0), (42.3, .8, 1.3)):
+        ph = np.cumsum(f * (1 + .004 * np.sin(2 * np.pi * .6 * t + q))) / SR
+        w += g * sum(np.sin(2 * np.pi * ph * k + k * q) / k ** .75 for k in range(1, 14)).astype(np.float32)
+    return (flt(np.tanh(w * .55), 60, 1300) + flt(noise(len(t), 43), 300, 2600) * .10) * env(len(t), .35, .8)
+
+
+def _chew():                                        # teeth on wood: quick dry bites
+    x = np.zeros(int(3.2 * SR), np.float32)
+    r = np.random.default_rng(44)
+    a = .02
+    while a < 3.05:
+        n = int(.055 * SR); k = int(a * SR); q = np.arange(n) / SR
+        b = flt(noise(n, int(a * 1000)), 900, 5200) * np.exp(-q * 85) + flt(noise(n, int(a * 1000) + 1), 260, 900) * np.exp(-q * 60) * .9
+        for j in range(3):
+            i = k + int(j * .013 * SR)
+            x[i:i + n] += b[:max(0, len(x) - i)] * (1 - .25 * j) * r.uniform(.7, 1)
+        a += r.uniform(.115, .165)
+    return room(x, .10, .25)
+
+
+def _snapbox():                                     # a wooden box that springs open
+    x = np.zeros(int(1.0 * SR), np.float32)
+    for a, f, g, d in ((0, 310, 1, 34), (.045, 190, .8, 22), (.075, 240, .5, 26)):
+        n = int(.28 * SR); q = np.arange(n) / SR; k = int(a * SR)
+        x[k:k + n] += (np.sin(2 * np.pi * f * q) * np.exp(-q * d) * .8 + np.sin(2 * np.pi * f * 2.7 * q) * np.exp(-q * d * 1.8) * .4 + flt(noise(n, 45 + int(f)), 500, 5000) * np.exp(-q * 90) * .8) * g
+    t = T(.5); k = int(.05 * SR)                    # the rubber still hums
+    x[k:k + len(t)] += np.sin(2 * np.pi * (150 + 22 * np.sin(2 * np.pi * 24 * t)) * t) * np.exp(-t * 9) * .28
+    return room(x, .3, .5)
+
+
+def _donkey():
+    out = []
+    for i, (f0, f1, d) in enumerate(((520, 780, .34), (330, 260, .42), (560, 800, .30), (320, 240, .50))):
+        t = T(d); f = f0 + (f1 - f0) * (t / d) ** .7 + 26 * np.sin(2 * np.pi * 27 * t); ph = np.cumsum(f) / SR
+        w = np.tanh(2.6 * sum(np.sin(2 * np.pi * ph * k) / k ** .6 for k in range(1, 7)))
+        out += [flt(w + noise(len(t), 60 + i) * .35, 380, 3400) * env(len(t), .03, .09), np.zeros(int(.03 * SR), np.float32)]
+    return room(np.concatenate(out), .35, .7)
+
+
+def _cricket():
+    x = np.zeros(int(2.4 * SR), np.float32)
+    for b in (.05, .85, 1.65):
+        for j in range(5):
+            n = int(.034 * SR); q = np.arange(n) / SR; k = int((b + j * .062) * SR); x[k:k + n] += np.sin(2 * np.pi * 4350 * q) * np.sin(np.pi * q / .034) ** 2
+    return room(x, .5, .8)
+
+
+def _birdsong(d=8.0):
+    x = np.zeros(int(d * SR), np.float32); r = np.random.default_rng(46); a = .1
+    while a < d - .6:
+        f0, n = r.uniform(2400, 4200), int(r.integers(2, 6))
+        for j in range(n):
+            m = r.uniform(.05, .11); q = np.arange(int(m * SR)) / SR; f = f0 * (1 + r.uniform(-.18, .22) * q / m + .05 * np.sin(2 * np.pi * 31 * q)); k = int(a * SR)
+            w = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * q / m) ** 1.4 * r.uniform(.4, 1); x[k:k + len(w)] += w[:max(0, len(x) - k)]; a += m + r.uniform(.02, .06)
+            if a > d - .4:
+                break
+        a += r.uniform(.25, .9)
+    return room(x, .7, 1.4)
+
+
+def _exhale():                                      # one long tired breath
+    t = T(1.5)
+    return flt(noise(len(t), 47), 420, 2100) * np.sin(np.pi * (t / 1.5) ** .55) ** 1.5 + flt(noise(len(t), 48), 160, 420) * np.exp(-((t - .5) / .35) ** 2) * .5
+
+
+def _firebed(d=9.0):
+    t = T(d); x = flt(noise(len(t), 49), 70, 420) * (.8 + .2 * np.sin(2 * np.pi * .5 * t)); r = np.random.default_rng(50)
+    for a in r.uniform(0, d - .1, 170):
+        n = int(.03 * SR); k = int(a * SR); x[k:k + n] += flt(noise(n, int(a * 9999)), 1500, 7000) * np.exp(-np.arange(n) / SR * 160) * r.uniform(.5, 2.6)
+    return x * env(len(t), .5, 1.0)
+
+
+def _boil(d=6.0):                                   # water that begins to bubble
+    t = T(d); x = np.zeros(len(t), np.float32); r = np.random.default_rng(51)
+    for a in r.uniform(0, d - .2, 260):
+        m = r.uniform(.03, .08); q = np.arange(int(m * SR)) / SR; f = r.uniform(260, 700) * (1 + 1.2 * q / m); k = int(a * SR); x[k:k + len(q)] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * q / m) ** 2 * r.uniform(.3, 1)
+    return x * env(len(t), .4, .8)
+
+
+def _kickstart():                                   # an old scooter: one dead kick, then it lives
+    t = T(3.4); f = np.where(t < 1.0, 30, 38 + 16 * np.exp(-((t - 1.6) / .5) ** 2)); ph = np.cumsum(f) / SR; q = ph % 1
+    e = flt(np.exp(-q * 6) * (np.sin(2 * np.pi * 96 * t) + .9 * flt(noise(len(t), 52), 90, 1500)), 60, 2600)
+    a = np.where(t < .35, np.sin(np.pi * np.minimum(t / .35, 1)) * .5, np.where(t < 1.0, 0, 1))
+    return (e * a + flt(noise(len(t), 53), 700, 3500) * np.exp(-((t - .12) / .07) ** 2) * .4 + flt(noise(len(t), 54), 700, 3500) * np.exp(-((t - .95) / .06) ** 2) * .4) * env(len(t), .01, .6)
+
+
+def _lit():                                         # something catches fire
+    t = T(1.2)
+    return flt(noise(len(t), 55), 90, 900) * np.exp(-((t - .16) / .13) ** 2) * 1.6 + flt(noise(len(t), 56), 900, 4200) * np.exp(-t * 5) * .22
+
+
+MADE = {"wind": _wind, "propplane": _propplane, "chew": _chew, "snapbox": _snapbox, "donkey": _donkey, "cricket": _cricket, "birdsong": _birdsong, "exhale": _exhale, "firebed": _firebed,
+        "boil": _boil, "kickstart": _kickstart, "lit": _lit, "horn": lambda: _horn(415, 523, ((.38, .0),)), "horn2": lambda: _horn(392, 494, ((.13, .07), (.3, 0))), "shiphorn": _shiphorn,
         "carpass": _carpass, "engine": _engine, "snore": _snore, "heartbeat": _heart, "crack": _crack, "gavel": _gavel, "steam": _steam,
         "weld": _weld, "whistle": _whistle, "brake": _brake, "bicycle": _bicycle, "tram": _tram, "powerdown": _power,
         "machine_start": lambda: _power(True), "ac": _ac, "roller": _roller, "crow": _crow, "clothflap": _cloth,
