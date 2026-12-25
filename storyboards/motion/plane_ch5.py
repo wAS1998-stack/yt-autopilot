@@ -508,7 +508,7 @@ def s43c(c, t, u, d):                                           # the first cart
 def s44a(c, t, u, d):
     def go():
         act(c, GOLU, 520, 1200, 1.26, t, NIGHT_, (.6, -.05), (13, -13), .06, tears=2, wide=1.12, legs=False, mouth={"open": .2, "wide": .8, "smile": -.5}, arm_n={"up": 6, "bend": 50}, arm_f={"up": 4, "bend": 14})
-        act(c, SETH, 1430, 1190, 1.38, t, NIGHT_, (.55, .05), (4, -13), .16, say=44, legs=False, flip=True, arm_n={"up": 4, "bend": 14}, **Q.give_f(t, .4, 8))
+        act(c, SETH, 1430, 1190, 1.38, t, NIGHT_, (.55, .05), (4, -13), .16, say=44, legs=False, flip=True, arm_n={"up": 4, "bend": 14}, arm_f={"up": 16 + 3 * math.sin(t * 2.3), "bend": 96 + 6 * math.sin(t * 3.1)})
     loc(c, "stall@n", 940, 550, mix(1.05, 1.15, u / d), go, 0, 4)
 
 

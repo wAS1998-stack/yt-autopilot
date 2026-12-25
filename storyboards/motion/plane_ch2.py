@@ -233,7 +233,7 @@ def s17(c, t, u, d):                                            # will you put w
     f = math.sin(t * 10) * ez(t, T(17, "पंख"), T(17, "पंख") + .3)
     def go():
         act(c, SETH, 300, 1190, 1.26, t, DAY, (.6, 0), (-2, -4), .12, legs=False, arm_n={"up": 4, "bend": 14}, arm_f={"up": 4, "bend": 14})
-        act(c, MUK, 1370, 1200, 1.36, t, DAY, (.5, 0), (9, 3), .15, say=17, smile=.7, legs=False, flip=True, lean=4, arm_n={"up": -62 + 22 * f, "bend": -64}, arm_f={"up": 62 - 22 * f, "bend": 64})
+        act(c, MUK, 1470, 1200, 1.36, t, DAY, (.5, 0), (9, 3), .15, say=17, smile=.7, legs=False, flip=True, lean=4, arm_n={"up": -62 + 22 * f, "bend": -64}, arm_f={"up": 62 - 22 * f, "bend": 64})
     loc(c, "auction", 900, 560, mix(1.05, 1.12, u / d), go, 0, 5)
 
 
@@ -305,7 +305,7 @@ def s19c(c, t, u, d):
 def s20a(c, t, u, d):
     def go():
         act(c, SETH, 470, 1190, 1.30, t, WARM, (.5, .3), (0, -12), .28, legs=False, head=5, arm_n={"up": 4, "bend": 14}, arm_f={"up": 4, "bend": 14})
-        act(c, SAV, 1370, 1190, 1.34, t, WARM, (.5, 0), (6, -13), .05, say=20, legs=False, flip=True, **Q.belly_n(SAV, t), **Q.give_f(t, .3))
+        act(c, SAV, 1370, 1190, 1.34, t, WARM, (.5, 0), (6, -13), .05, say=20, legs=False, flip=True, **Q.belly_n(SAV, t), arm_f={"up": 12 + 3 * math.sin(t * 2.3), "bend": 104 + 6 * math.sin(t * 3.1)})
     loc(c, "home", 940, 540, mix(1.06, 1.14, u / d), go, 0, 3)
 
 
