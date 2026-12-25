@@ -1,0 +1,13 @@
+{
+ "raw": true,
+ "style": "Modern premium 2D animated series style for cut-out animation: clean bold dark-brown ink outlines of even thickness, flat colours with one simple shadow tone, no texture, natural adult proportions, appealing expressive faces, not childish, not a caricature. No text, no letters, no numbers, no logo, no badge, no watermark.",
+ "pictures": {
+  "shambhu": {
+   "prompt": "Cut-out animation puppet parts sheet of ONE character, all parts at the same scale, drawn in three-quarter view facing right, each part completely separate with wide empty space between the parts, nothing overlapping, nothing touching the edges. Exactly eight parts, in two rows of four. Top row from left to right: (1) the head with hair, ears and a short neck, large open eyes that are completely blank white with NO pupils and NO iris, thick separate eyebrows with clear skin between eyebrow and eye, and there is NO mouth at all, only smooth empty skin between nose and chin; (2) the torso from shoulders to hips, WITHOUT head, WITHOUT any arms and WITHOUT any sleeves, the shoulders end cleanly at the arm holes, WITHOUT legs; (3) one complete upper arm completely covered by a cream coloured kurta sleeve down to the elbow, hanging straight down, rounded at the shoulder and rounded at the elbow; (4) one forearm with a rolled-up cream coloured sleeve at the elbow and a bare brown lower arm, hanging straight down, with a relaxed open hand, rounded end at the elbow. Bottom row from left to right: (5) the same forearm hanging straight down with the index finger pointing straight down and the other fingers closed; (6) the same forearm hanging straight down with a closed fist as if holding a stick; (7) one thigh in a loose cream coloured dhoti cloth, hanging straight down, rounded end at the knee; (8) one lower leg in a loose cream coloured dhoti cloth that ends at the calf, bare lower leg and a brown leather sandal, straight down, foot pointing right, rounded end at the knee. Transparent background. The drawing style is exactly that of the reference picture, but this is a NEW, DIFFERENT person who is not in it: SHAMBHU, 45, a simple smiling village milkman of Rajasthan: kind brown face with laughing wrinkles at the eyes, a big black moustache, a big bright orange wrapped turban whose end hangs down behind the neck, a cream coloured kurta with a small collar, a white cotton cloth with red stripes over one shoulder. The head part (1) includes the whole turban.",
+   "ref": "assets/cast/cast.png",
+   "size": "1536x1024",
+   "quality": "medium",
+   "background": "transparent"
+  }
+ }
+}

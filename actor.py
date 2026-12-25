@@ -211,6 +211,22 @@ class Actor(P.Puppet):
             c.translate(x - mx, y - my)
             put(c, s)
             c.restore()
+        for q in C.get("glass", []):                             # spectacles lie over brows and lids
+            for w, col in ((8.5, C["ink"]), (4.0, "#8d9099")):
+                c.move_to(*[(a_ + b_) / 2 for a_, b_ in zip(q[-1], q[0])])
+                for i, p in enumerate(q):
+                    e = q[(i + 1) % len(q)]
+                    c.curve_to(*[a_ + (b_ - a_) * .7 for a_, b_ in zip(c.get_current_point(), p)], *[a_ + (b_ - a_) * .3 for a_, b_ in zip(p, e)], (p[0] + e[0]) / 2, (p[1] + e[1]) / 2)
+                c.set_source_rgba(*hexc(col))
+                c.set_line_width(w)
+                c.stroke()
+        if C.get("bridge"):
+            for w, col in ((9, C["ink"]), (4.4, "#8d9099")):
+                c.move_to(*C["bridge"][0])
+                c.curve_to(*C["bridge"][1], *C["bridge"][2], *C["bridge"][3])
+                c.set_source_rgba(*hexc(col))
+                c.set_line_width(w)
+                c.stroke()
         m = {**{"open": 0, "wide": 1, "smile": .1}, **f.get("mouth", {})}
         if m["open"] > .10 or not self.tash:                    # a closed mouth is already in the drawing of men with a moustache
             self.mouth(c, **m)
