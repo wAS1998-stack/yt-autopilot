@@ -23,7 +23,8 @@
    "id": "4",
    "who": "madan",
    "text": "ये पानी नहीं है भाइयो... ये है पेट्रोल!",
-   "style": "showman, loud, proud, magnetic"
+   "style": "showman, loud, proud, magnetic",
+   "lead": "The speaker is MADAN, a charming loud Indian street showman of forty who sells a miracle, playful and proud, later nervous."
   },
   {
    "id": "5",
@@ -41,7 +42,8 @@
    "id": "7",
    "who": "chandu",
    "text": "ये आदमी हर बार... अपना ही डंडा क्यों माँगता है?",
-   "style": "young clever man, whispering, suspicious"
+   "style": "young clever man, whispering, suspicious",
+   "lead": "The speaker is CHANDU, a thin, shy but clever Indian lab boy of twenty-two, soft honest voice."
   },
   {
    "id": "8",
@@ -59,7 +61,8 @@
    "id": "10",
    "who": "madan",
    "text": "पानी, पत्तियाँ... और मेरा राज़!",
-   "style": "showman, teasing, mysterious"
+   "style": "showman, teasing, mysterious",
+   "lead": "The speaker is MADAN, a charming loud Indian street showman of forty who sells a miracle, playful and proud, later nervous."
   },
   {
    "id": "11",
@@ -77,13 +80,15 @@
    "id": "13",
    "who": "golu",
    "text": "अरे चल गया! पानी से स्कूटर चल गया!",
-   "style": "young funny man, screaming with joy"
+   "style": "young funny man, screaming with joy",
+   "lead": "The speaker is a young, funny, energetic Indian man."
   },
   {
    "id": "14",
    "who": "seth",
    "text": "गोलू! मेरा कुआँ... कितने लीटर का है?",
-   "style": "rich greedy man, eyes shining, calculating"
+   "style": "rich greedy man, eyes shining, calculating",
+   "lead": "The speaker is a rich, loud, proud Indian businessman of fifty, comic and greedy."
   },
   {
    "id": "15",
@@ -107,7 +112,8 @@
    "id": "18",
    "who": "mangal",
    "text": "बेटा, अब अपने दिन बदलेंगे! मैं इसकी एजेंसी ले रहा हूँ!",
-   "style": "old auto driver father, hopeful, bursting with joy"
+   "style": "old auto driver father, hopeful, bursting with joy",
+   "lead": "The speaker is MANGAL, a poor honest Indian auto driver of fifty-four, warm rough voice, a loving father."
   },
   {
    "id": "19",
@@ -143,7 +149,8 @@
    "id": "24",
    "who": "chandu",
    "text": "ये वाली... चार सौ बारह ग्राम।",
-   "style": "young man, calm, certain"
+   "style": "young man, calm, certain",
+   "lead": "The speaker is CHANDU, a thin, shy but clever Indian lab boy of twenty-two, soft honest voice."
   },
   {
    "id": "25",
@@ -155,7 +162,8 @@
    "id": "26",
    "who": "man",
    "text": "वाह रे बोतल-धोवा! जा, सब्ज़ी मंडी में तराज़ू बन जा!",
-   "style": "mocking lab man, laughing loudly"
+   "style": "mocking lab man, laughing loudly",
+   "lead": "The speaker is an arrogant Indian laboratory boss of fifty, loud and mocking."
   },
   {
    "id": "27",
@@ -167,7 +175,8 @@
    "id": "28",
    "who": "asha",
    "text": "हाथ झूठ नहीं बोलते, चंदू। बस... लोग सुनते नहीं।",
-   "style": "wise kind woman professor, warm, quiet"
+   "style": "wise kind woman professor, warm, quiet",
+   "lead": "The speaker is PROFESSOR ASHA, a wise calm Indian woman scientist of fifty-five, warm and precise."
   },
   {
    "id": "29",
@@ -191,7 +200,8 @@
    "id": "32",
    "who": "madan",
    "text": "बस एक डंडा दे दो भाई... अरे ये नहीं, मेरा वाला!",
-   "style": "showman, casual, hiding something, a quick laugh"
+   "style": "showman, casual, hiding something, a quick laugh",
+   "lead": "The speaker is MADAN, a charming loud Indian street showman of forty who sells a miracle, playful and proud, later nervous."
   },
   {
    "id": "33",
@@ -215,7 +225,8 @@
    "id": "36",
    "who": "man",
    "text": "यक़ीन नहीं होता... पर आँखों के सामने है!",
-   "style": "stunned scientist, breathless"
+   "style": "stunned scientist, breathless",
+   "lead": "The speaker is an arrogant Indian laboratory boss of fifty, loud and mocking."
   },
   {
    "id": "37",
@@ -239,7 +250,8 @@
    "id": "40",
    "who": "chandu",
    "text": "ये तो... हल्का हो गया।",
-   "style": "young man, whisper, chill down the spine"
+   "style": "young man, whisper, chill down the spine",
+   "lead": "The speaker is CHANDU, a thin, shy but clever Indian lab boy of twenty-two, soft honest voice."
   },
   {
    "id": "41",
@@ -257,13 +269,15 @@
    "id": "43",
    "who": "chandu",
    "text": "सर, एक बार इस डंडे को तौल लीजिए...",
-   "style": "young man, nervous, polite, urgent"
+   "style": "young man, nervous, polite, urgent",
+   "lead": "The speaker is CHANDU, a thin, shy but clever Indian lab boy of twenty-two, soft honest voice."
   },
   {
    "id": "44",
    "who": "man",
    "text": "तू बोतल धो! विज्ञान हम देख लेंगे!",
-   "style": "arrogant lab man, scolding, sharp"
+   "style": "arrogant lab man, scolding, sharp",
+   "lead": "The speaker is an arrogant Indian laboratory boss of fifty, loud and mocking."
   },
   {
    "id": "45",
@@ -275,7 +289,8 @@
    "id": "46",
    "who": "madan",
    "text": "ये डंडा मेरे पिताजी की निशानी है। इसे... कोई नहीं छूता।",
-   "style": "low, threatening, cold smile"
+   "style": "low, threatening, cold smile",
+   "lead": "The speaker is MADAN, a charming loud Indian street showman of forty who sells a miracle, playful and proud, later nervous."
   },
   {
    "id": "47",
@@ -287,19 +302,22 @@
    "id": "48",
    "who": "mangal",
    "text": "पूरा शहर मान रहा है। कॉलेज वाले मान रहे हैं। और तू... बोतल धोने वाला... उसे झूठा कहेगा?",
-   "style": "hurt angry father, voice shaking"
+   "style": "hurt angry father, voice shaking",
+   "lead": "The speaker is MANGAL, a poor honest Indian auto driver of fifty-four, warm rough voice, a loving father."
   },
   {
    "id": "49",
    "who": "chandu",
    "text": "पापा, वो गुड़िया की शादी के पैसे हैं।",
-   "style": "son, pleading, soft"
+   "style": "son, pleading, soft",
+   "lead": "The speaker is CHANDU, a thin, shy but clever Indian lab boy of twenty-two, soft honest voice."
   },
   {
    "id": "50",
    "who": "mangal",
    "text": "इसीलिए तो लगा रहा हूँ!",
-   "style": "father, shouting, then almost crying"
+   "style": "father, shouting, then almost crying",
+   "lead": "The speaker is MANGAL, a poor honest Indian auto driver of fifty-four, warm rough voice, a loving father."
   },
   {
    "id": "51",
@@ -317,7 +335,8 @@
    "id": "53",
    "who": "asha",
    "text": "अगर राज़ पत्तियों में है... तो डंडा कोई भी हो, क्या फ़र्क़ पड़ता है?",
-   "style": "wise woman professor, slow, sharp question"
+   "style": "wise woman professor, slow, sharp question",
+   "lead": "The speaker is PROFESSOR ASHA, a wise calm Indian woman scientist of fifty-five, warm and precise."
   },
   {
    "id": "54",
@@ -341,7 +360,8 @@
    "id": "57",
    "who": "madan",
    "text": "ये काँच की छड़ से नहीं होगा! मेरा डंडा लाओ! मेरा डंडा!",
-   "style": "panicking, angry, losing control"
+   "style": "panicking, angry, losing control",
+   "lead": "The speaker is MADAN, a charming loud Indian street showman of forty who sells a miracle, playful and proud, later nervous."
   },
   {
    "id": "58",
@@ -353,7 +373,8 @@
    "id": "59",
    "who": "man",
    "text": "ये पढ़े-लिखे लोग, एक ग़रीब से जल रहे हैं!",
-   "style": "angry crowd man, shouting"
+   "style": "angry crowd man, shouting",
+   "lead": "The speaker is an arrogant Indian laboratory boss of fifty, loud and mocking."
   },
   {
    "id": "60",
@@ -371,7 +392,8 @@
    "id": "62",
    "who": "seth",
    "text": "मैं तो पाँच लाख लगाऊँगा! और कुआँ... अलग से!",
-   "style": "greedy rich man, comic, excited"
+   "style": "greedy rich man, comic, excited",
+   "lead": "The speaker is a rich, loud, proud Indian businessman of fifty, comic and greedy."
   },
   {
    "id": "63",
@@ -395,19 +417,22 @@
    "id": "66",
    "who": "chandu",
    "text": "रुकिए! पहले इसे... तौल लेते हैं।",
-   "style": "young man, loud, brave, voice trembling a little"
+   "style": "young man, loud, brave, voice trembling a little",
+   "lead": "The speaker is CHANDU, a thin, shy but clever Indian lab boy of twenty-two, soft honest voice."
   },
   {
    "id": "67",
    "who": "madan",
    "text": "अरे, डंडे का वज़न जानकर क्या करोगे? पेट्रोल देखो, पेट्रोल!",
-   "style": "nervous laugh, showman losing his smile"
+   "style": "nervous laugh, showman losing his smile",
+   "lead": "The speaker is MADAN, a charming loud Indian street showman of forty who sells a miracle, playful and proud, later nervous."
   },
   {
    "id": "68",
    "who": "golu",
    "text": "तौलने दो ना भाई! डंडा ही तो है!",
-   "style": "young funny man, innocent, loud"
+   "style": "young funny man, innocent, loud",
+   "lead": "The speaker is a young, funny, energetic Indian man."
   },
   {
    "id": "69",
@@ -437,7 +462,8 @@
    "id": "73",
    "who": "chandu",
    "text": "ये डंडा दो सौ पच्चीस ग्राम कम हो गया। और जो पेट्रोल ऊपर आया है... अब उसका वज़न भी तौल लीजिए।",
-   "style": "young man, calm, unshakable"
+   "style": "young man, calm, unshakable",
+   "lead": "The speaker is CHANDU, a thin, shy but clever Indian lab boy of twenty-two, soft honest voice."
   },
   {
    "id": "74",
@@ -479,13 +505,15 @@
    "id": "80",
    "who": "golu",
    "text": "मतलब सेठ जी... आपका कुआँ... बस कुआँ है!",
-   "style": "young man bursting with laughter"
+   "style": "young man bursting with laughter",
+   "lead": "The speaker is a young, funny, energetic Indian man."
   },
   {
    "id": "81",
    "who": "seth",
    "text": "चुप कर! मुझे तो पहले दिन से शक था!",
-   "style": "embarrassed rich man, shamelessly lying"
+   "style": "embarrassed rich man, shamelessly lying",
+   "lead": "The speaker is a rich, loud, proud Indian businessman of fifty, comic and greedy."
   },
   {
    "id": "82",
@@ -503,7 +531,8 @@
    "id": "84",
    "who": "mangal",
    "text": "पूरे शहर के पास आँखें थीं। मेरे बेटे के हाथ में... तराज़ू है।",
-   "style": "father, voice breaking with pride, slow"
+   "style": "father, voice breaking with pride, slow",
+   "lead": "The speaker is MANGAL, a poor honest Indian auto driver of fifty-four, warm rough voice, a loving father."
   },
   {
    "id": "85",
@@ -647,46 +676,46 @@
    "name": "n3"
   },
   {
-   "who": "madan",
-   "voice": "Sadachbia",
-   "name": "madan",
-   "model": "gemini-3.8-flash-lite-tts"
-  },
-  {
    "who": "chandu",
    "voice": "Zubenelgenubi",
    "name": "chandu",
-   "model": "gemini-3.8-flash-lite-tts"
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "madan",
+   "voice": "Sadachbia",
+   "name": "madan",
+   "model": "gemini-3.1-flash-tts-preview"
   },
   {
    "who": "mangal",
    "voice": "Enceladus",
    "name": "mangal",
-   "model": "gemini-3.8-flash-lite-tts"
+   "model": "gemini-3.1-flash-tts-preview"
   },
   {
    "who": "asha",
    "voice": "Sulafat",
    "name": "asha",
-   "model": "gemini-3.8-flash-lite-tts"
+   "model": "gemini-3.1-flash-tts-preview"
   },
   {
    "who": "golu",
    "voice": "Puck",
    "name": "golu",
-   "model": "gemini-3.8-flash-lite-tts"
+   "model": "gemini-3.1-flash-tts-preview"
   },
   {
    "who": "seth",
    "voice": "Algenib",
    "name": "seth",
-   "model": "gemini-3.8-flash-lite-tts"
+   "model": "gemini-3.1-flash-tts-preview"
   },
   {
    "who": "man",
    "voice": "Alnilam",
    "name": "man",
-   "model": "gemini-3.8-flash-lite-tts"
+   "model": "gemini-3.1-flash-tts-preview"
   }
  ]
 }

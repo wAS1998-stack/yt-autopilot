@@ -237,10 +237,10 @@ def e33(c, t, u, d):                                            # they laugh, he
     a = T(33, "हैरी") - .15
     if t < a:
         def go():
-            for s, x, k, i in ((LADYL, 420, 2.0, 0), (CLERK, 980, 2.1, 1), (BOSS3, 1510, 2.1, 2)):
+            for s, x, k, i in ((LADYL, 400, 1.75, 0), (CLERK, 960, 1.8, 1), (BOSS3, 1530, 1.85, 2)):
                 fig(c, s[0], x, 1060 - 14 * abs(math.sin(t * 9 + i)), k, 0, 0, rot=2.6 * math.sin(t * 11 + i), sway=0)
         loc(c, "beaver:office", 960, 570, 1.06 + .03 * math.sin(t * 9), go)
-        tt(c, "हा हा हा!", 190, 960, 170, pop(t, T(33) + .1) * (1 + .04 * math.sin(t * 20)), -3, "#ffe27a", "#7a1010")
+        tt(c, "हा हा हा!", 170, 960, 110, pop(t, T(33) + .1) * (1 + .04 * math.sin(t * 20)), -3, "#ffe27a", "#7a1010")
     else:
         w = t - a
         def bill(q):
@@ -348,10 +348,10 @@ def f40(c, t, u, d):                                            # applause, too 
     a = T(40, "जहाज़") - .2
     if t < a:
         def go():
-            for s, x, k, i in ((LADYL, 380, 1.9, 0), (CLERK, 820, 1.9, 1), (BOSS3, 1500, 2.0, 2)):
+            for s, x, k, i in ((LADYL, 380, 1.75, 0), (CLERK, 900, 1.75, 1), (BOSS3, 1520, 1.85, 2)):
                 fig(c, s[0], x, 1050 - 12 * abs(math.sin(t * 8 + i)), k, 0, 0, rot=1.8 * math.sin(t * 9 + i), sway=0)
         loc(c, "beaver:office", 960, 580, mix(1.03, 1.1, u / 3), go); confetti(c, t, 60)
-        stamp(c, "मसला हल!", 960, 200, t - T(40, "मसला"), -5, (.10, .50, .25), 150)
+        stamp(c, "मसला हल!", 960, 120, t - T(40, "मसला"), -4, (.10, .50, .25), 120)
     else:
         w = t - a
         loc(c, "beaver:high", 960, 560, 1.06); puffs(c, t, ((300, 900, 1.2), (1500, 960, 1.5)), 520)

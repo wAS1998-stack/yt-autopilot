@@ -165,8 +165,8 @@ def h55(c, t, u, d):
             chip(c, s, x, 190, pop(t, T(55, w)), col, 96, "#ffffff", -2)
     else:
         loc(c, "beaver:airfield", 960, 640, mix(1.3, 1.45, (t - a) / 3), None, 0, 6)
-        fig(c, JSIT, 700, 1080, mix(3.6, 3.9, (t - a) / 3), t, 0, sway=.5)
-        bubble(c, "अब क्या है?", 1370, 330, 1.25 * pop(t, b), -1, 120)
+        fig(c, JSIT, 540, 1080, mix(3.6, 3.9, (t - a) / 3), t, 0, sway=.5)
+        bubble(c, "अब क्या है?", 1420, 300, 1.12 * pop(t, b), -1, 116)
 
 
 @shot(56)
