@@ -27,13 +27,13 @@ def i80b(c, t, u, d):
 def i81(c, t, u, d):                                            # why would you need it?
     o = lv(t)
     def go():
-        auto(c, 1500, 1010, 1.15, t)
-        man(c, DIN, 1330, 1200, 1.24, t, "worry", Q.rest_n(t), Q.give_f(t, .2), col=SUN, flip=True, look=(.6, .1))
-        fig(c, SELFIE, 520, 1170 - 8 * o, 1.85, t, 1, rot=2 * o * math.sin(t * 8), flip=False)
+        auto(c, 1380, 1010, 1.15, t)
+        man(c, DIN, 1500, 1200, 1.24, t, "worry", Q.rest(t), col=SUN, flip=True, look=(.6, .1))
+        fig(c, SELFIE, 440, 1170 - 8 * o, 1.85, t, 1, rot=2 * o * math.sin(t * 8), flip=False)
     loc(c, "5:bazaar", 960, 560, mix(1.03, 1.12, u / d), go, 0, 3)
     word(c, txt("किराया?!", 150, "#ffffff", "#7a1010", 15), 900, 170, pop(t, T(81, "किराया")), -4)
     if t > T(81, "करोड़पति"):
-        chip(c, "आप तो करोड़पति हो!", 900, 340, pop(t, T(81, "करोड़पति")), GOLD, 80, "#ffffff", 2)
+        chip(c, "आप तो करोड़पति हो!", 930, 370, pop(t, T(81, "करोड़पति")), GOLD, 80, "#ffffff", 2)
 
 
 @shot(82)
@@ -48,7 +48,7 @@ def i82(c, t, u, d):                                            # one, two, thre
     for i, a in enumerate(A):
         k = pop(t, a + .1)
         if k > .03:
-            chip(c, f"सवारी {i + 1}: ₹0", 560 + 420 * i, 170, k, RED, 76, "#ffffff", -3 + 3 * i)
+            chip(c, f"सवारी {i + 1}: ₹0", 480 + 470 * i, 170, k, RED, 76, "#ffffff", -3 + 3 * i)
 
 
 @shot(82, "शाम को")
@@ -133,7 +133,7 @@ def i88_(c, t, u, d):                                           # the fare of th
     loc(c, "5:bazaar", 960, 560, mix(1.05, 1.15, u / d), lambda: talk_fig(c, BABA2, 88, 700, 1400, 2.6, t, 2), 0, 7, .78); c.set_source_rgba(.9, .35, .05, .14); c.paint()
     k = pop(t, T(88, "किराया"))
     if k > .03:
-        page(c, 1500, 330, .52 * k, (("एक सवारी", "₹20 बाक़ी", 0),), t, 5)
+        page(c, 1490, 390, .66 * k, (("एक सवारी", "₹20 बाक़ी", 0),), t, 5)
 
 
 @shot(89)
@@ -148,7 +148,7 @@ def i90_(c, t, u, d):                                           # luck, and work
     loc(c, "5:bazaar", 960, 560, z, lambda: (light(c, GLOW, 900, 700, 6, .3), talk_fig(c, BABA2, 90, 640, 1400, 2.6, t, 2)), 0, 8, .72); c.set_source_rgba(.9, .35, .05, .16); c.paint()
     k = pop(t, T(90, "क़िस्मत")); chip(c, "₹25 करोड़ = क़िस्मत", 1370, 230, k, (.30, .32, .38), 84)
     if t > T(90, "मेहनत") - .1:
-        word(c, txt("₹20 = मेहनत", 150, "#ffe27a", "#7a1010", 16), 1330, 430, pop(t, T(90, "मेहनत") - .1))
+        word(c, txt("₹20 = मेहनत", 132, "#ffe27a", "#7a1010", 15), 1450, 420, pop(t, T(90, "मेहनत") - .1))
 
 
 @shot(91)
@@ -160,9 +160,9 @@ def i91_(c, t, u, d):                                           # one of hundred
             line_up(c, t, n, -120 + 40 * r, dx, y, k, False, r, (.03, .03, .09, mix(.35, .86, q)))
         light(c, GLOW, 960, 720, 5.5, .7 * q); fig(c, BABA2[1], 940, 985, 1.15, t, 2)
         line_up(c, t, 5, -60, 190, 1010, 1.1, False, 3, (.03, .03, .09, mix(.35, .86, q)), skip=(4,)); line_up(c, t, 4, 1330, 190, 1010, 1.1, False, 1, (.03, .03, .09, mix(.35, .86, q)))
-    loc(c, "5:mela", 960, mix(580, 640, q), mix(1.03, 1.32, q), go, 0, 0, mix(1, 1, q)); dark(c, .22 * q)
+    loc(c, "5:mela", 960, mix(580, 640, q), mix(1.03, 1.26, q), go, 0, 0, mix(1, 1, q)); dark(c, .22 * q)
     if t > T(91, "लौटाने") - .05:
-        word(c, txt("लौटाने आया था", 170, "#ffe27a", "#140a06", 17), 960, 190, pop(t, T(91, "लौटाने")))
+        word(c, txt("लौटाने आया था", 140, "#ffe27a", "#140a06", 15), 960, 115, pop(t, T(91, "लौटाने")))
 
 
 @shot(92)
@@ -203,7 +203,7 @@ def j95(c, t, u, d):
     word(c, txt("असली कहानी", 190, "#ffe27a", "#140a06", 17), 960, 230, pop(t, T(95) - .5))
     chip(c, "September 2022", 600, 480, pop(t, T(95, "September")), RED, 100, "#ffffff", -3); chip(c, "Kerala", 1370, 480, pop(t, T(95, "Kerala।")), BLUE, 110, "#ffffff", 3)
     if t > T(95, "auto") - .1:
-        auto(c, mix(-400, 640, ez(t, T(95, "auto") - .1, T(95, "auto") + 1.0)), 960, .78, t, v=1 - ez(t, T(95, "auto") + .5, T(95, "auto") + 1.1))
+        auto(c, mix(-400, 640, ez(t, T(95, "auto") - .1, T(95, "auto") + 1.0)), 960, .68, t, v=1 - ez(t, T(95, "auto") + .5, T(95, "auto") + 1.1))
     word(c, txt("₹25 करोड़", 170, "#6be08a", "#0a2010", 16), 1400, 760, pop(t, T(95, "25")))
 
 
@@ -216,10 +216,10 @@ def j96(c, t, u, d):                                            # printed in the
     for i, (s, w) in enumerate(FACTS):
         k = pop(t, T(96, w)); y = 170 + 165 * i
         if k > .03:
-            c.save(); c.translate(960, y); c.scale(k, k); box(c, -640, -62, 1280, 124, 18, (.96, .94, .86), INK, 6); word(c, txt(s, 74, "#1b2a5a", "#ffffff", 0), -30, 0)
-            c.move_to(530, 0); c.line_to(560, 30); c.line_to(610, -34); c.set_source_rgb(.10, .60, .28); c.set_line_width(18); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke(); c.restore()
+            c.save(); c.translate(720, y); c.scale(k, k); box(c, -600, -62, 1200, 124, 18, (.96, .94, .86), INK, 6); word(c, txt(s, 74, "#1b2a5a", "#ffffff", 0), -30, 0)
+            c.move_to(496, 0); c.line_to(526, 30); c.line_to(576, -34); c.set_source_rgb(.10, .60, .28); c.set_line_width(18); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke(); c.restore()
     if t > T(96, "ख़बरों"):
-        stamp(c, "ख़बरों में दर्ज", 1480, 860, t - T(96, "ख़बरों"), -7, RED, 110)
+        stamp(c, "ख़बरों में दर्ज", 1610, 500, t - T(96, "ख़बरों"), -9, RED, 84)
 
 
 @shot(97)
@@ -232,11 +232,11 @@ def j97(c, t, u, d):                                            # only a shadow:
 @shot(98)
 def j98(c, t, u, d):
     def go():
-        for i, (w, x, f) in enumerate(((SUM, 560, 0), (DIN, 830, 0), (MUK, 1560, 1))):
-            man(c, w, x, 1030, .58, t + i, "warm", Q.rest(t + i), col=SUN, legs=True, flip=bool(f))
-        fig(c, POT[1], 1040, 1030, .72, t, 1); fig(c, BABA2[1], 1190, 1030, .98, t, 2); fig(c, DIARY, 300, 1010, .8, 0, 0, sway=0)
+        for i, (w, x, f) in enumerate(((SUM, 480, 0), (DIN, 750, 0), (MUK, 1660, 1))):
+            man(c, w, x, 1030, .54, t + i, "warm", Q.rest(t + i), col=SUN, legs=True, flip=bool(f))
+        fig(c, POT[1], 1000, 1030, .72, t, 1); fig(c, BABA2[1], 1270, 1030, .98, t, 2); fig(c, DIARY, 230, 1010, .8, 0, 0, sway=0)
     loc(c, "5:lane", 960, 600, mix(1.02, 1.08, u / d), go)
-    stamp(c, "ये हमारी कल्पना", 960, 180, t - T(98, "कल्पना"), -3, RED, 130)
+    stamp(c, "ये हमारी कल्पना", 960, 110, t - T(98, "कल्पना"), -2, RED, 96)
 
 
 @shot(99)
@@ -251,17 +251,17 @@ def j99(c, t, u, d):                                            # one in million
 
 @shot(100)
 def j100(c, t, u, d):
-    loc(c, "5:lane", 960, 560, 1.12, lambda: man(c, GOLU, 440, 1220, 1.35, t, "happy", Q.rest_n(t), Q.give_f(t, .3, 14), col=SUN, smile=.8), 0, 5, .9)
+    loc(c, "5:lane", 960, 560, 1.12, lambda: man(c, GOLU, 400, 1220, 1.35, t, "happy", Q.rest(t), col=SUN, smile=.8), 0, 5, .9)
     word(c, txt("₹25 करोड़ निकले तो नाम...", 104, "#ffffff", "#140a06", 13), 1200, 190, pop(t, T(100, "इतना")))
-    for s, y, w, col in (("बताऊँगा", 400, "बताओगे,", GREEN), ("छुपाऊँगा", 600, "छुपाओगे?", RED)):
-        chip(c, s, 1250, y, pop(t, T(100, w)) * (1 + .03 * math.sin(t * 6 + y)), col, 140)
-    chip(c, "Comment में लिखिए", 1250, 800, pop(t, T(100, "Comment")), BLUE, 80)
+    for s, y, w, col in (("बताऊँगा", 400, "बताओगे,", GREEN), ("छुपाऊँगा", 630, "छुपाओगे?", RED)):
+        chip(c, s, 1250, y, pop(t, T(100, w)) * (1 + .03 * math.sin(t * 6 + y)), col, 112)
+    chip(c, "Comment में लिखिए", 1250, 830, pop(t, T(100, "Comment")), BLUE, 80)
 
 
 @shot(101)
 def j101(c, t, u, d):                                           # and give back your twenty rupees
     loc(c, "5:bazaar", 960, 560, mix(1.05, 1.16, u / d), lambda: (light(c, GLOW, 1100, 700, 6, .35), fig(c, BABA2[0] if False else BABA2[1], 640, 1400, 2.6, t, 2)), 0, 6, .85); c.set_source_rgba(.9, .35, .05, .12); c.paint()
-    word(c, txt("₹20", 230, "#ffe27a", "#7a1010", 20), 1450, 260, pop(t, T(101, "20"))); chip(c, "आज ही लौटा दीजिए", 1400, 480, pop(t, T(101, "आज")), GREEN, 88, "#ffffff", 3)
+    word(c, txt("₹20", 230, "#ffe27a", "#7a1010", 20), 1450, 260, pop(t, T(101, "20"))); chip(c, "आज ही लौटा दीजिए", 1500, 480, pop(t, T(101, "आज")), GREEN, 76, "#ffffff", 3)
 
 
 @shot(None)

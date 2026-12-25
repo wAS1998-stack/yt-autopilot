@@ -137,16 +137,17 @@ def hud(c, t, name):
         chip(c, f"दिन {day}   •   खाते में ₹0", 300, 62, 1, RED, 46, "#ffffff")
 
 
-NOHUD = {"f49", "f44", "g60", "g61", "g62", "h72", "g59", "f49b", "g57", "g68", "h74", "h73"}
+NOHUD = {"i80", "f49", "f44", "g60", "g61", "g62", "h72", "g59", "f49b", "g57", "g68", "h74", "h73"}
 CAKE_L = lambda c, t, x, y, k: (fig(c, CAKE, x, y, k, 0, 0, sway=0), light(c, GLOW, x, y - 190 * k, 1.6 * k, .55 + .12 * math.sin(t * 13)))
 
 
 def window_boy(c, t, talk=None, k=.62, cake=True, x=672, pair=None):
     """The lit window of the house with the boy behind its bars."""
     c.save(); c.rectangle(574, 446, 200, 168); c.clip(); c.set_source_rgb(.98, .66, .26); c.paint(); light(c, GLOW, 672, 500, 1.5, .8)
-    talk_fig(c, pair or SADC, talk, x, 446 + 168 + 262 * k, k, t, 1, open0=pair is not None)
+    p_ = pair or SADC; k = .56 if pair is None else .66
+    talk_fig(c, p_, talk, x - (34 if cake else 0), 455 + p_[0].get_height() / 2 * k, k, t, 1, open0=pair is not None)
     if cake:
-        CAKE_L(c, t, 724, 616, .30)
+        CAKE_L(c, t, 730, 616, .23)
     bars(c, 574, 446, 200, 168, 6); c.restore()
     c.rectangle(574, 446, 200, 168); c.set_source_rgb(.22, .11, .06); c.set_line_width(9); c.stroke()
 
@@ -246,14 +247,14 @@ def a6b(c, t, u, d):                                            # the closed han
     z = mix(1.0, 1.5, q)
     c.save(); c.translate(960, 560); c.scale(z, z); c.translate(-960, -560)
     tint(c, lambda: fig(c, BABA[1], 960, 1420, 2.5, t, 2), (.05, .08, .26, .10)); c.restore()
-    chip(c, "मुट्ठी में क्या है?", 1440, 230, pop(t, T(6, "चुप") - .3), RED, 84, "#ffffff", 3)
+    chip(c, "मुट्ठी में क्या है?", 330, 250, pop(t, T(6, "चुप") - .3), RED, 84, "#ffffff", 3)
 
 
 @shot(7)
 def a7(c, t, u, d):                                             # a promise
     sky(c, (.03, .03, .09), (.14, .09, .20))
     q = ez(t, T(7, "छोटे") - .2, T(7, "छोटे") + .6)
-    word(c, txt("₹25 करोड़", 260, "#ffe27a", "#7a1010", 22), mix(960, 1390, q), mix(300, 330, q), pop(t, T(7, "25") - .05) * mix(1, .42, q))
+    word(c, txt("₹25 करोड़", 200, "#ffe27a", "#7a1010", 19), mix(1390, 1440, q), mix(320, 330, q), pop(t, T(7, "25") - .05) * mix(1, .42, q))
     light(c, GLOW, 700, 800, mix(3, 9, u / d), .5 + .15 * math.sin(t * 3))
     fig(c, BABA[1], 640, 1780, mix(3.2, 3.7, u / d), t, 2)
 
@@ -268,9 +269,9 @@ def a8(c, t, u, d):                                             # his only wish
 @shot(9, None, -2.5)
 def a9t(c, t, u, d):                                            # title
     paper(c, t, ((.05, .06, .18), (.14, .18, .42)))
-    act(c, DIM, mix(360, 420, u / d), 1230, 1.28, t, DUSKY, **{**MOOD["fear"], "sweat": 0, **Q.rest(t), "legs": False})
+    act(c, DIM, mix(300, 340, u / d), 1260, 1.28, t, DUSKY, **{**MOOD["fear"], "sweat": 0, **Q.rest(t), "legs": False})
     line_up(c, t, 6, 1900, -128, 1060, 1.05, True, 2, DUSKY)
-    word(c, txt("₹25 करोड़ की सज़ा", 178, "#ffe27a", "#140a06", 18), 960, 330, pop(u, .05)); word(c, txt("सच्ची घटना से प्रेरित", 70, "#ffffff", "#140a06", 9), 960, 500, pop(u, .5))
+    word(c, txt("₹25 करोड़ की सज़ा", 178, "#ffe27a", "#140a06", 18), 1150, 300, pop(u, .05)); word(c, txt("सच्ची घटना से प्रेरित", 70, "#ffffff", "#140a06", 9), 1150, 480, pop(u, .5))
 
 
 # ---------- 2. six days before
@@ -278,8 +279,8 @@ def a9t(c, t, u, d):                                            # title
 def b9(c, t, u, d):                                             # an auto comes down the road
     x = mix(-260, 860, ez(u, 0, 2.2)); v = 1 - ez(u, 1.5, 2.3)
     loc(c, "5:bazaar", mix(820, 960, u / d), 620, mix(1.05, 1.13, u / d), lambda: auto(c, x, 1000, 1.08, t, DIN, "warm", v=v))
-    cap_card(c, "6 दिन पहले", u, 2.4, 960, 170, 96)
-    chip(c, "दिनेश", 980, 300, pop(t, T(9, "दिनेश")) * (t > 0), BLUE, 90, "#ffffff", -3) if u > 1.2 else None
+    cap_card(c, "6 दिन पहले", u, 1.7, 960, 170, 96)
+    chip(c, "दिनेश", 980, 205, pop(t, T(9, "दिनेश")) * (t > 0), BLUE, 90, "#ffffff", -3) if u > 1.2 else None
 
 
 @shot(9, "जेब")
@@ -307,8 +308,8 @@ def b10b(c, t, u, d):
 @shot(11)
 def b11(c, t, u, d):                                            # and the man who laughs at it
     def go():
-        man(c, DIN, 420, 1200, 1.24, t, "calm", Q.rest_n(t), Q.hold_f(t, 900, 250, lambda q: (q.save(), q.translate(20, -30), fig(q, DIARY, 0, 50, .5, 0, 0, sway=0), q.restore())), col=SUN, smile=-.1, look=(.6, .1))
-        man(c, MUK, 1470, 1200, 1.36, t, "sly", Q.belly_n(MUK, t), Q.give_f(t, lv(t)), say=11, col=SUN, flip=True, lean=3)
+        man(c, DIN, 360, 1200, 1.24, t, "calm", Q.rest_n(t), Q.hold_f(t, 900, 250, lambda q: (q.save(), q.translate(20, -30), fig(q, DIARY, 0, 50, .5, 0, 0, sway=0), q.restore())), col=SUN, smile=-.1, look=(.6, .1))
+        man(c, MUK, 1500, 1200, 1.36, t, "sly", Q.belly_n(MUK, t), Q.finger_f(t, lv(t)), say=11, col=SUN, flip=True, lean=3)
     loc(c, "5:bazaar", 960, 560, mix(1.03, 1.12, u / d), go, 0, 5)
     chip(c, "Mukesh", 1450, 170, pop(u, .1), BLUE, 76, "#ffffff", 2); word(c, txt("₹20 ?!", 170, "#ffffff", "#7a1010", 16), 900, 230, pop(t, T(11, "20")), -5)
 
@@ -324,7 +325,7 @@ def b12(c, t, u, d):                                            # one small line
 def b13(c, t, u, d):                                            # work, far away
     loc(c, "5:kitchen", mix(900, 980, u / d), 560, mix(1.05, 1.13, u / d), lambda: man(c, DIN, 620, 1210, 1.32, t, "sad", Q.chest_n(DIN, t), Q.rest_f(t), col=EVE, tears=0, look=(.6, -.2)), 0, 4)
     def art():
-        plane_icon(c, (.10, .33, .62), 1.7); word(c, txt("Cook", 64, "#b01c1c", "#ffffff", 6), 0, 110, pop(t, T(13, "Cook")))
+        c.save(); c.translate(0, -40); plane_icon(c, (.10, .33, .62), 1.35); c.restore(); word(c, txt("Cook", 72, "#b01c1c", "#ffffff", 6), 0, 90, pop(t, T(13, "Cook")))
     think(c, 1380, 340, 1.05 * pop(t, T(13, "परदेस")), art, 850, 330)
 
 
@@ -365,7 +366,7 @@ def b16(c, t, u, d):                                            # fifty rupees s
         kiosk(c, 1330, 985, 1.28, t, lambda: fig(c, QUEUE[4], 0, 90, 1.05, t, 1, True))
         man(c, DIN, 560, 1020, .68, t, "worry", Q.rest_n(t), Q.give_f(t, .2), col=SUN, legs=True, look=(.6, 0)); fig(c, POT[0], 830, 1025, .92, t, 1)
     loc(c, "5:bazaar", mix(930, 990, u / d), 600, mix(1.03, 1.12, u / d), go)
-    tag(c, "Ticket ₹500", 1330, 160, pop(t, T(16, "500"))); chip(c, "जेब में ₹450", 560, 190, pop(t, T(16, "450")), RED, 84, "#ffffff", -3)
+    tag(c, "Ticket ₹500", 1330, 160, pop(t, T(16, "500"))); chip(c, "जेब में ₹450", 235, 330, pop(t, T(16, "450")), RED, 84, "#ffffff", -3)
 
 
 @shot(17)

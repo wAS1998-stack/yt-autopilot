@@ -17,7 +17,7 @@ def digits(c, t, x, y, k, hide=False):
             else:
                 word(c, txt("?", 110, "#8a8a96", "#1a1a20", 0), X, yy + 4)
             if on and r == 1:
-                q = ez(t, a, a + .2); c.move_to(X - 40, 0); c.line_to(X - 8, 26 * q); c.line_to(X + 44 * q, -34 * q); c.set_source_rgb(.16, .74, .36); c.set_line_width(17); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+                q = ez(t, a, a + .2); c.move_to(X - 40, 284); c.line_to(X - 8, 284 + 26 * q); c.line_to(X + 44 * q, 284 - 34 * q); c.set_source_rgb(.16, .74, .36); c.set_line_width(17); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
     c.restore()
 
 
@@ -27,8 +27,8 @@ READ = lambda t: Q.hold_f(t, 940, 170, lambda q: (q.save(), q.rotate(.1), cell(q
 @shot(19)
 def c19(c, t, u, d):
     def go():
-        act(c, SUM, 640, 1210, 1.25, t, EVE, (.75, .4), (9, -7), smile=-.1, legs=False, **{**Q.rest_n(t), **READ(t)})
-        man(c, DIN, 1440, 1210, 1.3, t, "worry", Q.rest_n(t), Q.hold_f(t, 930, 210, lambda q: (q.save(), q.scale(-1, 1), ticket_(q, -10, -36, .36, DIG, 6), q.restore())), col=EVE, flip=True, look=(.6, .3))
+        act(c, SUM, 470, 1210, 1.25, t, EVE, (.75, .4), (9, -7), smile=-.1, legs=False, **{**Q.rest_n(t), **READ(t)})
+        man(c, DIN, 1560, 1210, 1.3, t, "worry", Q.rest_n(t), Q.hold_f(t, 930, 210, lambda q: (q.save(), q.scale(-1, 1), ticket_(q, -10, -36, .36, DIG, 6), q.restore())), col=EVE, flip=True, look=(.6, .3))
     loc(c, "5:kitchen", 960, 560, mix(1.03, 1.13, u / d), go, 0, 3)
     cap_card(c, "अगले दिन", u, 2.2, 960, 170, 96)
 
@@ -63,8 +63,8 @@ def c23(c, t, u, d):                                            # one box is sti
 
 @shot(24)
 def c24(c, t, u, d):
-    loc(c, "5:kitchen", 960, 540, 1.3 + .1 * ez(u, 0, .15), lambda: act(c, SUM, 420, 1290, 1.55, t, EVE, (.6, 0), (18, -14), say=24, wide=1.36, smile=.6, mouth=None if u < .8 else {"open": .7, "wide": 1.1, "smile": .7}, legs=False, **Q.head_both(SUM, t)), 0, 7)
-    digits(c, t, 1330, 520, .86); flash(c, u); confetti(c, u, 80)
+    loc(c, "5:kitchen", 960, 540, 1.3 + .1 * ez(u, 0, .15), lambda: act(c, SUM, 350, 1250, 1.32, t, EVE, (.6, 0), (18, -14), say=24, wide=1.36, smile=.6, mouth=None if u < .8 else {"open": .7, "wide": 1.1, "smile": .7}, legs=False, **Q.head_both(SUM, t)), 0, 7)
+    digits(c, t, 1350, 520, .86); flash(c, u); confetti(c, u, 80)
 
 
 @shot(25)
@@ -118,7 +118,7 @@ def c27(c, t, u, d):                                            # no room for so
     if t > a:
         c.save(); c.translate(900, 580); c.rotate(math.radians(-2)); c.scale(1.08, 1.08)
         for i, s in enumerate("₹25,00,00,000"):
-            word(c, txt(s, 96, "#0f5a30", "#ffffff", 7), 70 + 56 * i + (6 if i > 6 else 0), -120 + (0 if i < 7 else 5 * (i - 6) ** 1.35), pop(t, a + .06 * i), 0 if i < 7 else 5 * (i - 6))
+            word(c, txt(s, 96, "#0f5a30", "#ffffff", 7), 104 + 56 * i + (6 if i > 6 else 0), -120 + (0 if i < 7 else 5 * (i - 6) ** 1.35), pop(t, a + .06 * i), 0 if i < 7 else 5 * (i - 6))
         c.restore()
 
 
@@ -129,8 +129,8 @@ def d28(c, t, u, d):
     def go():
         for i, (f, x, fl) in enumerate(((JUMP, 330, 0), (CLAP, 560, 0), (LAUGH1, 1500, 1), (SELFIE, 1720, 1))):
             fig(c, f, x, 1000 - (26 * abs(math.sin(t * 5 + i)) if f is JUMP else 0), 1.15, t * 1.6, i, bool(fl))
-        man(c, DIN, 1040, 1030, .70, t, "happy", Q.rest(t), col=SUN, legs=True)
-        fig(c, GARLAND, 1046, 810, .72, t, 1, sway=2); fig(c, GARLAND, 1040, 850, .82, t, 2, sway=2)
+        man(c, DIN, 1040, 1060, .52, t, "happy", Q.rest(t), col=SUN, legs=True)
+        fig(c, GARLAND, 1040, 762, .60, t, 1, sway=2)
         fig(c, POT[0], 830, 1035, .8, t * 1.5, 2)
     loc(c, "5:lane", mix(1000, 960, u / d), 640, mix(1.22, 1.06, u / d), go)
     confetti(c, u, 60)
@@ -147,14 +147,14 @@ def d28b(c, t, u, d):                                           # and in front o
             fig(c, f, x, 1010, 1.2, t * 1.6, i, bool(fl))
         man(c, MUK, mix(2250, 1000, over(ez(t, a - .55, a + .05))), 1230, 1.45, t, "happy", Q.cheer(t) if t > a else Q.rest(t), col=SUN, flip=True)
     loc(c, "5:lane", 960, 560, 1.1 + .08 * ez(t, a, a + .2), go, 0, 3)
-    chip(c, "Mukesh", 430, 220, pop(t, a), RED, 130, "#ffffff", -5)
+    chip(c, "Mukesh", 990, 850, pop(t, a), RED, 110, "#ffffff", -5)
 
 
 @shot(29)
 def d29(c, t, u, d):
     def go():
-        man(c, DIN, 430, 1200, 1.25, t, "doubt", Q.rest(t), col=SUN); fig(c, GARLAND, 436, 960, 1.35, t, 1, sway=1)
-        man(c, MUK, 1440, 1200, 1.36, t, "happy", Q.chest_n(MUK, t), Q.give_f(t, lv(t)), say=29, col=SUN, flip=True, lean=3)
+        man(c, DIN, 340, 1200, 1.25, t, "doubt", Q.rest(t), col=SUN); fig(c, GARLAND, 336, 1085, 1.30, t, 1, sway=1)
+        man(c, MUK, 1540, 1200, 1.36, t, "happy", Q.chest_n(MUK, t), Q.give_f(t, lv(t)), say=29, col=SUN, flip=True, lean=3)
     loc(c, "5:lane", 960, 560, mix(1.03, 1.12, u / d), go, 0, 4)
     if t < T(29, "ये"):
         word(c, txt("जीजाजी?!", 150, "#ffffff", "#7a1010", 15), 900, 190, pop(t, T(29, "जीजाजी")), -4)
@@ -168,8 +168,8 @@ def d30(c, t, u, d):                                            # the job abroad
     a = T(30, "मना")
     q = ez(t, a, a + .5)
     for s in (-1, 1):                                           # the letter tears in two
-        c.save(); c.translate(960 + s * 150 * q, 540 + 60 * q); c.rotate(.22 * s * q)
-        c.rectangle(-700 if s < 0 else 0, -500, 700, 1000); c.clip(); sletter(c, 0, 0, 1.15 * pop(u, 0), "नौकरी: Cook", ("परदेस का ticket", "अगले हफ़्ते"), BLUE, 0); c.restore()
+        c.save(); c.translate(960 + s * 150 * q, 480 + 60 * q); c.rotate(.22 * s * q)
+        c.rectangle(-700 if s < 0 else 0, -500, 700, 1000); c.clip(); sletter(c, 0, 0, 1.0 * pop(u, 0), "नौकरी: Cook", ("परदेस का ticket", "अगले हफ़्ते"), BLUE, 0); c.restore()
     stamp(c, "मना!", 960, 560, t - a - .1, -10, RED, 190) if t > a else None
 
 
@@ -268,19 +268,19 @@ def e34(c, t, u, d):
 
 @shot(35)
 def e35(c, t, u, d):
-    tea_scene(c, t, u, d, "calm", "warm", 35, sa=(Q.belly_n(SETH, t), Q.give_f(t, lv(t), 18)))
+    tea_scene(c, t, u, d, "calm", "warm", 35, sa=(Q.belly_n(SETH, t), Q.point_f(t, lv(t), 106)))
     word(c, txt("1 कप = ₹1 करोड़", 120, "#ffffff", "#0f5a30", 14), 970, 200, pop(t, T(35, "हर")))
 
 
 @shot(36)
 def e36(c, t, u, d):
-    tea_scene(c, t, u, d, "worry", "calm", 36, sa=(Q.belly_n(SETH, t), Q.give_f(t, lv(t), 18)))
+    tea_scene(c, t, u, d, "worry", "calm", 36, sa=(Q.belly_n(SETH, t), Q.point_f(t, lv(t), 106)))
     left_chip(c, t); chip(c, "ticket वाला: 2.5 कप", 970, 330, pop(t, T(36, "जिसने")), RED, 76)
 
 
 @shot(37)
 def e37(c, t, u, d):
-    tea_scene(c, t, u, d, "stun", "calm", 37, sa=(Q.belly_n(SETH, t), Q.give_f(t, lv(t), 18)))
+    tea_scene(c, t, u, d, "stun", "calm", 37, sa=(Q.belly_n(SETH, t), Q.point_f(t, lv(t), 106)))
     left_chip(c, t); chip(c, "Tax: 6.75 कप", 970, 330, pop(t, T(37, "कप...")), RED, 76)
 
 
@@ -291,7 +291,7 @@ def e38(c, t, u, d):
 
 @shot(39)
 def e39(c, t, u, d):
-    tea_scene(c, t, u, d, "fear", "sly", 39, sa=(Q.belly_n(SETH, t), Q.give_f(t, lv(t), 18)))
+    tea_scene(c, t, u, d, "fear", "sly", 39, sa=(Q.belly_n(SETH, t), Q.point_f(t, lv(t), 106)))
     left_chip(c, t); chip(c, "अगले साल: ~3 कप और", 970, 330, pop(t, T(39, "क़रीब")), RED, 76)
 
 
@@ -299,15 +299,15 @@ def e39(c, t, u, d):
 def e40(c, t, u, d):                                            # half a table
     tea_scene(c, t, u, d, "sad", "calm", z=(1.05, 1.16))
     a = T(40, "क़रीब")
-    word(c, txt("25", 190, "#ffffff", "#140a06", 16), 720, 230, pop(u, .05))
+    word(c, txt("25", 190, "#ffffff", "#140a06", 16), 600, 230, pop(u, .05))
     if t > a:
-        c.move_to(610, 260); c.line_to(610 + 220 * ez(t, a, a + .2), 200); c.set_source_rgb(.9, .12, .1); c.set_line_width(22); c.stroke(); word(c, txt("→ ~13", 210, "#ffe27a", "#7a1010", 18), 1150, 230, pop(t, a + .1))
+        c.move_to(490, 260); c.line_to(490 + 220 * ez(t, a, a + .2), 200); c.set_source_rgb(.9, .12, .1); c.set_line_width(22); c.stroke(); word(c, txt("बस ~13", 210, "#ffe27a", "#7a1010", 18), 1190, 230, pop(t, a + .1))
 
 
 @shot(41)
 def e41(c, t, u, d):
     loc(c, "5:teashop", 820, 550, mix(1.1, 1.26, u / d), lambda: man(c, SETH, 820, 1310, 1.6, t, "firm", Q.rest_n(t), Q.finger_f(t * .5, .4 * lv(t)), say=41, col=SUN), 0, 6)
-    chip(c, "आज जेब में?", 1480, 230, pop(t, T(41, "जेब")), GOLD, 96, "#ffffff", 4)
+    chip(c, "आज जेब में?", 1580, 190, pop(t, T(41, "जेब")), GOLD, 84, "#ffffff", 4)
 
 
 @shot(42)
@@ -322,7 +322,7 @@ def e42(c, t, u, d):                                            # thirty-five ru
 @shot(43)
 def e43(c, t, u, d):                                            # and nobody knows
     def go():
-        line_up(c, t, 14, 1980, -150, 905, 1.05, True, 3, (.04, .05, .12, .55))
+        line_up(c, t, 9, 1980, -140, 905, 1.05, True, 3, (.04, .05, .12, .55))
         window_boy(c, t, cake=False)
     loc(c, "5:lane_n", mix(1500, 1150, u / d), 640, mix(1.25, 1.15, u / d), go)
     word(c, txt("सब को लगा: 25 करोड़ मिल गए", 100, "#ffffff", "#7a1010", 14), 960, 180, pop(t, T(43, "बाहर")))

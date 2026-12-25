@@ -1,3 +1,10 @@
+def stool(c, x, y, w, h):
+    """A little wooden table for the cake."""
+    for s in (-1, 1):
+        c.rectangle(x + s * (w / 2 - 34) - 14, y + 20, 28, h - 20); c.set_source_rgb(.36, .19, .10); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
+    box(c, x - w / 2, y - 14, w, 40, 8, (.56, .32, .17), INK, 6)
+
+
 # Chapters 6 to 8: the queue, who is selling his address, and the birthday. Runs inside lottery_full.py.
 @shot(44)
 def f44(c, t, u, d):                                            # forty, a hundred and ten, two hundred
@@ -42,10 +49,10 @@ def f46(c, t, u, d):
 @shot(47)
 def f47(c, t, u, d):                                            # and somebody who needs nothing
     def go():
-        man(c, DIN, 430, 1200, 1.25, t, "doubt", Q.rest(t), col=SUN)
-        man(c, MUK, 1440, 1200, 1.36, t, "greed", Q.chest_n(MUK, t), Q.give_f(t, lv(t)), say=47, col=SUN, flip=True, lean=3)
+        man(c, DIN, 340, 1200, 1.25, t, "doubt", Q.rest(t), col=SUN)
+        man(c, MUK, 1550, 1200, 1.36, t, "greed", Q.chest_n(MUK, t), Q.give_f(t, lv(t)), say=47, col=SUN, flip=True, lean=3)
     loc(c, "5:lane", 960, 560, mix(1.03, 1.12, u / d), go, 0, 4)
-    chip(c, "छोटा सा business", 930, 170, pop(t, T(47, "छोटा")), BLUE, 80, "#ffffff", -2); word(c, txt("₹50 लाख!", 170, "#ffffff", "#7a1010", 16), 930, 340, pop(t, T(47, "50")), -3)
+    chip(c, "छोटा सा business", 930, 170, pop(t, T(47, "छोटा")), BLUE, 80, "#ffffff", -2); word(c, txt("₹50 लाख!", 150, "#ffffff", "#7a1010", 15), 860, 340, pop(t, T(47, "50")), -3)
 
 
 @shot(48)
@@ -61,7 +68,7 @@ def f49(c, t, u, d):                                            # the two number
     act(c, DIN, 1560, 1230, 1.3, t, DUSKY, **{**MOOD["stun" if t > T(49, "27") else "worry"], **Q.rest(t), "legs": False, "flip": True, "look": (.6, .1)})
     a, b = T(49, "27"), T(49, "0")
     chip(c, "दिन 4", 330, 130, pop(u, .05), (.10, .07, .06), 90, "#ffe9b0", -3)
-    word(c, txt("लोगों की माँग", 80, "#ffffff", "#140a06", 9), 700, 260, pop(t, T(49, "माँग"))); word(c, txt(f"₹{int(27 * ez(t, a - .4, a + .5))} करोड़", 230, "#ffe27a", "#7a1010", 20), 700, 420, pop(t, a - .4))
+    word(c, txt("लोगों की माँग", 80, "#ffffff", "#140a06", 9), 700, 215, pop(t, T(49, "माँग"))); word(c, txt(f"₹{int(27 * ez(t, a - .4, a + .5))} करोड़", 230, "#ffe27a", "#7a1010", 20), 700, 420, pop(t, a - .4))
     word(c, txt("खाते में", 80, "#ffffff", "#140a06", 9), 700, 620, pop(t, T(49, "खाते"))); word(c, txt("₹0", 270, "#ff6a5c", "#140a06", 22), 700, 800, pop(t, b))
 
 
@@ -74,7 +81,7 @@ def f50(c, t, u, d):                                            # nobody asks hi
     for i in range(5):                                          # everybody else pushes past
         x = (-300 + ((t - T(50)) * (420 + 60 * i) + 460 * i) % 2700)
         tint(c, lambda: carry(c, QUEUE[(i * 2 + 1) % 6], x, 1290 + 30 * (i % 2), 1.5, t, i, 7), (.08, .07, .14, .55))
-    think(c, 1330, 300, .9 * pop(t, T(50, "कि")), lambda: word(c, txt("आपको क्या चाहिए?", 60, "#1b0d08", "#ffffff", 0), 0, 0, 1), 1010, 420) if t > q else None
+    think(c, 1470, 290, .9 * pop(t, T(50, "कि")), lambda: word(c, txt("आपको क्या चाहिए?", 60, "#1b0d08", "#ffffff", 0), 0, 0, 1), 1170, 400) if t > q else None
 
 
 @shot(51)
@@ -106,9 +113,9 @@ def f53(c, t, u, d):                                            # like a thief f
     def go():
         window_boy(c, t, cake=False)
         p = t * 4.2; s = math.sin(p)
-        act(c, DIN, x, 985, .60, t, (.03, .05, .18, .52), (.8 * math.sin(t * 2.2), 0), (14, -9), wide=1.2, smile=-.4, flip=True, lean=8, near=(24 * s, 14 + 20 * max(0, -s)), far=(-24 * s, 14 + 20 * max(0, s)), arm_n={"up": -26 * s, "bend": 26}, arm_f={"up": 26 * s, "bend": 26})
+        act(c, DIN, x, 985, .47, t, (.03, .05, .18, .52), (.8 * math.sin(t * 2.2), 0), (14, -9), wide=1.2, smile=-.4, flip=True, lean=8, near=(24 * s, 14 + 20 * max(0, -s)), far=(-24 * s, 14 + 20 * max(0, s)), arm_n={"up": -26 * s, "bend": 26}, arm_f={"up": 26 * s, "bend": 26})
     loc(c, "5:lane_n", mix(1080, 640, ez(u, .6, d)), 640, mix(1.3, 1.42, u / d), go)
-    word(c, txt("₹25 करोड़ का मालिक", 110, "#ffe27a", "#140a06", 13), 960, 160, pop(t, T(53, "25")) * (t < T(53, "आधी")) or .001)
+    word(c, txt("₹25 करोड़ का मालिक", 110, "#ffe27a", "#140a06", 13), 1360, 150, pop(t, T(53, "25")) * (t < T(53, "आधी")) or .001)
     chip(c, "रात 12 बजे", 1480, 200, pop(t, T(53, "आधी")), (.10, .07, .06), 88, "#ffe9b0", 3)
 
 
@@ -136,7 +143,10 @@ def g54b(c, t, u, d):                                           # only three peo
     paper(c, t, ((.08, .05, .06), (.25, .11, .10)))
     word(c, txt("सिर्फ़ 3 को पता था", 110, "#ffffff", "#140a06", 13), 960, 140, pop(t, T(54, "सिर्फ़")))
     for who, n, x, w, col in ((SETH, "सेठ", 420, "सेठ,", SUN), (GOLU, "Golu", 960, "Golu", SUN), (MUK, "Mukesh", 1500, "Mukesh", SUN)):
-        suspect(c, who, n, x, 610, 1.18 * pop(t, T(54, w)), t, "calm", col)
+        if t < T(54, w):
+            suspect(c, who, "?", x, 610, 1.18 * pop(t, T(54, "सिर्फ़") + .1 + x / 4000), t, "calm", (.02, .02, .05, .95))
+        else:
+            suspect(c, who, n, x, 610, 1.18 * (1 + .12 * max(0, 1 - 4 * (t - T(54, w)))), t, "calm", col)
 
 
 def winview(c, t, u, d, n=9, z=1.0):
@@ -247,7 +257,7 @@ def g63_(c, t, u, d):                                           # waiting
         man(c, DIM, 560, 1230, 1.38, t, "worry", Q.rest(t), col=(.1, .1, .25, .12), look=(.8, 0))
     loc(c, "5:bazaar", 960, 580, mix(1.05, 1.14, u / d), go, 0, 3)
     clock(c, 1560, 250, 130, 7 * 60 + 60 * ez(u, 0, d), pop(u, .2), t * 6)
-    word(c, txt("भीड़ कहाँ जाएगी?", 120, "#ffffff", "#7a1010", 14), 720, 180, pop(t, T(63, "भीड़")))
+    word(c, txt("भीड़ कहाँ जाएगी?", 100, "#ffffff", "#7a1010", 13), 1060, 170, pop(t, T(63, "भीड़")))
 
 
 @shot(64)
@@ -320,8 +330,8 @@ def g68(c, t, u, d):                                            # what a brother
 def h69(c, t, u, d):
     def go():
         light(c, GLOW, 1050, 760, 4, .35); door_crowd(c, t, 9); window_boy(c, t)
-    loc(c, "5:lane_n", mix(980, 1040, u / d), 640, mix(1.12, 1.24, u / d), go); dark(c, .10)
-    man(c, DIM, 330, 1260, 1.5, t, "sad", Q.rest(t), col=DUSKY, sweat=0, tears=1, look=(.7, -.1))
+    loc(c, "5:lane_n", mix(880, 930, u / d), 640, mix(1.12, 1.24, u / d), go); dark(c, .10)
+    man(c, DIM, 270, 1260, 1.5, t, "sad", Q.rest(t), col=DUSKY, sweat=0, tears=1, look=(.7, -.1))
     cap_card(c, "जन्मदिन की शाम", u, d, 960, 150, 96)
 
 
@@ -339,7 +349,7 @@ def h70b(c, t, u, d):
 
 @shot(71)
 def h71(c, t, u, d):                                            # he had promised
-    loc(c, "5:kitchen", 960, 560, mix(1.05, 1.18, u / d), lambda: (talk_fig(c, SADC, 71, 760, 1130, 1.85, t, 1, open0=False), CAKE_L(c, t, 1330, 960, 1.15)), 0, 6, .8)
+    loc(c, "5:kitchen", 960, 560, mix(1.05, 1.18, u / d), lambda: (talk_fig(c, SADC, 71, 760, 1130, 1.85, t, 1, open0=False), stool(c, 1330, 950, 380, 300), CAKE_L(c, t, 1330, 956, 1.15)), 0, 6, .8)
 
 
 @shot(72)
@@ -364,7 +374,7 @@ def h73(c, t, u, d):                                            # he sells the s
 @shot(74)
 def h74(c, t, u, d):
     paper(c, t, ((.08, .05, .10), (.24, .12, .20)))
-    clock(c, 960, 520, 300, 19 * 60 + 30 + 2 * ez(u, .1, d), pop(u, 0), t * 60); word(c, txt("2 minute", 150, "#ffe27a", "#140a06", 15), 960, 930, pop(t, T(74, "दो")))
+    clock(c, 960, 430, 270, 19 * 60 + 30 + 2 * ez(u, .1, d), pop(u, 0), t * 60); word(c, txt("2 minute", 150, "#ffe27a", "#140a06", 15), 960, 830, pop(t, T(74, "दो")))
 
 
 @shot(75)
@@ -399,10 +409,10 @@ def h76b(c, t, u, d):
     a = T(76, "अकेला")
     def go():
         ring_of(c, t)
-        man(c, MUK, 960, 1010, .72, t, "stun", Q.rest(t) if t < a else Q.head_both(MUK, t), col=(.35, .15, .10, .12), legs=True)
+        man(c, MUK, 960, 1010, .52, t, "stun", Q.rest(t) if t < a else Q.head_both(MUK, t), col=(.35, .15, .10, .12), legs=True)
     loc(c, "5:mela", 960, mix(600, 640, u / d), mix(1.03, 1.3, ez(t, a - .3, a + .3)), go)
     backs(c, t, 1200, 1.0, 3, (.10, .04, .06, .72), amp=14)
-    chip(c, "अकेला Mukesh", 960, 170, pop(t, T(76, "Mukesh")), RED, 110, "#ffffff", -3)
+    chip(c, "अकेला Mukesh", 960, 110, pop(t, T(76, "Mukesh")), RED, 92, "#ffffff", -3)
 
 
 @shot(77)
@@ -412,14 +422,14 @@ def h77(c, t, u, d):
         man(c, MUK, 960, 1230, 1.45, t, "fear", Q.shrug(t, lv(t)), say=77, col=(.35, .15, .10, .12), sweat=3, head=5 * math.sin(t * 7))
     loc(c, "5:mela", 960, 580, 1.08 + .05 * lv(t), go, 0, 2)
     backs(c, t, 1260, .95, 3, (.10, .04, .06, .72), amp=22)
-    word(c, txt("बचाओ!", 210, "#ffffff", "#7a1010", 19), 1450, 220, pop(t, T(77, "बचाओ!")), 6)
+    word(c, txt("बचाओ!", 210, "#ffffff", "#7a1010", 19), 1530, 190, pop(t, T(77, "बचाओ!")), 6)
 
 
 @shot(78)
 def h78(c, t, u, d):                                            # papa is home
     x = mix(380, 860, ez(u, 0, .9))
     def go():
-        man(c, DIN, 1330, 1060, .72, t, "happy", Q.rest_n(t), {"arm_f": {"up": 64 + 4 * math.sin(t * 4), "bend": 20}}, col=EVE, legs=True, flip=True, tears=1)
+        man(c, DIN, 1330, 1060, .57, t, "happy", Q.rest_n(t), {"arm_f": {"up": 64 + 4 * math.sin(t * 4), "bend": 20}}, col=EVE, legs=True, flip=True, tears=1)
         carry(c, RUNC[0] if VO.loud(t) > .2 or u > 1.4 else RUNC[1], x, 1040, 1.1, t, 0, 9 if u < .9 else 3)
     loc(c, "5:kitchen", mix(860, 1000, u / d), 650, mix(1.12, 1.28, u / d), go)
     confetti(c, u, 40)
@@ -431,11 +441,11 @@ def h79(c, t, u, d):                                            # the stove is l
         for i in range(5):
             h = 26 + 10 * math.sin(t * 13 + i * 2); c.save(); c.translate(236 + 24 * i, 362); c.scale(1, h / 30); c.arc(0, 0, 9, 0, 7); c.restore(); c.set_source_rgba(.35, .6, 1, .85); c.fill()
         steam(c, 480, 300, t, 6, 1.2, .3); fig(c, BIRYANI, 520, 470, .5, 0, 0, sway=0)
-        man(c, DIN, 830, 1040, .72, t, "happy", Q.rest_n(t), {"arm_f": {"hand": (900 + 26 * math.sin(t * 5), 190 + 12 * math.cos(t * 5)), "shape": "fist"}}, col=EVE, legs=True, flip=True)
-        fig(c, SITC[0], 1330, 1010, 1.0, t, 1); CAKE_L(c, t, 1560, 640, .62)
+        man(c, DIN, 830, 1040, .57, t, "happy", Q.rest_n(t), {"arm_f": {"hand": (900 + 26 * math.sin(t * 5), 190 + 12 * math.cos(t * 5)), "shape": "fist"}}, col=EVE, legs=True, flip=True)
+        fig(c, SITC[0], 1330, 1010, 1.0, t, 1); stool(c, 1580, 800, 260, 230), CAKE_L(c, t, 1580, 804, .62)
     loc(c, "5:kitchen", mix(820, 980, u / d), 600, mix(1.25, 1.06, u / d), go)
     if t > T(79, "वादा"):
-        stamp(c, "वादा पूरा!", 1000, 200, t - T(79, "पूरा"), -5, GREEN, 150)
+        stamp(c, "वादा पूरा!", 1420, 210, t - T(79, "पूरा"), -5, GREEN, 150)
 
 
 for a_ in (("whoosh-slow-medium", 44, None, -.3, .6), ("footstep_concrete_001", 44, None, .1, .7), ("footstep_concrete_003", 44, "दूसरे", .1, .7), ("cinematic-drum-big", 44, "110।", 0, .6), ("cinematic-drum-big", 44, "200", 0, .9), ("Pen Writing 1", 45, "2", 0, .6, 0, .8), ("Pen Writing 3", 46, "कुछ", 0, .6, 0, .8), ("spring_03", 47, "50", 0, .8),

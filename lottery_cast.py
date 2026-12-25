@@ -29,12 +29,24 @@ class Masked(AC.Actor):
         pass
 
 
-def cuts(png, boxes):
+def whole(a):
+    """Only the figure itself: slivers of a neighbour that fell inside the box are removed."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats((a[..., 3] > 40).astype(np.uint8), connectivity=8)
+    big = max(st[1:, 4]); keep = np.zeros(a.shape[:2], np.uint8)
+    for i in range(1, n):
+        if st[i, 4] > .12 * big:
+            keep[lab == i] = 255
+    a[..., 3] = np.minimum(a[..., 3], cv2.dilate(keep, np.ones((3, 3), np.uint8)))
+    return a
+
+
+def cuts(png, boxes, one=False):
     a = cv2.imread(str(V5 / f"{png}.png"), -1)
-    return [P.surf(P.grow(a[max(0, y - 5):y + h + 5, max(0, x - 5):x + w + 5].copy())) for x, y, w, h in boxes]
+    q = [a[max(0, y - 5):y + h + 5, max(0, x - 5):x + w + 5].copy() for x, y, w, h in boxes]
+    return [P.surf(P.grow(whole(v) if one else v)) for v in q]
 
 
 KB = [(64, 54, 202, 396), (494, 14, 146, 434), (804, 74, 326, 370), (1284, 122, 196, 330), (30, 481, 212, 519), (350, 493, 320, 507)]
 POT, SADC, RUNC, SITC, BABA, BABA2 = [tuple(v) for v in zip(cuts("kids", KB), cuts("kids_b", KB))]        # each: mouth as drawn, other mouth
-QUEUE = cuts("kids", [(754, 498, 128, 498), (876, 548, 130, 446), (1020, 518, 116, 478), (1132, 543, 128, 452), (1274, 538, 118, 458), (1386, 572, 140, 422)])
+QUEUE = cuts("kids", [(754, 498, 128, 498), (876, 548, 130, 446), (1020, 518, 116, 478), (1132, 543, 128, 452), (1274, 538, 118, 458), (1386, 572, 140, 422)], True)
 AUTO, KIOSK, GULLAK, BROKEN, CAKE, GLASS, DIARY, GARLAND = cuts("auto", [(36, 52, 862, 574), (954, 58, 520, 548), (30, 692, 190, 230), (246, 728, 296, 202), (564, 694, 290, 238), (882, 770, 104, 150), (1022, 760, 300, 156), (1346, 628, 160, 320)])
