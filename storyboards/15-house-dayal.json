@@ -1,0 +1,49 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "7",
+   "who": "dayal",
+   "text": "ये घर टूटेगा नहीं। ये घर... चलेगा।",
+   "style": "calm, stubborn, deep pride"
+  },
+  {
+   "id": "13",
+   "who": "dayal",
+   "text": "जो ठीक हो सकता है, मुकेश... उसे फेंकते नहीं।",
+   "style": "quiet wise farmer, gentle smile"
+  },
+  {
+   "id": "16",
+   "who": "dayal",
+   "text": "नहीं! ये दीवार... ऐसे ही रहेगी।",
+   "style": "sudden, sharp, then soft and secretive"
+  },
+  {
+   "id": "27",
+   "who": "dayal",
+   "text": "एक जैक... पूरा ट्रैक्टर उठा लेता है। तो सौ जैक?",
+   "style": "whisper, an idea is born, amazed"
+  },
+  {
+   "id": "36",
+   "who": "dayal",
+   "text": "तो पहला... मेरा चला दो, काका।",
+   "style": "calm farmer, quiet request, hopeful"
+  },
+  {
+   "id": "79",
+   "who": "dayal",
+   "text": "मुकेश? ये ईंटें कहाँ से लाया?",
+   "style": "sleepy, surprised farmer"
+  }
+ ],
+ "takes": [
+  {
+   "who": "dayal",
+   "voice": "Algenib",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "dayal"
+  }
+ ]
+}
