@@ -1,0 +1,723 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "narrator",
+   "text": "एक मशीन। अंदर जाएगा साठ साल का आदमी...",
+   "style": "low, mysterious, slow"
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "और बाहर निकलेगा... पच्चीस साल का!",
+   "style": "amazed, big reveal"
+  },
+  {
+   "id": "3",
+   "who": "prof",
+   "text": "ये मशीन नहीं है दोस्तो... ये वक़्त है!",
+   "style": "smooth proud showman, hypnotic",
+   "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
+  },
+  {
+   "id": "4",
+   "who": "narrator",
+   "text": "क़ीमत, पच्चीस करोड़ रुपये। कहते थे, सीधे विदेश से आई है।",
+   "style": "impressed, but a little doubt"
+  },
+  {
+   "id": "5",
+   "who": "narrator",
+   "text": "पूरा मोहल्ला पैसे लेकर तैयार था। पर एक रात एक वेल्डर ने उस मशीन पर हाथ फेरा... और उसका हाथ वहीं रुक गया।",
+   "style": "building suspense, sudden stop"
+  },
+  {
+   "id": "6",
+   "who": "birju",
+   "text": "ये टाँका... ये तो मेरा है!",
+   "style": "simple honest man, shocked whisper",
+   "lead": "The speaker is BIRJU, a simple honest Indian street welder of thirty-eight, calm warm working-class voice, clever without showing it."
+  },
+  {
+   "id": "7",
+   "who": "narrator",
+   "text": "कहानी शुरू होती है एक आम मोहल्ले से। सुबह-सुबह गली में एक ट्रक रुका। ऊपर चादर थी... और चादर के नीचे से, नीली रोशनी आ रही थी।",
+   "style": "warm storyteller, then curious"
+  },
+  {
+   "id": "8",
+   "who": "golu",
+   "text": "सेठ जी! Rocket आया है, rocket!",
+   "style": "young funny man, shouting with excitement",
+   "lead": "The speaker is a young, funny, energetic Indian man."
+  },
+  {
+   "id": "9",
+   "who": "narrator",
+   "text": "चादर हटी। चाँदी जैसी चमकती मशीन। अंदर दस गद्देदार कुर्सियाँ। और सामने खड़ा था... प्रोफ़ेसर यंग।",
+   "style": "wonder, a grand entrance"
+  },
+  {
+   "id": "10",
+   "who": "prof",
+   "text": "इस शहर की हवा आपको रोज़ बूढ़ा कर रही है। और मेरी मशीन... घड़ी को उल्टा चला देती है।",
+   "style": "smooth, caring, hypnotic salesman",
+   "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
+  },
+  {
+   "id": "11",
+   "who": "prof",
+   "text": "साठ के अंदर जाइए... पच्चीस के बाहर आइए!",
+   "style": "proud showman, loud",
+   "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
+  },
+  {
+   "id": "12",
+   "who": "narrator",
+   "text": "भीड़ में सबसे आगे थे सेठ जी। उम्र, पूरे साठ साल।",
+   "style": "amused"
+  },
+  {
+   "id": "13",
+   "who": "narrator",
+   "text": "अगले इतवार उनकी शादी की पैंतीसवीं सालगिरह थी। और उन्हें तोहफ़े में चाहिए था... शादी की फ़ोटो वाला चेहरा।",
+   "style": "gentle, warm"
+  },
+  {
+   "id": "14",
+   "who": "savitri",
+   "text": "इस उम्र में जवान होकर करोगे क्या?",
+   "style": "old wife, teasing, laughing softly",
+   "lead": "The speaker is SAVITRI, an Indian wife of fifty-eight, calm, warm, clever, with dry humour."
+  },
+  {
+   "id": "15",
+   "who": "seth",
+   "text": "तुझे... फिर से पहली बार देखूँगा!",
+   "style": "rich old man, suddenly shy and romantic",
+   "lead": "The speaker is a rich proud Indian businessman of sixty, comic, loud, but with a soft heart."
+  },
+  {
+   "id": "16",
+   "who": "narrator",
+   "text": "पहली बैठक मुफ़्त थी। ठंडी हवा, नरम कुर्सी, मुँह पर mask... और धीमा-धीमा संगीत।",
+   "style": "soft, dreamy"
+  },
+  {
+   "id": "17",
+   "who": "narrator",
+   "text": "आधे घंटे बाद दरवाज़ा खुला। सेठ जी बाहर आए... और नाचने लगे!",
+   "style": "waiting, then burst of fun"
+  },
+  {
+   "id": "18",
+   "who": "seth",
+   "text": "गोलू! घुटने का दर्द ग़ायब! मैं तो चालीस का लग रहा हूँ!",
+   "style": "old man, overjoyed, breathless",
+   "lead": "The speaker is a rich proud Indian businessman of sixty, comic, loud, but with a soft heart."
+  },
+  {
+   "id": "19",
+   "who": "golu",
+   "text": "चालीस? सेठ जी, आप तो मुझसे भी छोटे लग रहे हो!",
+   "style": "young man, too sweet flattery, cheeky",
+   "lead": "The speaker is a young, funny, energetic Indian man."
+  },
+  {
+   "id": "20",
+   "who": "narrator",
+   "text": "गोलू इतना मीठा क्यों बोल रहा था? क्योंकि एक नया ग्राहक लाओ... और discount पाओ!",
+   "style": "dry humour, knowing smile"
+  },
+  {
+   "id": "21",
+   "who": "narrator",
+   "text": "दस बैठक के छह हज़ार। और सीधे पच्चीस का बनने का महा-पैकेज... नब्बे हज़ार रुपये!",
+   "style": "numbers rising, big price"
+  },
+  {
+   "id": "22",
+   "who": "narrator",
+   "text": "और महा-पैकेज की आख़िरी तारीख़? वही इतवार।",
+   "style": "tense, a deadline"
+  },
+  {
+   "id": "23",
+   "who": "narrator",
+   "text": "इसी गली के मोड़ पर बिरजू की दुकान थी। वो लोहे के गेट जोड़ता था।",
+   "style": "introducing a humble hero"
+  },
+  {
+   "id": "24",
+   "who": "narrator",
+   "text": "उसकी एक अजीब आदत थी। हर जोड़ के आख़िर में, वो एक छोटा सा निशान छोड़ता था। एक तारा।",
+   "style": "secretive, tender"
+  },
+  {
+   "id": "25",
+   "who": "narrator",
+   "text": "और हुनर ऐसा, कि किसी भी गेट पर हाथ फेरे... और बता दे, ये किसके हाथ का काम है।",
+   "style": "impressed"
+  },
+  {
+   "id": "26",
+   "who": "birju",
+   "text": "ये गेट राजू ने बनाया है। और उस दिन... वो बीवी से लड़कर आया था।",
+   "style": "simple man, calm, completely certain, dry comic",
+   "lead": "The speaker is BIRJU, a simple honest Indian street welder of thirty-eight, calm warm working-class voice, clever without showing it."
+  },
+  {
+   "id": "27",
+   "who": "golu",
+   "text": "भाई, ये वेल्डर है या जासूस?",
+   "style": "young man, laughing, amazed",
+   "lead": "The speaker is a young, funny, energetic Indian man."
+  },
+  {
+   "id": "28",
+   "who": "narrator",
+   "text": "लोग हँसते थे। उसका नाम ही रख दिया था... टाँके वाला।",
+   "style": "a little sad"
+  },
+  {
+   "id": "29",
+   "who": "narrator",
+   "text": "बिरजू ने मशीन को दूर से देखा। उसे कुछ खटका। वो पास गया, हाथ बढ़ाया... कि तभी!",
+   "style": "suspense, step by step, sudden"
+  },
+  {
+   "id": "30",
+   "who": "prof",
+   "text": "ऐ, दूर! पच्चीस करोड़ की मशीन है! तेरे हाथ से गंदी हो जाएगी!",
+   "style": "sharp, insulting, then nervous",
+   "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
+  },
+  {
+   "id": "31",
+   "who": "narrator",
+   "text": "शाम तक बोर्ड लग गया। मशीन को छूने का जुर्माना... पाँच सौ रुपये।",
+   "style": "dry, amused"
+  },
+  {
+   "id": "32",
+   "who": "narrator",
+   "text": "सोचिए। जो मशीन वक़्त को हरा सकती है... वो एक वेल्डर के हाथ से क्यों डरती है?",
+   "style": "slow, a clue for the listener"
+  },
+  {
+   "id": "33",
+   "who": "narrator",
+   "text": "तीसरे दिन दीवार पर दो फ़ोटो लग गईं। पहले... और बाद में। एक ही आदमी, पूरे दस साल छोटा!",
+   "style": "amazed, a miracle"
+  },
+  {
+   "id": "34",
+   "who": "narrator",
+   "text": "मोहल्ला पागल हो गया। एक ही शाम में चौबीस परिवारों ने... महा-पैकेज लिखवा दिया।",
+   "style": "fast, excited, then worried"
+  },
+  {
+   "id": "35",
+   "who": "narrator",
+   "text": "पर सेठ जी का सारा पैसा दुकान में फँसा था। तो उस रात उन्होंने अलमारी खोली... और सावित्री के सोने के कंगन निकाल लिए।",
+   "style": "quiet, guilty, slow"
+  },
+  {
+   "id": "36",
+   "who": "narrator",
+   "text": "वही कंगन... जो पैंतीस साल पहले उन्होंने ख़ुद पहनाए थे।",
+   "style": "very tender, heavy"
+  },
+  {
+   "id": "37",
+   "who": "narrator",
+   "text": "सुनार ने गिनकर दिए। पूरे नब्बे हज़ार।",
+   "style": "flat, cold"
+  },
+  {
+   "id": "38",
+   "who": "narrator",
+   "text": "दरवाज़े के पीछे सावित्री खड़ी थी। उसने सब देख लिया था। पर उसने... कुछ नहीं कहा।",
+   "style": "hushed, painful silence"
+  },
+  {
+   "id": "39",
+   "who": "narrator",
+   "text": "शनिवार। आधी रात। पूरा मोहल्ला सो रहा था। और मशीन के अंदर से आवाज़ आई... सीईईईई।",
+   "style": "whisper, eerie"
+  },
+  {
+   "id": "40",
+   "who": "narrator",
+   "text": "एक जोड़ खुल गया था। हवा निकल रही थी। और सुबह... महा-पैकेज वाला दिन था।",
+   "style": "tense, urgent"
+  },
+  {
+   "id": "41",
+   "who": "prof",
+   "text": "विदेश से इंजीनियर... रात के दो बजे? अरे, मोहल्ले में कोई टाँके वाला है क्या?",
+   "style": "panicking, comic, whisper shouting",
+   "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
+  },
+  {
+   "id": "42",
+   "who": "narrator",
+   "text": "बिरजू के दरवाज़े पर दस्तक हुई।",
+   "style": "short, tense"
+  },
+  {
+   "id": "43",
+   "who": "prof",
+   "text": "चुपचाप जोड़ दे। पाँच सौ दूँगा। और किसी को बताया... तो तेरी दुकान बंद।",
+   "style": "low, threatening",
+   "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
+  },
+  {
+   "id": "44",
+   "who": "birju",
+   "text": "पहले अंदर की सारी oxygen निकालो। Oxygen और आग... कभी साथ नहीं।",
+   "style": "expert, firm, calm",
+   "lead": "The speaker is BIRJU, a simple honest Indian street welder of thirty-eight, calm warm working-class voice, clever without showing it."
+  },
+  {
+   "id": "45",
+   "who": "narrator",
+   "text": "टूटा जोड़ ढूँढने के लिए, बिरजू ने चाँदी वाला रंग... थोड़ा सा खुरचा।",
+   "style": "careful, close, quiet"
+  },
+  {
+   "id": "46",
+   "who": "narrator",
+   "text": "और रंग के नीचे... उसके अँगूठे को कुछ छू गया। छोटा सा। पाँच कोनों वाला।",
+   "style": "very slow, chill"
+  },
+  {
+   "id": "47",
+   "who": "narrator",
+   "text": "एक तारा।",
+   "style": "whisper, bombshell"
+  },
+  {
+   "id": "48",
+   "who": "birju",
+   "text": "पच्चीस करोड़ की विदेशी मशीन पर... मेरा तारा?",
+   "style": "simple man, stunned, whisper",
+   "lead": "The speaker is BIRJU, a simple honest Indian street welder of thirty-eight, calm warm working-class voice, clever without showing it."
+  },
+  {
+   "id": "49",
+   "who": "narrator",
+   "text": "और बिरजू को सब याद आ गया।",
+   "style": "quiet, turning back in time"
+  },
+  {
+   "id": "50",
+   "who": "narrator",
+   "text": "चार महीने पहले, वो शहर के बाहर एक कारख़ाने में मज़दूरी करता था। वहाँ एक अजनबी आया था। काले चश्मे में।",
+   "style": "flashback, mysterious"
+  },
+  {
+   "id": "51",
+   "who": "prof",
+   "text": "लोहे का बड़ा सा टैंक चाहिए। अंदर दस कुर्सियाँ। और काम ऐसा हो... कि पता न चले, कहाँ बना है।",
+   "style": "low, secretive, slow",
+   "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
+  },
+  {
+   "id": "52",
+   "who": "narrator",
+   "text": "सौदा हुआ, चालीस लाख में। Tank बना। उस पर चाँदी का रंग चढ़ा। और वही टैंक...",
+   "style": "matter of fact, building"
+  },
+  {
+   "id": "53",
+   "who": "narrator",
+   "text": "पच्चीस करोड़ का विदेशी चमत्कार बन गया। यानी सीधे... बासठ गुना!",
+   "style": "shock, big number"
+  },
+  {
+   "id": "54",
+   "who": "narrator",
+   "text": "इतवार की सुबह, बिरजू दौड़ता हुआ सेठ जी के पास पहुँचा।",
+   "style": "urgent, running"
+  },
+  {
+   "id": "55",
+   "who": "birju",
+   "text": "सेठ जी, पैसे मत दीजिए! ये मशीन विदेश की नहीं... इसे मैंने जोड़ा है!",
+   "style": "simple man, breathless, begging",
+   "lead": "The speaker is BIRJU, a simple honest Indian street welder of thirty-eight, calm warm working-class voice, clever without showing it."
+  },
+  {
+   "id": "56",
+   "who": "seth",
+   "text": "तूने? तू तो गेट जोड़ता है! और ये... विज्ञान है!",
+   "style": "rich old man, laughing at him, proud",
+   "lead": "The speaker is a rich proud Indian businessman of sixty, comic, loud, but with a soft heart."
+  },
+  {
+   "id": "57",
+   "who": "prof",
+   "text": "और ये देखिए। विदेशी certificate! विदेशी मोहर के साथ!",
+   "style": "smooth, triumphant",
+   "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
+  },
+  {
+   "id": "58",
+   "who": "narrator",
+   "text": "बिरजू को सबके सामने... धक्के देकर निकाल दिया गया।",
+   "style": "hurt, unfair"
+  },
+  {
+   "id": "59",
+   "who": "narrator",
+   "text": "सबने certificate की मोहर देखी। पर सावित्री ने... नीचे लिखा फ़ोन नंबर देखा।",
+   "style": "a clue, sly"
+  },
+  {
+   "id": "60",
+   "who": "savitri",
+   "text": "विदेश का नंबर... और code हमारे ही शहर का?",
+   "style": "old wife, curious, clever, quiet",
+   "lead": "The speaker is SAVITRI, an Indian wife of fifty-eight, calm, warm, clever, with dry humour."
+  },
+  {
+   "id": "61",
+   "who": "narrator",
+   "text": "उसने कुछ नहीं कहा। बस... फ़ोन उठा लिया।",
+   "style": "sly, a plan begins"
+  },
+  {
+   "id": "62",
+   "who": "narrator",
+   "text": "दोपहर। मैदान में शामियाना। चौबीस परिवार। और सबके हाथ में... नब्बे-नब्बे हज़ार।",
+   "style": "big stage, tense"
+  },
+  {
+   "id": "63",
+   "who": "narrator",
+   "text": "यानी एक ही दिन में... इक्कीस लाख साठ हज़ार रुपये!",
+   "style": "shock, big number"
+  },
+  {
+   "id": "64",
+   "who": "prof",
+   "text": "तो बताइए! सबसे पहले पच्चीस का... कौन बनेगा?",
+   "style": "loud showman, victory in his voice",
+   "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
+  },
+  {
+   "id": "65",
+   "who": "narrator",
+   "text": "सेठ जी आगे बढ़े। हाथ में पैसे। और तभी भीड़ चीरता हुआ आया... बिरजू। हाथ में बस, एक गीला कपड़ा।",
+   "style": "suspense, then a hero arrives"
+  },
+  {
+   "id": "66",
+   "who": "birju",
+   "text": "मशीन छूने का जुर्माना पाँच सौ है ना? ये लीजिए पाँच सौ। अब... छू लूँ?",
+   "style": "simple man, cool, polite, a small smile",
+   "lead": "The speaker is BIRJU, a simple honest Indian street welder of thirty-eight, calm warm working-class voice, clever without showing it."
+  },
+  {
+   "id": "67",
+   "who": "narrator",
+   "text": "भीड़ हँस पड़ी। बिरजू ने कपड़ा रगड़ना शुरू किया। चाँदी उतरने लगी। और नीचे से चमका... एक तारा।",
+   "style": "slow reveal, wonder"
+  },
+  {
+   "id": "68",
+   "who": "narrator",
+   "text": "फिर दूसरा। फिर तीसरा। हर जोड़ पर... वही तारा!",
+   "style": "rising, triumphant"
+  },
+  {
+   "id": "69",
+   "who": "prof",
+   "text": "ये... ये संयोग है! विदेश में भी तारे होते हैं!",
+   "style": "panicking, comic excuse",
+   "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
+  },
+  {
+   "id": "70",
+   "who": "narrator",
+   "text": "भीड़ फिर उलझ गई। और तब बिरजू ने वो सवाल पूछा... जिसका जवाब मशीन के पास भी नहीं था।",
+   "style": "suspense, delicious pause"
+  },
+  {
+   "id": "71",
+   "who": "birju",
+   "text": "ये मशीन पैंतीस साल घटाती है ना? साठ में से पैंतीस... पच्चीस।",
+   "style": "simple man, slow, counting, innocent",
+   "lead": "The speaker is BIRJU, a simple honest Indian street welder of thirty-eight, calm warm working-class voice, clever without showing it."
+  },
+  {
+   "id": "72",
+   "who": "birju",
+   "text": "प्रोफ़ेसर साहब, आपकी उम्र?",
+   "style": "innocent question, a trap",
+   "lead": "The speaker is BIRJU, a simple honest Indian street welder of thirty-eight, calm warm working-class voice, clever without showing it."
+  },
+  {
+   "id": "73",
+   "who": "prof",
+   "text": "पैं... पैंतालीस।",
+   "style": "stammering, nervous",
+   "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
+  },
+  {
+   "id": "74",
+   "who": "birju",
+   "text": "पैंतालीस में से पैंतीस... दस! तो पहले आप बैठिए। हम भी देखें... दस साल का प्रोफ़ेसर!",
+   "style": "triumphant, funny, clever",
+   "lead": "The speaker is BIRJU, a simple honest Indian street welder of thirty-eight, calm warm working-class voice, clever without showing it."
+  },
+  {
+   "id": "75",
+   "who": "narrator",
+   "text": "एक सेकंड का सन्नाटा। और फिर... पूरा मैदान हँस पड़ा!",
+   "style": "dead silence, then explosion of laughter"
+  },
+  {
+   "id": "76",
+   "who": "golu",
+   "text": "बैठो प्रोफ़ेसर, बैठो! School में admission हम करा देंगे!",
+   "style": "young man, laughing loudly",
+   "lead": "The speaker is a young, funny, energetic Indian man."
+  },
+  {
+   "id": "77",
+   "who": "prof",
+   "text": "मेरी... मेरी तबीयत ठीक नहीं है!",
+   "style": "scared, running away",
+   "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
+  },
+  {
+   "id": "78",
+   "who": "narrator",
+   "text": "प्रोफ़ेसर पीछे हटा, मुड़ा... और सामने खड़ी थी पुलिस। और पुलिस के साथ... सावित्री।",
+   "style": "chase, then a proud surprise"
+  },
+  {
+   "id": "79",
+   "who": "savitri",
+   "text": "उस विदेशी नंबर पर फ़ोन किया था मैंने। उठाया... चौराहे के पान वाले ने।",
+   "style": "old wife, calm, dry humour",
+   "lead": "The speaker is SAVITRI, an Indian wife of fifty-eight, calm, warm, clever, with dry humour."
+  },
+  {
+   "id": "80",
+   "who": "narrator",
+   "text": "मैदान ख़ाली हो गया। सेठ जी अकेले बैठे थे। सिर झुकाए।",
+   "style": "quiet, sad, slow"
+  },
+  {
+   "id": "81",
+   "who": "seth",
+   "text": "सावित्री... मैंने तेरे कंगन गिरवी रख दिए।",
+   "style": "old man, ashamed, voice breaking",
+   "lead": "The speaker is a rich proud Indian businessman of sixty, comic, loud, but with a soft heart."
+  },
+  {
+   "id": "82",
+   "who": "savitri",
+   "text": "मुझे पता है।",
+   "style": "soft, very gentle",
+   "lead": "The speaker is SAVITRI, an Indian wife of fifty-eight, calm, warm, clever, with dry humour."
+  },
+  {
+   "id": "83",
+   "who": "seth",
+   "text": "मैं तो बस... पैंतीस साल पीछे जाना चाहता था।",
+   "style": "old man, almost crying",
+   "lead": "The speaker is a rich proud Indian businessman of sixty, comic, loud, but with a soft heart."
+  },
+  {
+   "id": "84",
+   "who": "savitri",
+   "text": "और वो पैंतीस साल... किसके साथ के थे?",
+   "style": "very soft, loving, slow",
+   "lead": "The speaker is SAVITRI, an Indian wife of fifty-eight, calm, warm, clever, with dry humour."
+  },
+  {
+   "id": "85",
+   "who": "savitri",
+   "text": "मुझे पच्चीस वाला नहीं चाहिए। मुझे वही चाहिए... जो मेरे साथ बूढ़ा हुआ।",
+   "style": "old wife, deep love, warm smile through tears",
+   "lead": "The speaker is SAVITRI, an Indian wife of fifty-eight, calm, warm, clever, with dry humour."
+  },
+  {
+   "id": "86",
+   "who": "narrator",
+   "text": "उस शाम सालगिरह की फ़ोटो खिंची। दोनों के सफ़ेद बाल। कलाई में वही कंगन। और पीछे, एक बंद मशीन पर चमकता... छोटा सा तारा।",
+   "style": "deeply moved, warm, smiling"
+  },
+  {
+   "id": "87",
+   "who": "narrator",
+   "text": "और बिरजू? उसकी दुकान पर अब नया बोर्ड है। तारा Welding।",
+   "style": "proud, light"
+  },
+  {
+   "id": "88",
+   "who": "narrator",
+   "text": "अब सच क्या है? अक्टूबर दो हज़ार चौबीस, कानपुर। पुलिस के पास एक शिकायत पहुँची। आरोप था, कि एक center में मशीन से... साठ-पैंसठ साल वालों को पच्चीस जैसा बनाने का दावा किया जा रहा है।",
+   "style": "clear honest documentary tone"
+  },
+  {
+   "id": "89",
+   "who": "narrator",
+   "text": "लोगों का कहना था, मशीन पच्चीस करोड़ की और विदेशी बताई गई। पर ख़बरों के मुताबिक़... वो शहर के पास ही बनी थी। सौदा था, चालीस लाख का।",
+   "style": "documentary tone, revealing"
+  },
+  {
+   "id": "90",
+   "who": "narrator",
+   "text": "शुरू में आरोप पैंतीस करोड़ की ठगी का था। असली रक़म... जाँच का सवाल है।",
+   "style": "documentary tone, careful"
+  },
+  {
+   "id": "91",
+   "who": "narrator",
+   "text": "आरोपी ने सारे आरोपों से इनकार किया। कहा, उसने मशीन को कभी विदेशी बताया ही नहीं। और ये भी, कि उसके छह खातों में कुल... छह सौ चालीस रुपये हैं।",
+   "style": "documentary tone, fair, plain"
+  },
+  {
+   "id": "92",
+   "who": "narrator",
+   "text": "फ़रवरी दो हज़ार पच्चीस में चार सौ पन्नों की chargesheet दाख़िल हुई। फ़ैसला... अदालत करेगी।",
+   "style": "documentary tone, serious"
+  },
+  {
+   "id": "93",
+   "who": "narrator",
+   "text": "बिरजू, सावित्री, प्रोफ़ेसर यंग और वो तारा... ये हमारी कल्पना है। और हाँ, कोई मशीन उम्र नहीं घटाती। सेहत की बात हो, तो डॉक्टर से पूछिए।",
+   "style": "honest, light, then caring"
+  },
+  {
+   "id": "94",
+   "who": "narrator",
+   "text": "अब आप बताइए। मशीन सच्ची होती... तो आप किस उम्र में लौटते? कमेंट में बस एक नंबर लिखिए।",
+   "style": "friendly, dreamy, inviting"
+  },
+  {
+   "id": "95",
+   "who": "narrator",
+   "text": "और अगली बार कोई आपको पच्चीस करोड़ का सपना बेचे... तो पहले उसका टाँका देखिए।",
+   "style": "clever closing line, a smile"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "7",
+    "9",
+    "12",
+    "13",
+    "16",
+    "17",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "28",
+    "29",
+    "31",
+    "32"
+   ],
+   "name": "n1"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "42",
+    "45",
+    "46",
+    "47",
+    "49",
+    "50",
+    "52",
+    "53",
+    "54",
+    "58",
+    "59",
+    "61"
+   ],
+   "name": "n2"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "62",
+    "63",
+    "65",
+    "67",
+    "68",
+    "70",
+    "75",
+    "78",
+    "80",
+    "86",
+    "87",
+    "88",
+    "89",
+    "90",
+    "91",
+    "92",
+    "93",
+    "94",
+    "95"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "birju",
+   "voice": "Iapetus",
+   "name": "birju",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "prof",
+   "voice": "Algieba",
+   "name": "prof",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "seth",
+   "voice": "Algenib",
+   "name": "seth",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "savitri",
+   "voice": "Gacrux",
+   "name": "savitri",
+   "model": "gemini-3.1-flash-tts-preview"
+  }
+ ]
+}
