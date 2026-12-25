@@ -191,8 +191,8 @@ def h56(c, t, u, d):                                            # in, up, out, o
 
 def lifted(c, x, y, k, t, mood, dy=0.0, **q):
     """Harry carries the old beaver in front of his chest with both hands."""
-    man(c, HAR, x, y, k, t, mood, {"arm_f": {"hand": (884, 300 + dy), "shape": "open", "elbow": -1}, "arm_n": {"hand": (742, 312 + dy), "shape": "open"}}, **{"col": SUN, "look": (.5, .5), **q})
-    fig(c, JHANG, x + (814 - 690) * k, y + (305 + dy - 470) * k + 236 * k, 1.16 * k, t, 0, sway=1.0, rot=2.4 * math.sin(t * 2.2))
+    man(c, HAR, x, y, k, t, mood, {"arm_f": {"hand": (893, 262 + dy), "shape": "open", "elbow": -1, "short": .60, "short_f": .66}, "arm_n": {"hand": (742, 272 + dy), "shape": "open", "short": .9}}, **{"col": SUN, "look": (.5, .5), **q})
+    fig(c, JHANG, x + (816 - 690) * k, y + (262 + dy - 470) * k + 236 * k, 1.16 * k, t, 0, sway=1.0, rot=2.4 * math.sin(t * 2.2))
 
 
 @shot(57)
@@ -206,7 +206,7 @@ def h57(c, t, u, d):
             chip(c, "दो क़दम", 960, 190, pop(t, T(57, "दो") - .05), BLUE, 120)
     elif t < b:
         w = t - a; q = ez(w, .1, .9)
-        loc(c, "beaver:airfield", 960, 560, mix(1.05, 1.14, w / 2), lambda: lifted(c, 860, 1240, 1.42, t, "warm", 130 * (1 - q)), 0, 3)
+        loc(c, "beaver:airfield", 960, 560, mix(1.05, 1.14, w / 2), lambda: lifted(c, 860, 1185, 1.42, t, "warm", 130 * (1 - q)), 0, 3)
     else:
         w = t - b; q = ez(w, 0, .45)
         loc(c, "beaver:airfield", 960, 660, 1.24, lambda: (lowbox(c, 960, 1000, 1.9, JCURL, 1, .95, t=t) if q >= 1 else (fig(c, JHANG, 960, mix(560, 900, q * q), 1.7, t, 0, sway=0), lowbox(c, 960, 1000, 1.9))))

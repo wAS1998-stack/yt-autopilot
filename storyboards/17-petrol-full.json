@@ -1,0 +1,692 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "narrator",
+   "text": "एक बाल्टी पानी। मुट्ठी भर पत्तियाँ। और एक लकड़ी का डंडा।",
+   "style": "low, gripping, three simple things, mysterious"
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "कुछ देर बाद उसी पानी में काग़ज़ डुबोया... और उसमें आग लग गई!",
+   "style": "hushed, then shocked"
+  },
+  {
+   "id": "3",
+   "who": "narrator",
+   "text": "पेट्रोल था पच्चीस रुपये लीटर। और ये आदमी पानी से पेट्रोल बनाकर... दस रुपये में बेच रहा था।",
+   "style": "amazed, a deal too good to be true"
+  },
+  {
+   "id": "4",
+   "who": "madan",
+   "text": "ये पानी नहीं है भाइयो... ये है पेट्रोल!",
+   "style": "showman, loud, proud, magnetic"
+  },
+  {
+   "id": "5",
+   "who": "narrator",
+   "text": "बड़े-बड़े वैज्ञानिक उसे देखकर चकरा गए।",
+   "style": "impressed, puzzled"
+  },
+  {
+   "id": "6",
+   "who": "narrator",
+   "text": "पर एक लड़के की नज़र पानी पर नहीं थी। उसकी नज़र थी... डंडे पर।",
+   "style": "secretive, slow, a clue"
+  },
+  {
+   "id": "7",
+   "who": "chandu",
+   "text": "ये आदमी हर बार... अपना ही डंडा क्यों माँगता है?",
+   "style": "young clever man, whispering, suspicious"
+  },
+  {
+   "id": "8",
+   "who": "narrator",
+   "text": "साल उन्नीस सौ छियानवे। एक छोटा सा शहर। और उसके चौराहे पर... पूरा का पूरा शहर।",
+   "style": "warm storyteller, going back in time"
+  },
+  {
+   "id": "9",
+   "who": "narrator",
+   "text": "बीच में खड़ा था मदन। हाथ में डंडा, सामने बाल्टी।",
+   "style": "introducing a showman, amused"
+  },
+  {
+   "id": "10",
+   "who": "madan",
+   "text": "पानी, पत्तियाँ... और मेरा राज़!",
+   "style": "showman, teasing, mysterious"
+  },
+  {
+   "id": "11",
+   "who": "narrator",
+   "text": "उसने डंडा घुमाया। एक मिनट। दो मिनट। दस मिनट। और पानी के ऊपर... एक सुनहरी परत आने लगी।",
+   "style": "slow, hypnotic, wonder"
+  },
+  {
+   "id": "12",
+   "who": "narrator",
+   "text": "वही परत एक स्कूटर में डाली गई। किक मारी...",
+   "style": "holding breath"
+  },
+  {
+   "id": "13",
+   "who": "golu",
+   "text": "अरे चल गया! पानी से स्कूटर चल गया!",
+   "style": "young funny man, screaming with joy"
+  },
+  {
+   "id": "14",
+   "who": "seth",
+   "text": "गोलू! मेरा कुआँ... कितने लीटर का है?",
+   "style": "rich greedy man, eyes shining, calculating"
+  },
+  {
+   "id": "15",
+   "who": "narrator",
+   "text": "सेठ जी को अपना कुआँ अब... पेट्रोल पंप दिखने लगा था।",
+   "style": "dry humour, amused"
+  },
+  {
+   "id": "16",
+   "who": "narrator",
+   "text": "पर भीड़ में सबसे पक्का यक़ीन था, मंगल को। ऑटो चलाने वाले मंगल को।",
+   "style": "affectionate, a simple honest man"
+  },
+  {
+   "id": "17",
+   "who": "narrator",
+   "text": "उसने हिसाब लगाया। एक लीटर पर पंद्रह रुपये की बचत। रोज़ चार लीटर। यानी दिन के साठ... और महीने के अठारह सौ रुपये!",
+   "style": "counting, rising excitement"
+  },
+  {
+   "id": "18",
+   "who": "mangal",
+   "text": "बेटा, अब अपने दिन बदलेंगे! मैं इसकी एजेंसी ले रहा हूँ!",
+   "style": "old auto driver father, hopeful, bursting with joy"
+  },
+  {
+   "id": "19",
+   "who": "narrator",
+   "text": "एजेंसी की क़ीमत थी बीस हज़ार रुपये। और घर में इतने पैसे... सिर्फ़ एक जगह थे।",
+   "style": "worry begins, slow"
+  },
+  {
+   "id": "20",
+   "who": "narrator",
+   "text": "लोहे के एक डिब्बे में। जिस पर लिखा था... गुड़िया की शादी।",
+   "style": "quiet, tender, heavy"
+  },
+  {
+   "id": "21",
+   "who": "narrator",
+   "text": "आख़िरी तारीख़, इतवार। यानी सिर्फ़... चार दिन।",
+   "style": "ticking clock, tense"
+  },
+  {
+   "id": "22",
+   "who": "narrator",
+   "text": "मंगल का बेटा चंदू एक कॉलेज की लैब में काम करता था। वैज्ञानिक नहीं था। बोतलें धोता था।",
+   "style": "warm, introducing an unlikely hero"
+  },
+  {
+   "id": "23",
+   "who": "narrator",
+   "text": "पर उसके हाथों में एक अजीब हुनर था। चीज़ उठाते ही... उसका वज़न बता देता था।",
+   "style": "intrigued, a secret talent"
+  },
+  {
+   "id": "24",
+   "who": "chandu",
+   "text": "ये वाली... चार सौ बारह ग्राम।",
+   "style": "young man, calm, certain"
+  },
+  {
+   "id": "25",
+   "who": "narrator",
+   "text": "तराज़ू पर रखा। चार सौ बारह।",
+   "style": "deadpan, impressed"
+  },
+  {
+   "id": "26",
+   "who": "man",
+   "text": "वाह रे बोतल-धोवा! जा, सब्ज़ी मंडी में तराज़ू बन जा!",
+   "style": "mocking lab man, laughing loudly"
+  },
+  {
+   "id": "27",
+   "who": "narrator",
+   "text": "सब हँसते थे। एक को छोड़कर। प्रोफ़ेसर आशा।",
+   "style": "gentle, respectful"
+  },
+  {
+   "id": "28",
+   "who": "asha",
+   "text": "हाथ झूठ नहीं बोलते, चंदू। बस... लोग सुनते नहीं।",
+   "style": "wise kind woman professor, warm, quiet"
+  },
+  {
+   "id": "29",
+   "who": "narrator",
+   "text": "और उसी शाम ख़बर आई। मदन का टेस्ट होगा। इसी लैब में। कल।",
+   "style": "sudden turn, short beats"
+  },
+  {
+   "id": "30",
+   "who": "narrator",
+   "text": "अगले दिन लैब में पैर रखने की जगह नहीं थी।",
+   "style": "crowded, excited"
+  },
+  {
+   "id": "31",
+   "who": "narrator",
+   "text": "बाल्टी कॉलेज की। पानी कॉलेज का। पत्तियाँ भी सबके सामने धोई गईं। चोरी की कोई जगह ही नहीं थी।",
+   "style": "like a magic show, listing, convinced"
+  },
+  {
+   "id": "32",
+   "who": "madan",
+   "text": "बस एक डंडा दे दो भाई... अरे ये नहीं, मेरा वाला!",
+   "style": "showman, casual, hiding something, a quick laugh"
+  },
+  {
+   "id": "33",
+   "who": "narrator",
+   "text": "चंदू ने वो डंडा उठाकर दिया। भारी था। कोई... नौ सौ ग्राम।",
+   "style": "quiet detail, important"
+  },
+  {
+   "id": "34",
+   "who": "narrator",
+   "text": "मदन ने डंडा घुमाया। सब साँस रोके खड़े थे। और फिर... वही सुनहरी परत!",
+   "style": "suspense, then amazement"
+  },
+  {
+   "id": "35",
+   "who": "narrator",
+   "text": "काग़ज़ डुबोया। तीली लगाई...",
+   "style": "whisper, waiting"
+  },
+  {
+   "id": "36",
+   "who": "man",
+   "text": "यक़ीन नहीं होता... पर आँखों के सामने है!",
+   "style": "stunned scientist, breathless"
+  },
+  {
+   "id": "37",
+   "who": "narrator",
+   "text": "भीड़ ने मदन को कंधों पर उठा लिया। अख़बार में छपा... पानी से पेट्रोल, वैज्ञानिक भी हैरान!",
+   "style": "triumph, celebration, newspaper headline"
+  },
+  {
+   "id": "38",
+   "who": "narrator",
+   "text": "सब जश्न मना रहे थे। और चंदू... बर्तन धो रहा था।",
+   "style": "music fades, quiet"
+  },
+  {
+   "id": "39",
+   "who": "narrator",
+   "text": "उसने वही डंडा उठाया... और उसका हाथ रुक गया।",
+   "style": "sudden stop, eerie"
+  },
+  {
+   "id": "40",
+   "who": "chandu",
+   "text": "ये तो... हल्का हो गया।",
+   "style": "young man, whisper, chill down the spine"
+  },
+  {
+   "id": "41",
+   "who": "narrator",
+   "text": "सोचिए। लकड़ी आधा घंटा पानी में रहे, तो पानी पीती है। भारी होती है।",
+   "style": "teaching, inviting the listener to think"
+  },
+  {
+   "id": "42",
+   "who": "narrator",
+   "text": "और ये डंडा... हल्का हो गया था।",
+   "style": "slow, ominous"
+  },
+  {
+   "id": "43",
+   "who": "chandu",
+   "text": "सर, एक बार इस डंडे को तौल लीजिए...",
+   "style": "young man, nervous, polite, urgent"
+  },
+  {
+   "id": "44",
+   "who": "man",
+   "text": "तू बोतल धो! विज्ञान हम देख लेंगे!",
+   "style": "arrogant lab man, scolding, sharp"
+  },
+  {
+   "id": "45",
+   "who": "narrator",
+   "text": "और इससे पहले कि चंदू कुछ कर पाता... एक हाथ ने डंडा छीन लिया।",
+   "style": "thriller, sudden"
+  },
+  {
+   "id": "46",
+   "who": "madan",
+   "text": "ये डंडा मेरे पिताजी की निशानी है। इसे... कोई नहीं छूता।",
+   "style": "low, threatening, cold smile"
+  },
+  {
+   "id": "47",
+   "who": "narrator",
+   "text": "घर पर हाल और बुरा था।",
+   "style": "heavy sigh"
+  },
+  {
+   "id": "48",
+   "who": "mangal",
+   "text": "पूरा शहर मान रहा है। कॉलेज वाले मान रहे हैं। और तू... बोतल धोने वाला... उसे झूठा कहेगा?",
+   "style": "hurt angry father, voice shaking"
+  },
+  {
+   "id": "49",
+   "who": "chandu",
+   "text": "पापा, वो गुड़िया की शादी के पैसे हैं।",
+   "style": "son, pleading, soft"
+  },
+  {
+   "id": "50",
+   "who": "mangal",
+   "text": "इसीलिए तो लगा रहा हूँ!",
+   "style": "father, shouting, then almost crying"
+  },
+  {
+   "id": "51",
+   "who": "narrator",
+   "text": "अब दो दिन बाक़ी थे।",
+   "style": "flat, ticking"
+  },
+  {
+   "id": "52",
+   "who": "narrator",
+   "text": "चंदू रात को प्रोफ़ेसर आशा के घर पहुँचा। और उन्होंने बस एक सवाल पूछा।",
+   "style": "quiet night, hopeful"
+  },
+  {
+   "id": "53",
+   "who": "asha",
+   "text": "अगर राज़ पत्तियों में है... तो डंडा कोई भी हो, क्या फ़र्क़ पड़ता है?",
+   "style": "wise woman professor, slow, sharp question"
+  },
+  {
+   "id": "54",
+   "who": "narrator",
+   "text": "अगली सुबह मदन फिर लैब में बुलाया गया। वही बाल्टी। वही पानी। वही पत्तियाँ। बस डंडे की जगह... काँच की छड़।",
+   "style": "precise, setting a trap"
+  },
+  {
+   "id": "55",
+   "who": "narrator",
+   "text": "मदन ने घुमाना शुरू किया। पाँच मिनट। दस मिनट। आधा घंटा।",
+   "style": "slow ticking suspense"
+  },
+  {
+   "id": "56",
+   "who": "narrator",
+   "text": "पानी... पानी ही रहा।",
+   "style": "dry, satisfied"
+  },
+  {
+   "id": "57",
+   "who": "madan",
+   "text": "ये काँच की छड़ से नहीं होगा! मेरा डंडा लाओ! मेरा डंडा!",
+   "style": "panicking, angry, losing control"
+  },
+  {
+   "id": "58",
+   "who": "narrator",
+   "text": "लैब में सन्नाटा छा गया। पर बाहर खड़ी भीड़ ने... कुछ और ही सुना।",
+   "style": "tension, bad turn"
+  },
+  {
+   "id": "59",
+   "who": "man",
+   "text": "ये पढ़े-लिखे लोग, एक ग़रीब से जल रहे हैं!",
+   "style": "angry crowd man, shouting"
+  },
+  {
+   "id": "60",
+   "who": "narrator",
+   "text": "पत्थर चला। काँच टूटा। और टेस्ट... वहीं रुक गया।",
+   "style": "violent, fast, then empty"
+  },
+  {
+   "id": "61",
+   "who": "narrator",
+   "text": "शनिवार की रात। अगली सुबह चौराहे पर सबसे बड़ा शो था। और उसी शो में... पैसे जमा होने थे।",
+   "style": "dark, the deadline is here"
+  },
+  {
+   "id": "62",
+   "who": "seth",
+   "text": "मैं तो पाँच लाख लगाऊँगा! और कुआँ... अलग से!",
+   "style": "greedy rich man, comic, excited"
+  },
+  {
+   "id": "63",
+   "who": "narrator",
+   "text": "मंगल लोहे का डिब्बा गोद में लिए ही सो गया था। चंदू देर तक... उसे देखता रहा।",
+   "style": "very tender, sad"
+  },
+  {
+   "id": "64",
+   "who": "narrator",
+   "text": "फिर वो चुपचाप लैब गया। और वहाँ से बस एक चीज़ उठाई... तराज़ू।",
+   "style": "determined, quiet power"
+  },
+  {
+   "id": "65",
+   "who": "narrator",
+   "text": "इतवार। चौराहा। हज़ारों लोग। मदन ने अपना डंडा उठाया ही था... कि भीड़ में से एक आवाज़ आई।",
+   "style": "big stage, then a stop"
+  },
+  {
+   "id": "66",
+   "who": "chandu",
+   "text": "रुकिए! पहले इसे... तौल लेते हैं।",
+   "style": "young man, loud, brave, voice trembling a little"
+  },
+  {
+   "id": "67",
+   "who": "madan",
+   "text": "अरे, डंडे का वज़न जानकर क्या करोगे? पेट्रोल देखो, पेट्रोल!",
+   "style": "nervous laugh, showman losing his smile"
+  },
+  {
+   "id": "68",
+   "who": "golu",
+   "text": "तौलने दो ना भाई! डंडा ही तो है!",
+   "style": "young funny man, innocent, loud"
+  },
+  {
+   "id": "69",
+   "who": "narrator",
+   "text": "तराज़ू पर रखा। नौ सौ ग्राम।",
+   "style": "clear, important number"
+  },
+  {
+   "id": "70",
+   "who": "narrator",
+   "text": "मदन ने डंडा घुमाया। दस मिनट। बीस मिनट। और पानी पर... वही सुनहरी परत। भीड़ चिल्ला उठी!",
+   "style": "building, explosion of joy"
+  },
+  {
+   "id": "71",
+   "who": "narrator",
+   "text": "चंदू ने हाथ आगे बढ़ाया। और डंडा... दोबारा तराज़ू पर रख दिया।",
+   "style": "silence falls, slow"
+  },
+  {
+   "id": "72",
+   "who": "narrator",
+   "text": "छह सौ पचहत्तर ग्राम।",
+   "style": "whisper, bombshell"
+  },
+  {
+   "id": "73",
+   "who": "chandu",
+   "text": "ये डंडा दो सौ पच्चीस ग्राम कम हो गया। और जो पेट्रोल ऊपर आया है... अब उसका वज़न भी तौल लीजिए।",
+   "style": "young man, calm, unshakable"
+  },
+  {
+   "id": "74",
+   "who": "narrator",
+   "text": "प्रोफ़ेसर आशा ने वो सुनहरी परत एक बोतल में निकाली। और तौला।",
+   "style": "holding breath"
+  },
+  {
+   "id": "75",
+   "who": "narrator",
+   "text": "दो सौ पच्चीस ग्राम।",
+   "style": "very slow, perfect match, stunned"
+  },
+  {
+   "id": "76",
+   "who": "narrator",
+   "text": "पूरे चौराहे पर... सुई गिरने की आवाज़ भी सुनाई दे जाती।",
+   "style": "dead silence, whisper"
+  },
+  {
+   "id": "77",
+   "who": "narrator",
+   "text": "चंदू ने डंडे का सिरा गर्म पानी में डाला। और लकड़ी के मुँह से... मोम पिघलकर बहने लगा।",
+   "style": "reveal, slow, satisfying"
+  },
+  {
+   "id": "78",
+   "who": "narrator",
+   "text": "डंडा अंदर से खोखला था! तेल अंदर भरा था। और ऊपर लगा था... मोम का ढक्कन।",
+   "style": "great reveal, strong"
+  },
+  {
+   "id": "79",
+   "who": "narrator",
+   "text": "पानी से पेट्रोल कभी बना ही नहीं था। वो तो शुरू से... डंडे में था।",
+   "style": "final truth, calm, clear"
+  },
+  {
+   "id": "80",
+   "who": "golu",
+   "text": "मतलब सेठ जी... आपका कुआँ... बस कुआँ है!",
+   "style": "young man bursting with laughter"
+  },
+  {
+   "id": "81",
+   "who": "seth",
+   "text": "चुप कर! मुझे तो पहले दिन से शक था!",
+   "style": "embarrassed rich man, shamelessly lying"
+  },
+  {
+   "id": "82",
+   "who": "narrator",
+   "text": "मदन भागा। पर इस बार रास्ता रोका... ऑटो वालों ने। और सबसे आगे था... मंगल।",
+   "style": "chase, then proud"
+  },
+  {
+   "id": "83",
+   "who": "narrator",
+   "text": "मंगल ने एजेंसी का फ़ॉर्म निकाला। और सबके सामने... फाड़ दिया।",
+   "style": "firm, emotional"
+  },
+  {
+   "id": "84",
+   "who": "mangal",
+   "text": "पूरे शहर के पास आँखें थीं। मेरे बेटे के हाथ में... तराज़ू है।",
+   "style": "father, voice breaking with pride, slow"
+  },
+  {
+   "id": "85",
+   "who": "narrator",
+   "text": "सोमवार को चंदू लैब पहुँचा। बोतलें धोने के लिए हाथ बढ़ाया... और दरवाज़े पर नज़र पड़ी।",
+   "style": "gentle, a surprise is coming"
+  },
+  {
+   "id": "86",
+   "who": "narrator",
+   "text": "नई तख़्ती लगी थी। चंदू... लैब असिस्टेंट। और नीचे छोटे अक्षरों में... हाथ झूठ नहीं बोलते।",
+   "style": "deeply moved, warm, smiling"
+  },
+  {
+   "id": "87",
+   "who": "narrator",
+   "text": "अब सच क्या है? सितंबर उन्नीस सौ छियानवे, तमिलनाडु। एक आदमी ने सच में दावा किया था, कि वो पानी और पत्तियों से ईंधन बनाता है। और कुछ वैज्ञानिक भी... पहले चौंक गए थे।",
+   "style": "clear honest documentary tone"
+  },
+  {
+   "id": "88",
+   "who": "narrator",
+   "text": "फिर आई आई टी मद्रास में टेस्ट हुआ। दूसरे बर्तन, दूसरी छड़। और तेल ऊपर नहीं आया। उसने अपना ही डंडा माँगा... और ख़बरों के मुताबिक़, वो अंदर से खोखला था।",
+   "style": "documentary tone, revealing"
+  },
+  {
+   "id": "89",
+   "who": "narrator",
+   "text": "सी बी आई के मुताबिक़, बाद में पेट्रोल जैसे केमिकल मिलाकर, उसे हर्बल ईंधन कहकर बेचा गया। कमाई... दो करोड़ सत्ताईस लाख रुपये।",
+   "style": "documentary tone, serious"
+  },
+  {
+   "id": "90",
+   "who": "narrator",
+   "text": "अक्टूबर दो हज़ार सोलह में अदालत ने उसे और चार साथियों को, तीन-तीन साल की सज़ा सुनाई। टेस्ट से सज़ा तक... पूरे बीस साल। और वो हमेशा कहता रहा, कि उसका ईंधन असली है।",
+   "style": "documentary tone, fair, plain"
+  },
+  {
+   "id": "91",
+   "who": "narrator",
+   "text": "चंदू, मंगल, प्रोफ़ेसर आशा, और इतवार वाला तराज़ू... ये हमारी कल्पना है। और घर पर ऐसा कुछ... बिलकुल मत आज़माइए।",
+   "style": "honest, light, then a caring warning"
+  },
+  {
+   "id": "92",
+   "who": "narrator",
+   "text": "अब आप बताइए। सबसे सस्ता पेट्रोल आपने कितने रुपये लीटर भरवाया था? कमेंट में बस नंबर लिखिए।",
+   "style": "friendly, inviting, nostalgic"
+  },
+  {
+   "id": "93",
+   "who": "narrator",
+   "text": "और अगली बार कोई चमत्कार दिखाए... तो चमत्कार मत देखिए। उसका डंडा देखिए।",
+   "style": "clever closing line, a smile"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6",
+    "8",
+    "9",
+    "11",
+    "12",
+    "15",
+    "16",
+    "17",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "25",
+    "27",
+    "29",
+    "30",
+    "31"
+   ],
+   "name": "n1"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "33",
+    "34",
+    "35",
+    "37",
+    "38",
+    "39",
+    "41",
+    "42",
+    "45",
+    "47",
+    "51",
+    "52",
+    "54",
+    "55",
+    "56",
+    "58",
+    "60",
+    "61",
+    "63",
+    "64",
+    "65",
+    "69"
+   ],
+   "name": "n2"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "70",
+    "71",
+    "72",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "82",
+    "83",
+    "85",
+    "86",
+    "87",
+    "88",
+    "89",
+    "90",
+    "91",
+    "92",
+    "93"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "madan",
+   "voice": "Sadachbia",
+   "name": "madan",
+   "model": "gemini-3.8-flash-lite-tts"
+  },
+  {
+   "who": "chandu",
+   "voice": "Zubenelgenubi",
+   "name": "chandu",
+   "model": "gemini-3.8-flash-lite-tts"
+  },
+  {
+   "who": "mangal",
+   "voice": "Enceladus",
+   "name": "mangal",
+   "model": "gemini-3.8-flash-lite-tts"
+  },
+  {
+   "who": "asha",
+   "voice": "Sulafat",
+   "name": "asha",
+   "model": "gemini-3.8-flash-lite-tts"
+  },
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu",
+   "model": "gemini-3.8-flash-lite-tts"
+  },
+  {
+   "who": "seth",
+   "voice": "Algenib",
+   "name": "seth",
+   "model": "gemini-3.8-flash-lite-tts"
+  },
+  {
+   "who": "man",
+   "voice": "Alnilam",
+   "name": "man",
+   "model": "gemini-3.8-flash-lite-tts"
+  }
+ ]
+}
