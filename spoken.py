@@ -32,6 +32,7 @@ Truck=ट्रक jam=जाम Jam=जाम inspector=इंस्पेक�
 notice=नोटिस Boarding=बोर्डिंग boarding=बोर्डिंग pass=पास China=चीन
 Case=केस case=केस Acting=एक्टिंग call=कॉल Call=कॉल Pintu=पिंटू jacket=जैकेट boss=बॉस Boss=बॉस investment=इन्वेस्टमेंट minute=मिनट Phone=फ़ोन message=मैसेज loan=लोन calculator=कैलकुलेटर
 record=रिकॉर्ड recording=रिकॉर्डिंग Ticket=टिकट ticket=टिकट gate=गेट Kanpur=कानपुर cyber=साइबर Comment=कमेंट hacker=हैकर Line=लाइन auto=ऑटो Auto=ऑटो diary=डायरी Diary=डायरी Cook=कुक lottery=लॉटरी Lottery=लॉटरी zero=ज़ीरो Mukesh=मुकेश Selfie=सेल्फ़ी camera=कैमरा tax=टैक्स Tax=टैक्स operation=ऑपरेशन business=बिज़नेस
+bench=बेंच purse=पर्स Purse=पर्स Company=कंपनी Office=ऑफ़िस sweater=स्वेटर diner=डाइनर training=ट्रेनिंग Training=ट्रेनिंग joining=जॉइनिंग Joining=जॉइनिंग letter=लेटर card=कार्ड Certificate=सर्टिफ़िकेट blazer=ब्लेज़र Blazer=ब्लेज़र medal=मेडल medals=मेडल commission=कमीशन medical=मेडिकल Medical=मेडिकल control=कंट्रोल computer=कंप्यूटर salute=सैल्यूट Court=कोर्ट High=हाई court=कोर्ट website=वेबसाइट spelling=स्पेलिंग late=लेट railway=रेलवे Railway=रेलवे Railways=रेलवेज़ Welcome=वेलकम welcome=वेलकम to=टू shirt=शर्ट Shirt=शर्ट ID=आई-डी June=जून Bridge=ब्रिज system=सिस्टम Doctor=डॉक्टर doctor=डॉक्टर exam=एग्ज़ाम Number=नंबर switch=स्विच off=ऑफ़ Welcome=वेलकम AC=ए-सी
 station=स्टेशन Station=स्टेशन godown=गोदाम Godown=गोदाम cake=केक September=सितंबर Kerala=केरल""".split())
 
 
