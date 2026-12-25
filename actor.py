@@ -228,7 +228,7 @@ class Actor(P.Puppet):
                 c.set_line_width(w)
                 c.stroke()
         m = {**{"open": 0, "wide": 1, "smile": .1}, **f.get("mouth", {})}
-        if m["open"] > .10 or not self.tash:                    # a closed mouth is already in the drawing of men with a moustache
+        if m["open"] > .10 or not self.tash or C.get("own_mouth"):                    # a closed mouth is already in the drawing of men with a moustache
             self.mouth(c, **m)
             if self.tash:
                 s, o = self.tash

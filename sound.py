@@ -356,7 +356,37 @@ def _lit():                                         # something catches fire
     return flt(noise(len(t), 55), 90, 900) * np.exp(-((t - .16) / .13) ** 2) * 1.6 + flt(noise(len(t), 56), 900, 4200) * np.exp(-t * 5) * .22
 
 
-MADE = {"ting": _ting, "shatter": _shatter, "tear": _tear, "wind": _wind, "propplane": _propplane, "chew": _chew, "snapbox": _snapbox, "donkey": _donkey, "cricket": _cricket, "birdsong": _birdsong, "exhale": _exhale, "firebed": _firebed,
+def _trainrun(d=10.0):                               # a train rolls past: iron, wind and the double knock of the rail joints
+    n = int(d * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    x = flt(noise(n, 71), 34, 190) * (.85 + .15 * np.sin(2 * np.pi * 3.2 * t)) + flt(noise(n, 72), 700, 3200) * .10
+    k = int(.09 * SR)
+    q = np.arange(k) / SR
+    knock = flt(noise(k, 73), 160, 1500) * np.exp(-q * 52) * 1.5 + np.sin(2 * np.pi * 78 * q) * np.exp(-q * 30) * 1.6
+    for i in range(int(d / .74)):
+        for o, g in ((0, 1.0), (.14, .8)):
+            a = int((.1 + i * .74 + o) * SR)
+            if a + k < n:
+                x[a:a + k] += knock * g
+    return norm(x * env(n, 1.2, 2.2), .8)
+
+
+def _trainhorn():                                    # the two-tone horn of a diesel engine
+    out = []
+    for f, d in (((311, 392, 466), 1.15), ((277, 349, 415), 1.5)):
+        t = T(d)
+        w = sum(np.tanh(1.8 * np.sin(2 * np.pi * v * (1 + .002 * np.sin(2 * np.pi * 5 * t)) * t)) for v in f)
+        out.append(np.float32(w * env(len(t), .06, .28)))
+    return norm(room(flt(np.concatenate(out), 180, 2600), .55, 1.6), .7)
+
+
+def _stationbell():                                  # a heavy brass bell, struck once
+    t = T(3.4)
+    x = sum(a * np.sin(2 * np.pi * f * t + p) * np.exp(-t * d) for f, a, d, p in ((523, 1, 1.0, 0), (627, .6, 1.4, 1), (784, .5, 1.7, 2), (1046, .55, 2.2, .5), (1568, .3, 3.4, 1.5), (2210, .18, 5.0, .2), (262, .5, .9, 0)))
+    return norm(x * env(len(t), .002, .5) + flt(noise(len(t), 77), 1500, 6000) * np.exp(-t * 60) * .5, .8)
+
+
+MADE = {"trainrun": _trainrun, "trainhorn": _trainhorn, "stationbell": _stationbell, "trainfar": lambda: flt(_trainrun(8.0), hi=420), "ting": _ting, "shatter": _shatter, "tear": _tear, "wind": _wind, "propplane": _propplane, "chew": _chew, "snapbox": _snapbox, "donkey": _donkey, "cricket": _cricket, "birdsong": _birdsong, "exhale": _exhale, "firebed": _firebed,
         "boil": _boil, "kickstart": _kickstart, "lit": _lit, "horn": lambda: _horn(415, 523, ((.38, .0),)), "horn2": lambda: _horn(392, 494, ((.13, .07), (.3, 0))), "shiphorn": _shiphorn,
         "carpass": _carpass, "engine": _engine, "snore": _snore, "heartbeat": _heart, "crack": _crack, "gavel": _gavel, "steam": _steam,
         "weld": _weld, "whistle": _whistle, "brake": _brake, "bicycle": _bicycle, "tram": _tram, "powerdown": _power,

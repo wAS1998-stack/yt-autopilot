@@ -37,7 +37,7 @@ class Score:
         self.k = 0                                       # moods can be moved up or down so scenes do not sound the same
 
     def play(self, inst, m, t, g=.5, pan=0.0, dur=None):
-        x = note(inst, m if inst in ("timpani", "taiko_drum") else m + self.k)
+        x = note(inst, m if inst in ("timpani", "taiko_drum", "woodblock") else m + self.k)
         if dur:
             x = x[:int(dur * SR)].copy()
             k = min(len(x), int(.25 * dur * SR) + 1)
@@ -116,6 +116,43 @@ class Score:
     def shiver(self, a, b, notes=(62, 63, 68), g=.3):     # trembling strings, only where nobody speaks
         for q, m in enumerate(notes):
             self.play("tremolo_strings", m, a, g, (q - 1) * .5, dur=b - a)
+
+    def tender(self, a, b, g=1.0, beat=.72):              # a soft piano with a music box far above
+        ch = ((48, 60, 64, 67, 72, 67), (45, 57, 60, 64, 69, 64), (41, 53, 57, 60, 65, 60), (43, 55, 59, 62, 67, 62))
+        t, i = a, 0
+        while t < b - .5:
+            n = ch[i // 6 % 4]
+            self.play("acoustic_grand_piano", n[i % 6], t, (.46 if i % 6 == 0 else .32) * g, (i % 6 - 2.5) * .15)
+            if i % 12 == 5:
+                self.play("music_box", n[4] + 12, t, .20 * g, .5)
+            t += beat / 2; i += 1
+
+    def bright(self, a, b, g=1.0, beat=.235):             # hope: plucked strings in a major key, drum on one
+        ch = ((48, 60, 64, 67), (43, 59, 62, 67), (45, 60, 64, 69), (41, 57, 60, 65))
+        t, i = a, 0
+        while t < b - .15:
+            n = ch[i // 8 % 4]
+            self.play("pizzicato_strings", n[1 + (0, 1, 2, 1, 2, 1, 2, 1)[i % 8]] + 12 * (i % 4 == 2), t, (.50 if i % 4 == 0 else .34) * g, (-.4, .4)[i % 2])
+            if i % 8 == 0:
+                self.play("contrabass", n[0], t, .5 * g, dur=1.5); self.play("taiko_drum", 43, t, .30 * g); self.play("acoustic_grand_piano", n[1], t, .34 * g)
+            if i % 8 == 4:
+                self.play("acoustic_grand_piano", n[3], t, .28 * g, .3)
+            t += beat; i += 1
+
+    def folk(self, a, b, beat=.25, g=1.0):                # a village day: a plucked string tune over a hand drum
+        tune = (62, 0, 66, 69, 71, 69, 66, 64, 62, 0, 64, 66, 69, 66, 64, 0, 62, 0, 66, 69, 74, 71, 69, 0, 71, 69, 66, 64, 62, 64, 62, 0)
+        t, i = a, 0
+        while t < b - .15:
+            m = tune[i % 32]
+            if m:
+                self.play("sitar", m, t, (.40 if i % 4 == 0 else .29) * g, (-.25, .25)[i % 2], dur=.9)
+            if i % 8 in (0, 3, 6):
+                self.play("taiko_drum", 43 if i % 8 else 40, t, (.34 if i % 8 == 0 else .20) * g)
+            if i % 8 in (2, 4, 7):
+                self.play("woodblock", 74, t, .10 * g, .4, dur=.2)
+            if i % 8 == 0:
+                self.play("contrabass", (38, 38, 43, 45)[i // 8 % 4], t, .30 * g, dur=.6)
+            t += beat; i += 1
 
     def done(self):
         return self.y / (np.abs(self.y).max() + 1e-6) * .8

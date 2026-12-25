@@ -82,7 +82,7 @@ def thing(c, s, x, y, k=1.0, rot=0, flip=False, alpha=1.0, ky=1.0):
     c.save(); c.translate(x, y); c.rotate(math.radians(rot)); c.scale(-k if flip else k, k * ky); w, h = s.get_width() / 2, s.get_height() / 2; c.translate(-w / 2, -h / 2); P.put(c, s, .5, alpha); c.restore()
 
 
-def slate(c, x, y, k, t, rows, head=None):
+def slate(c, x, y, k, t, rows, head=None, dy=None):
     """A school slate with sums; rows = (left, right, moment, colour)."""
     if k < .03:
         return
@@ -92,7 +92,7 @@ def slate(c, x, y, k, t, rows, head=None):
     for i, (a, b, w, col) in enumerate(rows):
         u = pop(t, w)
         if u > .03:
-            yy = ((-60 if len(rows) < 4 else -112) if head else -200) + (160 if len(rows) < 4 else 112 if head else 125) * i; s = txt(a, 84, "#f4f0df", "#0a100e", 3); word(c, s, -540 + s.get_width() / 2, yy, u); s = txt(b, 96, col, "#0a100e", 4); word(c, s, 540 - s.get_width() / 2, yy, u)
+            yy = ((-60 if len(rows) < 4 else -112) if head else -200) + (160 if len(rows) < 4 else 112 if head else 125) * i if dy is None else (-95 if head else -200) + dy * i; s = txt(a, 84, "#f4f0df", "#0a100e", 3); word(c, s, -540 + s.get_width() / 2, yy, u); s = txt(b, 96, col, "#0a100e", 4); word(c, s, 540 - s.get_width() / 2, yy, u)
     c.restore()
 
 

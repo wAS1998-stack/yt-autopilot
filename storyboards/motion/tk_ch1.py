@@ -11,13 +11,16 @@ SHA = AC.Actor(str(VT / "shambhu.png"), TC.SHAMBHU) if hasattr(TC, "SHAMBHU") el
 for i_, w_ in enumerate((VER, OVER, SHA)):
     SEED[id(w_)] = 5 + 2 * i_
 OUTD, STN_N, EVE_ = (1, .92, .75, .05), (.03, .05, .22, .36), (.75, .32, .08, .14)
-TREES = {"station": [(-60, 250), (420, 250), (420, 330), (362, 382), (318, 438), (290, 488), (268, 540), (262, 585), (271, 632), (290, 690), (326, 728), (380, 745), (430, 764), (480, 787), (520, 800), (560, 900), (-60, 900)],
-         "station_n": [(-60, 250), (410, 250), (400, 334), (362, 384), (330, 430), (290, 500), (276, 545), (275, 600), (285, 668), (310, 716), (345, 744), (420, 765), (470, 786), (520, 802), (560, 900), (-60, 900)]}
+TREES = {"station": [(-60, -60), (560, -60), (560, 170), (420, 330), (362, 382), (318, 438), (290, 488), (268, 540), (262, 585), (271, 632), (290, 690), (326, 728), (380, 745), (430, 764), (480, 787), (520, 800), (440, 806), (340, 836), (200, 828), (110, 852), (-60, 846)],
+         "station_n": [(-60, -60), (560, -60), (560, 170), (400, 334), (362, 384), (330, 430), (290, 500), (276, 545), (275, 600), (285, 668), (310, 716), (345, 744), (420, 765), (470, 786), (520, 802), (440, 808), (340, 838), (200, 830), (110, 852), (-60, 846)]}
 TR_ = {}
 
 
+TREES["coach"] = [(1352, 508), (1912, 512), (1912, 1076), (1352, 1076)]
+
+
 def tree_(n, blur=0, k=1.0):
-    """The trunk alone: a train passes behind it."""
+    """A piece of a painting that stands in front: the trunk (a train passes behind it), a bench."""
     q = (n, blur, k)
     if q not in TR_:
         if len(TR_) > 3:
@@ -67,9 +70,11 @@ def train_(c, x, y, k, t, n=2, go=0.0, lit=0.0, lamp=0.0, folk=0.0, flip=False, 
             c.save(); c.translate(q - COACH.get_width() / 4 * k, y - COACH.get_height() / 2 * k + j(i + 1)); c.scale(k, k)
             for m, (a, b, p, q_) in enumerate(WINS + DOORS_):
                 c.save(); rr(c, a + 2, b + 2, p - 4, q_ - 4, 10); c.clip(); c.set_source_rgba(1, .80, .40, .85 * lit); c.paint()
-                if folk:
+                if folk and m > 11:                             # somebody stands in the door
+                    hx = a + p * .5 + 2 * math.sin(t * 1.6 + i); c.arc(hx, b + 30, 12, 0, 7); c.set_source_rgba(.22, .10, .08, .92 * folk); c.fill(); c.move_to(hx - 24, b + q_); c.curve_to(hx - 26, b + 44, hx - 14, b + 42, hx, b + 42); c.curve_to(hx + 14, b + 42, hx + 26, b + 44, hx + 24, b + q_); c.close_path(); c.fill()
+                elif folk:
                     for e in range(2):
-                        hx = a + p * (.28 + .46 * e) + 3 * math.sin(m * 2.1 + e + i); hy = b + q_ * (.55 if m < 12 else .32) + 1.6 * math.sin(t * 5 + m + e * 2); c.arc(hx, hy, 9.5, 0, 7); c.set_source_rgba(.22, .10, .08, .92 * folk); c.fill(); c.arc(hx, hy + 27, 17, 0, 7); c.fill()
+                        hx = a + p * (.28 + .46 * e) + 3 * math.sin(m * 2.1 + e + i); hy = b + q_ * .55 + 1.6 * math.sin(t * 5 + m + e * 2); c.arc(hx, hy, 9.5, 0, 7); c.set_source_rgba(.22, .10, .08, .92 * folk); c.fill(); c.arc(hx, hy + 27, 17, 0, 7); c.fill()
                 if m < 12:
                     for e in range(1, 5):
                         c.rectangle(a, b + q_ * e / 5 - 1.2, p, 2.4); c.set_source_rgba(.10, .08, .12, .85); c.fill()
@@ -128,7 +133,7 @@ def line_(c, t, x0, n, y=960, k=1.12, dx=128, seed=0, col=None):
 
     def go():
         for i in reversed(range(n)):
-            s = L[(i + seed) % len(L)]; fig(c, s, x0 + dx * i, y + 3 * math.sin(t * 2.1 + i * 1.7), k * (1.22 if s is OLDMAN else 1), t, i * 1.3, True)
+            s = L[(i + seed) % len(L)]; fig(c, s, x0 + dx * i, y + 3 * math.sin(t * 2.1 + i * 1.7), k * (1.10 if s is OLDMAN else 1), t, i * 1.3, True)
     tint(c, go, col) if col else go()
 
 
@@ -156,14 +161,14 @@ def buyer(c, t, n, fgs, wd_p, wd_t, u, first=True):
 
 @shot(2)
 def a2(c, t, u, d):
-    p, b = buyer(c, t, 2, [(MILK, 1210, 1.62, T(2) - .1)], "जेब", "ticket", u); a = pop(t, p); w = ez(t, b - .3, b + .3)
-    pass_(c, 1500, 330, .98 * a, 4 + 2 * math.sin(t * 1.5), glow=.4); tt(c, "फिर भी?", 150, 960, 170, pop(t, T(2, "फिर") - .05) * (1 - ez(t, b, b + .2)), -3, "#ffe27a", "#7a1010"); tkt(c, 600, 380, 1.12 * pop(t, b), -5 + 2 * math.sin(t * 1.4), glow=.6)
+    p, b = buyer(c, t, 2, [(MILK, 1120, 1.62, T(2) - .1)], "जेब", "ticket", u); a = pop(t, p)
+    pass_(c, 1580, 380, .92 * a, 4 + 2 * math.sin(t * 1.5), glow=.4); tt(c, "फिर भी?", 150, 620, 200, pop(t, T(2, "फिर") - .05) * (1 - ez(t, b, b + .2)), -3, "#ffe27a", "#7a1010"); tkt(c, 600, 380, 1.12 * pop(t, b), -5 + 2 * math.sin(t * 1.4), glow=.6)
 
 
 @shot(3)
 def a3(c, t, u, d):
-    p, b = buyer(c, t, 3, [(MILK, 1560, 1.50, T(3) - 9), (OLDMAN, 1130, 1.72, T(3) - .15)], "पास भी", "ख़रीदा", u)
-    pass_(c, 1650, 270, .62, 5); pass_(c, 1230, 270, .74 * pop(t, p), -3, glow=.4); tkt(c, 330, 330, .70, -8); tkt(c, 640, 380, .92 * pop(t, b), 5, glow=.6); tt(c, "?!", 330, 960, 540, pop(t, b + .35), 6, "#ffe27a", "#7a1010")
+    p, b = buyer(c, t, 3, [(MILK, 1620, 1.42, T(3) - 9), (OLDMAN, 1180, 1.62, T(3) - .15)], "पास भी", "ख़रीदा", u)
+    pass_(c, 1640, 210, .60, 4); pass_(c, 1190, 210, .60 * pop(t, p), -3, glow=.4); tkt(c, 330, 300, .66, -8); tkt(c, 660, 420, .86 * pop(t, b), 5, glow=.6); tt(c, "?!", 300, 930, 620, pop(t, b + .35), 6, "#ffe27a", "#7a1010")
 
 
 @shot(4)
@@ -240,7 +245,7 @@ def b9(c, t, u, d):
 def b10(c, t, u, d):
     a = T(10, "Station") - .15
     if t < a:
-        stn(c, t, u, 4, lambda: man(c, GOLU, 760, 1240, 1.46, t, "warm", Q.hip_n(GOLU, t), Q.rest_f(t), col=OUTD, look=(.5, 0), smile=1), (1.06, 1.14), 930, 560, 4); chip(c, "गोलू", 1380, 240, pop(t, T(10, "गोलू") - .05), GOLD, 170, "#ffffff", 3); chip(c, "26 साल", 1380, 450, pop(t, T(10, "26") - .1), (.10, .08, .07), 100)
+        stn(c, t, u, 4, lambda: man(c, GOLU, 760, 1240, 1.46, t, "warm", Q.hip_n(GOLU, t), Q.rest_f(t), col=OUTD, look=(.5, 0), smile=1), (1.06, 1.14), 930, 560, 4); chip(c, "गोलू", 1380, 240, pop(t, T(10, "गोलू") - .05), GOLD, 170, "#ffffff", 3); chip(c, "26 साल", 1380, 490, pop(t, T(10, "26") - .1), (.10, .08, .07), 100)
     else:
         paper(c, t, ((.12, .10, .18), (.30, .22, .40))); tt(c, "Station Master परीक्षा", 110, 960, 130, pop(t, a), 0, "#ffffff", NOTEXT); b = T(10, "तीन") - .1
         for i in range(3):
@@ -262,7 +267,7 @@ def b11(c, t, u, d):                                            # he knows every
         w = t - e
         stn(c, t, w, 4, lambda: man(c, GOLU, 620, 1260, 1.52, t, "warm", Q.chest_n(GOLU, t), Q.rest_f(t), col=OUTD, look=(.5, -.4), smile=.9), (1.08, 1.16), 900, 560, 6)
         def dream():
-            c.save(); c.scale(.9, .9); act(c, GOLU, 0, 300, .52, t, OUTD, legs=False, **{**MOOD["happy"], **Q.rest(t)}); cap_(c, 14, -196, .62); c.restore()
+            act(c, GOLU, 0, 196, .44, t, OUTD, legs=False, still=0, **{**MOOD["happy"], **Q.rest(t)}); cap_(c, 6, -66, .47)
         think(c, 1360, 380, pop(t, T(11, "station") - .1), dream, 900, 420, 230)
 
 
@@ -275,8 +280,8 @@ def cap_(c, x, y, k, rot=-3):
 @shot(12)
 def b12(c, t, u, d):
     def go():
-        fig(c, LAUGHB[0], 1330, 1020, 1.85, t, 1, True); fig(c, LAUGHG[0], 1640, 1020, 1.80, t, 2, True); man(c, GOLU, 560, 1240, 1.40, t, "sad", Q.rest(t), col=OUTD, tears=0, look=(.5, .4))
-    stn(c, t, u, d, go, (1.05, 1.13), 960, 580, 3); k = pop(t, T(12, "Station") - .1); bubble(c, "Station master साहब!", 1330, 190, k, 1, 88) if k > .03 else None
+        fig(c, LAUGHB[0], 1300, 1040, 1.62, t, 1, True); fig(c, LAUGHG[0], 1610, 1040, 1.58, t, 2, True); man(c, GOLU, 560, 1240, 1.40, t, "sad", Q.rest(t), col=OUTD, tears=0, look=(.5, .4))
+    stn(c, t, u, d, go, (1.05, 1.13), 960, 580, 3); k = pop(t, T(12, "Station") - .1); bubble(c, "Station master साहब!", 1330, 165, k, 1, 88) if k > .03 else None
 
 
 @shot(13)
@@ -290,15 +295,15 @@ def b14(c, t, u, d):                                            # against the li
     a, b, e = T(14, "रोशनी") - .1, T(14, "नंबर") - .1, T(14, "मोहर") - .1; sky(c, (.98, .82, .46), (.86, .52, .22)); light(c, GLOW, 960, 430, 16, .9)
     for i in range(14):
         q = i * math.pi / 7 + t * .10; ray(c, 960, 430, math.degrees(q), 1500, 70, .16)
-    k = pop(t, T(14) + .5); tkt(c, 960, 430, 1.95 * k, 2 * math.sin(t * 1.1), glow=0)
+    k = pop(t, T(14) + .5); tkt(c, 960, 390, 1.70 * k, 2 * math.sin(t * 1.1), glow=0)
     if t > e:
-        c.save(); c.translate(1330, 640); c.rotate(-.2); g = pop(t, e); c.scale(g, g); c.arc(0, 0, 96, 0, 7); c.set_source_rgba(.42, .10, .30, .80); c.set_line_width(12); c.stroke(); c.arc(0, 0, 70, 0, 7); c.set_line_width(5); c.stroke(); word(c, txt("स्टेशन", 44, "#6a1a4c", "#ffffff", 0), 0, 0); c.restore()
+        c.save(); c.translate(1290, 575); c.rotate(-.2); g = pop(t, e); c.scale(g, g); c.arc(0, 0, 96, 0, 7); c.set_source_rgba(.42, .10, .30, .80); c.set_line_width(12); c.stroke(); c.arc(0, 0, 70, 0, 7); c.set_line_width(5); c.stroke(); word(c, txt("स्टेशन", 44, "#6a1a4c", "#ffffff", 0), 0, 0); c.restore()
     if b < t < e:                                               # a magnifying glass on the number
-        x = mix(760, 1120, ez(t, b, b + .8)); c.arc(x, 580, 128, 0, 7); c.set_source_rgba(.8, .93, 1, .28); c.fill_preserve(); c.set_source_rgb(.16, .12, .12); c.set_line_width(20); c.stroke(); c.move_to(x + 92, 672); c.line_to(x + 230, 820); c.set_line_width(36); c.set_line_cap(RND); c.stroke()
+        x = mix(780, 1100, ez(t, b, b + .8)); c.arc(x, 520, 118, 0, 7); c.set_source_rgba(.8, .93, 1, .28); c.fill_preserve(); c.set_source_rgb(.16, .12, .12); c.set_line_width(20); c.stroke(); c.move_to(x + 86, 606); c.line_to(x + 200, 730); c.set_line_width(36); c.set_line_cap(RND); c.stroke()
     for i, (s, w) in enumerate((("रोशनी", a), ("नंबर", b), ("मोहर", e))):
         g = pop(t, w); x = 420 + 540 * i
         if g > .03:
-            chip(c, s, x, 920, g, (.10, .08, .07), 88); tick(c, x + 190, 912, 1.1 * g, (.10, .60, .28), ez(t, w + .25, w + .5))
+            chip(c, s, x, 835, g, (.10, .08, .07), 88); tick(c, x + 190, 828, 1.1 * g, (.10, .60, .28), ez(t, w + .25, w + .5))
 
 
 @shot(15)
@@ -314,20 +319,20 @@ def b16(c, t, u, d):                                            # out comes the 
     else:
         q = ez(t, p, p + .4) * (1 - ez(t, w, w + .45)); g = ez(t, b, b + .4)
         def go():
-            hold = (lambda s: pass_(s, 40, -110, .42, 6)) if q > .5 else (lambda s: tkt(s, 40, -90, .40, -6)) if g > .5 else None
+            hold = (lambda s: (s.save(), s.scale(-1, 1), pass_(s, -40, -110, .42, -6), s.restore())) if q > .5 else (lambda s: (s.save(), s.scale(-1, 1), tkt(s, -40, -90, .40, 6), s.restore())) if g > .5 else None
             man(c, SHA, 1180, 1240, 1.44, t, "warm", Q.rest_n(t), {"arm_f": {"up": mix(10, 44, max(q, g)), "bend": mix(18, 96, max(q, g)), "shape": "fist" if hold else "open"}, "hold_f": hold}, col=OUTD, flip=True, look=(.5, .45 if t < w else 0), smile=.8); desk(c, t, 420, 1230, 1.7)
         stn(c, t, t - p, 5, go, (1.07, 1.17), 980, 570, 4); tkt(c, 620, 330, 1.1 * pop(t, T(16, "ख़रीद") - .1), -6, glow=.6)
 
 
 @shot(17)
 def b17(c, t, u, d):
-    stn(c, t, u, d, lambda: man(c, VER, 760, 1300, 1.66, t, "stun", Q.rest_n(t), Q.give_f(t, lv(t)), say=17, col=OUTD, look=(.6, 0), brow=(14, -10)), (1.14, 1.24), 920, 550, 6); tt(c, "पास + TICKET?!", 160, 1330, 200, pop(t, T(17, "ticket?") - .1), 3, "#ffe27a", "#7a1010")
+    stn(c, t, u, d, lambda: man(c, VER, 760, 1300, 1.66, t, "stun", Q.rest_n(t), Q.give_f(t, lv(t)), say=17, col=OUTD, look=(.6, 0), brow=(14, -10)), (1.14, 1.24), 920, 550, 6); tt(c, "पास + TICKET?!", 132, 1420, 180, pop(t, T(17, "ticket?") - .1), 3, "#ffe27a", "#7a1010")
 
 
 @shot(18)
 def b18(c, t, u, d):
     a = T(18, "ये") - .1
-    stn(c, t, u, d, lambda: (man(c, VER, 1480, 1240, 1.36, t, "doubt", Q.rest(t), col=OUTD, flip=True, look=(.6, 0)), man(c, SHA, 560, 1240, 1.44, t, "sly", Q.chest_n(SHA, t), Q.give_f(t, lv(t)) if t < a else Q.point_f(t, lv(t), 66), say=18, col=OUTD, look=(.6, 0), smile=1)), (1.06, 1.14), 960, 570, 4)
+    stn(c, t, u, d, lambda: (man(c, VER, 1540, 1240, 1.36, t, "doubt", Q.rest(t), col=OUTD, flip=True, look=(.6, 0)), man(c, SHA, 520, 1240, 1.44, t, "sly", Q.chest_n(SHA, t), Q.give_f(t, lv(t), -4), say=18, col=OUTD, look=(.6, 0), smile=1)), (1.06, 1.14), 960, 570, 4)
 
 
 INKB = "#1c2f7a"
@@ -389,7 +394,7 @@ def c21(c, t, u, d):
 
 @shot(22)
 def c22(c, t, u, d):
-    vil(c, t, u, d, lambda: (man(c, SETH, 1460, 1240, 1.34, t, "calm", Q.rest(t), col=OUTD, flip=True, look=(.6, 0)), man(c, VER, 560, 1240, 1.44, t, "angry", Q.hip_n(VER, t), Q.give_f(t, lv(t)), say=22, col=OUTD, look=(.65, 0))), (1.05, 1.13), 960, 570, 4)
+    vil(c, t, u, d, lambda: (man(c, SETH, 1530, 1240, 1.34, t, "calm", Q.rest(t), col=OUTD, flip=True, look=(.6, 0)), man(c, VER, 520, 1240, 1.44, t, "angry", Q.hip_n(VER, t), Q.give_f(t, lv(t), -6), say=22, col=OUTD, look=(.65, 0))), (1.05, 1.13), 960, 570, 4)
 
 
 @shot(23)
