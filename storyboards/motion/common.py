@@ -33,6 +33,15 @@ def pic(n, blur=0, k=1.0):
     return PL_[q]
 
 
+def TN(n, s, k=2):
+    """When these words are said for the k-th time in their line."""
+    q = -1
+    for _ in range(k):
+        q = CAP[n].index(s, q + 1)
+    t, w = VO.map[n]
+    return t + w[len((CAP[n][:q] + "x").split()) - 1]
+
+
 def tt(c, s, size, x, y, k=1.0, rot=0, col="#ffffff", edge="#7a1010", a=1.0, ew=None):
     """Big words on the picture."""
     if k > .02 and a > .01:

@@ -13,9 +13,19 @@ import requests
 BASE = "https://generativelanguage.googleapis.com/v1beta/models/"
 
 
+TAGS = (("whisper", "[whispers] "), ("shout", "[shouting] "), ("scream", "[shouting] "), ("laugh", "[laughs] "), ("furious", "[angry] "), ("angry", "[angry] "), ("tears", "[sad] "), ("sad", "[sad] "),
+        ("panic", "[scared] "), ("scared", "[scared] "), ("nervous", "[scared] "), ("excit", "[excited] "), ("joy", "[excited] "), ("triumph", "[excited] "), ("stern", "[serious] "), ("serious", "[serious] "))
+
+
+def tag(style):
+    """The one short tag that fits a longer description of how a line is said."""
+    return next((t for w, t in TAGS if w in style), "")
+
+
 def ask(model, voice, lines):
-    if "2.5" in model:                                # the older voices take one instruction in plain words
-        lines = [{"text": "Read these Hindi lines aloud as a professional story film voice, warm, expressive and natural, with a pause of two seconds between lines. " + (lines[0].get("lead") or "") + "\n\n" + "\n\n".join(l["text"] for l in lines)}]
+    if "2.5" in model or "3.1" in model:              # the older voices take one instruction in plain words; 3.1 also knows short tags
+        lead = next((l["lead"] for l in lines if l.get("lead")), "")
+        lines = [{"text": "Read these Hindi lines aloud as a professional story film voice, expressive and natural, with a pause of two seconds between lines. " + lead + "\n\n" + "\n\n".join((tag(l.get("style", "")) if "3.1" in model else "") + l["text"] for l in lines)}]
     parts = [{"text": l["text"], "speechMetadata": {"style": l["style"]}} if l.get("style") else {"text": l["text"]} for l in lines]
     body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}

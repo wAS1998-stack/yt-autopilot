@@ -1,0 +1,123 @@
+{
+ "gemini": "gemini-3.1-flash-tts-preview",
+ "lines": [
+  {
+   "id": "6",
+   "who": "seth",
+   "text": "झूठ! सरासर झूठ! जानवर... पैराशूट से?",
+   "style": "loud disbelieving rich man, scoffing",
+   "lead": "The speaker is a rich, loud, proud Indian businessman of fifty, comic and warm at heart."
+  },
+  {
+   "id": "7",
+   "who": "golu",
+   "text": "सेठ जी, सच है। इसकी तो पूरी रिपोर्ट छपी है!",
+   "style": "young funny man, excited, insisting",
+   "lead": "The speaker is a young, funny, energetic Indian man telling a story to an older man at a tea stall."
+  },
+  {
+   "id": "8",
+   "who": "seth",
+   "text": "अगर सच निकला... तो आज की चाय मेरी तरफ़ से!",
+   "style": "proud, making a bet, grinning",
+   "lead": "The speaker is a rich, loud, proud Indian businessman of fifty, comic and warm at heart."
+  },
+  {
+   "id": "9",
+   "who": "golu",
+   "text": "और पूरी कहानी सुनकर आप ख़ुद न रोए... तो चाय मेरी तरफ़ से।",
+   "style": "young man, sly, confident, playful dare",
+   "lead": "The speaker is a young, funny, energetic Indian man telling a story to an older man at a tea stall."
+  },
+  {
+   "id": "27",
+   "who": "boss",
+   "text": "पहाड़ों में सर्दी जल्दी आती है, हैरी। उसके बाद ये घर भी नहीं बना पाएँगे।",
+   "style": "stern office boss, warning, a deadline",
+   "lead": "The speaker is a stern but kind old office boss."
+  },
+  {
+   "id": "32",
+   "who": "boss",
+   "text": "हैरी... तुम बीवर को... पायलट बनाओगे?!",
+   "style": "office boss, stunned, almost laughing",
+   "lead": "The speaker is a stern but kind old office boss."
+  },
+  {
+   "id": "36",
+   "who": "boss",
+   "text": "ठीक है। पर पहले साबित करो... कि एक भी जानवर को चोट नहीं लगेगी।",
+   "style": "stern boss, giving in, one condition",
+   "lead": "The speaker is a stern but kind old office boss."
+  },
+  {
+   "id": "52",
+   "who": "boss",
+   "text": "कमाल है!",
+   "style": "boss, amazed, delighted",
+   "lead": "The speaker is a stern but kind old office boss."
+  },
+  {
+   "id": "63",
+   "who": "seth",
+   "text": "हा हा हा! बेचारा! अरे, उसे तो छुट्टी दो!",
+   "style": "rich man laughing loudly, then full of pity",
+   "lead": "The speaker is a rich, loud, proud Indian businessman of fifty, comic and warm at heart."
+  },
+  {
+   "id": "64",
+   "who": "golu",
+   "text": "छुट्टी मिली, सेठ जी। ऐसी छुट्टी... जो किसी बीवर को आज तक नहीं मिली।",
+   "style": "young man, soft, proud, promising",
+   "lead": "The speaker is a young, funny, energetic Indian man telling a story to an older man at a tea stall."
+  },
+  {
+   "id": "84",
+   "who": "golu",
+   "text": "देखा सेठ जी? बीवर भी ग़लत पते पर था... और फ़िल्म भी!",
+   "style": "young man, triumphant, laughing",
+   "lead": "The speaker is a young, funny, energetic Indian man telling a story to an older man at a tea stall."
+  },
+  {
+   "id": "85",
+   "who": "seth",
+   "text": "ठीक है, ठीक है... मान लिया। पर मुझे तो रोना नहीं आया!",
+   "style": "rich man, giving in, stubborn, proud",
+   "lead": "The speaker is a rich, loud, proud Indian businessman of fifty, comic and warm at heart."
+  },
+  {
+   "id": "86",
+   "who": "golu",
+   "text": "रुकिए। आख़िरी हिस्सा बाक़ी है।",
+   "style": "young man, suddenly serious, soft",
+   "lead": "The speaker is a young, funny, energetic Indian man telling a story to an older man at a tea stall."
+  },
+  {
+   "id": "91",
+   "who": "seth",
+   "text": "ओए... दो चाय। पैसे... मेरी तरफ़ से।",
+   "style": "rich man, voice breaking, hiding tears",
+   "lead": "The speaker is a rich, loud, proud Indian businessman of fifty, comic and warm at heart."
+  }
+ ],
+ "takes": [
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "seth",
+   "voice": "Algenib",
+   "name": "seth",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "boss",
+   "voice": "Alnilam",
+   "name": "boss",
+   "model": "gemini-3.1-flash-tts-preview"
+  }
+ ]
+}

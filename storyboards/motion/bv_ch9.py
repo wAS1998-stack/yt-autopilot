@@ -35,13 +35,13 @@ def j80(c, t, u, d):                                            # everything liv
                 fig(c, YBABY, x, 1000 - 12 * abs(math.sin(t * 5 + i)), .95 * pop(t, a - .1 + .15 * i), t, i, i == 2)
         act(c, HAR, 330, 1010, .66, t, SUN, **{**MOOD["warm"], **Q.rest(t), "look": (.8, .2)})
     birds(c, t, 0, 0, 0)
-    loc(c, "beaver:valley2", mix(900, 1040, ez(t, a, VO.span[80][1])), mix(600, 640, u / d), mix(1.03, 1.22, ez(t, a, VO.span[80][1])), go); birds(c, t, 420, 130, 6, 1.8)
+    loc(c, "beaver:valley2", mix(900, 970, ez(t, a, VO.span[80][1])), mix(600, 630, u / d), mix(1.03, 1.15, ez(t, a, VO.span[80][1])), go); birds(c, t, 420, 130, 6, 1.8)
     tt(c, "ज़िंदा वादी!", 190, 960, 190, pop(t, T(80, "ज़िंदा") - .05), -2, "#8af0a8", "#0a3018")
 
 
 @shot(81)
 def k81(c, t, u, d):                                            # the film is gone
-    a, b = T(81, "पर वो") - .1, T(81, "पूरे") - .1
+    a, b = T(81, "पर वो") - .1, T(81, "पूरे 65") - .1
     sky(c, (.06, .05, .06), (.17, .13, .11)); ground(c, 900, (.20, .15, .11), (.09, .07, .05))
     q = ez(t, T(81, "ग़ायब") - .1, T(81, "ग़ायब") + .6)
     if t < b:
@@ -67,9 +67,9 @@ def k82(c, t, u, d):                                            # who would beli
         def go():
             for s, x, k, i in ((LADYL, 460, 2.0, 0), (CLERK, 1420, 2.0, 1)):
                 fig(c, s[0], x, 1050 - 12 * abs(math.sin(t * 9 + i)), k, 0, 0, i == 0, rot=2.4 * math.sin(t * 10 + i), sway=0)
-            fig(c, HIST[1], 960, 1040, 1.9, t, 2)
+            fig(c, HIST[1], 960, 1060, 1.70, t, 2)
         loc(c, "beaver:archive", 960, 580, mix(1.04, 1.12, u / 3), go, 0, 3)
-        bubble(c, "बीवर? पैराशूट?!", 960, 170, pop(t, T(82, "हँसते")), -1, 92)
+        bubble(c, "बीवर? पैराशूट?!", 960, 120, pop(t, T(82, "हँसते")), -1, 84)
     else:
         tea(c, t, u, d, lambda: man(c, SETH, 980, 1290, 1.72, t, "doubt", Q.belly_n(SETH, t), Q.rest_f(t), col=SUN), (1.10, 1.16), 960, 560, 6); stamp(c, "झूठ!", 1450, 330, t - a - .1, -10, RED, 170)
 
@@ -87,7 +87,13 @@ def k83(c, t, u, d):                                            # wrong label
             confetti(c, t, 40)
     else:
         w = t - b + .3; loc(c, "beaver:archive", 1000, 520, 1.5, None, 0, 7, .8)
-        c.save(); c.translate(960, 500); c.scale(3.6 + .1 * w, 3.6 + .1 * w); c.rotate(.02 * math.sin(t * 2)); thing(c, CAN, 0, 0, 1); c.save(); c.scale(.62, .62); tt(c, "मछली", 38, 0, -14, 1, -4, "#3a2a20", "#ffffff", 1, 0); tt(c, "पालन", 38, 0, 26, 1, -4, "#3a2a20", "#ffffff", 1, 0); c.restore(); c.restore()
+        c.save(); c.translate(960, 500); c.scale(3.6 + .1 * w, 3.6 + .1 * w); c.rotate(.02 * math.sin(t * 2)); thing(c, CAN, 0, 0, 1); c.save(); c.scale(.62, .62); c.set_source_rgb(.22, .16, .12); c.set_line_width(5); c.set_line_cap(RND)
+        for y, a0, a1 in ((-24, -44, 40), (0, -52, 50), (24, -40, 34)):
+            c.move_to(a0, y)
+            for q in range(1, 9):
+                c.line_to(mix(a0, a1, q / 8), y + (5 if q % 2 else -5))
+            c.stroke()
+        c.restore(); c.restore()
         stamp(c, "ग़लत नाम!", 1500, 300, t - T(83, "ग़लत"), 9, RED, 130)
 
 
@@ -128,9 +134,10 @@ def l87(c, t, u, d):                                            # the fire
 @shot(88)
 def l88(c, t, u, d):                                            # black, and one green line
     a = T(88, "बस") - .15; q = ez(t, a + .2, T(88, "लकीर।") + .2)
-    loc(c, "beaver:burnt", 960, mix(880, 560, ez(u, 0, d)), mix(1.35, 1.04, ez(u, 0, d)))
-    if q < 1:                                                   # the green comes up from the dark
-        c.save(); c.rectangle(0, 0, 1920, 1080); c.set_source_rgba(.045, .04, .045, .90 * (1 - q)); c.fill(); c.restore()
+    V = (960, mix(880, 560, ez(u, 0, d)), mix(1.35, 1.04, ez(u, 0, d)))
+    loc(c, "beaver:burnt0", *V)
+    if q > 0:                                                   # the green runs up from the ponds
+        c.save(); g = cairo.LinearGradient(0, 1080, 0, 0); g.add_color_stop_rgba(max(0, q * 1.25 - .25), 0, 0, 0, 1); g.add_color_stop_rgba(min(1, q * 1.25), 0, 0, 0, 0 if q < 1 else 1); c.push_group(); loc(c, "beaver:burnt", *V); k = c.pop_group(); c.set_source(k); c.mask(g); c.restore()
     for i in range(26):
         v = (t * .07 + i * .131) % 1; c.arc((i * 173 + 50 * math.sin(t + i)) % 1940, 1100 * v, 2.5, 0, 7); c.set_source_rgba(.8, .78, .75, .5); c.fill()
     light(c, GLOW, 960, 560, 11 * q, .20 * q)
@@ -161,7 +168,7 @@ def l91(c, t, u, d):                                            # two teas
     def go():
         man(c, SETH, 1080, 1290, 1.66, t, "cry", Q.belly_n(SETH, t), Q.rest_f(t) if t < a else Q.give_f(t, lv(t)), say=91, col=SUN, flip=True, tears=2, smile=.25 if t > a else -.3)
         if t > a:
-            glass(c, 400, 760, 1.5 * pop(t, a), t); glass(c, 620, 790, 1.5 * pop(t, a + .15), t + 1)
+            k = pop(t, a); box(c, 300, 872, 470 * max(.05, k), 44, 8, (.45, .27, .15), INK, 7); glass(c, 430, 770, 1.42 * k, t); glass(c, 640, 770, 1.42 * pop(t, a + .15), t + 1)
     tea(c, t, u, d, go, (1.06, 1.18), 900, 580, 5)
 
 
@@ -174,7 +181,7 @@ def m92(c, t, u, d):
     a = T(92, "76") - .15
     paper(c, t, CARDS)
     if t < a:
-        tt(c, "असली कहानी", 200, 960, 230, pop(t, T(92) - .4), 0, "#ffe27a", NOTEXT); chip(c, "1948", 620, 520, pop(t, T(92, "1948,") - .1), RED, 130, "#ffffff", -3); chip(c, "Idaho, America", 1260, 520, pop(t, T(92, "Idaho") - .2), BLUE, 120, "#ffffff", 3); fig(c, YSIT, 960, 1000, 1.5, t, 0)
+        tt(c, "असली कहानी", 200, 960, 230, pop(t, T(92) - .4), 0, "#ffe27a", NOTEXT); chip(c, "1948", 500, 520, pop(t, T(92, "1948,") - .1), RED, 130, "#ffffff", -3); chip(c, "Idaho, America", 1300, 520, pop(t, T(92, "Idaho") - .2), BLUE, 120, "#ffffff", 3); fig(c, YSIT, 960, 1000, 1.5, t, 0)
     else:
         facts(c, t, 92, (("76 बीवर, पैराशूट से", "76"), ("टहनियों का डिब्बा", "टहनियों"), ("Truck की tube", "truck"), ("75 सही सलामत", "75"), ("65 साल बाद मिली film", "65")), ("दर्ज है", "दर्ज", 1600, 480), 700, 130, 170, 82, 1120)
 
@@ -196,7 +203,7 @@ def m94(c, t, u, d):                                            # and what we ma
     def go():
         act(c, HAR, 480, 1010, .64, t, SUN, **{**MOOD["warm"], **Q.rest(t)}); fig(c, JSIT, 800, 1010, 1.2, t, 1); fig(c, FARM[0], 1130, 1020, 1.45, t, 2); fig(c, YREACH, 1500, 1010, 1.35, t, 3); pilotcap(c, 1530, 1010 - 309 * 1.35 + 44, .62)
     loc(c, "beaver:airfield", 960, 600, mix(1.03, 1.10, u / d), go, 0, 2)
-    stamp(c, "हमारी कल्पना", 960, 170, t - T(94, "कल्पना"), -3, RED, 130) if t < a else chip(c, "असली team ने ख़तरा पहले ही पकड़ा", 960, 170, pop(t, a + .1), GREEN, 84)
+    stamp(c, "हमारी कल्पना", 960, 170, t - T(94, "कल्पना"), -3, RED, 130) if t < a else chip(c, "असली team ने ख़तरा पहले ही पकड़ा", 1060, 96, pop(t, a + .1), GREEN, 72)
 
 
 @shot(95)
@@ -206,8 +213,8 @@ def m95(c, t, u, d):
         k = pop(t, T(95, w) - .1)
         if k > .03:
             c.save(); c.translate(x, 480); c.scale(k, k); box(c, -390, -330, 780, 660, 24, (.96, .94, .87), INK, 8); box(c, -390, -330, 780, 150, 24, col, INK, 8, 0); tt(c, h, 120, 0, -254, 1, 0, "#ffffff", NOTEXT, 1, 5); tt(c, s, 72, 0, 262, 1, 0, "#1b2a5a", "#ffffff", 1, 0)
-            c.save(); c.rectangle(-380, -176, 760, 380); c.clip(); drop_(c, 0, -190, .92, t, 0, 1, (0, 0), True, 5) if x < 900 else (fig(c, LODGE, 90, 180, .95, 0, 0, sway=0), fig(c, YSIT, -210, 190, 1.2, t, 0)); c.restore(); c.restore()
-    k = pop(t, T(95, "नहीं") - .1); tt(c, "≠", 260, 960, 470, k, 0, "#ff8a7a", "#3a0a08")
+            c.save(); c.rectangle(-380, -176, 760, 380); c.clip(); drop_(c, 0, -168, .62, t, 0, 1, (0, 0), True, 5) if x < 900 else (fig(c, LODGE, 90, 180, .95, 0, 0, sway=0), fig(c, YSIT, -210, 190, 1.2, t, 0)); c.restore(); c.restore()
+    k = pop(t, T(95, "नहीं") - .1); tt(c, "अलग!", 130, 960, 480, k, -6, "#ffffff", "#7a1010")
 
 
 @shot(96)
@@ -229,7 +236,7 @@ def m97(c, t, u, d):                                            # tea for three
 @shot(None)
 def m99e(c, t, u, d):
     end_card(c, t, u)
-    drop_(c, 960, 210, .74, t, 0, 1, (0, 0), True, 6)
+    drop_(c, 960, 250, .60, t, 0, 1, (0, 0), True, 6)
 
 
 SHOTS[-1] = (VO.span[97][1] + .5, m99e)
@@ -242,18 +249,18 @@ for a_ in (("wind", 1, None, 0, .5, 0, 8), ("propplane", 1, None, 0, .55, 0, 7),
 for a_ in (("engine", 21, "truck,", -.2, .5, 0, 1.6), ("footstep_concrete_000", 21, "घोड़े", 0, .5), ("footstep_concrete_002", 21, "घोड़े", .3, .5), ("time-clock-fast", 21, "और कई", 0, .6, 0, 2), ("splash_01", 22, None, .1, .5), ("steam", 22, "धूप", 0, .3, 0, 3), ("notification-failure-low", 22, "बीमार", 0, .7), ("donkey", 23, "खच्चर!", .1, .5), ("lock_01", 23, "अंदर", 0, .8), ("impact-heavy-hard", 23, "अजीब", 0, .6), ("donkey", 23, "बिदक", 0, .8), ("whoosh-medium-hard", 23, "बिदक", .1, .8), ("Good Thunk 1", 24, None, .1, .9), ("Good Thunk 1", 24, None, .5, .8), ("spring_03", 24, "झाड़ी", 0, .8), ("bass-sub-drop-long", 25, None, 0, .7), ("wind", 25, None, 0, .45, 0, 7), ("crow", 26, "कोई", .3, .25),
            ("wind", 27, "सर्दी", 0, .6, 0, 4), ("bell_01", 27, "सर्दी", 0, .5), ("creak2", 28, "और तभी...", 0, .8), ("Good Thunk 1", 28, "सिर", 0, 1.0), ("spring_03", 28, "सिर", .1, .7), ("foley-fabric-slide", 29, None, .2, .8), ("clothflap", 29, "पैराशूट।", -.1, 1.0), ("shimmer-long-bright", 29, "पैराशूट।", .1, .8), ("shimmer-medium-sparkle", 30, "बीवर", 0, .7),
            ("time-clock", 31, "पूरे", 0, .9, 0, 3), ("cricket", 31, "सन्नाटा।", -.2, .6, 0, 1.6), ("spring_03", 32, "पायलट", 0, .6), ("celebration-applause-small", 33, None, 0, .3, 0, 2), ("foley-paper-slide", 33, "काग़ज़", 0, .8), ("data-number-land", 34, "2", 0, .7), ("data-number-land", 34, "16", 0, .7), ("data-number-land", 34, "12", 0, .7), ("money-register", 34, "30", 0, .8), ("props-page-turn", 35, None, 0, .7), ("money-register", 35, "साढ़े", 0, .7), ("notification-success-warm", 36, None, 0, .6), ("boom-hit-medium", 36, "साबित", 0, .6),
-           ("Good Thunk 1", 37, None, .3, .7), ("wind", 37, "वहाँ", 0, .6, 0, 4), ("sting-tech-short", 38, "ज़बरदस्त", 0, .8), ("foley-fabric-slide", 38, "टहनियों", -.2, .8), ("pop-medium-in", 39, None, 0, .7), ("pop-medium-in", 39, "भूख", 0, .7), ("chew", 39, "दीवार", 0, .8, 0, 1.2), ("celebration-popper", 39, "डिब्बा", 0, .7), ("celebration-applause-big", 40, None, 0, .5, 0, 3), ("cinematic-slam-big", 40, "मसला", 0, .6), ("propplane", 40, "जहाज़", -.2, .8, 0, 3), ("propplane", 41, None, 0, .45, 0, 6), ("chew", 41, "कुतर।", 0, 1.0, 0, .5), ("chew", 41, "कुतर।", .62, 1.0, 0, .5), ("chew", 41, "कुतर।", 1.24, 1.0, 0, .6), ("propplane", 42, None, 0, .35, 0, 4), ("chew", 42, "ये", 0, .6, 0, 1.4), ("chew", 43, "नाश्ता...", 0, .9, 0, 2.4), ("boom-hit-medium", 43, "उड़ान", 0, .6),
+           ("Good Thunk 1", 37, None, .3, .7), ("wind", 37, "वहाँ", 0, .6, 0, 4), ("sting-tech-short", 38, "ज़बरदस्त", 0, .8), ("foley-fabric-slide", 38, "टहनियों", -.2, .8), ("pop-medium-in", 39, None, 0, .7), ("pop-medium-in", 39, "भूख", 0, .7), ("chew", 39, "दीवार", 0, .8, 0, 1.2), ("celebration-popper", 39, "डिब्बा", 0, .7), ("celebration-applause-big", 40, None, 0, .5, 0, 3), ("cinematic-slam-big", 40, "मसला", 0, .6), ("propplane", 40, "जहाज़", -.2, .8, 0, 3), ("propplane", 41, None, 0, .45, 0, 6), ("chew", 41, "कुतर।", 0, 1.0, 0, .5), ("chew", 41, "कुतर।", TN(41, "कुतर।", 2) - T(41, "कुतर।"), 1.0, 0, .5), ("chew", 41, "कुतर।", TN(41, "कुतर।", 3) - T(41, "कुतर।"), 1.0, 0, .9), ("propplane", 42, None, 0, .35, 0, 4), ("chew", 42, "ये", 0, .6, 0, 1.4), ("chew", 43, "नाश्ता...", 0, .9, 0, 2.4), ("boom-hit-medium", 43, "उड़ान", 0, .6),
            ("heartbeat", 44, None, 0, .8, 0, 4), ("creak1", 44, "खड़ा", 0, .5), ("riser-2s-strong", 44, "लकड़ी", -1.0, .8), ("chew", 45, None, 0, .9, 0, 2.2), ("whoosh-medium-hard", 45, None, .2, .8), ("alarm_01", 45, None, 0, .4, 0, 2), ("propplane", 46, None, 0, .7, 0, 2), ("brake", 46, None, 1.0, .5), ("cinematic-slam-big", 46, "फ़ेल।", 0, .8), ("wind", 46, "सर्दी...", 0, .6, 0, 4)):
     fx(*a_)
 
 for a_ in (("pop-medium-in", 47, "हवा", 0, .6), ("pop-medium-in", 47, "और", 0, .6), ("metal_falling_01", 48, None, .2, .6), ("metal_falling_02", 48, None, .9, .5), ("sting-warm-short", 48, "truck", 0, .7), ("tools_04", 49, "दो", -.5, .7), ("Good Thunk 1", 49, "दो", 0, .7), ("spring_03", 49, "रबड़।", 0, .8), ("creak1", 50, "रस्सी", 0, .5), ("boom-hit-medium", 50, "बंद", 0, .6), ("whoosh-slow-medium", 50, "और ज़मीन", 0, .6), ("snapbox", 50, "खटाक!", 0, 1.0), ("clothflap", 51, None, .1, .7), ("Good Thunk 1", 51, "उतरा...", 0, .8), ("snapbox", 51, "खुल", 0, 1.0), ("celebration-popper", 52, None, 0, .7), ("celebration-applause-small", 52, None, .1, .4, 0, 2), ("cricket", 53, "नहीं", 0, .4, 0, 1.4), ("cinematic-drum-big", 53, "अब", 0, .7),
-           ("riser-2s-soft", 54, None, 0, .7), ("cinematic-slam-big", 54, "जेरी।", 0, 1.0), ("footstep_concrete_001", 55, None, .2, .4), ("footstep_concrete_002", 55, None, 1.0, .4), ("footstep_concrete_001", 55, None, 1.8, .4), ("pop-medium-in", 55, "\"अब", 0, .8), ("Good Thunk 1", 56, None, .4, .7), ("propplane", 56, "जहाज़", 0, .8, 0, 1.2), ("whoosh-fast-medium", 56, "डिब्बा गिरा।", 0, .9), ("clothflap", 56, "पैराशूट", 0, .9), ("snapbox", 56, "खटाक!", 0, 1.0), ("footstep_concrete_001", 57, "दो", 0, .5), ("footstep_concrete_002", 57, "क़दम", 0, .5), ("swish-medium", 57, "उठाया...", 0, .7), ("Good Thunk 1", 57, "फिर से", .3, .9), ("whoosh-fast-medium", 58, None, 0, .7), ("clothflap", 58, "नीचे।", 0, .7), ("snapbox", 58, "खटाक।", 0, .9),
+           ("riser-2s-soft", 54, None, 0, .7), ("cinematic-slam-big", 54, "जेरी।", 0, 1.0), ("footstep_concrete_001", 55, None, .2, .4), ("footstep_concrete_002", 55, None, 1.0, .4), ("footstep_concrete_001", 55, None, 1.8, .4), ("pop-medium-in", 55, "\"अब", 0, .8), ("Good Thunk 1", 56, None, .4, .7), ("propplane", 56, "जहाज़", 0, .8, 0, 1.2), ("whoosh-fast-medium", 56, "डिब्बा गिरा।", 0, .9), ("clothflap", 56, "पैराशूट", 0, .9), ("snapbox", 56, "खटाक!", 0, 1.0), ("footstep_concrete_001", 57, "दो", 0, .5), ("footstep_concrete_002", 57, "क़दम", 0, .5), ("swish-medium", 57, "उठाया...", 0, .7), ("Good Thunk 1", 57, "फिर से", .3, .9), ("whoosh-fast-medium", 58, None, 0, .7), ("clothflap", 58, "नीचे।", 0, .7), ("snapbox", 58, "खटाक।", 0, .9), ("whoosh-fast-medium", 58, "फिर", 0, .7), ("clothflap", 58, "नीचे।", TN(58, "नीचे।") - T(58, "नीचे।"), .7), ("snapbox", 58, "खटाक।", TN(58, "खटाक।") - T(58, "खटाक।"), .9),
            ("sting-warm-short", 59, "वादा", 0, .5), ("props-page-turn", 60, None, .1, .5), ("digital-denied", 60, "झूठा", 0, .6), ("clothflap", 61, "डिब्बा", -.2, .5), ("snapbox", 61, "खुला।", 0, .8), ("shimmer-medium-soft", 61, "उसने", 0, .5), ("exhale", 62, None, .3, .9), ("footstep_concrete_001", 62, "और चुपचाप...", .2, .4), ("footstep_concrete_002", 62, "और चुपचाप...", .8, .4), ("Good Thunk 1", 62, "बैठ", 0, .6), ("shimmer-long-soft", 62, "गया।", 0, .6),
-           ("propplane", 65, None, .4, .6, 0, 4), ("shimmer-long-soft", 65, None, 0, .5), ("pop-medium-in", 66, "तीन", 0, .7), ("pop-medium-in", 66, "तीन", .2, .7), ("pop-medium-in", 66, "तीन", .4, .7), ("sting-warm-short", 66, "जेरी।", 0, .7), ("propplane", 67, None, 0, .3, 0, 5), ("wind", 68, None, 0, .7, 0, 6), ("data-countup-medium", 68, "पचास", 0, .6), ("boom-hit-strong", 69, None, 0, .9), ("whoosh-fast-medium", 69, None, .2, .9), ("clothflap", 70, None, 0, .8), ("snapbox", 70, "खटाक!", 0, 1.0), ("snapbox", 70, "खटाक!", .75, 1.0), ("splash_01", 70, "पानी", .2, .6), ("splash_02", 70, "पानी", .6, .6),
+           ("propplane", 65, None, .4, .6, 0, 4), ("shimmer-long-soft", 65, None, 0, .5), ("pop-medium-in", 66, "तीन", 0, .7), ("pop-medium-in", 66, "तीन", .2, .7), ("pop-medium-in", 66, "तीन", .4, .7), ("sting-warm-short", 66, "जेरी।", 0, .7), ("propplane", 67, None, 0, .3, 0, 5), ("wind", 68, None, 0, .7, 0, 6), ("data-countup-medium", 68, "पचास", 0, .6), ("boom-hit-strong", 69, None, 0, .9), ("whoosh-fast-medium", 69, None, .2, .9), ("clothflap", 70, None, 0, .8), ("snapbox", 70, "खटाक!", 0, 1.0), ("snapbox", 70, "खटाक!", TN(70, "खटाक!") - T(70, "खटाक!"), 1.0), ("splash_01", 70, "पानी", .2, .6), ("splash_02", 70, "पानी", .6, .6),
            ("bass-sub-drop-long", 71, "चुप", 0, .9), ("wind", 71, None, 0, .5, 0, 6), ("time-clock", 72, None, 0, .9, 0, 5), ("heartbeat", 72, "हैरी", 0, .9, 0, 4), ("heartbeat", 73, None, 0, .8, 0, 3), ("wind", 74, None, 0, .4, 0, 5), ("shimmer-long-bright", 74, "बूढ़ी", 0, .8), ("wind", 76, None, 0, .5, 0, 5), ("footstep_concrete_001", 77, "जेरी", .2, .3), ("sting-warm-long", 77, "दौड़", 0, .9), ("splash_05", 77, "दौड़", 1.15, 1.0), ("splash_02", 77, "दौड़", 1.4, .7), ("loop_water_01", 77, "दौड़", 1.2, .6, 0, 5), ("data-number-land", 78, None, 0, .7), ("notification-success-warm", 78, "75...", 0, .7), ("bell_01", 78, "एक...", 0, .7)):
     fx(*a_)
 
-for a_ in (("footstep_concrete_000", 79, "पैदल।", -.2, .4), ("footstep_concrete_002", 79, "पैदल।", .3, .4), ("shimmer-long-soft", 79, "यक़ीन", 0, .7), ("loop_water_01", 80, None, 0, .7, 0, 10), ("birdsong", 80, None, 0, .7, 0, 10), ("splash_01", 80, "मछलियाँ।", .1, .6), ("sting-warm-long", 80, "सूखी", 0, .8), ("sfx100v2_loop_machine_02", 81, None, 0, .5, 0, 3.4), ("digital-power-down", 81, "ग़ायब", 0, .9), ("data-countup-medium", 81, "पूरे", 0, .8), ("celebration-applause-small", 82, "हँसते", 0, .3, 0, 1.6), ("cinematic-slam-big", 82, "बिलकुल", .1, .8), ("sting-tech-short", 83, "मिली।", 0, .8), ("celebration-popper", 83, "मिली।", 0, .6), ("cinematic-slam-big", 83, "ग़लत", 0, .9), ("pop-medium-in", 84, "बीवर", 0, .7), ("pop-medium-in", 84, "और film", 0, .7),
+for a_ in (("footstep_concrete_000", 79, "पैदल।", -.2, .4), ("footstep_concrete_002", 79, "पैदल।", .3, .4), ("shimmer-long-soft", 79, "यक़ीन", 0, .7), ("loop_water_01", 80, None, 0, .7, 0, 10), ("birdsong", 80, None, 0, .7, 0, 10), ("splash_01", 80, "मछलियाँ।", .1, .6), ("sting-warm-long", 80, "सूखी", 0, .8), ("sfx100v2_loop_machine_02", 81, None, 0, .5, 0, 3.4), ("digital-power-down", 81, "ग़ायब", 0, .9), ("data-countup-medium", 81, "पूरे 65", 0, .8), ("celebration-applause-small", 82, "हँसते", 0, .3, 0, 1.6), ("cinematic-slam-big", 82, "बिलकुल", .1, .8), ("sting-tech-short", 83, "मिली।", 0, .8), ("celebration-popper", 83, "मिली।", 0, .6), ("cinematic-slam-big", 83, "ग़लत", 0, .9), ("pop-medium-in", 84, "बीवर", 0, .7), ("pop-medium-in", 84, "और film", 0, .7),
            ("bass-rumble-long", 87, None, 0, .9), ("firebed", 87, None, 0, .7, 0, 9), ("boom-hit-strong", 87, "65,000", 0, .8), ("wind", 88, None, 0, .5, 0, 8), ("shimmer-long-bright", 88, "एक", 0, .9), ("loop_water_01", 89, None, 0, .5, 0, 9), ("birdsong", 90, None, 0, .5, 0, 9), ("Ceramic Bowl 1", 91, "पैसे...", 0, .6), ("Ceramic Bowl 3", 91, "पैसे...", .2, .5),
            ("cinematic-drum-big", 92, None, -.4, .8), ("data-number-land", 92, "1948,", 0, .6), ("data-number-land", 92, "Idaho", 0, .6)) + tuple(("pop-medium-in", 92, w, 0, .8) for w in ("76", "टहनियों", "truck", "75", "65")) + (("cinematic-slam-big", 92, "दर्ज", 0, .7), ("foley-paper-slide", 93, None, 0, .7), ("notification-success-warm", 93, "सच्चा", 0, .6), ("shimmer-medium-sparkle", 93, "Geronimo।", 0, .7), ("Good Thunk 1", 93, "बैठने", 0, .6), ("cinematic-slam-big", 94, "कल्पना", 0, .7), ("pop-medium-in", 95, None, 0, .6), ("pop-medium-in", 95, "2018", 0, .6), ("notification-failure-low", 95, "नहीं", 0, .6), ("pop-medium-in", 96, "खच्चर...", 0, .8), ("pop-medium-in", 96, "पैराशूट?", 0, .8), ("Ceramic Bowl 1", 97, None, .2, .5), ("sting-warm-long", 97, "सुना", 0, .6)):
     fx(*a_)
@@ -269,6 +276,6 @@ def mix_film(out):
     m.sneak(T(47) - .3, T(48) - .2, .24); m.playful(T(48), T(49) - .2, .20); m.sneak(T(49), T(50) - .2, .22); m.mystery(T(50), T(50, "खटाक!") - .1); m.hit(T(50, "खटाक!"), 1.5); m.chase(T(51), T(51, "खुल") - .1, .20, .9); m.hit(T(51, "खुल"), 1.4); m.playful(T(52) - .1, T(53) - .3, .15); m.mystery(T(53), T(54) - .5); m.mute(T(54) - .4, T(54) - .1); m.mystery(T(54), T(54, "जेरी।") - .1); m.hit(T(54, "जेरी।"), 1.7); m.sneak(T(55) - .2, T(55, "और चेहरे") - .1, .40); m.playful(T(55, "\"अब") - .1, T(56) - .2, .26)
     m.chase(T(56), T(56, "खटाक!") - .05, .17, 1.0); m.hit(T(56, "खटाक!"), 1.3); m.playful(T(57), T(58) - .2, .26); m.playful(T(58), T(59) - .2, .17); m.sad(T(59), T(60) - .2); m.sneak(T(60), T(61) - .5, .28); m.mystery(T(61) - .3, T(61, "उसने") - .2); m.mute(T(61, "उसने") - .1, T(62) - .1); m.sad(T(62), E_(62) + 1.7); m.playful(T(63), T(64) - .2, .22); m.sad(T(64), T(65) - .7)
     m.mystery(T(65) - .5, T(66) - .2); m.playful(T(66), T(67) - .3, .26); m.sad(T(67) - .1, T(68) - .3); m.mystery(T(68), T(69) - .2); m.hit(T(69), 1.5); m.chase(T(70) - .4, T(70, "खटाक!") - .1, .16, 1.1); m.hit(T(70, "खटाक!"), 1.3); m.playful(T(70, "तीनों"), T(71) - .5, .16); m.mute(T(71) - .4, T(71, "चुप")); m.mystery(T(71, "चुप"), T(72) - .3); m.sneak(T(72), T(73) - .3, .42); m.mute(T(73) - .2, T(74) - .6); m.mystery(T(74) - .4, T(74, "एक") - .2); m.sad(T(74, "एक"), T(75) - .4); m.sneak(T(75), T(75, "उसे") - .1, .44); m.sad(T(75, "उसे"), T(76) - .4); m.sad(T(76) - .1, T(77, "दौड़") - .4); m.hit(T(77, "दौड़"), 1.2); m.playful(T(77, "दौड़") + .1, T(78) - .3, .16); m.sad(T(78) - .1, E_(78) + .8)
-    m.mystery(T(79) - .5, T(80) - .3); m.sad(T(80) - .1, T(80, "हर") - .1); m.playful(T(80, "हर"), E_(80) + .8, .20); m.sneak(T(81) - .3, T(81, "ग़ायब") - .1, .26); m.mute(T(81, "ग़ायब") - .1, T(81, "ग़ायब") + .4); m.mystery(T(81, "पूरे") - .1, T(82) - .2); m.playful(T(82), T(83) - .2, .24); m.sneak(T(83), T(83, "ग़लत") - .1, .22); m.hit(T(83, "ग़लत"), 1.4); m.playful(T(84) - .1, T(86) - .2, .20); m.mystery(T(86), T(87) - .4); m.mystery(T(87) - .1, T(87, "65,000") - .1); m.hit(T(87, "65,000"), 1.4); m.sad(T(87, "राख।"), T(88) - .3); m.mystery(T(88), T(88, "बस") - .1); m.sad(T(88, "बस"), T(89) - .3); m.sad(T(89), T(90) - .3); m.sad(T(90), E_(90) + 1.0); m.sad(T(91) - .3, E_(91) + 1.2)
+    m.mystery(T(79) - .5, T(80) - .3); m.sad(T(80) - .1, T(80, "हर") - .1); m.playful(T(80, "हर"), E_(80) + .8, .20); m.sneak(T(81) - .3, T(81, "ग़ायब") - .1, .26); m.mute(T(81, "ग़ायब") - .1, T(81, "ग़ायब") + .4); m.mystery(T(81, "पूरे 65") - .1, T(82) - .2); m.playful(T(82), T(83) - .2, .24); m.sneak(T(83), T(83, "ग़लत") - .1, .22); m.hit(T(83, "ग़लत"), 1.4); m.playful(T(84) - .1, T(86) - .2, .20); m.mystery(T(86), T(87) - .4); m.mystery(T(87) - .1, T(87, "65,000") - .1); m.hit(T(87, "65,000"), 1.4); m.sad(T(87, "राख।"), T(88) - .3); m.mystery(T(88), T(88, "बस") - .1); m.sad(T(88, "बस"), T(89) - .3); m.sad(T(89), T(90) - .3); m.sad(T(90), E_(90) + 1.0); m.sad(T(91) - .3, E_(91) + 1.2)
     m.mystery(T(92) - .4, T(92, "76") - .2); m.sneak(T(92, "76"), T(93) - .3, .24); m.playful(T(93), T(94) - .2, .26); m.sneak(T(94), T(95) - .2, .26); m.mystery(T(95), T(96) - .4); m.sneak(T(96), T(97) - .3, .24); m.playful(T(97) - .1, END - .6, .20)
     sound_mix(out, VO.y, FX, np.tanh(2.6 * m.done()) * .60, END, .52, 2.6)

@@ -377,7 +377,6 @@ def f41(c, t, u, d):                                            # crunch
         if t > a:
             bits(c, t, 740, 800, 9, 1.1)
     loc(c, "beaver:cabin", mix(900, 740, z), mix(600, 760, z), mix(1.05, 2.0, z), go, .3 * math.sin(t * 2.3), 0, .82)
-    w = [T(41, "कुतर।") + q for q in (0, .62, 1.24)]
     m = VO.map[41]; k0 = [m[0] + v for v in m[1]][-3:]
     for i, (s, x, y) in enumerate((("कुतर", 380, 230), ("कुतर", 1500, 330), ("कुतर", 460, 640))):
         tt(c, s, 170 + 22 * i, x, y, pop(t, k0[i] - .05) * (1 + .05 * math.sin(t * 33)), -8 + 9 * i, "#ffe27a", "#7a1010")
