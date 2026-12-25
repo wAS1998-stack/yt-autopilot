@@ -323,12 +323,40 @@ def _kickstart():                                   # an old scooter: one dead k
     return (e * a + flt(noise(len(t), 53), 700, 3500) * np.exp(-((t - .12) / .07) ** 2) * .4 + flt(noise(len(t), 54), 700, 3500) * np.exp(-((t - .95) / .06) ** 2) * .4) * env(len(t), .01, .6)
 
 
+def _ting():                                         # a needle on stone
+    t = T(1.1)
+    x = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in ((5230, 1, 7), (7870, .5, 11), (3110, .25, 9)))
+    return norm(x * env(len(t), .001, .2), .6)
+
+
+def _shatter():                                      # a window pane breaks
+    n = int(1.7 * SR)
+    r = np.random.default_rng(3)
+    x = flt(noise(n, 5), 1800) * np.exp(-np.arange(n) / SR * 14)
+    for i in range(70):
+        a = int((.01 + .95 * r.random() ** 2.2) * SR)
+        k = int((.05 + .16 * r.random()) * SR)
+        t = np.arange(k) / SR
+        x[a:a + k] += (np.sin(2 * np.pi * (2300 + 6200 * r.random()) * t) * np.exp(-t * (24 + 40 * r.random())) * (.12 + .4 * r.random() * (1 - a / n)))[:max(0, n - a)]
+    return norm(room(np.float32(x), .2, .5), .85)
+
+
+def _tear():                                         # paper torn in two
+    n = int(.85 * SR)
+    r = np.random.default_rng(8)
+    x = flt(noise(n, 9), 1100, 7500)
+    g = np.interp(np.arange(n), np.linspace(0, n, 60), .25 + .75 * r.random(60)) * np.interp(np.arange(n), [0, .1 * n, .75 * n, n], [0, .7, 1, 0])
+    ck = np.zeros(n, np.float32)
+    ck[r.integers(0, int(.9 * n), 240)] = r.random(240)
+    return norm((x * .6 + flt(ck, 900, 6000) * 9) * g, .8)
+
+
 def _lit():                                         # something catches fire
     t = T(1.2)
     return flt(noise(len(t), 55), 90, 900) * np.exp(-((t - .16) / .13) ** 2) * 1.6 + flt(noise(len(t), 56), 900, 4200) * np.exp(-t * 5) * .22
 
 
-MADE = {"wind": _wind, "propplane": _propplane, "chew": _chew, "snapbox": _snapbox, "donkey": _donkey, "cricket": _cricket, "birdsong": _birdsong, "exhale": _exhale, "firebed": _firebed,
+MADE = {"ting": _ting, "shatter": _shatter, "tear": _tear, "wind": _wind, "propplane": _propplane, "chew": _chew, "snapbox": _snapbox, "donkey": _donkey, "cricket": _cricket, "birdsong": _birdsong, "exhale": _exhale, "firebed": _firebed,
         "boil": _boil, "kickstart": _kickstart, "lit": _lit, "horn": lambda: _horn(415, 523, ((.38, .0),)), "horn2": lambda: _horn(392, 494, ((.13, .07), (.3, 0))), "shiphorn": _shiphorn,
         "carpass": _carpass, "engine": _engine, "snore": _snore, "heartbeat": _heart, "crack": _crack, "gavel": _gavel, "steam": _steam,
         "weld": _weld, "whistle": _whistle, "brake": _brake, "bicycle": _bicycle, "tram": _tram, "powerdown": _power,

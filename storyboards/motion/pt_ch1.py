@@ -80,7 +80,7 @@ def dial(c, x, y, k, g, item=None, unit=True, wob=0.0):
 def lying(s=None, k=1.0):
     """The stick on the pan of the scale."""
     def f(c):
-        q = s or STICK; w, h = q.get_width() / 2, q.get_height() / 2; c.save(); c.translate(0, -4); c.rotate(math.pi / 2 - .05); c.scale(k, k); c.translate(-w / 2, -h / 2); P.put(c, q, .5); c.restore()
+        q = s or STICK; w, h = q.get_width() / 2, q.get_height() / 2; c.save(); c.translate(0, -34); c.rotate(math.pi / 2 - .05); c.scale(k, k); c.translate(-w / 2, -h / 2); P.put(c, q, .5); c.restore()
     return f
 
 
