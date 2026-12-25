@@ -64,7 +64,7 @@ class Actor(P.Puppet):
             if C.get("clean"):                                   # the skin under the brow comes only from real skin around it, never from hair or line
                 r = cv2.dilate(_mask(a, o, pts), np.ones((7, 7), np.uint8)) > 60
                 v = a[..., :3].astype(np.float32)
-                ok = ((v.sum(2) > C["clean"]) & (~grey if C.get("white") else True) & (a[..., 3] > 250) & (cv2.dilate(m, np.ones((7, 7), np.uint8)) == 0)).astype(np.float32)
+                ok = ((v.sum(2) > C["clean"]) & (cv2.dilate((v.min(2) > 150).astype(np.uint8), np.ones((9, 9), np.uint8)) == 0) & (~grey if C.get("white") else True) & (a[..., 3] > 250) & (cv2.dilate(m, np.ones((7, 7), np.uint8)) == 0)).astype(np.float32)
                 w = cv2.GaussianBlur(ok, (0, 0), 7) + 1e-4
                 skin = cv2.GaussianBlur(v * ok[..., None], (0, 0), 7) / w[..., None]
                 h = cv2.GaussianBlur(((r & (ok == 0) & (a[..., 3] > 200)) * 255).astype(np.uint8), (3, 3), 0)[..., None] / 255.
@@ -96,7 +96,7 @@ class Actor(P.Puppet):
         c.save()
         c.translate(-J["neck"][0], -J["neck"][1])
         lx, ly = f.get("look", (0, 0))
-        big = f.get("wide", 1.0)
+        big = 1 + (f.get("wide", 1.0) - 1) * (1 - min(1, max(0, f.get("lid", 0))))   # a wide eye narrows as it closes
         for i, (q, lo, hi) in enumerate(self.eyes):
             cx, cy, rx, ry = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (hi[0] - lo[0]) / 2, (hi[1] - lo[1]) / 2
             c.save()

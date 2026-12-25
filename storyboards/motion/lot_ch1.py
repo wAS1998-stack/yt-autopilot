@@ -1,7 +1,7 @@
 # Helpers of the lottery story, then chapters 1 and 2: outside his own home, and the evening before. Runs inside lottery_full.py.
 from lottery_cast import *                                     # noqa
 
-DIN, DIM, SUM = AC.Actor(str(V5 / "dinesh.png"), DINESH), Masked(str(V5 / "dinesh_mask.png"), DINESH), Lady(str(V5 / "suman.png"), SAVITRI)
+DIN, DIM, SUM = AC.Actor(str(V5 / "dinesh.png"), DINESH), Masked(str(V5 / "dinesh_mask.png"), {**DINESH, "neck_cut": [(160, 338), (166, 346), (196, 388), (247, 417), (303, 421), (303, 470), (138, 470), (138, 390), (155, 342)]}), Lady(str(V5 / "suman.png"), SAVITRI)
 SEED[id(DIN)], SEED[id(DIM)], SEED[id(SUM)] = 4, 4, 7
 _place0 = place
 
