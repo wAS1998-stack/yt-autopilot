@@ -1,0 +1,62 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "17",
+   "who": "verma",
+   "text": "पास है, फिर भी टिकट? क्यों?",
+   "style": "strict man, completely confused",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "22",
+   "who": "verma",
+   "text": "सीधे-सीधे बताइए। ये स्टेशन चलाता कौन है?",
+   "style": "strict, impatient",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "24",
+   "who": "verma",
+   "text": "गाँव? गाँव कोई स्टेशन चलाता है?",
+   "style": "laughing in disbelief",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "58",
+   "who": "verma",
+   "text": "रुको! तुम्हारे पास तो पास है। फिर टिकट क्यों?",
+   "style": "strict man, but softer now",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "68",
+   "who": "verma",
+   "text": "एक टिकट देना।",
+   "style": "strict man, very quiet",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "70",
+   "who": "verma",
+   "text": "कहीं का भी। बस... आज ये ट्रेन रुकनी चाहिए।",
+   "style": "strict man, moved, voice nearly breaking",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "83",
+   "who": "verma",
+   "text": "आज की ट्रेन... आप चलाइए। स्टेशन मास्टर साहब।",
+   "style": "old man, deep respect, warm",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  }
+ ],
+ "takes": [
+  {
+   "who": "verma",
+   "voice": "Orus",
+   "name": "verma2",
+   "model": "gemini-2.5-flash-preview-tts"
+  }
+ ]
+}
