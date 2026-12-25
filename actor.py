@@ -379,6 +379,8 @@ class Actor(P.Puppet):
         if legs:
             self._leg(c, J["hip_n"], *n, 0)
         self._p(c, "torso", (0, 0))
+        if p.get("front"):                                       # a card or a badge on the chest, in the places of the drawing sheet
+            p["front"](c)
 
         def hd(name):
             c.save()
