@@ -1,0 +1,720 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "narrator",
+   "text": "कल शाम ये घर यहाँ था। और आज सुबह... दस फीट आगे।",
+   "style": "low, gripping, a true mystery begins"
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "दो मंज़िल का पूरा घर। दीवारें, छत, खिड़कियाँ... सब चल रहा है।",
+   "style": "hushed, amazed"
+  },
+  {
+   "id": "3",
+   "who": "man",
+   "text": "भागो! घर चल रहा है! घर चल रहा है!",
+   "style": "terrified village man, running and shouting"
+  },
+  {
+   "id": "4",
+   "who": "narrator",
+   "text": "ना भूकंप, ना जादू। इसके नीचे हैं... लोहे के पहिये।",
+   "style": "reveal, intrigued"
+  },
+  {
+   "id": "5",
+   "who": "narrator",
+   "text": "क्योंकि सामने से एक्सप्रेसवे आ रहा है। सीधा... इसकी बैठक के बीच से।",
+   "style": "danger coming closer, tense"
+  },
+  {
+   "id": "6",
+   "who": "narrator",
+   "text": "सबने कहा, तोड़ दो। पैसे ले लो। पर किसान बोला...",
+   "style": "quick, then a held pause"
+  },
+  {
+   "id": "7",
+   "who": "dayal",
+   "text": "ये घर टूटेगा नहीं। ये घर... चलेगा।",
+   "style": "calm, stubborn, deep pride"
+  },
+  {
+   "id": "8",
+   "who": "narrator",
+   "text": "गाँव को लगा, उसकी एक दीवार में सोना छुपा है।",
+   "style": "whispering a rumour"
+  },
+  {
+   "id": "9",
+   "who": "narrator",
+   "text": "उस दीवार में कुछ छुपा तो सच में था। पर सोना... नहीं।",
+   "style": "mysterious promise, slow"
+  },
+  {
+   "id": "10",
+   "who": "narrator",
+   "text": "कहानी शुरू होती है कुछ महीने पहले। दयाल। गाँव उसे कहता था... मरम्मत वाला दयाल।",
+   "style": "warm storyteller, going back in time"
+  },
+  {
+   "id": "11",
+   "who": "narrator",
+   "text": "जूता फटा, तो सिल लिया। तीस साल पुराना रेडियो... उसके हाथ लगते ही गाने लगता था।",
+   "style": "light, amused, affectionate"
+  },
+  {
+   "id": "12",
+   "who": "mukesh",
+   "text": "जीजाजी, नया ले लो ना! कब तक टाँके लगाते रहोगे?",
+   "style": "loud mocking brother in law, laughing"
+  },
+  {
+   "id": "13",
+   "who": "dayal",
+   "text": "जो ठीक हो सकता है, मुकेश... उसे फेंकते नहीं।",
+   "style": "quiet wise farmer, gentle smile"
+  },
+  {
+   "id": "14",
+   "who": "narrator",
+   "text": "ये घर उसने दो साल में बनाया था। डेढ़ करोड़ लगाकर। हर ईंट... अपनी आँखों के सामने।",
+   "style": "proud, warm"
+  },
+  {
+   "id": "15",
+   "who": "man",
+   "text": "दयाल भाई, इस दीवार पर भी रंग कर दूँ?",
+   "style": "friendly house painter, casual"
+  },
+  {
+   "id": "16",
+   "who": "dayal",
+   "text": "नहीं! ये दीवार... ऐसे ही रहेगी।",
+   "style": "sudden, sharp, then soft and secretive"
+  },
+  {
+   "id": "17",
+   "who": "narrator",
+   "text": "उस एक दीवार को वो किसी को छूने नहीं देता था। क्यों? ये राज़... आगे खुलेगा।",
+   "style": "mysterious, teasing"
+  },
+  {
+   "id": "18",
+   "who": "narrator",
+   "text": "फिर एक दिन एक अजनबी आया। और उसने बैठक के बीचोंबीच... लाल निशान लगा दिया।",
+   "style": "dark turn, slow"
+  },
+  {
+   "id": "19",
+   "who": "engineer",
+   "text": "माफ़ कीजिए दयाल जी। एक्सप्रेसवे... यहीं से जाएगा।",
+   "style": "polite young engineer, sorry, serious"
+  },
+  {
+   "id": "20",
+   "who": "narrator",
+   "text": "सड़क छह सौ अड़सठ किलोमीटर लंबी। और दयाल का घर... ठीक उसके बीच में।",
+   "style": "big, then very small"
+  },
+  {
+   "id": "21",
+   "who": "engineer",
+   "text": "आपको मुआवज़ा मिलेगा। पर चार महीने में ये जगह ख़ाली चाहिए।",
+   "style": "polite engineer, firm, giving a deadline"
+  },
+  {
+   "id": "22",
+   "who": "man",
+   "text": "पैसे ले लो दयाल! नया घर बना लेना!",
+   "style": "village man giving loud easy advice"
+  },
+  {
+   "id": "23",
+   "who": "mukesh",
+   "text": "जीजाजी, मैं होता... तो कल ही तोड़ देता!",
+   "style": "loud, careless, greedy laugh"
+  },
+  {
+   "id": "24",
+   "who": "pinky",
+   "text": "पापा... हमारा घर टूट जाएगा?",
+   "style": "nine year old Indian girl, scared, small voice"
+  },
+  {
+   "id": "25",
+   "who": "narrator",
+   "text": "दयाल कुछ नहीं बोला। पर उसका हाथ... उसी दीवार पर था।",
+   "style": "quiet, emotional"
+  },
+  {
+   "id": "26",
+   "who": "narrator",
+   "text": "उस रात वो सो नहीं पाया। बाहर आकर ट्रैक्टर का पहिया बदलने लगा... और अचानक रुक गया।",
+   "style": "night, slow, then a spark"
+  },
+  {
+   "id": "27",
+   "who": "dayal",
+   "text": "एक जैक... पूरा ट्रैक्टर उठा लेता है। तो सौ जैक?",
+   "style": "whisper, an idea is born, amazed"
+  },
+  {
+   "id": "28",
+   "who": "narrator",
+   "text": "और उसे वो पागल ख़याल आया... जिस पर अगले दिन पूरा गाँव हँसने वाला था।",
+   "style": "excited, building"
+  },
+  {
+   "id": "29",
+   "who": "narrator",
+   "text": "पहले हिसाब। नया घर बनाओ... तो डेढ़ करोड़, और पूरे दो साल।",
+   "style": "clear, teaching, crisp"
+  },
+  {
+   "id": "30",
+   "who": "narrator",
+   "text": "यही घर खिसकाओ... तो पचास लाख, और सिर्फ़ चार महीने।",
+   "style": "clear, rising"
+  },
+  {
+   "id": "31",
+   "who": "golu",
+   "text": "मतलब चाचा... सीधा एक करोड़ की बचत!",
+   "style": "young funny man, excited, doing sums"
+  },
+  {
+   "id": "32",
+   "who": "narrator",
+   "text": "पर घर को जाना था पाँच सौ फीट दूर। यानी एक-एक फीट का ख़र्च... दस हज़ार रुपये।",
+   "style": "dramatic, slow at the number"
+  },
+  {
+   "id": "33",
+   "who": "golu",
+   "text": "अरे बाप रे! ये घर तो टैक्सी से भी महँगा चलेगा!",
+   "style": "young funny man, shocked, comic"
+  },
+  {
+   "id": "34",
+   "who": "narrator",
+   "text": "अब चाहिए था एक मिस्त्री। बंसी काका। चालीस साल से घरों को ऊपर उठा रहे थे।",
+   "style": "introducing a legend, respectful"
+  },
+  {
+   "id": "35",
+   "who": "bansi",
+   "text": "घर उठाए तो बहुत हैं, बेटा। पर चलाया... एक भी नहीं।",
+   "style": "old master mason, rough voice, honest, amused"
+  },
+  {
+   "id": "36",
+   "who": "dayal",
+   "text": "तो पहला... मेरा चला दो, काका।",
+   "style": "calm farmer, quiet request, hopeful"
+  },
+  {
+   "id": "37",
+   "who": "bansi",
+   "text": "एक बात याद रखना। घर एक उँगली भी टेढ़ा हुआ... तो घर नहीं, मलबा बचेगा।",
+   "style": "old master mason, serious warning, slow"
+  },
+  {
+   "id": "38",
+   "who": "narrator",
+   "text": "घर ख़ाली हुआ। बिस्तर, बर्तन, चूल्हा... सब बाहर, एक टेंट में।",
+   "style": "gentle, busy"
+  },
+  {
+   "id": "39",
+   "who": "narrator",
+   "text": "फिर मिस्त्रियों ने नींव के पास खोदा। और घर के नीचे लगाए... जैक ही जैक।",
+   "style": "technical, fascinated"
+  },
+  {
+   "id": "40",
+   "who": "narrator",
+   "text": "नियम एक ही था। सीटी बजेगी, तो सब एक साथ घुमाएँगे। एक भी पीछे रहा... तो दीवार फट जाएगी।",
+   "style": "tense, teaching the danger"
+  },
+  {
+   "id": "41",
+   "who": "bansi",
+   "text": "गोलू, सीटी तेरे हाथ में है। और ये घर भी।",
+   "style": "old master mason, heavy, trusting"
+  },
+  {
+   "id": "42",
+   "who": "golu",
+   "text": "काका... मेरे तो हाथ काँप रहे हैं!",
+   "style": "young man, nervous, comic whisper"
+  },
+  {
+   "id": "43",
+   "who": "narrator",
+   "text": "पहली सीटी। घर... एक उँगली ऊपर।",
+   "style": "hushed, slow, precise"
+  },
+  {
+   "id": "44",
+   "who": "narrator",
+   "text": "दूसरी सीटी। दो उँगली। पहली बार... पूरा घर ज़मीन पर नहीं, हवा में था।",
+   "style": "awe, growing"
+  },
+  {
+   "id": "45",
+   "who": "narrator",
+   "text": "और तभी... टक!",
+   "style": "sudden, sharp, scary"
+  },
+  {
+   "id": "46",
+   "who": "narrator",
+   "text": "रसोई की दीवार पर एक दरार। और वो ऊपर चढ़ रही थी... सीधा उसी दीवार की तरफ़।",
+   "style": "fear, fast, climbing"
+  },
+  {
+   "id": "47",
+   "who": "bansi",
+   "text": "रुको! कोई हिलना मत!",
+   "style": "old master mason, shouting a sharp order"
+  },
+  {
+   "id": "48",
+   "who": "narrator",
+   "text": "बंसी काका ने स्टील का गिलास उठाया। दीवार से लगाया... और कान लगा दिया।",
+   "style": "silence, curious, whisper"
+  },
+  {
+   "id": "49",
+   "who": "golu",
+   "text": "काका, ये क्या कर रहे हो?",
+   "style": "young man, whispering, confused"
+  },
+  {
+   "id": "50",
+   "who": "bansi",
+   "text": "दीवार की नब्ज़ देख रहा हूँ।",
+   "style": "old master mason, very quiet, listening"
+  },
+  {
+   "id": "51",
+   "who": "narrator",
+   "text": "एक जैक पीछे रह गया था। काका ने बस इतना सा घुमाया... और दरार, वहीं रुक गई।",
+   "style": "relief, slow breath out"
+  },
+  {
+   "id": "52",
+   "who": "narrator",
+   "text": "फिर घर के नीचे लोहे की पटरी बिछी। पहिये लगे। और पूरा गाँव खेत में आ गया। आधे देखने... और आधे, हँसने।",
+   "style": "energetic, playful"
+  },
+  {
+   "id": "53",
+   "who": "bansi",
+   "text": "खींचो!",
+   "style": "old master mason, one loud command"
+  },
+  {
+   "id": "54",
+   "who": "narrator",
+   "text": "एक सेकंड... कुछ नहीं हुआ। दो सेकंड... कुछ नहीं।",
+   "style": "unbearable suspense, whisper"
+  },
+  {
+   "id": "55",
+   "who": "narrator",
+   "text": "और फिर... घर चल पड़ा!",
+   "style": "explosion of joy, loud"
+  },
+  {
+   "id": "56",
+   "who": "pinky",
+   "text": "पापा! हमारा घर चल रहा है!",
+   "style": "nine year old Indian girl, screaming with joy"
+  },
+  {
+   "id": "57",
+   "who": "narrator",
+   "text": "शाम तक, पूरे दस फीट। ढोल बजे, मिठाई बँटी।",
+   "style": "celebration, happy"
+  },
+  {
+   "id": "58",
+   "who": "mukesh",
+   "text": "मैंने तो पहले ही कहा था... ये घर चलेगा!",
+   "style": "shameless loud man, bragging, laughing"
+  },
+  {
+   "id": "59",
+   "who": "narrator",
+   "text": "सब नाच रहे थे। सिर्फ़ बंसी काका नहीं। वो देख रहे थे... आसमान।",
+   "style": "joy fading into worry, slow"
+  },
+  {
+   "id": "60",
+   "who": "narrator",
+   "text": "रोज़ दस फीट। रोज़ एक लाख रुपये। पच्चीस दिन में घर ढाई सौ फीट चल चुका था। ठीक... आधा रास्ता।",
+   "style": "steady, counting, proud"
+  },
+  {
+   "id": "61",
+   "who": "narrator",
+   "text": "और उसी रात... बारिश आ गई।",
+   "style": "dark turn, quiet"
+  },
+  {
+   "id": "62",
+   "who": "narrator",
+   "text": "सुबह खेत दलदल था। पहिये मिट्टी में धँस चुके थे। और घर... एक तरफ़ झुका हुआ था।",
+   "style": "dread, slow"
+  },
+  {
+   "id": "63",
+   "who": "golu",
+   "text": "काका... अब ना आगे जा रहा है, ना पीछे!",
+   "style": "young man, panicking"
+  },
+  {
+   "id": "64",
+   "who": "narrator",
+   "text": "बीच खेत में फँसा हुआ... डेढ़ करोड़ का घर।",
+   "style": "flat, heavy"
+  },
+  {
+   "id": "65",
+   "who": "engineer",
+   "text": "दयाल जी... दस दिन में सड़क की मशीन आ जाएगी।",
+   "style": "polite engineer, sad, final warning"
+  },
+  {
+   "id": "66",
+   "who": "narrator",
+   "text": "मज़दूर लौटने लगे। पैसे ख़त्म हो रहे थे। और गाँव में बस एक ही बात थी...",
+   "style": "tired, hopeless"
+  },
+  {
+   "id": "67",
+   "who": "man",
+   "text": "इतनी ज़िद? पक्का... उस दीवार में सोना है!",
+   "style": "gossiping village man, sly whisper"
+  },
+  {
+   "id": "68",
+   "who": "narrator",
+   "text": "ये बात एक आदमी ने सुन ली। मुकेश।",
+   "style": "ominous, short"
+  },
+  {
+   "id": "69",
+   "who": "narrator",
+   "text": "रात के दो बजे। एक टॉर्च, एक हथौड़ी... और टेढ़ा खड़ा घर।",
+   "style": "thriller, whisper"
+  },
+  {
+   "id": "70",
+   "who": "mukesh",
+   "text": "आज तो... सोना निकाल ही लूँगा।",
+   "style": "greedy man, whispering to himself, sneaky"
+  },
+  {
+   "id": "71",
+   "who": "narrator",
+   "text": "वो उसी दीवार तक पहुँचा। कपड़ा हटाया। हथौड़ी उठाई...",
+   "style": "maximum suspense, slow"
+  },
+  {
+   "id": "72",
+   "who": "narrator",
+   "text": "और उसका हाथ... वहीं रुक गया।",
+   "style": "breath held, very quiet"
+  },
+  {
+   "id": "73",
+   "who": "narrator",
+   "text": "दीवार में सोना नहीं था। वहाँ थीं... पेंसिल की चार लकीरें।",
+   "style": "soft surprise, gentle"
+  },
+  {
+   "id": "74",
+   "who": "narrator",
+   "text": "हर लकीर के आगे एक साल। दो हज़ार उन्नीस, बीस, इक्कीस, बाईस। और ऊपर लिखा था... पिंकी।",
+   "style": "tender, slow"
+  },
+  {
+   "id": "75",
+   "who": "narrator",
+   "text": "ये उसकी भांजी की लंबाई थी। हर जन्मदिन पर... एक लकीर।",
+   "style": "very tender"
+  },
+  {
+   "id": "76",
+   "who": "narrator",
+   "text": "जिस आदमी ने कभी एक जूता नहीं फेंका... वो अपनी बेटी का बचपन कैसे तोड़ देता?",
+   "style": "deeply moved, slow, the heart of the story"
+  },
+  {
+   "id": "77",
+   "who": "narrator",
+   "text": "मुकेश ने हथौड़ी नीचे रख दी। और चुपचाप... अपने घर चला गया।",
+   "style": "quiet, ashamed"
+  },
+  {
+   "id": "78",
+   "who": "narrator",
+   "text": "सुबह चार बजे दयाल की आँख खुली। बाहर से आवाज़ आ रही थी। ठक... ठक... ठक।",
+   "style": "curious, hushed"
+  },
+  {
+   "id": "79",
+   "who": "dayal",
+   "text": "मुकेश? ये ईंटें कहाँ से लाया?",
+   "style": "sleepy, surprised farmer"
+  },
+  {
+   "id": "80",
+   "who": "mukesh",
+   "text": "मेरी नई दीवार की हैं, जीजाजी। मेरी दीवार रुक सकती है... आपकी नहीं।",
+   "style": "changed man, voice breaking, sincere, soft"
+  },
+  {
+   "id": "81",
+   "who": "narrator",
+   "text": "फिर एक और आदमी आया। फिर एक और। जो कल तक हँसते थे... आज वही ईंटें उठाए खड़े थे।",
+   "style": "swelling emotion, warm"
+  },
+  {
+   "id": "82",
+   "who": "narrator",
+   "text": "और सूरज निकलने तक... दलदल के ऊपर, ईंटों की एक सड़क थी।",
+   "style": "triumphant, awe"
+  },
+  {
+   "id": "83",
+   "who": "bansi",
+   "text": "गोलू... सीटी बजा!",
+   "style": "old master mason, proud, fired up"
+  },
+  {
+   "id": "84",
+   "who": "narrator",
+   "text": "घर हिला। सीधा हुआ। और फिर से... चल पड़ा!",
+   "style": "joy, rising"
+  },
+  {
+   "id": "85",
+   "who": "narrator",
+   "text": "तीन सौ फीट। चार सौ। साढ़े चार सौ। और पीछे से... सड़क की मशीन की आवाज़।",
+   "style": "race against time, fast"
+  },
+  {
+   "id": "86",
+   "who": "narrator",
+   "text": "आख़िरी दिन। आख़िरी दस फीट।",
+   "style": "whisper, tension"
+  },
+  {
+   "id": "87",
+   "who": "narrator",
+   "text": "और घर बैठ गया... अपनी नई नींव पर। पूरा का पूरा।",
+   "style": "deep relief, happy, slow"
+  },
+  {
+   "id": "88",
+   "who": "engineer",
+   "text": "मैंने हज़ार घर टूटते देखे हैं, दयाल जी। पहली बार... एक घर ने सड़क को रास्ता दिया है।",
+   "style": "young engineer, moved, full of respect"
+  },
+  {
+   "id": "89",
+   "who": "pinky",
+   "text": "पापा... मेरी नई लकीर?",
+   "style": "nine year old Indian girl, sweet, hopeful"
+  },
+  {
+   "id": "90",
+   "who": "narrator",
+   "text": "दयाल ने जेब से वही पुरानी पेंसिल निकाली। और उसी दीवार पर... पाँचवीं लकीर खींच दी।",
+   "style": "tender, closing a circle"
+  },
+  {
+   "id": "91",
+   "who": "narrator",
+   "text": "दुनिया ने इस घर की क़ीमत लगाई, डेढ़ करोड़। दयाल के लिए इसकी क़ीमत थी... पेंसिल की चार लकीरें।",
+   "style": "deeply moved, slow, final"
+  },
+  {
+   "id": "92",
+   "who": "narrator",
+   "text": "अब सच क्या है? अगस्त दो हज़ार बाईस, पंजाब। एक किसान ने सच में अपना दो मंज़िला घर... पूरा का पूरा खिसकाना शुरू किया था।",
+   "style": "clear honest documentary tone"
+  },
+  {
+   "id": "93",
+   "who": "narrator",
+   "text": "डेढ़ करोड़ का घर, पचास लाख का ख़र्च, रोज़ दस फीट, और पाँच सौ फीट की दूरी... ये सब ख़बरों में दर्ज है।",
+   "style": "clear documentary tone, listing facts"
+  },
+  {
+   "id": "94",
+   "who": "narrator",
+   "text": "ख़बर छपने तक घर ढाई सौ फीट चल चुका था। उसके आगे की पक्की ख़बर... हमें नहीं मिली।",
+   "style": "honest, plain"
+  },
+  {
+   "id": "95",
+   "who": "narrator",
+   "text": "दरार, बारिश, वो चार लकीरें, और ये सारे किरदार... हमारी कल्पना हैं। और ये काम सिर्फ़ ट्रेंड लोग करते हैं।",
+   "style": "honest, light, then a caring warning"
+  },
+  {
+   "id": "96",
+   "who": "narrator",
+   "text": "पर एक और सच सुनिए। उन्नीस सौ तीस, अमेरिका। दस हज़ार टन का टेलीफ़ोन ऑफ़िस खिसकाकर घुमा दिया गया। और अंदर... फ़ोन बजते रहे!",
+   "style": "delighted, surprising fact"
+  },
+  {
+   "id": "97",
+   "who": "narrator",
+   "text": "अब आप बताइए। आप होते तो क्या करते? तोड़ना... या चलाना? कमेंट में एक शब्द लिखिए।",
+   "style": "friendly, inviting"
+  },
+  {
+   "id": "98",
+   "who": "narrator",
+   "text": "और हाँ... आज घर जाकर, अपनी दीवार पर भी एक लकीर ज़रूर खींचना।",
+   "style": "warm, sincere, closing smile"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "8",
+    "9",
+    "10",
+    "11",
+    "14",
+    "17",
+    "18",
+    "20",
+    "25",
+    "26",
+    "28",
+    "29",
+    "30",
+    "32",
+    "34",
+    "38",
+    "39"
+   ],
+   "name": "n1"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "40",
+    "43",
+    "44",
+    "45",
+    "46",
+    "48",
+    "51",
+    "52",
+    "54",
+    "55",
+    "57",
+    "59",
+    "60",
+    "61",
+    "62",
+    "64",
+    "66",
+    "68",
+    "69",
+    "71",
+    "72",
+    "73"
+   ],
+   "name": "n2"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "81",
+    "82",
+    "84",
+    "85",
+    "86",
+    "87",
+    "90",
+    "91",
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "97",
+    "98"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "dayal",
+   "voice": "Algenib",
+   "name": "dayal"
+  },
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu"
+  },
+  {
+   "who": "bansi",
+   "voice": "Enceladus",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "bansi"
+  },
+  {
+   "who": "pinky",
+   "voice": "Leda",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "pinky"
+  },
+  {
+   "who": "mukesh",
+   "voice": "Sadachbia",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "mukesh"
+  },
+  {
+   "who": "engineer",
+   "voice": "Orus",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "engineer"
+  },
+  {
+   "who": "man",
+   "voice": "Fenrir",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "man"
+  }
+ ]
+}
