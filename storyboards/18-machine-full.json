@@ -48,7 +48,7 @@
   {
    "id": "8",
    "who": "golu",
-   "text": "सेठ जी! Rocket आया है, rocket!",
+   "text": "सेठ जी! रॉकेट आया है, रॉकेट!",
    "style": "young funny man, shouting with excitement",
    "lead": "The speaker is a young, funny, energetic Indian man."
   },
@@ -101,7 +101,7 @@
   {
    "id": "16",
    "who": "narrator",
-   "text": "पहली बैठक मुफ़्त थी। ठंडी हवा, नरम कुर्सी, मुँह पर mask... और धीमा-धीमा संगीत।",
+   "text": "पहली बैठक मुफ़्त थी। ठंडी हवा, नरम कुर्सी, मुँह पर मास्क... और धीमा-धीमा संगीत।",
    "style": "soft, dreamy"
   },
   {
@@ -127,7 +127,7 @@
   {
    "id": "20",
    "who": "narrator",
-   "text": "गोलू इतना मीठा क्यों बोल रहा था? क्योंकि एक नया ग्राहक लाओ... और discount पाओ!",
+   "text": "गोलू इतना मीठा क्यों बोल रहा था? क्योंकि एक नया ग्राहक लाओ... और डिस्काउंट पाओ!",
    "style": "dry humour, knowing smile"
   },
   {
@@ -276,7 +276,7 @@
   {
    "id": "44",
    "who": "birju",
-   "text": "पहले अंदर की सारी oxygen निकालो। Oxygen और आग... कभी साथ नहीं।",
+   "text": "पहले अंदर की सारी ऑक्सीजन निकालो। ऑक्सीजन और आग... कभी साथ नहीं।",
    "style": "expert, firm, calm",
    "lead": "The speaker is BIRJU, a simple honest Indian street welder of thirty-eight, calm warm working-class voice, clever without showing it."
   },
@@ -327,7 +327,7 @@
   {
    "id": "52",
    "who": "narrator",
-   "text": "सौदा हुआ, चालीस लाख में। Tank बना। उस पर चाँदी का रंग चढ़ा। और वही टैंक...",
+   "text": "सौदा हुआ, चालीस लाख में। टैंक बना। उस पर चाँदी का रंग चढ़ा। और वही टैंक...",
    "style": "matter of fact, building"
   },
   {
@@ -359,7 +359,7 @@
   {
    "id": "57",
    "who": "prof",
-   "text": "और ये देखिए। विदेशी certificate! विदेशी मोहर के साथ!",
+   "text": "और ये देखिए। विदेशी सर्टिफ़िकेट! विदेशी मोहर के साथ!",
    "style": "smooth, triumphant",
    "lead": "The speaker is PROFESSOR YOUNG, a slick charming Indian swindler of forty-five who sells a miracle machine, smooth, grand, later panicking."
   },
@@ -372,13 +372,13 @@
   {
    "id": "59",
    "who": "narrator",
-   "text": "सबने certificate की मोहर देखी। पर सावित्री ने... नीचे लिखा फ़ोन नंबर देखा।",
+   "text": "सबने सर्टिफ़िकेट की मोहर देखी। पर सावित्री ने... नीचे लिखा फ़ोन नंबर देखा।",
    "style": "a clue, sly"
   },
   {
    "id": "60",
    "who": "savitri",
-   "text": "विदेश का नंबर... और code हमारे ही शहर का?",
+   "text": "विदेश का नंबर... और कोड हमारे ही शहर का?",
    "style": "old wife, curious, clever, quiet",
    "lead": "The speaker is SAVITRI, an Indian wife of fifty-eight, calm, warm, clever, with dry humour."
   },
@@ -482,7 +482,7 @@
   {
    "id": "76",
    "who": "golu",
-   "text": "बैठो प्रोफ़ेसर, बैठो! School में admission हम करा देंगे!",
+   "text": "बैठो प्रोफ़ेसर, बैठो! स्कूल में एडमिशन हम करा देंगे!",
    "style": "young man, laughing loudly",
    "lead": "The speaker is a young, funny, energetic Indian man."
   },
@@ -556,13 +556,13 @@
   {
    "id": "87",
    "who": "narrator",
-   "text": "और बिरजू? उसकी दुकान पर अब नया बोर्ड है। तारा Welding।",
+   "text": "और बिरजू? उसकी दुकान पर अब नया बोर्ड है। तारा वेल्डिंग।",
    "style": "proud, light"
   },
   {
    "id": "88",
    "who": "narrator",
-   "text": "अब सच क्या है? अक्टूबर दो हज़ार चौबीस, कानपुर। पुलिस के पास एक शिकायत पहुँची। आरोप था, कि एक center में मशीन से... साठ-पैंसठ साल वालों को पच्चीस जैसा बनाने का दावा किया जा रहा है।",
+   "text": "अब सच क्या है? अक्टूबर दो हज़ार चौबीस, कानपुर। पुलिस के पास एक शिकायत पहुँची। आरोप था, कि एक सेंटर में मशीन से... साठ-पैंसठ साल वालों को पच्चीस जैसा बनाने का दावा किया जा रहा है।",
    "style": "clear honest documentary tone"
   },
   {
@@ -586,7 +586,7 @@
   {
    "id": "92",
    "who": "narrator",
-   "text": "फ़रवरी दो हज़ार पच्चीस में चार सौ पन्नों की chargesheet दाख़िल हुई। फ़ैसला... अदालत करेगी।",
+   "text": "फ़रवरी दो हज़ार पच्चीस में चार सौ पन्नों की चार्जशीट दाख़िल हुई। फ़ैसला... अदालत करेगी।",
    "style": "documentary tone, serious"
   },
   {
