@@ -1,0 +1,749 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "narrator",
+   "text": "पाँच दिन पहले... इस आदमी ने पच्चीस करोड़ रुपये जीते थे।",
+   "style": "low, gripping, a true mystery begins"
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "और आज... वो अपने ही घर के बाहर, मुँह ढककर खड़ा है।",
+   "style": "hushed, puzzled, slow"
+  },
+  {
+   "id": "3",
+   "who": "narrator",
+   "text": "अंदर उसके बेटे का जन्मदिन है। और दरवाज़े पर... तीन सौ लोग।",
+   "style": "tense, building"
+  },
+  {
+   "id": "4",
+   "who": "man",
+   "text": "दिनेश भाई कहाँ है? बाहर आओ!",
+   "style": "shouting loudly from a crowd at a door"
+  },
+  {
+   "id": "5",
+   "who": "narrator",
+   "text": "सब पैसे माँगने आए हैं। जबकि उसे अब तक... एक रुपया भी नहीं मिला।",
+   "style": "shocking reveal, slow at the end"
+  },
+  {
+   "id": "6",
+   "who": "narrator",
+   "text": "और इसी लाइन में एक बूढ़े बाबा हैं। मुट्ठी बंद। कई दिन से चुप।",
+   "style": "mysterious, soft"
+  },
+  {
+   "id": "7",
+   "who": "narrator",
+   "text": "जब ये मुट्ठी खुलेगी... तो पच्चीस करोड़ भी छोटे लगेंगे।",
+   "style": "a promise, deep, slow"
+  },
+  {
+   "id": "8",
+   "who": "dinesh",
+   "text": "बस एक रात... मुझे अपने घर में सोने दो।",
+   "style": "exhausted, broken, almost whispering"
+  },
+  {
+   "id": "9",
+   "who": "narrator",
+   "text": "छह दिन पहले। दिनेश, एक ऑटो वाला। जेब में चार सौ पचास रुपये... और सिर पर तीन लाख का लोन।",
+   "style": "warm storyteller, going back in time"
+  },
+  {
+   "id": "10",
+   "who": "narrator",
+   "text": "उसकी एक आदत थी, जिस पर सब हँसते थे। हर रुपये का हिसाब... एक छोटी सी डायरी में।",
+   "style": "light, amused"
+  },
+  {
+   "id": "11",
+   "who": "mukesh",
+   "text": "ऐ ऑटो वाले! बीस रुपये का भी हिसाब? ये डायरी अमीर बनाएगी क्या?",
+   "style": "loud mocking man, laughing at him"
+  },
+  {
+   "id": "12",
+   "who": "narrator",
+   "text": "किसी सवारी के बीस रुपये बाक़ी थे। दिनेश ने लिख लिया... और भूल गया।",
+   "style": "light, passing remark"
+  },
+  {
+   "id": "13",
+   "who": "narrator",
+   "text": "अगले हफ़्ते उसे परदेस जाना था। कुक की नौकरी। घर, बीवी, बेटा... सब छोड़कर।",
+   "style": "gentle, a little sad"
+  },
+  {
+   "id": "14",
+   "who": "chhotu",
+   "text": "पापा! मेरे जन्मदिन पर खाना आप ही बनाओगे ना? पक्का?",
+   "style": "six year old Indian boy, sweet, hopeful, bright"
+  },
+  {
+   "id": "15",
+   "who": "dinesh",
+   "text": "पक्का! चाहे कुछ भी हो जाए।",
+   "style": "loving young father, smiling, firm promise"
+  },
+  {
+   "id": "16",
+   "who": "narrator",
+   "text": "रास्ते में लॉटरी की दुकान थी। टिकट पाँच सौ का... जेब में चार सौ पचास।",
+   "style": "storyteller, a small tension"
+  },
+  {
+   "id": "17",
+   "who": "chhotu",
+   "text": "पापा, मेरी गुल्लक से ले लो!",
+   "style": "six year old Indian boy, innocent, excited"
+  },
+  {
+   "id": "18",
+   "who": "narrator",
+   "text": "एक छोटी सी गुल्लक टूटी... और पचास रुपये ने सब कुछ बदल दिया।",
+   "style": "meaningful, slow"
+  },
+  {
+   "id": "19",
+   "who": "narrator",
+   "text": "अगले दिन, दोपहर। एक फ़ोन, एक टिकट... और दो लोगों की साँस रुकी हुई।",
+   "style": "hushed suspense"
+  },
+  {
+   "id": "20",
+   "who": "suman",
+   "text": "चार... आठ... दो...",
+   "style": "young Indian wife reading digits slowly, nervous, hopeful"
+  },
+  {
+   "id": "21",
+   "who": "dinesh",
+   "text": "आगे?",
+   "style": "breathless whisper"
+  },
+  {
+   "id": "22",
+   "who": "suman",
+   "text": "नौ... एक...",
+   "style": "voice trembling, almost cannot believe it"
+  },
+  {
+   "id": "23",
+   "who": "narrator",
+   "text": "पाँच अंक मिल चुके थे। आख़िरी अंक था... सात।",
+   "style": "whisper, maximum suspense"
+  },
+  {
+   "id": "24",
+   "who": "suman",
+   "text": "सात!",
+   "style": "shouting with shock and joy"
+  },
+  {
+   "id": "25",
+   "who": "narrator",
+   "text": "कुछ सेकंड तक कोई नहीं बोला। छियासठ लाख से ज़्यादा टिकट... और पहला इनाम, इसी हाथ में था।",
+   "style": "stunned, hushed, awe"
+  },
+  {
+   "id": "26",
+   "who": "dinesh",
+   "text": "सुमन... इसमें कितने ज़ीरो होते हैं?",
+   "style": "dazed, funny, in shock"
+  },
+  {
+   "id": "27",
+   "who": "narrator",
+   "text": "उसने डायरी खोली। पर उस छोटी सी लाइन में... पच्चीस करोड़ लिखने की जगह ही नहीं थी।",
+   "style": "witty, warm"
+  },
+  {
+   "id": "28",
+   "who": "narrator",
+   "text": "एक घंटे में मालाएँ आ गईं। सेल्फ़ी, मिठाई, कैमरा। और सबसे आगे... मुकेश।",
+   "style": "celebration, a wink at the end"
+  },
+  {
+   "id": "29",
+   "who": "mukesh",
+   "text": "मेरे जीजाजी! मैं तो हमेशा कहता था... ये आदमी हीरा है!",
+   "style": "overly sweet flattering man, loud"
+  },
+  {
+   "id": "30",
+   "who": "narrator",
+   "text": "दिनेश ने परदेस की नौकरी को मना कर दिया। अब क्या कमी थी?",
+   "style": "happy, light"
+  },
+  {
+   "id": "31",
+   "who": "chhotu",
+   "text": "पापा, अब आप घर पर ही रहोगे ना?",
+   "style": "six year old Indian boy, hopeful, sweet"
+  },
+  {
+   "id": "32",
+   "who": "dinesh",
+   "text": "हाँ बेटा! अब मैं कहीं नहीं जाऊँगा।",
+   "style": "laughing, relieved young father"
+  },
+  {
+   "id": "33",
+   "who": "narrator",
+   "text": "उसे क्या पता था... सबसे पहले, उसका घर ही छिनने वाला था।",
+   "style": "dark turn, slow, ominous"
+  },
+  {
+   "id": "34",
+   "who": "narrator",
+   "text": "अगली सुबह सेठ दीनानाथ ने एक अजीब काम किया। मेज़ पर... पच्चीस कप रख दिए।",
+   "style": "curious, playful"
+  },
+  {
+   "id": "35",
+   "who": "seth",
+   "text": "ये हैं तेरे पच्चीस करोड़। हर कप... एक करोड़।",
+   "style": "warm wise older man, teaching"
+  },
+  {
+   "id": "36",
+   "who": "seth",
+   "text": "ढाई कप... जिसने टिकट बेचा, उसके।",
+   "style": "calm, matter of fact, taking away"
+  },
+  {
+   "id": "37",
+   "who": "seth",
+   "text": "पौने सात कप... टैक्स के।",
+   "style": "dry, slightly amused, taking away"
+  },
+  {
+   "id": "38",
+   "who": "dinesh",
+   "text": "सेठ जी! मेज़ ख़ाली हो रही है!",
+   "style": "alarmed, comic"
+  },
+  {
+   "id": "39",
+   "who": "seth",
+   "text": "रुक जा बेटा। अगले साल टैक्स में... क़रीब तीन कप और जाएँगे।",
+   "style": "amused, patient older man"
+  },
+  {
+   "id": "40",
+   "who": "narrator",
+   "text": "पच्चीस में से बचे... क़रीब तेरह।",
+   "style": "surprised, flat, punchy"
+  },
+  {
+   "id": "41",
+   "who": "seth",
+   "text": "और अब सबसे ज़रूरी सवाल। आज तेरी जेब में कितने हैं?",
+   "style": "serious, leaning in, older man"
+  },
+  {
+   "id": "42",
+   "who": "narrator",
+   "text": "दिनेश ने जेब में हाथ डाला। पैंतीस रुपये। इनाम का पैसा आने में... हफ़्ते लगने थे।",
+   "style": "dry irony, slow"
+  },
+  {
+   "id": "43",
+   "who": "narrator",
+   "text": "पर ये बात... बाहर किसी को नहीं पता थी।",
+   "style": "ominous, quiet"
+  },
+  {
+   "id": "44",
+   "who": "narrator",
+   "text": "पहले दिन चालीस लोग आए। दूसरे दिन एक सौ दस। तीसरे दिन... दो सौ।",
+   "style": "counting, rising tension"
+  },
+  {
+   "id": "45",
+   "who": "woman",
+   "text": "भैया, बेटी की शादी है... बस दो लाख!",
+   "style": "pleading Indian woman, honest, tearful"
+  },
+  {
+   "id": "46",
+   "who": "man",
+   "text": "मेरा ऑपरेशन है भाई! कुछ कर दो!",
+   "style": "desperate sick man, pleading"
+  },
+  {
+   "id": "47",
+   "who": "mukesh",
+   "text": "जीजाजी, मेरा भी छोटा सा बिज़नेस है... बस पचास लाख!",
+   "style": "sweet greedy man, sly laugh"
+  },
+  {
+   "id": "48",
+   "who": "narrator",
+   "text": "ज़्यादातर का दर्द सच्चा था। दिनेश सबका नाम लिखता गया।",
+   "style": "sympathetic, tired"
+  },
+  {
+   "id": "49",
+   "who": "narrator",
+   "text": "चौथे दिन उसने जोड़ लगाया। लोग माँग रहे थे... सत्ताईस करोड़। और उसके खाते में था... शून्य।",
+   "style": "shocking, slow at the end"
+  },
+  {
+   "id": "50",
+   "who": "narrator",
+   "text": "उसी लाइन में वो बाबा भी थे। किसी ने पूछा तक नहीं... कि आपको क्या चाहिए।",
+   "style": "soft, mysterious"
+  },
+  {
+   "id": "51",
+   "who": "neighbour",
+   "text": "दिनेश! या तो ये लाइन हटाओ... या ये घर छोड़ो!",
+   "style": "angry neighbour, shouting"
+  },
+  {
+   "id": "52",
+   "who": "suman",
+   "text": "आप कुछ दिन दीदी के यहाँ चले जाओ। छोटू डर रहा है।",
+   "style": "worried young wife, soft, sad"
+  },
+  {
+   "id": "53",
+   "who": "narrator",
+   "text": "और पच्चीस करोड़ का मालिक... आधी रात को, अपने ही घर से, चोरों की तरह निकला।",
+   "style": "slow, sad irony"
+  },
+  {
+   "id": "54",
+   "who": "narrator",
+   "text": "बहन का घर, शहर के दूसरे कोने में। बाहर के सिर्फ़ तीन लोग जानते थे। सेठ, गोलू... और मुकेश।",
+   "style": "hushed, detective tone"
+  },
+  {
+   "id": "55",
+   "who": "narrator",
+   "text": "पर सुबह आँख खुली... तो खिड़की के बाहर, फिर वही लाइन थी।",
+   "style": "shock, chilling"
+  },
+  {
+   "id": "56",
+   "who": "narrator",
+   "text": "मतलब... कोई अपना ही, उसका पता बेच रहा था।",
+   "style": "dark, betrayal, slow"
+  },
+  {
+   "id": "57",
+   "who": "man",
+   "text": "सौ रुपये में मिला है पता! ऐसे कैसे चले जाएँ?",
+   "style": "annoyed man in a queue, loud"
+  },
+  {
+   "id": "58",
+   "who": "narrator",
+   "text": "अब दिनेश ने वो किया, जो सिर्फ़ हिसाब रखने वाला आदमी कर सकता है। उसने... जाल बिछाया।",
+   "style": "clever, rising excitement"
+  },
+  {
+   "id": "59",
+   "who": "narrator",
+   "text": "तीनों को फ़ोन किया। और तीनों को... अलग-अलग पता दिया।",
+   "style": "clever, whispering a secret"
+  },
+  {
+   "id": "60",
+   "who": "dinesh",
+   "text": "सेठ जी, मैं स्टेशन पर हूँ।",
+   "style": "low secret voice on the phone"
+  },
+  {
+   "id": "61",
+   "who": "dinesh",
+   "text": "गोलू, मैं पुराने गोदाम में हूँ।",
+   "style": "low secret voice on the phone"
+  },
+  {
+   "id": "62",
+   "who": "dinesh",
+   "text": "मुकेश, मैं मेले वाले मैदान में हूँ। किसी को बताना मत!",
+   "style": "low secret voice on the phone, testing him"
+  },
+  {
+   "id": "63",
+   "who": "narrator",
+   "text": "अब देखना ये था... कि भीड़ कहाँ पहुँचती है।",
+   "style": "suspense, waiting"
+  },
+  {
+   "id": "64",
+   "who": "narrator",
+   "text": "स्टेशन... ख़ाली। और गोदाम में...",
+   "style": "slow, one by one, suspense"
+  },
+  {
+   "id": "65",
+   "who": "golu",
+   "text": "भाई, यहाँ तो सिर्फ़ चूहे हैं!",
+   "style": "funny friend, half whisper, disappointed"
+  },
+  {
+   "id": "66",
+   "who": "narrator",
+   "text": "और मेले वाले मैदान में... पूरी की पूरी भीड़!",
+   "style": "suspense, then a big strong reveal"
+  },
+  {
+   "id": "67",
+   "who": "dinesh",
+   "text": "मुकेश... तू?",
+   "style": "hurt, quiet, betrayed"
+  },
+  {
+   "id": "68",
+   "who": "narrator",
+   "text": "सौ रुपये में एक पता। दो सौ लोग। बीस हज़ार रुपये... मुकेश ने अपने जीजा को बेचकर कमाए थे।",
+   "style": "cold, calculating, disgusted"
+  },
+  {
+   "id": "69",
+   "who": "narrator",
+   "text": "वो शाम... जन्मदिन की शाम थी। अब हम वहीं हैं, जहाँ से कहानी शुरू हुई थी।",
+   "style": "quiet, circular, emotional"
+  },
+  {
+   "id": "70",
+   "who": "narrator",
+   "text": "भीड़ फिर घर पर थी। पूरे तीन सौ लोग। खिड़की में छोटू... केक के सामने, चुप।",
+   "style": "sad, slow"
+  },
+  {
+   "id": "71",
+   "who": "chhotu",
+   "text": "मम्मी... पापा ने पक्का बोला था।",
+   "style": "six year old Indian boy, about to cry, tiny voice"
+  },
+  {
+   "id": "72",
+   "who": "narrator",
+   "text": "दिनेश ने फ़ोन निकाला। और उसी आदमी को मिलाया... जिसने उसे बेचा था।",
+   "style": "tension rising, a plan"
+  },
+  {
+   "id": "73",
+   "who": "dinesh",
+   "text": "मुकेश, मैं मैदान में हूँ। पैसे आ गए हैं! पर... किसी को बताना मत।",
+   "style": "acting excited, secret, a hidden smile"
+  },
+  {
+   "id": "74",
+   "who": "narrator",
+   "text": "बस दो मिनट लगे।",
+   "style": "dry, amused"
+  },
+  {
+   "id": "75",
+   "who": "man",
+   "text": "मैदान में! पैसे आ गए! भागो!",
+   "style": "shouting crowd leader, excited, running"
+  },
+  {
+   "id": "76",
+   "who": "narrator",
+   "text": "पूरी गली ख़ाली। और मैदान में, तीन सौ लोगों के बीच... अकेला मुकेश।",
+   "style": "triumphant, funny"
+  },
+  {
+   "id": "77",
+   "who": "mukesh",
+   "text": "अरे भाई, मेरे पास कुछ नहीं है! जीजाजी! बचाओ!",
+   "style": "panicking comic man, yelling for help"
+  },
+  {
+   "id": "78",
+   "who": "chhotu",
+   "text": "पापा! आप आ गए!",
+   "style": "six year old Indian boy, bursting with joy"
+  },
+  {
+   "id": "79",
+   "who": "narrator",
+   "text": "उस रात, घर का चूल्हा फिर जला। खाना पापा ने बनाया था। वादा... पूरा हुआ।",
+   "style": "warm, moved, slow"
+  },
+  {
+   "id": "80",
+   "who": "narrator",
+   "text": "कुछ हफ़्ते बाद पैसे आए। दिनेश ने ज़्यादातर बैंक में बंद कर दिए। और ऑटो लेकर निकल पड़ा।",
+   "style": "light, fresh start"
+  },
+  {
+   "id": "81",
+   "who": "man",
+   "text": "आपसे कैसा किराया? आप तो करोड़पति हो!",
+   "style": "laughing cheeky passenger"
+  },
+  {
+   "id": "82",
+   "who": "narrator",
+   "text": "पहली सवारी बिना पैसे दिए उतर गई। दूसरी भी। तीसरी भी। शाम को डायरी में लिखा... कमाई, शून्य रुपये।",
+   "style": "funny then sad, slow"
+  },
+  {
+   "id": "83",
+   "who": "narrator",
+   "text": "तो उसने ऑटो भाई को दे दिया... और लॉटरी की दुकान खोल ली। फिर वही लाइन लगी!",
+   "style": "playful, surprising"
+  },
+  {
+   "id": "84",
+   "who": "narrator",
+   "text": "पर इस बार... लाइन पैसे माँग नहीं, दे रही थी!",
+   "style": "laughing, delighted twist"
+  },
+  {
+   "id": "85",
+   "who": "narrator",
+   "text": "और एक शाम, उसी लाइन के आख़िर में... वही बाबा। मुट्ठी अब भी बंद।",
+   "style": "hushed, everything stops"
+  },
+  {
+   "id": "86",
+   "who": "dinesh",
+   "text": "बाबा... आपको कितने चाहिए?",
+   "style": "gentle, tired, kind"
+  },
+  {
+   "id": "87",
+   "who": "narrator",
+   "text": "बाबा ने मुट्ठी खोली। उसमें थे... बीस रुपये।",
+   "style": "very soft, slow, emotional"
+  },
+  {
+   "id": "88",
+   "who": "baba",
+   "text": "बेटा, उस दिन का किराया बाक़ी था।",
+   "style": "very old village man, frail, dignified, gentle"
+  },
+  {
+   "id": "89",
+   "who": "dinesh",
+   "text": "बाबा... मेरे पास पच्चीस करोड़ हैं।",
+   "style": "voice breaking, moved"
+  },
+  {
+   "id": "90",
+   "who": "baba",
+   "text": "वो तेरी क़िस्मत है, बेटा। ये... तेरी मेहनत है।",
+   "style": "very old village man, wise, loving, slow"
+  },
+  {
+   "id": "91",
+   "who": "narrator",
+   "text": "सैकड़ों लोगों की उस लाइन में... सिर्फ़ एक आदमी, लेने नहीं, लौटाने आया था।",
+   "style": "deeply moved, slow"
+  },
+  {
+   "id": "92",
+   "who": "narrator",
+   "text": "दिनेश ने डायरी खोली। \"सवारी, बीस रुपये बाक़ी।\" और आज... उसने वो लाइन काट दी।",
+   "style": "tender, closing a circle"
+  },
+  {
+   "id": "93",
+   "who": "chhotu",
+   "text": "पापा, अब हम अमीर हैं?",
+   "style": "six year old Indian boy, sleepy, curious"
+  },
+  {
+   "id": "94",
+   "who": "dinesh",
+   "text": "हाँ बेटा। आज... मैं घर पर हूँ।",
+   "style": "deep contented father, soft smile"
+  },
+  {
+   "id": "95",
+   "who": "narrator",
+   "text": "अब सच क्या है? सितंबर दो हज़ार बाईस, केरल। एक ऑटो चालक ने सच में... पच्चीस करोड़ की लॉटरी जीती थी।",
+   "style": "clear honest documentary tone"
+  },
+  {
+   "id": "96",
+   "who": "narrator",
+   "text": "टैक्स का कटना, घर छोड़कर छुपना, मुँह ढककर निकलना, सवारियों का किराया न देना, और अपनी लॉटरी की दुकान... ये सब ख़बरों में दर्ज है।",
+   "style": "clear documentary tone, listing facts"
+  },
+  {
+   "id": "97",
+   "who": "narrator",
+   "text": "जीतने के कुछ ही दिन बाद उसने कहा था... काश, पहला इनाम न मिला होता।",
+   "style": "quiet, thoughtful"
+  },
+  {
+   "id": "98",
+   "who": "narrator",
+   "text": "डायरी, जन्मदिन, जाल, मुकेश और बाबा... ये हमारी कल्पना है।",
+   "style": "honest, light"
+  },
+  {
+   "id": "99",
+   "who": "narrator",
+   "text": "और याद रखिए। लाखों टिकट बिके... पहला इनाम सिर्फ़ एक को मिला। लॉटरी कमाई का रास्ता नहीं है।",
+   "style": "firm, caring advice"
+  },
+  {
+   "id": "100",
+   "who": "narrator",
+   "text": "अब आप बताइए। इतना बड़ा इनाम निकले तो नाम... बताओगे, या छुपाओगे? कमेंट में एक शब्द लिखिए।",
+   "style": "friendly, inviting"
+  },
+  {
+   "id": "101",
+   "who": "narrator",
+   "text": "और अगर किसी के बीस रुपये आप पर बाक़ी हैं... तो आज ही लौटा दीजिए।",
+   "style": "warm, sincere, closing smile"
+  }
+ ],
+ "takes": [
+  {
+   "who": "dinesh",
+   "voice": "Achird",
+   "name": "dinesh"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "9",
+    "10",
+    "12",
+    "13",
+    "16",
+    "18",
+    "19",
+    "23",
+    "25",
+    "27",
+    "28",
+    "30",
+    "33",
+    "34"
+   ],
+   "name": "n1"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "40",
+    "42",
+    "43",
+    "44",
+    "48",
+    "49",
+    "50",
+    "53",
+    "54",
+    "55",
+    "56",
+    "58",
+    "59",
+    "63",
+    "64",
+    "66",
+    "68",
+    "69",
+    "70",
+    "72"
+   ],
+   "name": "n2"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "74",
+    "76",
+    "79",
+    "80",
+    "82",
+    "83",
+    "84",
+    "85",
+    "87",
+    "91",
+    "92",
+    "95",
+    "96",
+    "97",
+    "98",
+    "99",
+    "100",
+    "101"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "seth",
+   "voice": "Algenib",
+   "name": "seth"
+  },
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu"
+  },
+  {
+   "who": "chhotu",
+   "voice": "Leda",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "chhotu"
+  },
+  {
+   "who": "suman",
+   "voice": "Sulafat",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "suman"
+  },
+  {
+   "who": "mukesh",
+   "voice": "Sadachbia",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "mukesh"
+  },
+  {
+   "who": "baba",
+   "voice": "Enceladus",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "baba"
+  },
+  {
+   "who": "man",
+   "voice": "Fenrir",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "man"
+  },
+  {
+   "who": "woman",
+   "voice": "Gacrux",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "woman"
+  },
+  {
+   "who": "neighbour",
+   "voice": "Alnilam",
+   "model": "gemini-3.8-flash-lite-tts",
+   "name": "neighbour"
+  }
+ ]
+}

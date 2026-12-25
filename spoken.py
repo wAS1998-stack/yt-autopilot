@@ -31,7 +31,8 @@ road=रोड table=टेबल staff=स्टाफ़ gas=गैस manager
 Truck=ट्रक jam=जाम Jam=जाम inspector=इंस्पेक्टर Inspector=इंस्पेक्टर buses=बसें Crane=क्रेन crane=क्रेन Airport=एयरपोर्ट airport=एयरपोर्ट canteen=कैंटीन Line=लाइन photo=फ़ोटो bank=बैंक
 notice=नोटिस Boarding=बोर्डिंग boarding=बोर्डिंग pass=पास China=चीन
 Case=केस case=केस Acting=एक्टिंग call=कॉल Call=कॉल Pintu=पिंटू jacket=जैकेट boss=बॉस Boss=बॉस investment=इन्वेस्टमेंट minute=मिनट Phone=फ़ोन message=मैसेज loan=लोन calculator=कैलकुलेटर
-record=रिकॉर्ड recording=रिकॉर्डिंग Ticket=टिकट ticket=टिकट gate=गेट Kanpur=कानपुर cyber=साइबर Comment=कमेंट hacker=हैकर Line=लाइन""".split())
+record=रिकॉर्ड recording=रिकॉर्डिंग Ticket=टिकट ticket=टिकट gate=गेट Kanpur=कानपुर cyber=साइबर Comment=कमेंट hacker=हैकर Line=लाइन auto=ऑटो Auto=ऑटो diary=डायरी Diary=डायरी Cook=कुक lottery=लॉटरी Lottery=लॉटरी zero=ज़ीरो Mukesh=मुकेश Selfie=सेल्फ़ी camera=कैमरा tax=टैक्स Tax=टैक्स operation=ऑपरेशन business=बिज़नेस
+station=स्टेशन Station=स्टेशन godown=गोदाम Godown=गोदाम cake=केक September=सितंबर Kerala=केरल""".split())
 
 
 def number(n):
