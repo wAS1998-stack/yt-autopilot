@@ -95,7 +95,7 @@ def dots(c, t, u, z):
 
 @shot(25, "66")
 def c25b(c, t, u, d):
-    dots(c, t, u, mix(1.0, 5.2, ez(t, T(25, "पहला") - .3, T(25, "इसी") + .2)))
+    dots(c, t, u, (1 + .045 * u) * mix(1.0, 5.0, ez(t, T(25, "पहला") - .3, T(25, "इसी") + .2)))
     if t < T(25, "पहला"):
         word(c, txt("66,00,000+ ticket", 170, "#ffffff", "#140a06", 18), 960, 480, pop(u, .05))
     else:
@@ -114,9 +114,9 @@ def c26(c, t, u, d):
 def c27(c, t, u, d):                                            # no room for so many zeros
     loc(c, "5:kitchen", 960, 560, 1.25, None, 0, 12, .7)
     a = T(27, "25")
-    page(c, 900, 580, 1.08, (("सवारी, station", "+₹60", 0), ("एक सवारी", "₹20 बाक़ी", 0), ("आज की कमाई", "", T(27, "उस") - .1)), t, -2)
+    k_ = mix(1.02, 1.12, u / d); page(c, 900, 580, k_, (("सवारी, station", "+₹60", 0), ("एक सवारी", "₹20 बाक़ी", 0), ("आज की कमाई", "", T(27, "उस") - .1)), t, -2)
     if t > a:
-        c.save(); c.translate(900, 580); c.rotate(math.radians(-2)); c.scale(1.08, 1.08)
+        c.save(); c.translate(900, 580); c.rotate(math.radians(-2)); c.scale(k_, k_)
         for i, s in enumerate("₹25,00,00,000"):
             word(c, txt(s, 96, "#0f5a30", "#ffffff", 7), 104 + 56 * i + (6 if i > 6 else 0), -120 + (0 if i < 7 else 5 * (i - 6) ** 1.35), pop(t, a + .06 * i), 0 if i < 7 else 5 * (i - 6))
         c.restore()

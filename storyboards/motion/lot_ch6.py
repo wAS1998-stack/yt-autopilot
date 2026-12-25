@@ -300,7 +300,7 @@ def g66_(c, t, u, d):                                           # and there they
     def go():
         for r, (y, k, n, dx) in enumerate(((700, .62, 17, 118), (800, .82, 13, 156), (930, 1.05, 10, 200))):
             line_up(c, t, n, -120 + 40 * r, dx, y, k, r % 2 == 1, r, SUN if r else (.9, .5, .3, .15), 7)
-    loc(c, "5:mela", mix(500, 960, q), mix(470, 580, q), mix(2.0, 1.03, q), go if t > a - .4 else None)
+    loc(c, "5:mela", mix(470 + 60 * u, 960, q), mix(470, 580, q), mix(2.0, 1.03, q), go if t > a - .4 else None)
     if t > a:
         flash(c, t - a, .5); word(c, txt("पूरी भीड़!", 230, "#ffffff", "#7a1010", 20), 960, 200, pop(t, a))
 
@@ -419,10 +419,10 @@ def h76b(c, t, u, d):
 def h77(c, t, u, d):
     def go():
         ring_of(c, t)
-        man(c, MUK, 960, 1230, 1.45, t, "fear", Q.shrug(t, lv(t)), say=77, col=(.35, .15, .10, .12), sweat=3, head=5 * math.sin(t * 7))
+        man(c, MUK, 960, 1230, 1.45, t, "fear", Q.head_both(MUK, t), say=77, col=(.35, .15, .10, .12), sweat=3, head=5 * math.sin(t * 7))
     loc(c, "5:mela", 960, 580, 1.08 + .05 * lv(t), go, 0, 2)
     backs(c, t, 1260, .95, 3, (.10, .04, .06, .72), amp=22)
-    word(c, txt("बचाओ!", 210, "#ffffff", "#7a1010", 19), 1530, 190, pop(t, T(77, "बचाओ!")), 6)
+    word(c, txt("बचाओ!", 160, "#ffffff", "#7a1010", 16), 1610, 150, pop(t, T(77, "बचाओ!")), 6)
 
 
 @shot(78)
