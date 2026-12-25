@@ -274,9 +274,9 @@ def e58(c, t, u, d):
 
 @shot(58, "बस एक")
 def e58b(c, t, u, d):
-    loc(c, "g_room", 960, 560, 1.2, None, 0, 10, .7)
+    loc(c, "g_room", mix(930, 990, u / d), 560, mix(1.16, 1.26, u / d), None, 0, 10, .7)
     p = T(58, "police") - .75
-    plan(c, 960, 540, 1.18 * pop(u, 0), 2, 3 if t > p else 2, ez(t, p, p + .6) if t > p else ez(u, .1, .7), -1)
+    plan(c, 960, 540, 1.14 * pop(u, 0) * mix(1, 1.06, u / d), 2, 3 if t > p else 2, ez(t, p, p + .6) if t > p else ez(u, .1, .7), -1.6 + 1.2 * u / d)
 
 
 @shot(59)

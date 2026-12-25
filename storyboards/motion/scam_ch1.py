@@ -191,9 +191,9 @@ def b14c(c, t, u, d):
 
 @shot(15)
 def b15(c, t, u, d):                                            # the last money of the house
-    loc(c, "m_home", 960, 560, 1.35, None, 0, 9, .7)
-    k = pop(u, .05)
-    c.save(); c.translate(960, 640); c.scale(1.15 * k + .01, 1.15 * k + .01)
+    loc(c, "m_home", mix(930, 990, u / d), 560, mix(1.30, 1.42, u / d), None, 0, 9, .7)
+    k = pop(u, .05) * mix(1, 1.10, u / d)
+    c.save(); c.translate(960, 640); c.rotate(.012 * math.sin(t * 1.6)); c.scale(1.15 * k + .01, 1.15 * k + .01)
     box(c, -330, -40, 660, 270, 18, (.30, .40, .46), INK, 8); box(c, -350, -250, 700, 60, 18, (.36, .47, .54), INK, 8); c.rectangle(-300, -190, 600, 150); c.set_source_rgb(.12, .15, .18); c.fill()
     notes(c, -120, -50, .95, 6); notes(c, 150, -46, .95, 6); box(c, -330, -10, 660, 240, 18, (.30, .40, .46), INK, 8); box(c, -40, 60, 80, 70, 8, (.80, .64, .24), INK, 6); c.restore()
     tag(c, "घर में बस ₹16,000", 960, 210, pop(t, T(15, "16,000")))

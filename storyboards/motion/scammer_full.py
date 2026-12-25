@@ -57,7 +57,7 @@ def ph(who, t):
 
 
 def half(c, left, f):
-    c.save(); c.rectangle(0 if left else 962, 0, 958, 1080); c.clip(); f(); c.restore()
+    c.save(); c.rectangle(-60 if left else 962, -60, 1018, 1200); c.clip(); f(); c.restore()
 
 
 def crackline(c, t, k=1.0):
