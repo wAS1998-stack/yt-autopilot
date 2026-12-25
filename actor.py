@@ -389,6 +389,9 @@ class Actor(P.Puppet):
                 c.scale(-1, 1)
             c.scale(C["head_k"], C["head_k"])
             self._p(c, "neck", J["neck"]) if name == "neck" else self.head(c, p.get("face", {}))
+            if name == "face" and p.get("hat"):                  # a hat moves with the head; it is drawn in the places of the drawing sheet
+                c.translate(-J["neck"][0], -J["neck"][1])
+                p["hat"](c)
             c.restore()
         c.save()
         for z in C["collar"]:

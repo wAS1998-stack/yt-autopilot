@@ -1,4 +1,6 @@
 """The slow truck driver's own people and things."""
+import cairocffi as cairo
+
 from figcut import cuts, pairs
 from stage import A
 
@@ -32,3 +34,21 @@ CAB, WHEEL_, BED, COVER, MACHINE, CUTOPEN = cuts("truck", "truck", [(724, 26, 13
 EPOLE, GOAT, CHAIR_, CAKE1, JEEP, SHOE_H, SHOE, COOKER, RADIO_, THALI, HELMET, GIRDER, BRICKS_, TORCH_, ANT, SHOEBOX, CLIP_ = cuts("truck", "things", [
     (104, 32, 388, 889), (660, 254, 737, 655), (1549, 331, 407, 597), (2136, 291, 437, 619), (2650, 298, 1130, 627), (119, 1044, 191, 497), (506, 1380, 236, 146), (884, 1109, 724, 461), (1746, 1037, 410, 477), (2393, 1210, 667, 326), (3238, 1160, 490, 355),
     (67, 1766, 936, 242), (1099, 1687, 453, 381), (1646, 1718, 554, 344), (2309, 1777, 282, 249), (2752, 1653, 485, 445), (3332, 1651, 441, 443)], True, .5, part=.02)
+
+
+def _open_helmet(s):
+    """Take away the dark inside of the helmet, so that the hair shows under it."""
+    c = cairo.Context(s)
+    P_ = [(8, 246), (60, 250), (120, 258), (180, 272), (226, 290), (266, 309), (296, 323), (300, 364), (0, 364)]
+    c.set_operator(cairo.OPERATOR_DEST_OUT); c.move_to(*P_[0])
+    for x, y in P_[1:]:
+        c.line_to(x, y)
+    c.close_path(); c.set_source_rgba(0, 0, 0, 1); c.fill()
+    c.set_operator(cairo.OPERATOR_OVER); c.move_to(10, 245)
+    for x, y in P_[1:7]:
+        c.line_to(x, y - 1)
+    c.set_source_rgb(.07, .05, .05); c.set_line_width(5); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke(); s.flush()
+    return s
+
+
+HELMET = _open_helmet(HELMET)

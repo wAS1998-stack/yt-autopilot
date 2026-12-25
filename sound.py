@@ -396,6 +396,98 @@ MADE = {"trainrun": _trainrun, "trainhorn": _trainhorn, "stationbell": _stationb
 
 
 # ---------------------------------------------------------------- places
+
+
+def _diesel(d=10.0):                                 # a very heavy truck that crawls: slow deep pulses under a thin turbo
+    t = T(d)
+    f = 15.5 * (1 + .05 * np.sin(2 * np.pi * .13 * t) + .012 * np.sin(2 * np.pi * 1.7 * t))
+    ph = np.cumsum(f) / SR
+    q = ph % 1
+    j = (np.floor(ph).astype(int) * 7919 % 11) / 11
+    puff = np.exp(-q * 5) * (.8 + .4 * j)
+    low = flt(puff * np.sin(2 * np.pi * 46 * t) * 1.3 + puff * flt(noise(len(t), 41), 50, 420) * 2.4, 32, 700)
+    turbo = np.sin(2 * np.pi * np.cumsum(1450 * (1 + .03 * np.sin(2 * np.pi * .13 * t))) / SR) * .018
+    tyre = flt(noise(len(t), 42), 200, 900) * .10 * (.6 + .4 * np.sin(2 * np.pi * .9 * t))
+    return low + turbo + tyre
+
+
+def _airbrake():                                     # the long hiss of an air brake
+    t = T(1.5)
+    e = np.minimum(1, t / .012) * np.exp(-t * 3.4)
+    x = flt(noise(len(t), 43), 1600, 9000) * e
+    k = T(.09)
+    x[:len(k)] += flt(noise(len(k), 44), 120, 900) * np.exp(-k * 50) * 1.4
+    return room(x, .2, .5)
+
+
+def _goat():                                         # a short, shaky bleat
+    t = T(.95)
+    f = 520 * (1 + .05 * np.sin(2 * np.pi * 9.5 * t)) * (1 - .16 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    v = sum(np.sin(ph * k) / k ** .7 for k in range(1, 14))
+    a = np.minimum(1, t / .05) * np.minimum(1, (.95 - t) / .18) * (.55 + .45 * np.abs(np.sin(2 * np.pi * 9.5 * t)))
+    y = flt(v, 700, 1500) * 1.2 + flt(v, 2100, 3300) * .7 + flt(noise(len(t), 45), 1500, 4000) * .10
+    return room(y * a, .15, .4)
+
+
+def _cooker():                                       # the whistle of a pressure cooker
+    t = T(2.3)
+    u = np.clip(t / .5, 0, 1)
+    e = np.where(t < .5, .25 * u, np.minimum(1, .25 + (t - .5) / .10)) * np.minimum(1, (2.3 - t) / .35)
+    hiss = flt(noise(len(t), 46), 2600, 10000) * e
+    f = 2350 * (1 + .05 * np.clip((t - .5) / .3, 0, 1) + .006 * np.sin(2 * np.pi * 27 * t))
+    w = np.sin(2 * np.pi * np.cumsum(f) / SR) * .5 + np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR) * .12
+    return room(hiss * .8 + w * np.clip((t - .55) / .15, 0, 1) * np.minimum(1, (2.3 - t) / .45), .2, .5)
+
+
+def _shutterup():                                    # a rolling shutter goes up: a quick rattle of slats
+    t = T(1.35)
+    x = np.zeros(len(t), np.float32)
+    b, k = .02, 0
+    while b < 1.15:
+        q = T(.07)
+        s = (flt(noise(len(q), 50 + k), 700, 5200) + .5 * np.sin(2 * np.pi * (410 + 37 * (k % 5)) * q)) * np.exp(-q * 70)
+        a = int(b * SR)
+        x[a:a + len(s)] += s * (.6 + .4 * ((k * 7) % 5) / 5)
+        b += .034 + .012 * ((k * 3) % 4) / 4
+        k += 1
+    x += flt(noise(len(t), 48), 180, 700) * .25 * np.minimum(1, t / .1) * np.minimum(1, (1.35 - t) / .2)
+    h = T(.25)
+    a = int(1.08 * SR)
+    x[a:a + len(h)] += (np.sin(2 * np.pi * 150 * h) + flt(noise(len(h), 49), 300, 2400))[:len(x) - a] * np.exp(-h * 22)[:len(x) - a] * 1.2
+    return room(x, .25, .6)
+
+
+def _squeak():                                       # one step of a small squeaking shoe
+    t = T(.17)
+    f = 1150 + 900 * np.sin(np.pi * t / .17)
+    w = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    return room((w + .35 * np.sign(w) * .4) * np.sin(np.pi * t / .17) ** .6, .12, .3)
+
+
+def _groan():                                        # iron and old stone complain under a load
+    t = T(2.6)
+    e = np.sin(np.pi * np.clip(t / 2.6, 0, 1)) ** .7
+    f = 96 * (1 + .10 * np.sin(2 * np.pi * .8 * t) + .05 * np.sin(2 * np.pi * 2.3 * t + 1))
+    ph = np.cumsum(f) / SR
+    stick = np.exp(-(ph % 1) * 9)
+    x = flt(stick, 90, 900) * .9 + flt(stick * noise(len(t), 51), 300, 2200) * .5
+    return room(x * e * (.6 + .4 * np.sin(2 * np.pi * 3.1 * t) ** 2), .5, 1.2)
+
+
+def _radionoise():                                   # an old radio looks for its station
+    t = T(2.8)
+    x = flt(noise(len(t), 52), 500, 5200) * (.45 + .3 * np.sin(2 * np.pi * 1.3 * t) ** 2)
+    c = flt((np.random.default_rng(5).random(len(t)) > .9994).astype(np.float32) * 6, 700, 6000)
+    f = 900 + 700 * np.sin(2 * np.pi * .55 * t) * np.exp(-t * .5)
+    w = np.sin(2 * np.pi * np.cumsum(f) / SR) * .16 * np.exp(-t * 1.1)
+    return (x + c + w) * np.minimum(1, t / .05) * np.minimum(1, (2.8 - t) / .5)
+
+
+
+MADE.update({"radionoise": _radionoise, "diesel": _diesel, "airbrake": _airbrake, "goat": _goat, "cooker": _cooker, "shutterup": _shutterup, "squeak": _squeak, "groan": _groan})
+
+
 def loop(x, n, xf=.6):
     x = np.asarray(x, np.float32)
     k = min(int(xf * SR), len(x) // 3)
