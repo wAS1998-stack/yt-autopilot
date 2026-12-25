@@ -1,0 +1,711 @@
+{
+ "models": true,
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "narrator",
+   "text": "उन्नीस सौ अड़तालीस। उड़ते हुए जहाज़ का दरवाज़ा खुलता है। और एक लकड़ी का डिब्बा... नीचे गिरा दिया जाता है।",
+   "style": "low, gripping, a true mystery begins"
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "पैराशूट खुलता है। और डिब्बे के अंदर से... दो आँखें बाहर झाँकती हैं।",
+   "style": "hushed, curious, a small smile"
+  },
+  {
+   "id": "3",
+   "who": "narrator",
+   "text": "डिब्बे में सामान नहीं था। दो ज़िंदा जानवर थे।",
+   "style": "reveal, amazed"
+  },
+  {
+   "id": "4",
+   "who": "narrator",
+   "text": "ऐसे छिहत्तर जानवर... आसमान से उतारे गए।",
+   "style": "big, slow, impressive"
+  },
+  {
+   "id": "5",
+   "who": "narrator",
+   "text": "और उनमें जो सबसे बूढ़ा था... वो तो आख़िर में ख़ुद ही डिब्बे में जाकर बैठने लगा!",
+   "style": "amused, delighted, building to a laugh"
+  },
+  {
+   "id": "6",
+   "who": "seth",
+   "text": "झूठ! सरासर झूठ! जानवर... पैराशूट से?",
+   "style": "loud disbelieving rich man, scoffing"
+  },
+  {
+   "id": "7",
+   "who": "golu",
+   "text": "सेठ जी, सच है। इसकी तो पूरी रिपोर्ट छपी है!",
+   "style": "young funny man, excited, insisting"
+  },
+  {
+   "id": "8",
+   "who": "seth",
+   "text": "अगर सच निकला... तो आज की चाय मेरी तरफ़ से!",
+   "style": "proud, making a bet, grinning"
+  },
+  {
+   "id": "9",
+   "who": "golu",
+   "text": "और पूरी कहानी सुनकर आप ख़ुद न रोए... तो चाय मेरी तरफ़ से।",
+   "style": "young man, sly, confident, playful dare"
+  },
+  {
+   "id": "10",
+   "who": "narrator",
+   "text": "अमेरिका का एक पहाड़ी राज्य। और वहाँ का सबसे ज़िद्दी जानवर... बीवर।",
+   "style": "warm storyteller, introducing a hero"
+  },
+  {
+   "id": "11",
+   "who": "narrator",
+   "text": "नाक से पूँछ तक एक मीटर का। और दाँत इतने तेज़, कि पूरा पेड़ काटकर गिरा दे!",
+   "style": "playful, impressed"
+  },
+  {
+   "id": "12",
+   "who": "narrator",
+   "text": "उन्हीं पेड़ों से वो नदी पर बाँध बनाता है। और बाँध के बीच... अपना घर।",
+   "style": "fascinated, gentle, teaching"
+  },
+  {
+   "id": "13",
+   "who": "narrator",
+   "text": "दिक़्क़त ये थी कि लोग भी वहीं घर बनाने लगे। और बीवर ने उनके बग़ीचे साफ़ कर दिए!",
+   "style": "trouble starts, comic"
+  },
+  {
+   "id": "14",
+   "who": "man",
+   "text": "मेरे सेब के पेड़! एक ही रात में! या तो ये रहेंगे... या मैं!",
+   "style": "old farmer, furious, shouting"
+  },
+  {
+   "id": "15",
+   "who": "narrator",
+   "text": "किसान ग़ुस्से में था। और सामने खड़ा था... अफ़सर हैरी। जेब में रस्सी, गाड़ी में कबाड़। लोग उसे कहते थे... कबाड़ी अफ़सर।",
+   "style": "light, affectionate, introducing a funny hero"
+  },
+  {
+   "id": "16",
+   "who": "harry",
+   "text": "रुकिए। पहले मेरे साथ एक जगह चलिए।",
+   "style": "calm kind officer, soft, sure of himself"
+  },
+  {
+   "id": "17",
+   "who": "narrator",
+   "text": "हैरी उसे दो नदियाँ दिखाने ले गया। पहली... सूखी। पत्थर ही पत्थर।",
+   "style": "slow, dry, empty"
+  },
+  {
+   "id": "18",
+   "who": "narrator",
+   "text": "दूसरी में पानी था, मछलियाँ थीं, चिड़ियाँ थीं। और बीच में... बीवर का बाँध।",
+   "style": "wonder, life returning, warm"
+  },
+  {
+   "id": "19",
+   "who": "harry",
+   "text": "जहाँ ये रहता है, वहाँ पानी रुकता है। ये मुसीबत नहीं है... बस ग़लत पते पर है।",
+   "style": "gentle officer, wise, a small smile"
+  },
+  {
+   "id": "20",
+   "who": "narrator",
+   "text": "तो सही पता कहाँ था? दूर... पहाड़ों के पीछे एक वादी। ख़ाली, सूखती हुई। पर वहाँ तक... कोई सड़क नहीं जाती थी।",
+   "style": "quest begins, slow, then a problem"
+  },
+  {
+   "id": "21",
+   "who": "narrator",
+   "text": "तरीक़ा एक ही था। पहले ट्रक, फिर घोड़े और खच्चर। और कई दिन का पहाड़ी रास्ता।",
+   "style": "matter of fact, tired road ahead"
+  },
+  {
+   "id": "22",
+   "who": "narrator",
+   "text": "पर बीवर पानी का जानवर है। धूप में, बिना पानी के... वो घंटों में बीमार पड़ने लगता है।",
+   "style": "worried, serious"
+  },
+  {
+   "id": "23",
+   "who": "narrator",
+   "text": "ऊपर से खच्चर! पीठ पर हिलता डिब्बा, अंदर से अजीब आवाज़ें... खच्चर बिदक गए!",
+   "style": "fast, comic chaos"
+  },
+  {
+   "id": "24",
+   "who": "narrator",
+   "text": "डिब्बे कहीं, खच्चर कहीं, और हैरी... झाड़ी में।",
+   "style": "dry humour, perfect comic pause"
+  },
+  {
+   "id": "25",
+   "who": "narrator",
+   "text": "कई बीवर उस सफ़र में बच नहीं पाए। जिस रास्ते पर सबको भरोसा था... वही सबसे ख़तरनाक निकला।",
+   "style": "quiet, sad, respectful"
+  },
+  {
+   "id": "26",
+   "who": "harry",
+   "text": "ऐसे नहीं चलेगा। कोई और रास्ता चाहिए... जो धूप से तेज़ हो।",
+   "style": "tired officer, determined, thinking aloud"
+  },
+  {
+   "id": "27",
+   "who": "boss",
+   "text": "पहाड़ों में सर्दी जल्दी आती है, हैरी। उसके बाद ये घर भी नहीं बना पाएँगे।",
+   "style": "stern office boss, warning, a deadline"
+  },
+  {
+   "id": "28",
+   "who": "narrator",
+   "text": "हैरी गोदाम में बैठा था, अपने कबाड़ के बीच। और तभी... ऊपर की अलमारी से कुछ गिरा। सीधा उसके सिर पर!",
+   "style": "quiet, then a sudden comic bump"
+  },
+  {
+   "id": "29",
+   "who": "narrator",
+   "text": "एक बड़ा सा, पुराना कपड़ा। युद्ध का बचा हुआ... पैराशूट।",
+   "style": "curious, then a spark of discovery"
+  },
+  {
+   "id": "30",
+   "who": "harry",
+   "text": "जो सिपाही को उतार सकता है... वो बीवर को क्यों नहीं?",
+   "style": "officer whispering, a mad idea is born, thrilled"
+  },
+  {
+   "id": "31",
+   "who": "narrator",
+   "text": "अगले दिन ऑफ़िस में उसने अपनी बात रखी। पूरे दस सेकंड... सन्नाटा।",
+   "style": "awkward silence, comic"
+  },
+  {
+   "id": "32",
+   "who": "boss",
+   "text": "हैरी... तुम बीवर को... पायलट बनाओगे?!",
+   "style": "office boss, stunned, almost laughing"
+  },
+  {
+   "id": "33",
+   "who": "narrator",
+   "text": "सब हँस पड़े। हैरी ने बस एक काग़ज़ आगे किया।",
+   "style": "laughter dies down, confident"
+  },
+  {
+   "id": "34",
+   "who": "narrator",
+   "text": "चार बीवर का पूरा ख़र्च। डिब्बे, दो डॉलर। पैराशूट, सोलह डॉलर। जहाज़, बारह डॉलर। कुल... तीस डॉलर।",
+   "style": "clear, counting, crisp"
+  },
+  {
+   "id": "35",
+   "who": "narrator",
+   "text": "यानी एक बीवर का हवाई टिकट... सिर्फ़ साढ़े सात डॉलर!",
+   "style": "amused, punchline"
+  },
+  {
+   "id": "36",
+   "who": "boss",
+   "text": "ठीक है। पर पहले साबित करो... कि एक भी जानवर को चोट नहीं लगेगी।",
+   "style": "stern boss, giving in, one condition"
+  },
+  {
+   "id": "37",
+   "who": "narrator",
+   "text": "अब सवाल था डिब्बे का। ज़मीन पर उतरकर... उसे खोलेगा कौन? वहाँ तो कोई इंसान था ही नहीं!",
+   "style": "puzzle, intrigued"
+  },
+  {
+   "id": "38",
+   "who": "narrator",
+   "text": "हैरी को ज़बरदस्त आइडिया आया। डिब्बे के दोनों सिरे... बीवर के पसंदीदा पेड़ की टहनियों से बना दो!",
+   "style": "excited, clever"
+  },
+  {
+   "id": "39",
+   "who": "harry",
+   "text": "उतरेगा, भूख लगेगी, दीवार खाएगा... और बाहर! डिब्बा भी, नाश्ता भी!",
+   "style": "officer, proud inventor, laughing with joy"
+  },
+  {
+   "id": "40",
+   "who": "narrator",
+   "text": "सबने ताली बजाई। मसला हल! जहाज़ उड़ा...",
+   "style": "happy, proud, too confident"
+  },
+  {
+   "id": "41",
+   "who": "narrator",
+   "text": "और आधे रास्ते में... कुतर। कुतर। कुतर।",
+   "style": "whisper, comic suspense, the sound of chewing"
+  },
+  {
+   "id": "42",
+   "who": "man",
+   "text": "हैरी... ये आवाज़ कैसी है?",
+   "style": "nervous pilot, slowly, suspicious"
+  },
+  {
+   "id": "43",
+   "who": "narrator",
+   "text": "बीवर ने नाश्ता... उड़ान में ही शुरू कर दिया था!",
+   "style": "comic reveal, laughing"
+  },
+  {
+   "id": "44",
+   "who": "narrator",
+   "text": "अगले ही पल, एक बीवर पायलट की सीट के पीछे खड़ा था। और उसकी नज़र थी... लकड़ी के हैंडल पर।",
+   "style": "thriller parody, very tense, funny"
+  },
+  {
+   "id": "45",
+   "who": "man",
+   "text": "इसको हटाओ! हटाओ इसको!",
+   "style": "pilot screaming in panic"
+  },
+  {
+   "id": "46",
+   "who": "narrator",
+   "text": "जहाज़ किसी तरह उतरा। आइडिया... फ़ेल। और सर्दी... एक हफ़्ता और पास।",
+   "style": "deflated, then the clock is ticking"
+  },
+  {
+   "id": "47",
+   "who": "narrator",
+   "text": "अब डिब्बा ऐसा चाहिए था, जो हवा में बिलकुल बंद रहे... और ज़मीन छूते ही, ख़ुद खुल जाए।",
+   "style": "puzzle, precise, intrigued"
+  },
+  {
+   "id": "48",
+   "who": "narrator",
+   "text": "हैरी अपने कबाड़ में घुस गया। और निकाली... ट्रक की फटी हुई ट्यूब।",
+   "style": "playful, treasure hunt"
+  },
+  {
+   "id": "49",
+   "who": "narrator",
+   "text": "उसने डिब्बे को सूटकेस की तरह दो हिस्सों में काटा। और बीच में लगा दी... ट्यूब की रबड़।",
+   "style": "explaining a clever trick, clear"
+  },
+  {
+   "id": "50",
+   "who": "narrator",
+   "text": "जब तक डिब्बा रस्सी से लटका है, उसका अपना वज़न उसे बंद रखता है। और ज़मीन छूते ही... रस्सी ढीली, और रबड़ उसे खोल देती है। खटाक!",
+   "style": "teaching, slow and clear, then a sudden snap"
+  },
+  {
+   "id": "51",
+   "who": "narrator",
+   "text": "पहले पत्थर भरकर गिराया। डिब्बा उतरा... और खुल गया!",
+   "style": "tense, then joy"
+  },
+  {
+   "id": "52",
+   "who": "boss",
+   "text": "कमाल है!",
+   "style": "boss, amazed, delighted"
+  },
+  {
+   "id": "53",
+   "who": "narrator",
+   "text": "पर पत्थर ये नहीं बता सकते... कि चोट लगी या नहीं। अब किसी ज़िंदा मुसाफ़िर को... सबसे पहले जाना था।",
+   "style": "serious, holding breath"
+  },
+  {
+   "id": "54",
+   "who": "narrator",
+   "text": "और तब कहानी में आया... जेरी।",
+   "style": "grand entrance of a legend, smiling"
+  },
+  {
+   "id": "55",
+   "who": "narrator",
+   "text": "एक बूढ़ा बीवर। मूँछें सफ़ेद, चाल धीमी, और चेहरे पर हमेशा यही लिखा रहता... \"अब क्या है?\"",
+   "style": "affectionate, dry humour"
+  },
+  {
+   "id": "56",
+   "who": "narrator",
+   "text": "हैरी ने उसे डिब्बे में बिठाया। जहाज़ उड़ा। डिब्बा गिरा। पैराशूट खुला। और... खटाक!",
+   "style": "quick steps, building, snap"
+  },
+  {
+   "id": "57",
+   "who": "narrator",
+   "text": "जेरी बाहर निकला। दो क़दम चला। और सामने खड़े आदमी ने उसे उठाया... और फिर से डिब्बे में!",
+   "style": "comic, surprised"
+  },
+  {
+   "id": "58",
+   "who": "narrator",
+   "text": "ऊपर। नीचे। खटाक। फिर से ऊपर। नीचे। खटाक।",
+   "style": "deadpan repeating rhythm, funny"
+  },
+  {
+   "id": "59",
+   "who": "harry",
+   "text": "बस एक बार और, जेरी। मैं वादा करता हूँ।",
+   "style": "officer, guilty, sweet, pleading"
+  },
+  {
+   "id": "60",
+   "who": "narrator",
+   "text": "हैरी हर बार यही वादा करता। और हर बार... झूठा निकलता।",
+   "style": "light, a little sad"
+  },
+  {
+   "id": "61",
+   "who": "narrator",
+   "text": "फिर एक दिन कुछ ऐसा हुआ, जो किसी ने नहीं सोचा था। डिब्बा उतरा। खुला। जेरी बाहर आया। उसने हैरी को देखा...",
+   "style": "slow, held breath, something is coming"
+  },
+  {
+   "id": "62",
+   "who": "narrator",
+   "text": "एक लंबी साँस ली। और चुपचाप... ख़ुद ही वापस डिब्बे में जाकर बैठ गया।",
+   "style": "tender, funny and touching at once, slow"
+  },
+  {
+   "id": "63",
+   "who": "seth",
+   "text": "हा हा हा! बेचारा! अरे, उसे तो छुट्टी दो!",
+   "style": "rich man laughing loudly, then full of pity"
+  },
+  {
+   "id": "64",
+   "who": "golu",
+   "text": "छुट्टी मिली, सेठ जी। ऐसी छुट्टी... जो किसी बीवर को आज तक नहीं मिली।",
+   "style": "young man, soft, proud, promising"
+  },
+  {
+   "id": "65",
+   "who": "narrator",
+   "text": "अगस्त उन्नीस सौ अड़तालीस। पहली असली उड़ान।",
+   "style": "solemn, big moment"
+  },
+  {
+   "id": "66",
+   "who": "narrator",
+   "text": "चार मुसाफ़िर। तीन जवान मादा... और पहली सीट पर, जेरी।",
+   "style": "proud, smiling"
+  },
+  {
+   "id": "67",
+   "who": "harry",
+   "text": "इस बार वापस नहीं लाऊँगा, दोस्त। इस बार... वादा सच्चा है।",
+   "style": "officer whispering goodbye, moved, sincere"
+  },
+  {
+   "id": "68",
+   "who": "narrator",
+   "text": "नीचे वही ख़ाली वादी। ऊँचाई... पचास मंज़िला इमारत से भी ऊपर।",
+   "style": "vast, tense, looking down"
+  },
+  {
+   "id": "69",
+   "who": "man",
+   "text": "अब!",
+   "style": "pilot, one sharp command"
+  },
+  {
+   "id": "70",
+   "who": "narrator",
+   "text": "डिब्बे उतरे। खटाक! खटाक! तीनों मादा भागीं... सीधी पानी की तरफ़!",
+   "style": "joy, quick, free"
+  },
+  {
+   "id": "71",
+   "who": "narrator",
+   "text": "पर जेरी का डिब्बा... चुप था।",
+   "style": "sudden silence, dread"
+  },
+  {
+   "id": "72",
+   "who": "narrator",
+   "text": "एक मिनट। दो मिनट। पाँच मिनट। हैरी दूरबीन से देख रहा था। हाथ काँप रहे थे।",
+   "style": "unbearable wait, whisper"
+  },
+  {
+   "id": "73",
+   "who": "harry",
+   "text": "निकल आ यार... निकल आ।",
+   "style": "officer, barely a whisper, begging"
+  },
+  {
+   "id": "74",
+   "who": "narrator",
+   "text": "और फिर... डिब्बे के किनारे से, एक बूढ़ी नाक बाहर आई।",
+   "style": "hope, very soft, a smile returns"
+  },
+  {
+   "id": "75",
+   "who": "narrator",
+   "text": "जेरी ने दाएँ देखा। बाएँ देखा। उसे इंतज़ार था... कि अभी कोई आएगा, और उसे फिर से उठा लेगा।",
+   "style": "tender, funny, heart aching"
+  },
+  {
+   "id": "76",
+   "who": "narrator",
+   "text": "पर इस बार... कोई नहीं आया।",
+   "style": "deeply moved, long quiet"
+  },
+  {
+   "id": "77",
+   "who": "narrator",
+   "text": "सामने सिर्फ़ पानी था। जेरी धीरे-धीरे चला... और फिर, दौड़ पड़ा।",
+   "style": "slow, then soaring joy"
+  },
+  {
+   "id": "78",
+   "who": "narrator",
+   "text": "छिहत्तर बीवर उतारे गए। पचहत्तर... सही सलामत पहुँचे। एक... नहीं बच पाया।",
+   "style": "proud, then honest and quiet"
+  },
+  {
+   "id": "79",
+   "who": "narrator",
+   "text": "एक साल बाद हैरी उस वादी में लौटा। पैदल। और जो देखा... उस पर यक़ीन नहीं हुआ।",
+   "style": "quiet, awe is coming"
+  },
+  {
+   "id": "80",
+   "who": "narrator",
+   "text": "बाँध। तालाब। मछलियाँ। हर जगह... बीवर के घर। सूखी वादी... ज़िंदा हो चुकी थी।",
+   "style": "awe, full of life, swelling"
+  },
+  {
+   "id": "81",
+   "who": "narrator",
+   "text": "इस पूरे काम की एक फ़िल्म भी बनी थी। पर वो फ़िल्म... ग़ायब हो गई। पूरे पैंसठ साल के लिए।",
+   "style": "mystery returns"
+  },
+  {
+   "id": "82",
+   "who": "narrator",
+   "text": "सुनने वाले हँसते थे। कौन मानता? बिलकुल सेठ जी की तरह।",
+   "style": "teasing, amused"
+  },
+  {
+   "id": "83",
+   "who": "narrator",
+   "text": "फिर दो हज़ार पंद्रह में वो मिली। उसी डिपार्टमेंट की अलमारी में। कहीं खोई नहीं थी... बस डिब्बे पर, ग़लत नाम लिखा था!",
+   "style": "excited discovery, delighted twist"
+  },
+  {
+   "id": "84",
+   "who": "golu",
+   "text": "देखा सेठ जी? बीवर भी ग़लत पते पर था... और फ़िल्म भी!",
+   "style": "young man, triumphant, laughing"
+  },
+  {
+   "id": "85",
+   "who": "seth",
+   "text": "ठीक है, ठीक है... मान लिया। पर मुझे तो रोना नहीं आया!",
+   "style": "rich man, giving in, stubborn, proud"
+  },
+  {
+   "id": "86",
+   "who": "golu",
+   "text": "रुकिए। आख़िरी हिस्सा बाक़ी है।",
+   "style": "young man, suddenly serious, soft"
+  },
+  {
+   "id": "87",
+   "who": "narrator",
+   "text": "दो हज़ार अठारह। उसी राज्य की एक दूसरी वादी। जंगल में आग लगी। पैंसठ हज़ार एकड़... राख।",
+   "style": "grave, slow, heavy"
+  },
+  {
+   "id": "88",
+   "who": "narrator",
+   "text": "ऊपर से देखो, तो सब कुछ काला। बस बीच में... एक हरी लकीर।",
+   "style": "hushed wonder"
+  },
+  {
+   "id": "89",
+   "who": "narrator",
+   "text": "वो लकीर वहाँ थी... जहाँ बीवर के तालाब थे।",
+   "style": "deeply moved, slow, the heart of the story"
+  },
+  {
+   "id": "90",
+   "who": "narrator",
+   "text": "जिन्हें हमने कभी मुसीबत कहकर भगाया था... वही जानते थे, कि घर कैसे बचाते हैं।",
+   "style": "final truth, tender, slow"
+  },
+  {
+   "id": "91",
+   "who": "seth",
+   "text": "ओए... दो चाय। पैसे... मेरी तरफ़ से।",
+   "style": "rich man, voice breaking, hiding tears"
+  },
+  {
+   "id": "92",
+   "who": "narrator",
+   "text": "अब सच क्या है? उन्नीस सौ अड़तालीस, अमेरिका का आइडाहो राज्य। छिहत्तर बीवर, पैराशूट, टहनियों का डिब्बा, ट्रक की ट्यूब, पचहत्तर का बचना, और पैंसठ साल बाद मिली फ़िल्म... ये सब दर्ज है।",
+   "style": "clear honest documentary tone, listing facts"
+  },
+  {
+   "id": "93",
+   "who": "narrator",
+   "text": "वो बूढ़ा बीवर भी सच्चा था। टीम ने उसे प्यार से नाम दिया था... जेरोनिमो। और हाँ, वो सच में ख़ुद डिब्बे में जाकर बैठने लगा था!",
+   "style": "delighted, sharing a true secret"
+  },
+  {
+   "id": "94",
+   "who": "narrator",
+   "text": "हैरी, जेरी का नाम, किसान, और जहाज़ में खुला घूमता बीवर... ये हमारी कल्पना है। असली टीम ने वो ख़तरा पहले ही पकड़ लिया था।",
+   "style": "honest, light, plain"
+  },
+  {
+   "id": "95",
+   "who": "narrator",
+   "text": "और दो हज़ार अठारह वाली आग दूसरी वादी की थी। वहाँ के बीवर... पैराशूट वाले नहीं थे।",
+   "style": "honest, plain"
+  },
+  {
+   "id": "96",
+   "who": "narrator",
+   "text": "अब आप बताइए। आप अफ़सर होते, तो क्या चुनते? खच्चर... या पैराशूट? कमेंट में एक शब्द लिखिए।",
+   "style": "friendly, inviting"
+  },
+  {
+   "id": "97",
+   "who": "narrator",
+   "text": "और अगली बार कोई आपकी बात को झूठ कहे... तो उसे ये वाली कहानी सुना देना।",
+   "style": "warm, sincere, closing smile"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "10",
+    "11",
+    "12",
+    "13",
+    "15",
+    "17",
+    "18",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "28",
+    "29",
+    "31",
+    "33",
+    "34",
+    "35"
+   ],
+   "name": "n1"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "37",
+    "38",
+    "40",
+    "41",
+    "43",
+    "44",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "60",
+    "61",
+    "62",
+    "65",
+    "66",
+    "68"
+   ],
+   "name": "n2"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "70",
+    "71",
+    "72",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "87",
+    "88",
+    "89",
+    "90",
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "97"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "harry",
+   "voice": "Umbriel",
+   "name": "harry"
+  },
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu",
+   "model": "gemini-3.8-flash-lite-tts"
+  },
+  {
+   "who": "seth",
+   "voice": "Algenib",
+   "name": "seth",
+   "model": "gemini-3.8-flash-lite-tts"
+  },
+  {
+   "who": "boss",
+   "voice": "Alnilam",
+   "name": "boss",
+   "model": "gemini-3.8-flash-lite-tts"
+  },
+  {
+   "who": "man",
+   "voice": "Fenrir",
+   "name": "man",
+   "model": "gemini-3.8-flash-lite-tts"
+  }
+ ]
+}
