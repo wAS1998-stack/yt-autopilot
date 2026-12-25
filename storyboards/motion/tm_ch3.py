@@ -67,7 +67,7 @@ def h54(c, t, u, d):
 @shot(55)
 def h55(c, t, u, d):
     a = T(55, "ये मशीन") - .1
-    moh(c, t, u, d, lambda: (man(c, SETH, 1450, 1240, 1.34, t, "doubt", Q.belly_n(SETH, t), Q.rest_f(t), col=SUN, flip=True, look=(.6, 0)), man(c, BIR, 520, 1240, 1.42, t, "fear" if t < a else "worry", Q.rest_n(t), Q.give_f(t, lv(t)) if t < a else {"arm_f": {"hand": (690, 250), "shape": "open", "short": .8}}, say=55, col=SUN, look=(.7, 0), sweat=2)), (1.06, 1.15), 960, 570, 4)
+    moh(c, t, u, d, lambda: (man(c, SETH, 1450, 1240, 1.34, t, "doubt", Q.belly_n(SETH, t), Q.rest_f(t), col=SUN, flip=True, look=(.6, 0)), man(c, BIR, 520, 1240, 1.42, t, "fear" if t < a else "worry", Q.rest_n(t) if t < a else Q.chest_n(BIR, t), Q.give_f(t, lv(t)) if t < a else Q.rest_f(t), say=55, col=SUN, look=(.7, 0), sweat=2)), (1.06, 1.15), 960, 570, 4)
     tt(c, "मैंने जोड़ा है!", 160, 960, 180, pop(t, T(55, "मैंने") - .1), -3, "#ffe27a", "#7a1010")
 
 
@@ -98,7 +98,7 @@ def h58(c, t, u, d):                                            # thrown out
         if q > .05:
             for i in range(7):
                 v = min(1, (t - a) * 1.2 + i * .05); c.save(); c.translate(x + 120 + 60 * i * v, 990 - 50 * v); c.scale(.5 + v, .4 + .7 * v); c.translate(-100, -100); P.put(c, PUFF, 1, .6 * (1 - v)); c.restore()
-    moh(c, t, u, d, go, (1.04, 1.12), 940, 590); tt(c, "बाहर!", 230, 480, 250, pop(t, a), -7, "#ffffff", "#7a1010")
+    moh(c, t, u, d, go, (1.04, 1.12), 940, 590); tt(c, "बाहर!", 210, 900, 190, pop(t, a), -7, "#ffffff", "#7a1010")
 
 
 @shot(59)
@@ -246,7 +246,7 @@ def i74(c, t, u, d):                                            # a professor of
 def i75(c, t, u, d):                                            # one second of silence
     a = T(75, "और फिर...") + .35
     def go():
-        for i, (f_, x) in enumerate(((LAUGHB[0], 300), (COUPLE, 640), (MUSCLE, 980), (LAUGHG[0], 1300), (OLDWOMAN, 1560), (LAUGHB[0], 1800))):
+        for i, (f_, x) in enumerate(((LAUGHB[0], 300), (COUPLE, 640), (MUSCLE, 980), (LAUGHG[0], 1300), (OLDWOMAN, 1560), (OLDMAN, 1800))):
             fig(c, f_, x, 1040 - (24 * abs(math.sin(t * 8 + i * 1.3)) if t > a else 0), 1.72, t if t > a else 0, i, x > 1400)
     gr(c, t if t > a else a, u, d, go, (1.04, 1.12), 960, 590, 0, 1.0, False, .5 * math.sin(t * 24) * (a < t < a + 1.2)); dark(c, .34 * (1 - ez(t, a - .1, a + .1)))
     if t > a:
