@@ -190,7 +190,7 @@ def h74(c, t, u, d):                                            # a year beside 
         q = ez(t, T(74, "Pinky।") - .1, T(74, "Pinky।") + .6)
         if q > 0:
             s = txt("Pinky", 84, "#8a1c3a", "#ffffff", 0); c.save(); c.rectangle(860, 60, 300 * q, 140); c.clip(); word(c, s, 1010, 138, 1, -3); c.restore()
-    z = mix(2.2, 1.9, ez(t, a, a + 1.6))
+    z = mix(2.05 + .022 * u, 1.9, ez(t, a, a + 1.6))
     dark_hall(c, t, 1040, mix(330, 300, ez(t, a, a + 1.6)), z, ff, 1, 1040, 300, 3.9, .22)
 
 

@@ -208,7 +208,7 @@ def a1(c, t, u, d):
                 w = ez(t, T(1, "10") - .1, T(1, "10") + .4); c.set_source_rgb(.85, .1, .08); c.set_line_width(12); c.move_to(1290, 1000); c.line_to(1290 + 290 * w, 1000); c.stroke()
                 for x, s in ((1290, 1), (1290 + 290 * w, -1)):
                     c.move_to(x, 975); c.line_to(x, 1025); c.stroke()
-        loc(c, "6:field", mix(1060, 960, q), 600, mix(1.10, 1.04, q), go); flash(c, t - a + .12, .8)
+        loc(c, "6:field", mix(1060, 960, q), 600, mix(1.10, 1.04, q) + .022 * max(0, t - a), go); flash(c, t - a + .12, .8)
         cap_card(c, "आज सुबह", t - a + .1, 3.4, 420, 190, 110)
         word(c, txt("10 फीट आगे?!", 135, "#ffffff", "#7a1010", 14), 1450, 130, pop(t, T(1, "10")), 3)
 
