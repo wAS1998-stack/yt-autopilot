@@ -1,0 +1,694 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "narrator",
+   "text": "दिसंबर की एक ठंडी रात। एक अनजान आदमी आता है। आपके हाथ में सौ का नोट रखता है... और ग़ायब।",
+   "style": "whisper-close, mysterious, slow"
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "ना नाम। ना पता। और ऐसा एक बार नहीं हुआ। हर साल... हर दिसंबर।",
+   "style": "curious, low"
+  },
+  {
+   "id": "3",
+   "who": "narrator",
+   "text": "कभी धोबी की दुकान में। कभी नाई के यहाँ। कभी... बस स्टैंड की बेंच पर।",
+   "style": "listing, amused wonder"
+  },
+  {
+   "id": "4",
+   "who": "narrator",
+   "text": "पुलिस को उसका नाम पता था। अख़बार वालों को भी। पर किसी ने... बताया नहीं।",
+   "style": "secretive, suspense"
+  },
+  {
+   "id": "5",
+   "who": "narrator",
+   "text": "क्योंकि ये राज़ शुरू हुआ था... एक ढाबे के फ़र्श पर गिरे, बीस रुपये के एक नोट से।",
+   "style": "soft, deep, a hook"
+  },
+  {
+   "id": "6",
+   "who": "narrator",
+   "text": "एक शाम, बाज़ार की भीड़ ने उसे नोट बाँटते देख लिया। और फिर... दौड़!",
+   "style": "building, then a burst"
+  },
+  {
+   "id": "7",
+   "who": "mukesh",
+   "text": "भाई साहब, रुको! मैं भी बहुत ग़रीब हूँ!",
+   "style": "man running, out of breath, funny, begging loudly",
+   "lead": "The speaker is MUKESH, a loud cheeky Indian waiter."
+  },
+  {
+   "id": "8",
+   "who": "narrator",
+   "text": "लोग उसकी गाड़ी पर चढ़ गए। वो किसी तरह बचा। और सीधा पहुँचा... थाने।",
+   "style": "fast, comic, then a pause"
+  },
+  {
+   "id": "9",
+   "who": "bade",
+   "text": "साहब, मुझे पैसे बाँटने हैं। थोड़ी सुरक्षा मिलेगी?",
+   "style": "polite calm man of fifty, a little shy",
+   "lead": "The speaker is GOLU at the age of fifty, a rich but humble and playful Indian man, warm medium-deep voice."
+  },
+  {
+   "id": "10",
+   "who": "inspector",
+   "text": "पैसे... बाँटने हैं?! आपकी तबीयत तो ठीक है ना?",
+   "style": "stern police inspector, totally confused",
+   "lead": "The speaker is a strict Indian police inspector of forty-five."
+  },
+  {
+   "id": "11",
+   "who": "narrator",
+   "text": "इंस्पेक्टर को लगा, आदमी पागल है। फिर भी... साथ चल दिया।",
+   "style": "amused"
+  },
+  {
+   "id": "12",
+   "who": "narrator",
+   "text": "पहला नोट, एक बूढ़ी अम्मा को। दूसरा, एक रिक्शे वाले को। तीसरा, एक माँ को... जिसके बच्चे की फ़ीस बाक़ी थी।",
+   "style": "gentle, counting, moved"
+  },
+  {
+   "id": "13",
+   "who": "narrator",
+   "text": "शाम तक वो सख़्त इंस्पेक्टर... रूमाल से आँखें पोंछ रहा था।",
+   "style": "warm, amused, moved"
+  },
+  {
+   "id": "14",
+   "who": "inspector",
+   "text": "एक बात बताइए। आप ये सब... करते क्यों हैं?",
+   "style": "the same inspector, now quiet and moved",
+   "lead": "The speaker is a strict Indian police inspector of forty-five."
+  },
+  {
+   "id": "15",
+   "who": "bade",
+   "text": "एक उधार है साहब। बीस रुपये का।",
+   "style": "soft, smiling, deep",
+   "lead": "The speaker is GOLU at the age of fifty, a rich but humble and playful Indian man, warm medium-deep voice."
+  },
+  {
+   "id": "16",
+   "who": "narrator",
+   "text": "और वो उधार समझने के लिए... चलना होगा, बरसों पीछे।",
+   "style": "storyteller, slow, door to the past"
+  },
+  {
+   "id": "17",
+   "who": "narrator",
+   "text": "गोलू। उम्र बाईस साल। नौकरी छूट चुकी थी। आठ रातों से... बस स्टैंड की बेंच पर सो रहा था।",
+   "style": "plain, sad, warm"
+  },
+  {
+   "id": "18",
+   "who": "narrator",
+   "text": "और दो दिन से... कुछ खाया नहीं था।",
+   "style": "very quiet"
+  },
+  {
+   "id": "19",
+   "who": "narrator",
+   "text": "सामने एक ढाबा था। तवे पर पराठे सिक रहे थे। और जेब में... कुछ नहीं।",
+   "style": "tempting, then empty"
+  },
+  {
+   "id": "20",
+   "who": "narrator",
+   "text": "ख़ुशबू जीत गई। गोलू... अंदर चला गया।",
+   "style": "soft, giving in"
+  },
+  {
+   "id": "21",
+   "who": "golu",
+   "text": "काका! दो पराठे। नहीं... चार! नहीं... छह!",
+   "style": "very hungry young man, excited, funny",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty-two."
+  },
+  {
+   "id": "22",
+   "who": "narrator",
+   "text": "उसने ऐसे खाया... जैसे कल कभी आएगा ही नहीं।",
+   "style": "warm, amused"
+  },
+  {
+   "id": "23",
+   "who": "narrator",
+   "text": "फिर थाली ख़ाली हुई। और पेट भरते ही... डर भी भर गया।",
+   "style": "smile fades, tension"
+  },
+  {
+   "id": "24",
+   "who": "narrator",
+   "text": "अब शुरू हुआ नाटक। पहले ये जेब। फिर वो जेब। फिर वही जेब... दोबारा।",
+   "style": "comic suspense"
+  },
+  {
+   "id": "25",
+   "who": "golu",
+   "text": "अरे! मेरा पर्स! मेरा पर्स... कहीं गिर गया!",
+   "style": "young man pretending badly, nervous, funny",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty-two."
+  },
+  {
+   "id": "26",
+   "who": "mukesh",
+   "text": "वाह! पराठे पेट में... और पर्स हवा में! मुफ़्तखोर!",
+   "style": "mocking waiter, loud, sarcastic",
+   "lead": "The speaker is MUKESH, a loud cheeky Indian waiter."
+  },
+  {
+   "id": "27",
+   "who": "narrator",
+   "text": "पूरा ढाबा चुप हो गया। और तभी रसोई से निकले... ढाबे के मालिक। काका।",
+   "style": "sudden silence, fear"
+  },
+  {
+   "id": "28",
+   "who": "narrator",
+   "text": "भारी क़दम। चेहरे पर कोई मुस्कान नहीं। और वो आ रहे थे सीधे... गोलू की तरफ़।",
+   "style": "slow, heavy, suspense"
+  },
+  {
+   "id": "29",
+   "who": "narrator",
+   "text": "गोलू ने आँखें बंद कर लीं।",
+   "style": "barely a whisper"
+  },
+  {
+   "id": "30",
+   "who": "narrator",
+   "text": "काका उसकी कुर्सी के पास रुके। झुके। और फ़र्श से... कुछ उठाया।",
+   "style": "very slow, holding breath"
+  },
+  {
+   "id": "31",
+   "who": "kaka",
+   "text": "बेटा... ये शायद आपसे गिर गया था।",
+   "style": "dhaba owner of forty-five, deep kind voice, calm, almost no emotion",
+   "lead": "The speaker is KAKA, the owner of a small Indian roadside eatery, deep, slow, very kind voice, a man of few words."
+  },
+  {
+   "id": "32",
+   "who": "narrator",
+   "text": "बीस रुपये का नोट!",
+   "style": "bright surprise"
+  },
+  {
+   "id": "33",
+   "who": "narrator",
+   "text": "गोलू की जान में जान आई। उसने बिल चुकाया। बाक़ी पैसे जेब में डाले। और भागा!",
+   "style": "relief, quick, funny"
+  },
+  {
+   "id": "34",
+   "who": "narrator",
+   "text": "पर बस स्टैंड तक पहुँचते-पहुँचते... उसके क़दम रुक गए।",
+   "style": "slowing down, thinking"
+  },
+  {
+   "id": "35",
+   "who": "narrator",
+   "text": "एक मिनट। उसकी जेब तो पहले से ख़ाली थी। पर्स तो... गिरा ही नहीं था।",
+   "style": "realising, slow shock"
+  },
+  {
+   "id": "36",
+   "who": "narrator",
+   "text": "तो फिर वो नोट... किसका था?",
+   "style": "whisper, the big question"
+  },
+  {
+   "id": "37",
+   "who": "narrator",
+   "text": "काका को सब पता था। शुरू से। फिर भी उन्होंने उसे चोर नहीं कहा। भिखारी भी नहीं। बस इतना कहा... ये शायद आपसे गिर गया था।",
+   "style": "deeply moved, tender"
+  },
+  {
+   "id": "38",
+   "who": "narrator",
+   "text": "उस रात गोलू ने एक कॉपी ख़रीदी। और पहले पन्ने पर लिखा... काका। बीस रुपये। एक दिन लौटाने हैं।",
+   "style": "quiet promise"
+  },
+  {
+   "id": "39",
+   "who": "narrator",
+   "text": "फिर गोलू ने दिन-रात मेहनत की। और छह साल में... अपनी कंपनी खड़ी कर ली।",
+   "style": "rising, proud"
+  },
+  {
+   "id": "40",
+   "who": "narrator",
+   "text": "नया ऑफ़िस। नई गाड़ी। और मुँह मीठा कराने वालों की... पूरी लाइन।",
+   "style": "happy, amused"
+  },
+  {
+   "id": "41",
+   "who": "mukesh",
+   "text": "गोलू सेठ! मैंने तो पहले ही कहा था... लड़का हीरा है!",
+   "style": "the same waiter, now flattering, sweet as sugar, funny",
+   "lead": "The speaker is MUKESH, a loud cheeky Indian waiter."
+  },
+  {
+   "id": "42",
+   "who": "golu",
+   "text": "कल ही जाऊँगा। काका के बीस रुपये... लौटाने हैं।",
+   "style": "young man, happy, sure of himself",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty-two."
+  },
+  {
+   "id": "43",
+   "who": "narrator",
+   "text": "पर वो कल... कभी आया ही नहीं।",
+   "style": "sudden drop, dark"
+  },
+  {
+   "id": "44",
+   "who": "narrator",
+   "text": "एक साल में सब डूब गया। कंपनी गई। ऑफ़िस गया। और हीरा कहने वाले... सबसे पहले गए।",
+   "style": "falling, bitter smile"
+  },
+  {
+   "id": "45",
+   "who": "narrator",
+   "text": "एक रात वो एक बंद दुकान के सामने खड़ा था। और मन में आया... एक ग़लत ख़याल।",
+   "style": "dark, tense, whisper"
+  },
+  {
+   "id": "46",
+   "who": "narrator",
+   "text": "तभी उसका हाथ जेब में गया। वहाँ... वही कॉपी थी। काका। बीस रुपये।",
+   "style": "slow, a turning point"
+  },
+  {
+   "id": "47",
+   "who": "narrator",
+   "text": "वो मुड़ा। और घर चला गया। और घर पर... फ़ोन बज रहा था।",
+   "style": "relief, wonder"
+  },
+  {
+   "id": "48",
+   "who": "narrator",
+   "text": "जीजा थे। बोले... पैसों की ज़रूरत हो, तो माँगना मत। बस बता देना।",
+   "style": "warm, touched"
+  },
+  {
+   "id": "49",
+   "who": "narrator",
+   "text": "पर इम्तिहान बाक़ी था। नई नौकरी मिली... दिसंबर में छूट गई। अगले साल फिर मिली। दिसंबर में... फिर छूट गई।",
+   "style": "dry, almost comic, sad"
+  },
+  {
+   "id": "50",
+   "who": "narrator",
+   "text": "जेब में बचे थे... आख़िरी बीस रुपये।",
+   "style": "quiet"
+  },
+  {
+   "id": "51",
+   "who": "narrator",
+   "text": "वो एक चाय की दुकान पर बैठा था। बर्फ़ जैसी हवा। और चाय लाने वाली औरत... बिना स्वेटर के काँप रही थी।",
+   "style": "cold, soft, noticing"
+  },
+  {
+   "id": "52",
+   "who": "narrator",
+   "text": "गोलू ने सोचा... मुझसे बुरा हाल तो इसका है।",
+   "style": "gentle, inner voice"
+  },
+  {
+   "id": "53",
+   "who": "narrator",
+   "text": "चाय थी दो रुपये की। उसने बीस का नोट रखा। और चुपचाप उठ गया।",
+   "style": "simple, quiet"
+  },
+  {
+   "id": "54",
+   "who": "didi",
+   "text": "भैया! आपके अठारह रुपये... रह गए!",
+   "style": "poor tea woman of forty, honest, calling after him",
+   "lead": "The speaker is a poor but proud Indian woman of forty who works at a tea stall."
+  },
+  {
+   "id": "55",
+   "who": "golu",
+   "text": "रख लो दीदी। ये शायद... आपसे गिर गए थे।",
+   "style": "young man, soft smile, moved",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty-two."
+  },
+  {
+   "id": "56",
+   "who": "narrator",
+   "text": "उस औरत की आँखों से जो आँसू निकले... वो गोलू कभी नहीं भूला।",
+   "style": "deeply moved"
+  },
+  {
+   "id": "57",
+   "who": "narrator",
+   "text": "उस रात उसकी जेब पूरी ख़ाली थी। और वो पहली बार... अमीर था।",
+   "style": "quiet wonder, warm"
+  },
+  {
+   "id": "58",
+   "who": "narrator",
+   "text": "और यहीं से शुरू हुआ वो राज़। हर दिसंबर... एक अनजान हाथ में, एक नोट।",
+   "style": "the mystery opens, magical"
+  },
+  {
+   "id": "59",
+   "who": "narrator",
+   "text": "फिर क़िस्मत पलटी। काम चल निकला। और गोलू... सच में अमीर हो गया।",
+   "style": "rising, bright"
+  },
+  {
+   "id": "60",
+   "who": "narrator",
+   "text": "दस का नोट, पचास का हुआ। पचास का... सौ का। कोई नाम पूछता, तो वो कहता...",
+   "style": "playful, fast"
+  },
+  {
+   "id": "61",
+   "who": "bade",
+   "text": "नाम? अरे... मेरी गाड़ी छूट रही है!",
+   "style": "man of fifty, playful excuse, hurrying away, funny",
+   "lead": "The speaker is GOLU at the age of fifty, a rich but humble and playful Indian man, warm medium-deep voice."
+  },
+  {
+   "id": "62",
+   "who": "narrator",
+   "text": "पर कॉपी के पहले पन्ने पर, एक नाम अब भी बाक़ी था। काका।",
+   "style": "soft, longing"
+  },
+  {
+   "id": "63",
+   "who": "narrator",
+   "text": "उसने बहुत ढूँढा। पर बस स्टैंड टूट चुका था। शहर बदल चुका था। और ढाबे का पता... किसी को याद नहीं था।",
+   "style": "searching, tired"
+  },
+  {
+   "id": "64",
+   "who": "narrator",
+   "text": "फिर एक सुबह, अख़बार के कोने में एक छोटी सी ख़बर दिखी। पुराने ढाबे की नीलामी। कल सुबह। उधार... नौ हज़ार नौ सौ अस्सी रुपये।",
+   "style": "slow shock, urgent"
+  },
+  {
+   "id": "65",
+   "who": "narrator",
+   "text": "अट्ठाईस साल बाद। वही सड़क। वही पेड़। वही... ढाबा।",
+   "style": "breathless, tender"
+  },
+  {
+   "id": "66",
+   "who": "narrator",
+   "text": "अंदर एक बूढ़ा आदमी, आख़िरी बार... तवा माँज रहा था।",
+   "style": "very soft, aching"
+  },
+  {
+   "id": "67",
+   "who": "kaka",
+   "text": "आज कुछ नहीं बना बेटा। कल से तो... ये ढाबा भी नहीं।",
+   "style": "the same dhaba owner, now seventy-three, tired, gentle",
+   "lead": "The speaker is KAKA, the owner of a small Indian roadside eatery, deep, slow, very kind voice, a man of few words."
+  },
+  {
+   "id": "68",
+   "who": "bade",
+   "text": "काका... अट्ठाईस साल पहले, आपने मेरा गिरा हुआ नोट लौटाया था। बीस रुपये का।",
+   "style": "man of fifty, voice trembling, respectful",
+   "lead": "The speaker is GOLU at the age of fifty, a rich but humble and playful Indian man, warm medium-deep voice."
+  },
+  {
+   "id": "69",
+   "who": "narrator",
+   "text": "काका ने उसे ग़ौर से देखा। बहुत देर तक।",
+   "style": "holding breath"
+  },
+  {
+   "id": "70",
+   "who": "kaka",
+   "text": "याद नहीं बेटा... यहाँ तो बहुतों के नोट गिरते थे।",
+   "style": "old man, a small humble smile",
+   "lead": "The speaker is KAKA, the owner of a small Indian roadside eatery, deep, slow, very kind voice, a man of few words."
+  },
+  {
+   "id": "71",
+   "who": "narrator",
+   "text": "गोलू की आँखें भर आईं। यानी वो अकेला नहीं था। काका के फ़र्श पर... हर भूखे का नोट गिरता था।",
+   "style": "overwhelmed, tears, slow"
+  },
+  {
+   "id": "72",
+   "who": "narrator",
+   "text": "गोलू ने टेबल पर एक लिफ़ाफ़ा रखा। दस हज़ार रुपये। बीस के... पूरे पाँच सौ गुना।",
+   "style": "strong, warm"
+  },
+  {
+   "id": "73",
+   "who": "kaka",
+   "text": "ये... ये तो बहुत ज़्यादा है बेटा।",
+   "style": "old man, shaken, almost crying",
+   "lead": "The speaker is KAKA, the owner of a small Indian roadside eatery, deep, slow, very kind voice, a man of few words."
+  },
+  {
+   "id": "74",
+   "who": "bade",
+   "text": "नहीं काका। सूद तो... अभी भी बाक़ी है।",
+   "style": "man of fifty, smiling through tears",
+   "lead": "The speaker is GOLU at the age of fifty, a rich but humble and playful Indian man, warm medium-deep voice."
+  },
+  {
+   "id": "75",
+   "who": "narrator",
+   "text": "काका ने नोट गिने। नौ हज़ार नौ सौ अस्सी रुपये... नीलामी वालों के। और हाथ में बचा... बीस का एक नोट।",
+   "style": "counting slowly, a smile coming"
+  },
+  {
+   "id": "76",
+   "who": "narrator",
+   "text": "काका मुस्कुराए। और झुके... ठीक वैसे ही, जैसे अट्ठाईस साल पहले झुके थे।",
+   "style": "very slow, warm, everyone knows what comes"
+  },
+  {
+   "id": "77",
+   "who": "kaka",
+   "text": "बेटा... ये शायद आपसे गिर गया था।",
+   "style": "old man, soft laughter in the voice, deep love",
+   "lead": "The speaker is KAKA, the owner of a small Indian roadside eatery, deep, slow, very kind voice, a man of few words."
+  },
+  {
+   "id": "78",
+   "who": "narrator",
+   "text": "दोनों हँसे। और फिर दोनों... रो पड़े।",
+   "style": "laughing and crying"
+  },
+  {
+   "id": "79",
+   "who": "narrator",
+   "text": "ढाबा बच गया। पर कहानी यहाँ ख़त्म नहीं हुई।",
+   "style": "warm, a new door"
+  },
+  {
+   "id": "80",
+   "who": "narrator",
+   "text": "अगले दिसंबर जो नोट बँटे... उन पर एक मुहर थी। काका का नाम।",
+   "style": "proud, bright"
+  },
+  {
+   "id": "81",
+   "who": "narrator",
+   "text": "और काका? उन्होंने अपनी जमा-पूँजी निकाली... और ख़ुद भी बाँटने निकल पड़े!",
+   "style": "delighted, amused"
+  },
+  {
+   "id": "82",
+   "who": "narrator",
+   "text": "उसी रात ढाबे पर एक नया लड़का आया। दुबला। भूखा। जेब टटोलता हुआ।",
+   "style": "quiet, full circle"
+  },
+  {
+   "id": "83",
+   "who": "narrator",
+   "text": "और एक हाथ... फिर से फ़र्श की तरफ़ झुका।",
+   "style": "barely a whisper, deep"
+  },
+  {
+   "id": "84",
+   "who": "narrator",
+   "text": "अब सच क्या है? ये सच में हुआ था। अमेरिका में। उन्नीस सौ इकहत्तर में एक बेरोज़गार लड़का, आठ रातों से अपनी कार में सो रहा था। और दो दिन से भूखा था।",
+   "style": "clear honest documentary tone"
+  },
+  {
+   "id": "85",
+   "who": "narrator",
+   "text": "उसने भी पर्स खोने का बहाना किया। और एक छोटे से डाइनर के मालिक ने, उसे बीस डॉलर का नोट... ऐसे ही थमाया था।",
+   "style": "documentary tone, touched"
+  },
+  {
+   "id": "86",
+   "who": "narrator",
+   "text": "वो आदमी छब्बीस साल तक, नाम छुपाकर पैसे बाँटता रहा। उसके अपने अंदाज़े से... क़रीब तेरह लाख डॉलर।",
+   "style": "documentary tone, impressed"
+  },
+  {
+   "id": "87",
+   "who": "narrator",
+   "text": "भीड़ का पीछा, पुलिस वाले के आँसू, अट्ठाईस साल बाद की मुलाक़ात, पाँच सौ गुना रक़म, और नोटों पर मालिक के नाम की मुहर... ये सब ख़बरों और किताब में दर्ज है।",
+   "style": "documentary tone, warm"
+  },
+  {
+   "id": "88",
+   "who": "narrator",
+   "text": "गोलू नाम, रुपये, कॉपी, नीलामी, और वापस मिला बीस का नोट... ये हमारी कल्पना है।",
+   "style": "honest, gentle"
+  },
+  {
+   "id": "89",
+   "who": "narrator",
+   "text": "अब आप बताइए। कभी किसी अनजान ने... आपकी मदद की है? कमेंट में लिखिए, हाँ या ना।",
+   "style": "friendly, inviting"
+  },
+  {
+   "id": "90",
+   "who": "narrator",
+   "text": "और अगर कभी कोई भूखा, आपके सामने जेब टटोले... तो ज़रा फ़र्श पर देखिएगा। शायद उसका कुछ... गिर गया हो।",
+   "style": "soft closing line, wise, deeply warm"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "8",
+    "11",
+    "12",
+    "13",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "22",
+    "23",
+    "24",
+    "27",
+    "28",
+    "29",
+    "30",
+    "32",
+    "33"
+   ],
+   "name": "n1"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60",
+    "62"
+   ],
+   "name": "n2"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "63",
+    "64",
+    "65",
+    "66",
+    "69",
+    "71",
+    "72",
+    "75",
+    "76",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87",
+    "88",
+    "89",
+    "90"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "bade",
+   "voice": "Schedar",
+   "name": "bade",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "kaka",
+   "voice": "Umbriel",
+   "name": "kaka",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "mukesh",
+   "voice": "Fenrir",
+   "name": "mukesh",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "inspector",
+   "voice": "Orus",
+   "name": "inspector",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "didi",
+   "voice": "Gacrux",
+   "name": "didi",
+   "model": "gemini-3.1-flash-tts-preview"
+  }
+ ]
+}

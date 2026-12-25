@@ -1,0 +1,685 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "narrator",
+   "text": "एक बहुत बड़ा रेलवे स्टेशन। अट्ठाईस नौजवान। सफ़ेद शर्ट। गले में आई-डी कार्ड। और हाथ में... एक कॉपी।",
+   "style": "low, visual, mysterious"
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "इनकी नौकरी थी... ट्रेन गिनना। कौन सी आई। कौन सी गई। कितने डिब्बे। रोज़ आठ घंटे।",
+   "style": "matter of fact, then strange"
+  },
+  {
+   "id": "3",
+   "who": "narrator",
+   "text": "इस नौकरी के लिए किसी ने ज़मीन बेची थी। किसी ने... माँ के कंगन। हर घर ने दिए थे, लाखों रुपये।",
+   "style": "heavy, sad"
+  },
+  {
+   "id": "4",
+   "who": "narrator",
+   "text": "फिर एक दिन, एक बूढ़े कुली ने इन्हें देखा। और बस इतना कहा...",
+   "style": "slow, suspense"
+  },
+  {
+   "id": "5",
+   "who": "bhima",
+   "text": "बेटा... ऐसी नौकरी तो मैंने तीस साल में कभी देखी ही नहीं।",
+   "style": "old railway porter of fifty-eight, rough warm voice, puzzled",
+   "lead": "The speaker is BHIMA, an old Indian railway porter of fifty-eight, rough warm voice."
+  },
+  {
+   "id": "6",
+   "who": "narrator",
+   "text": "और उस एक बात से... अट्ठाईस घरों की नींद उड़ गई।",
+   "style": "dark, a hook"
+  },
+  {
+   "id": "7",
+   "who": "narrator",
+   "text": "सूरज। उम्र बाईस साल। घर पटरी के पास। और दिमाग़ में... पूरा का पूरा टाइम-टेबल।",
+   "style": "warm storyteller, amused"
+  },
+  {
+   "id": "8",
+   "who": "mukesh",
+   "text": "ओए पूछताछ खिड़की! शाम वाली गाड़ी कब आएगी?",
+   "style": "young village man, teasing, laughing",
+   "lead": "The speaker is MUKESH, a loud cheeky young Indian man."
+  },
+  {
+   "id": "9",
+   "who": "suraj",
+   "text": "पाँच बजकर बारह मिनट। सत्रह डिब्बे। पर आज... तीन मिनट लेट है।",
+   "style": "quiet confident young man, quick and exact",
+   "lead": "The speaker is SURAJ, a shy, gentle, very precise Indian village boy of twenty-two."
+  },
+  {
+   "id": "10",
+   "who": "narrator",
+   "text": "और ठीक तीन मिनट बाद...",
+   "style": "short, playful suspense"
+  },
+  {
+   "id": "11",
+   "who": "narrator",
+   "text": "सत्रह डिब्बे। एक कम नहीं... एक ज़्यादा नहीं।",
+   "style": "impressed, smiling"
+  },
+  {
+   "id": "12",
+   "who": "narrator",
+   "text": "गाँव हँसता था। पर सूरज का बस एक सपना था। रेलवे की नौकरी।",
+   "style": "warm, soft"
+  },
+  {
+   "id": "13",
+   "who": "narrator",
+   "text": "तीन बार परीक्षा दी। तीनों बार... दो-चार नंबर से रह गया।",
+   "style": "sympathetic, tired"
+  },
+  {
+   "id": "14",
+   "who": "narrator",
+   "text": "फिर एक दिन, गाँव के सबसे इज़्ज़तदार आदमी ने दरवाज़ा खटखटाया। फ़ौजी दादा। उम्र अठहत्तर साल। सीने पर मेडल... और ज़बान पर सिर्फ़ सच।",
+   "style": "respectful, warm"
+  },
+  {
+   "id": "15",
+   "who": "dada",
+   "text": "शहर में एक साहब मिले हैं बेटा। रेलवे में भर्ती करवा देते हैं। मैं कोई कमीशन नहीं लेता। बस... गाँव के बच्चों का भला हो जाए।",
+   "style": "old retired soldier of seventy-eight, honest, dignified, hopeful",
+   "lead": "The speaker is DADA, a retired Indian soldier of seventy-eight, upright, honest, slow deep voice."
+  },
+  {
+   "id": "16",
+   "who": "narrator",
+   "text": "और क़ीमत? छह लाख रुपये।",
+   "style": "dry, a stone falls"
+  },
+  {
+   "id": "17",
+   "who": "narrator",
+   "text": "चार लाख... ज़मीन के। एक लाख बीस हज़ार... माँ के कंगनों के। और अस्सी हज़ार... उधार।",
+   "style": "adding slowly, painful"
+  },
+  {
+   "id": "18",
+   "who": "maa",
+   "text": "कंगन फिर बन जाएँगे। तू बस एक बार... काला कोट पहनकर दिखा दे।",
+   "style": "village mother of fifty, proud, soft, holding back tears",
+   "lead": "The speaker is an Indian village mother of fifty, warm and simple."
+  },
+  {
+   "id": "19",
+   "who": "narrator",
+   "text": "शहर में मिले... साहब। महँगा ब्लेज़र। चमकते जूते। और दो हाथों में... तीन फ़ोन।",
+   "style": "amused, suspicious"
+  },
+  {
+   "id": "20",
+   "who": "sahab",
+   "text": "वेलकम टू रेलवेज़! कल मेडिकल होगा। और हाँ... पैसे बाहर ही दे देना। अंदर कैमरा लगे हैं।",
+   "style": "smooth confident con man of forty, sweet, fast, lowering the voice at the end, funny",
+   "lead": "The speaker is a smooth Indian con man of forty who plays a big officer, charming, fast, oily."
+  },
+  {
+   "id": "21",
+   "who": "narrator",
+   "text": "सूरज को थोड़ा शक हुआ। पर अगले दिन... सारा शक मिट गया।",
+   "style": "doubt, then surprise"
+  },
+  {
+   "id": "22",
+   "who": "narrator",
+   "text": "क्योंकि मेडिकल जिस अस्पताल में हुआ... वो असली था। रेलवे का अपना अस्पताल।",
+   "style": "slow, convincing"
+  },
+  {
+   "id": "23",
+   "who": "narrator",
+   "text": "काग़ज़ जहाँ जाँचे गए... वो दफ़्तर भी असली था।",
+   "style": "convincing, a second proof"
+  },
+  {
+   "id": "24",
+   "who": "narrator",
+   "text": "बस एक बात पर किसी का ध्यान नहीं गया। साहब ख़ुद... कभी अंदर नहीं गए। हर बार, सड़क के उस पार, चाय की दुकान पर मिलते थे।",
+   "style": "lowering the voice, a clue"
+  },
+  {
+   "id": "25",
+   "who": "narrator",
+   "text": "और फिर आया... नौकरी का पहला दिन।",
+   "style": "bright, ceremonial"
+  },
+  {
+   "id": "26",
+   "who": "sahab",
+   "text": "ध्यान से सुनो! हर आने वाली ट्रेन गिनो। हर जाने वाली ट्रेन गिनो। हर डिब्बा गिनो। और किसी से... बात मत करना।",
+   "style": "the same con man, playing a strict officer, important",
+   "lead": "The speaker is a smooth Indian con man of forty who plays a big officer, charming, fast, oily."
+  },
+  {
+   "id": "27",
+   "who": "golu",
+   "text": "साहब... जो ट्रेन खड़ी है, उसे एक बार गिनूँ... या दो बार?",
+   "style": "young man, honestly confused, very funny",
+   "lead": "The speaker is GOLU, a young, funny Indian man of twenty-three."
+  },
+  {
+   "id": "28",
+   "who": "narrator",
+   "text": "गर्मी। भीड़। सूजे हुए पैर। आठ घंटे खड़े रहो... और गिनते रहो।",
+   "style": "tired, heavy"
+  },
+  {
+   "id": "29",
+   "who": "narrator",
+   "text": "गोलू हर शाम ग़लत गिनता था। और सूरज... एक बार भी नहीं।",
+   "style": "amused, proud"
+  },
+  {
+   "id": "30",
+   "who": "narrator",
+   "text": "बाईस डिब्बे। चौबीस डिब्बे। सोलह डिब्बे। उसकी कॉपी... किसी कंप्यूटर जैसी थी।",
+   "style": "quick, impressed"
+  },
+  {
+   "id": "31",
+   "who": "narrator",
+   "text": "रात को सोने की जगह? प्लेटफ़ॉर्म। बिस्तर? पुराना अख़बार। और तनख़्वाह? वो... ट्रेनिंग के बाद।",
+   "style": "dry irony"
+  },
+  {
+   "id": "32",
+   "who": "suraj",
+   "text": "हाँ माँ, बहुत बड़ा कमरा मिला है। पंखा भी है। और खाना... बहुत अच्छा है।",
+   "style": "young man on the phone, pretending to be happy, tired",
+   "lead": "The speaker is SURAJ, a shy, gentle, very precise Indian village boy of twenty-two."
+  },
+  {
+   "id": "33",
+   "who": "narrator",
+   "text": "पंखा सच में था। प्लेटफ़ॉर्म का।",
+   "style": "deadpan, sad smile"
+  },
+  {
+   "id": "34",
+   "who": "narrator",
+   "text": "हिसाब लगाइए। रोज़ आठ घंटे। तीस दिन। यानी दो सौ चालीस घंटे की मेहनत। और कमाई... शून्य।",
+   "style": "counting, then flat"
+  },
+  {
+   "id": "35",
+   "who": "narrator",
+   "text": "पर तीसवें दिन... साहब आए। हाथ में थे लिफ़ाफ़े।",
+   "style": "rising hope"
+  },
+  {
+   "id": "36",
+   "who": "sahab",
+   "text": "बधाई हो! ट्रेनिंग पूरी! ये रहा सर्टिफ़िकेट। ये आई-डी कार्ड। और ये... जॉइनिंग लेटर!",
+   "style": "the con man, loud and festive like a show host",
+   "lead": "The speaker is a smooth Indian con man of forty who plays a big officer, charming, fast, oily."
+  },
+  {
+   "id": "37",
+   "who": "narrator",
+   "text": "अट्ठाईस टोपियाँ... हवा में उछलीं!",
+   "style": "joy"
+  },
+  {
+   "id": "38",
+   "who": "suraj",
+   "text": "माँ... लग गई! नौकरी लग गई!",
+   "style": "young man, overjoyed, voice breaking",
+   "lead": "The speaker is SURAJ, a shy, gentle, very precise Indian village boy of twenty-two."
+  },
+  {
+   "id": "39",
+   "who": "narrator",
+   "text": "गाँव में ढोल बजा। माँ ने उधार की मिठाई बाँटी। और फ़ौजी दादा ने... खड़े होकर सैल्यूट किया।",
+   "style": "happy, touching"
+  },
+  {
+   "id": "40",
+   "who": "narrator",
+   "text": "पर लेटर के नीचे एक छोटी सी लाइन थी। अगले आदेश का... इंतज़ार करें।",
+   "style": "a cloud, quiet"
+  },
+  {
+   "id": "41",
+   "who": "narrator",
+   "text": "एक हफ़्ता। दो हफ़्ते। कोई आदेश... नहीं आया।",
+   "style": "time drags"
+  },
+  {
+   "id": "42",
+   "who": "narrator",
+   "text": "तो सूरज फिर वहीं पहुँच गया, जहाँ उसका मन लगता था। प्लेटफ़ॉर्म पर... अपनी कॉपी लेकर।",
+   "style": "soft, lonely"
+  },
+  {
+   "id": "43",
+   "who": "narrator",
+   "text": "वहाँ बैठा था भीमा। तीस साल से कुली। लाल कमीज़। बाज़ू पर पीतल का बिल्ला।",
+   "style": "warm, a new friend"
+  },
+  {
+   "id": "44",
+   "who": "bhima",
+   "text": "बेटा, महीने भर से देख रहा हूँ। दिन भर लिखते क्या रहते हो?",
+   "style": "old porter, curious, friendly",
+   "lead": "The speaker is BHIMA, an old Indian railway porter of fifty-eight, rough warm voice."
+  },
+  {
+   "id": "45",
+   "who": "suraj",
+   "text": "नौकरी है चाचा। ट्रेन गिनता हूँ।",
+   "style": "young man, proud",
+   "lead": "The speaker is SURAJ, a shy, gentle, very precise Indian village boy of twenty-two."
+  },
+  {
+   "id": "46",
+   "who": "narrator",
+   "text": "भीमा हँसा नहीं। उसने बस, ऊपर लगे बोर्ड की तरफ़ इशारा किया।",
+   "style": "slow, uneasy"
+  },
+  {
+   "id": "47",
+   "who": "bhima",
+   "text": "कौन सी गाड़ी, कितने डिब्बे... ये सब तो कंट्रोल रूम को पहले से पता होता है बेटा। तुम्हें... रखा किसने है?",
+   "style": "old porter, gentle, worried, the big question",
+   "lead": "The speaker is BHIMA, an old Indian railway porter of fifty-eight, rough warm voice."
+  },
+  {
+   "id": "48",
+   "who": "narrator",
+   "text": "सूरज के हाथ से... कॉपी छूट गई।",
+   "style": "whisper, shock"
+  },
+  {
+   "id": "49",
+   "who": "narrator",
+   "text": "उसने साहब को फ़ोन लगाया। एक बार। दस बार। पचास बार। हर बार... बंद।",
+   "style": "panic rising"
+  },
+  {
+   "id": "50",
+   "who": "narrator",
+   "text": "फिर उसने अपना कार्ड, एक असली टिकट चेकर के कार्ड के पास रखा। रंग अलग। मुहर अलग। और सूरज के कार्ड पर... रेलवे की स्पेलिंग ही ग़लत थी!",
+   "style": "step by step, horror with a bitter laugh"
+  },
+  {
+   "id": "51",
+   "who": "narrator",
+   "text": "ख़बर गाँव पहुँची। और फ़ौजी दादा... उसी रात की ट्रेन से आ गए। सारे काग़ज़ लेकर।",
+   "style": "urgent, respectful"
+  },
+  {
+   "id": "52",
+   "who": "narrator",
+   "text": "सीधे रेलवे के असली दफ़्तर। खिड़की नंबर चार।",
+   "style": "firm steps"
+  },
+  {
+   "id": "53",
+   "who": "narrator",
+   "text": "बाबू ने एक-एक काग़ज़ देखा। सर्टिफ़िकेट... नक़ली। आई-डी कार्ड... नक़ली। जॉइनिंग लेटर... नक़ली।",
+   "style": "three heavy blows"
+  },
+  {
+   "id": "54",
+   "who": "narrator",
+   "text": "फिर उसने धीरे से कहा... बाबूजी, ऐसी कोई नौकरी, है ही नहीं।",
+   "style": "very quiet, a verdict"
+  },
+  {
+   "id": "55",
+   "who": "narrator",
+   "text": "अट्ठाईस घर। करोड़ों रुपये। और नौकरी... कभी थी ही नहीं।",
+   "style": "hollow, slow"
+  },
+  {
+   "id": "56",
+   "who": "narrator",
+   "text": "लड़के प्लेटफ़ॉर्म पर बैठ गए। कोई रोया नहीं। सबके मन में बस... एक ही बात थी।",
+   "style": "numb, silent"
+  },
+  {
+   "id": "57",
+   "who": "golu",
+   "text": "दादा... घर पर मत बताना।",
+   "style": "young man, broken, whispering, no joke left",
+   "lead": "The speaker is GOLU, a young, funny Indian man of twenty-three."
+  },
+  {
+   "id": "58",
+   "who": "narrator",
+   "text": "और अब फ़ौजी दादा के सामने थे... दो रास्ते।",
+   "style": "serious, slow"
+  },
+  {
+   "id": "59",
+   "who": "narrator",
+   "text": "चुप रहो, तो इज़्ज़त बची रहेगी। पुलिस के पास जाओ... तो पहली उँगली उन्हीं पर उठेगी। क्योंकि इन बच्चों को लाए... वही थे।",
+   "style": "a hard choice, tense"
+  },
+  {
+   "id": "60",
+   "who": "narrator",
+   "text": "वो पूरी रात... बेंच पर बैठे रहे।",
+   "style": "whisper, night"
+  },
+  {
+   "id": "61",
+   "who": "narrator",
+   "text": "सुबह हुई। दादा उठे। टोपी सीधी की। और एक-एक मेडल... फिर से लगाया।",
+   "style": "slow, growing strength"
+  },
+  {
+   "id": "62",
+   "who": "dada",
+   "text": "सरहद पर पीठ नहीं दिखाई थी... आज भी नहीं दिखाऊँगा।",
+   "style": "old soldier, quiet steel, proud",
+   "lead": "The speaker is DADA, a retired Indian soldier of seventy-eight, upright, honest, slow deep voice."
+  },
+  {
+   "id": "63",
+   "who": "narrator",
+   "text": "और अठहत्तर साल का वो सिपाही... थाने की सीढ़ियाँ चढ़ गया।",
+   "style": "heroic, moved"
+  },
+  {
+   "id": "64",
+   "who": "inspector",
+   "text": "बाबूजी, सबूत क्या है? आपको तो उसका असली नाम भी नहीं पता।",
+   "style": "police inspector of forty-five, serious but kind",
+   "lead": "The speaker is an Indian police inspector of forty-five."
+  },
+  {
+   "id": "65",
+   "who": "narrator",
+   "text": "कमरे में चुप्पी छा गई। और तब सूरज ने... अपनी कॉपी खोली।",
+   "style": "suspense, a spark"
+  },
+  {
+   "id": "66",
+   "who": "suraj",
+   "text": "साहब... मुझे गिनने की आदत है। उनकी गाड़ी ग्यारह बार आई थी। ये रहा नंबर। तारीख़ भी। और समय भी।",
+   "style": "young man, shy, then sure, exact",
+   "lead": "The speaker is SURAJ, a shy, gentle, very precise Indian village boy of twenty-two."
+  },
+  {
+   "id": "67",
+   "who": "narrator",
+   "text": "जिस कॉपी का कोई काम नहीं था... वही सबसे बड़ा सबूत बन गई!",
+   "style": "triumph, thrilled"
+  },
+  {
+   "id": "68",
+   "who": "narrator",
+   "text": "गाड़ी मिली। फिर घर मिला। और एक-एक करके... गिरोह के लोग पकड़े गए।",
+   "style": "fast, satisfying"
+  },
+  {
+   "id": "69",
+   "who": "narrator",
+   "text": "एक कमरे से निकलीं नक़ली मुहरें। नक़ली कार्ड। और अगली भर्ती के लिए... चालीस नई कॉपियाँ!",
+   "style": "shocked, bitter laugh"
+  },
+  {
+   "id": "70",
+   "who": "narrator",
+   "text": "पर पैसे? ज़्यादातर... जा चुके थे।",
+   "style": "quiet, honest"
+  },
+  {
+   "id": "71",
+   "who": "narrator",
+   "text": "और अब सबसे मुश्किल काम बाक़ी था। घर... जाना।",
+   "style": "heavy"
+  },
+  {
+   "id": "72",
+   "who": "narrator",
+   "text": "पूरे रास्ते... सूरज ने एक भी डिब्बा नहीं गिना।",
+   "style": "very soft, aching"
+  },
+  {
+   "id": "73",
+   "who": "narrator",
+   "text": "दरवाज़े पर माँ खड़ी थी। और सूरज... कुछ बोल नहीं पाया।",
+   "style": "holding breath"
+  },
+  {
+   "id": "74",
+   "who": "narrator",
+   "text": "माँ ने पैसों का नहीं पूछा। कंगनों का भी... नहीं पूछा।",
+   "style": "tender, tears"
+  },
+  {
+   "id": "75",
+   "who": "maa",
+   "text": "गिनती पूरी हो गई? चल... रोटी ठंडी हो रही है।",
+   "style": "mother, very soft, smiling through tears, full of love",
+   "lead": "The speaker is an Indian village mother of fifty, warm and simple."
+  },
+  {
+   "id": "76",
+   "who": "narrator",
+   "text": "उस रात सूरज... बहुत दिनों बाद, एक असली छत के नीचे सोया।",
+   "style": "deep warmth, relief"
+  },
+  {
+   "id": "77",
+   "who": "narrator",
+   "text": "और फ़ौजी दादा? वो आज भी, हर शाम, गाँव के बच्चों को बिठाकर... बस एक बात सिखाते हैं।",
+   "style": "warm, smiling"
+  },
+  {
+   "id": "78",
+   "who": "dada",
+   "text": "नौकरी परीक्षा से मिलती है बेटा... लिफ़ाफ़े से नहीं।",
+   "style": "old soldier teaching children, wise, warm",
+   "lead": "The speaker is DADA, a retired Indian soldier of seventy-eight, upright, honest, slow deep voice."
+  },
+  {
+   "id": "79",
+   "who": "narrator",
+   "text": "और सूरज ने... चौथी बार फ़ॉर्म भरा। इस बार, बिना लिफ़ाफ़े के।",
+   "style": "hope, a new start"
+  },
+  {
+   "id": "80",
+   "who": "narrator",
+   "text": "अब सच क्या है? जून और जुलाई दो हज़ार बाईस। नई दिल्ली स्टेशन। पुलिस में दर्ज शिकायत के मुताबिक़, तमिलनाडु के अट्ठाईस लोगों से पूरे एक महीने, रोज़ आठ घंटे... सच में ट्रेन गिनवाई गई थी।",
+   "style": "clear honest documentary tone"
+  },
+  {
+   "id": "81",
+   "who": "narrator",
+   "text": "हर एक ने दो लाख से चौबीस लाख रुपये तक दिए थे। कुल... क़रीब दो करोड़ सड़सठ लाख।",
+   "style": "documentary tone, grave"
+  },
+  {
+   "id": "82",
+   "who": "narrator",
+   "text": "शिकायत करने वाले भी, अठहत्तर साल के एक पूर्व सैनिक थे। वो कहते हैं... उन्हें भी धोखा दिया गया।",
+   "style": "respectful, neutral"
+  },
+  {
+   "id": "83",
+   "who": "narrator",
+   "text": "पुलिस ने चार लोगों पर चार्जशीट दाख़िल की। दिसंबर दो हज़ार पच्चीस में हाई कोर्ट के एक आदेश के मुताबिक़... मुक़दमा अभी शुरू के दौर में था।",
+   "style": "neutral, exact"
+  },
+  {
+   "id": "84",
+   "who": "narrator",
+   "text": "सूरज, गोलू, भीमा, और गाड़ी के नंबर वाली कॉपी... ये हमारी कल्पना है।",
+   "style": "honest, gentle"
+  },
+  {
+   "id": "85",
+   "who": "narrator",
+   "text": "बस तीन बातें याद रखिए। सरकारी नौकरी बिकती नहीं... और ख़रीदना भी ग़लत है। असली भर्ती की ख़बर, सरकारी वेबसाइट पर होती है। और जो बिना परीक्षा, पैसे माँगे... वही ठग है।",
+   "style": "clear, helpful, firm"
+  },
+  {
+   "id": "86",
+   "who": "narrator",
+   "text": "अब आप बताइए। आपके किसी जानने वाले से, नौकरी के नाम पर ठगी हुई है? कमेंट में लिखिए, हाँ या ना।",
+   "style": "friendly, inviting"
+  },
+  {
+   "id": "87",
+   "who": "narrator",
+   "text": "और अगर कोई घर बैठे, पक्की नौकरी दिलाए... तो पहले भीमा वाला सवाल पूछिए। तुम्हें... रखा किसने है?",
+   "style": "soft closing line, wise, a small smile"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "6",
+    "7",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "16",
+    "17",
+    "19",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "28",
+    "29",
+    "30",
+    "31"
+   ],
+   "name": "n1"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "33",
+    "34",
+    "35",
+    "37",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "46",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "58",
+    "59",
+    "60",
+    "61"
+   ],
+   "name": "n2"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "63",
+    "65",
+    "67",
+    "68",
+    "69",
+    "70",
+    "71",
+    "72",
+    "73",
+    "74",
+    "76",
+    "77",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "suraj",
+   "voice": "Zubenelgenubi",
+   "name": "suraj",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "dada",
+   "voice": "Algieba",
+   "name": "dada",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "bhima",
+   "voice": "Iapetus",
+   "name": "bhima",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "mukesh",
+   "voice": "Fenrir",
+   "name": "mukesh",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "sahab",
+   "voice": "Sadachbia",
+   "name": "sahab",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "maa",
+   "voice": "Gacrux",
+   "name": "maa",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "inspector",
+   "voice": "Orus",
+   "name": "inspector",
+   "model": "gemini-3.1-flash-tts-preview"
+  }
+ ]
+}
