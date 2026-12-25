@@ -15,7 +15,7 @@ def _mask(a, o, pts):
     return m
 
 
-def _round(a, o, p0, p1, top=False):
+def _round(a, o, p0, p1, top=False, fade=12):
     """Gives a part a round end at the joint p1 (p0 is its other joint). Beyond the joint only a disc stays, in the plain colour beside it."""
     m = 90
     b = np.zeros((a.shape[0] + 2 * m, a.shape[1] + 2 * m, 4), np.uint8)
@@ -34,7 +34,7 @@ def _round(a, o, p0, p1, top=False):
     v = b[..., :3].astype(np.float32)
     dark = v.sum(2) > np.percentile(v.sum(2)[pick], 25) if pick.any() else pick
     base = np.median(v[pick & dark], 0) if pick.any() else np.array([90., 120., 180.])
-    w = np.clip((d + 12) / 12, 0, 1)[..., None]
+    w = np.clip((d + fade) / fade, 0, 1)[..., None]
     v = np.where(b[..., 3:] > 0, v, base) * (1 - w) + base * w
     al = np.where(d <= 0, b[..., 3].astype(np.float32), 0)
     disc = np.clip(r - far + .5, 0, 1) * 255
@@ -61,10 +61,10 @@ class Actor(P.Puppet):
                 continue
             if n in ("upper", "thigh") and cfg.get("round", True):   # its far end is a round joint in the colour of the cloth or skin
                 J = cfg["J"]
-                a, o, self.cap[n] = _round(a, o, *((J["shoulder_u"], J["elbow_u"]) if n == "upper" else (J["hip_t"], J["knee_t"])))
+                a, o, self.cap[n] = _round(a, o, *((J["shoulder_u"], J["elbow_u"]) if n == "upper" else (J["hip_t"], J["knee_t"])), fade=cfg.get("fade", 12))
             elif (n.startswith("fore_") or n == "shin") and cfg.get("round", True):
                 J = cfg["J"]
-                a, o, self.cap[n] = _round(a, o, *((J[n][1], J[n][0]) if n != "shin" else (J["sole"], J["knee_s"])), top=True)
+                a, o, self.cap[n] = _round(a, o, *((J[n][1], J[n][0]) if n != "shin" else (J["sole"], J["knee_s"])), top=True, fade=cfg.get("fade", 12))
             elif n in ("upper", "thigh"):                        # its far end melts into the next part: no line across elbow and knee
                 J = cfg["J"]
                 p0, p1 = (J["shoulder_u"], J["elbow_u"]) if n == "upper" else (J["hip_t"], J["knee_t"])

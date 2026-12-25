@@ -1,0 +1,253 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "4",
+   "who": "verma",
+   "text": "ये गाँव... झूठ बोल रहा है।",
+   "style": "stern ticket checker, suspicious, low",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "9",
+   "who": "golu",
+   "text": "आगे से आइए, आगे से! छुट्टा तैयार रखिए!",
+   "style": "young funny man, shouting like a real ticket seller, proud",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "13",
+   "who": "verma",
+   "text": "ये सारे टिकट नक़ली हैं। मैं अभी साबित करता हूँ।",
+   "style": "strict man, sure of himself",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "17",
+   "who": "verma",
+   "text": "पास है, फिर भी टिकट? क्यों?",
+   "style": "strict man, completely confused",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "18",
+   "who": "shambhu",
+   "text": "साहब... ये तो आप सेठ जी से पूछिए।",
+   "style": "simple village milkman, smiling, hiding something",
+   "lead": "The speaker is SHAMBHU, a simple smiling Indian village milkman of forty-five."
+  },
+  {
+   "id": "21",
+   "who": "seth",
+   "text": "छह... सात... बस! आज मेहमान आया है, इसलिए एक दाना ज़्यादा।",
+   "style": "old miser, very serious, comic",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "22",
+   "who": "verma",
+   "text": "सीधे-सीधे बताइए। ये स्टेशन चलाता कौन है?",
+   "style": "strict, impatient",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "23",
+   "who": "seth",
+   "text": "काग़ज़ पर तो रेलवे का है साहब। पर चलाता... पूरा गाँव है।",
+   "style": "old man, calm, proud",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "24",
+   "who": "verma",
+   "text": "गाँव? गाँव कोई स्टेशन चलाता है?",
+   "style": "laughing in disbelief",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "25",
+   "who": "seth",
+   "text": "हँसिए मत। पहले वो दिन सुनिए... जब यहाँ से आख़िरी ट्रेन गई थी।",
+   "style": "old man, suddenly serious, sad",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "29",
+   "who": "golu",
+   "text": "उस दिन ट्रेन नहीं रुकी थी साहब... हमारा गाँव रुक गया था।",
+   "style": "young man, soft, hurt",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "36",
+   "who": "seth",
+   "text": "अरे, आस-पास के गाँव मिलाकर हम पच्चीस हज़ार लोग हैं। चालीस हज़ार में पच्चीस हज़ार का भाग दो। कितना आया?",
+   "style": "old miser, clever, excited, doing sums",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "37",
+   "who": "golu",
+   "text": "एक रुपया... साठ पैसे!",
+   "style": "young man, amazed, joyful",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "38",
+   "who": "seth",
+   "text": "एक रुपया साठ पैसे में तो आजकल... मैं किसी को डाँटता भी नहीं!",
+   "style": "old miser, laughing at himself",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "40",
+   "who": "savitri",
+   "text": "बस से नहीं, ट्रेन से जाना! और बिना टिकट... बिलकुल नहीं!",
+   "style": "village wife, bossy, funny, going door to door",
+   "lead": "The speaker is SAVITRI, an Indian village woman of fifty-five, bossy and funny, with deep warmth."
+  },
+  {
+   "id": "42",
+   "who": "golu",
+   "text": "आज से मैं स्टेशन मास्टर! परीक्षा में न सही... पेड़ के नीचे ही सही!",
+   "style": "young man, proud, happy",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "44",
+   "who": "mukesh",
+   "text": "अरे यार, मैं तो अपना आदमी हूँ!",
+   "style": "friend, caught, begging",
+   "lead": "The speaker is MUKESH, a friendly joking Indian man of twenty-eight."
+  },
+  {
+   "id": "45",
+   "who": "golu",
+   "text": "अपना है... इसीलिए डबल!",
+   "style": "young man, strict, funny",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "48",
+   "who": "seth",
+   "text": "पर साहब... ये महीना फ़सल का है। सब खेतों में हैं। ट्रेन ख़ाली जा रही है।",
+   "style": "old man, worried, back to today",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "51",
+   "who": "golu",
+   "text": "अड़तीस हज़ार सात सौ साठ। सेठ जी... बारह सौ चालीस कम हैं।",
+   "style": "young man, voice sinking",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "58",
+   "who": "verma",
+   "text": "रुको! तुम्हारे पास तो पास है। फिर टिकट क्यों?",
+   "style": "strict man, but softer now",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "59",
+   "who": "shambhu",
+   "text": "साहब... पास मेरे लिए है। ये टिकट... स्टेशन के लिए है।",
+   "style": "simple milkman, warm, simple truth",
+   "lead": "The speaker is SHAMBHU, a simple smiling Indian village milkman of forty-five."
+  },
+  {
+   "id": "61",
+   "who": "savitri",
+   "text": "मेरा बेटा इसी ट्रेन से फ़ौज में गया था साहब। लौटेगा भी इसी से। ये ट्रेन... रुकनी चाहिए।",
+   "style": "mother, soft, strong, tears held back",
+   "lead": "The speaker is SAVITRI, an Indian village woman of fifty-five, bossy and funny, with deep warmth."
+  },
+  {
+   "id": "63",
+   "who": "seth",
+   "text": "छुट्टा... रहने दे।",
+   "style": "old miser, pretending it is nothing",
+   "lead": "The speaker is an old Indian village miser of sixty, comic, serious about every penny, but with a soft heart."
+  },
+  {
+   "id": "68",
+   "who": "verma",
+   "text": "एक टिकट देना।",
+   "style": "strict man, very quiet",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "69",
+   "who": "golu",
+   "text": "कहाँ का, साहब?",
+   "style": "young man, surprised, soft",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "70",
+   "who": "verma",
+   "text": "कहीं का भी। बस... आज ये ट्रेन रुकनी चाहिए।",
+   "style": "strict man, moved, voice nearly breaking",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  },
+  {
+   "id": "77",
+   "who": "mukesh",
+   "text": "किसके लिए झाड़ता है रे? ट्रेन तो आती नहीं!",
+   "style": "friend, teasing, a little sad",
+   "lead": "The speaker is MUKESH, a friendly joking Indian man of twenty-eight."
+  },
+  {
+   "id": "78",
+   "who": "golu",
+   "text": "आएगी... तो गंदा स्टेशन देखेगी क्या?",
+   "style": "young man, simple, stubborn love",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man of twenty-six who loves trains."
+  },
+  {
+   "id": "83",
+   "who": "verma",
+   "text": "आज की ट्रेन... आप चलाइए। स्टेशन मास्टर साहब।",
+   "style": "old man, deep respect, warm",
+   "lead": "The speaker is VERMA JI, a strict Indian railway ticket checker of fifty, firm official voice, who slowly softens."
+  }
+ ],
+ "takes": [
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu",
+   "model": "gemini-2.5-flash-preview-tts"
+  },
+  {
+   "who": "seth",
+   "voice": "Algenib",
+   "name": "seth",
+   "model": "gemini-2.5-flash-preview-tts"
+  },
+  {
+   "who": "verma",
+   "voice": "Orus",
+   "name": "verma",
+   "model": "gemini-2.5-flash-preview-tts"
+  },
+  {
+   "who": "shambhu",
+   "voice": "Achird",
+   "name": "shambhu",
+   "model": "gemini-2.5-flash-preview-tts"
+  },
+  {
+   "who": "savitri",
+   "voice": "Gacrux",
+   "name": "savitri",
+   "model": "gemini-2.5-flash-preview-tts"
+  },
+  {
+   "who": "mukesh",
+   "voice": "Fenrir",
+   "name": "mukesh",
+   "model": "gemini-2.5-flash-preview-tts"
+  }
+ ]
+}
