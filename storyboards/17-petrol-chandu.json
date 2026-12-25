@@ -1,0 +1,62 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "7",
+   "who": "chandu",
+   "text": "ये आदमी हर बार... अपना ही डंडा क्यों माँगता है?",
+   "style": "young clever man, whispering, suspicious",
+   "lead": "The speaker is CHANDU, an adult Indian man of twenty-two who washes bottles in a college laboratory. Soft, honest, clever voice."
+  },
+  {
+   "id": "24",
+   "who": "chandu",
+   "text": "ये वाली... चार सौ बारह ग्राम।",
+   "style": "young man, calm, certain",
+   "lead": "The speaker is CHANDU, an adult Indian man of twenty-two who washes bottles in a college laboratory. Soft, honest, clever voice."
+  },
+  {
+   "id": "40",
+   "who": "chandu",
+   "text": "ये तो... हल्का हो गया।",
+   "style": "young man, whisper, chill down the spine",
+   "lead": "The speaker is CHANDU, an adult Indian man of twenty-two who washes bottles in a college laboratory. Soft, honest, clever voice."
+  },
+  {
+   "id": "43",
+   "who": "chandu",
+   "text": "सर, एक बार इस डंडे को तौल लीजिए...",
+   "style": "young man, nervous, polite, urgent",
+   "lead": "The speaker is CHANDU, an adult Indian man of twenty-two who washes bottles in a college laboratory. Soft, honest, clever voice."
+  },
+  {
+   "id": "49",
+   "who": "chandu",
+   "text": "पापा, वो गुड़िया की शादी के पैसे हैं।",
+   "style": "grown-up son asks his father to save the money for his adult sister's wedding, soft, pleading",
+   "lead": "The speaker is CHANDU, an adult Indian man of twenty-two who washes bottles in a college laboratory. Soft, honest, clever voice."
+  },
+  {
+   "id": "66",
+   "who": "chandu",
+   "text": "रुकिए! पहले इसे... तौल लेते हैं।",
+   "style": "young man, loud, brave, voice trembling a little",
+   "lead": "The speaker is CHANDU, an adult Indian man of twenty-two who washes bottles in a college laboratory. Soft, honest, clever voice."
+  },
+  {
+   "id": "73",
+   "who": "chandu",
+   "text": "ये डंडा दो सौ पच्चीस ग्राम कम हो गया। और जो पेट्रोल ऊपर आया है... अब उसका वज़न भी तौल लीजिए।",
+   "style": "young man, calm, unshakable",
+   "lead": "The speaker is CHANDU, an adult Indian man of twenty-two who washes bottles in a college laboratory. Soft, honest, clever voice."
+  }
+ ],
+ "takes": [
+  {
+   "who": "chandu",
+   "voice": "Zubenelgenubi",
+   "name": "chandu",
+   "model": "gemini-3.1-flash-tts-preview"
+  }
+ ]
+}

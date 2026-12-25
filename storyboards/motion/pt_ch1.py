@@ -11,16 +11,17 @@ WY = .245                                                      # the water lies 
 
 
 def flame(c, x, y, k, t, seed=0.0, a=1.0):
-    """Fire that stands at x, y."""
+    """Fire that stands at x, y: tongues that swing, one colour inside the other."""
     light(c, GLOW, x, y - 120 * k, 5.4 * k, .62 * a * (.9 + .1 * math.sin(t * 17)))
-    for col, q, w in (((.93, .30, .08), 1.0, 1.0), ((.99, .62, .12), .72, .72), ((1, .92, .55), .42, .44)):
-        c.move_to(x - 78 * k * w, y)
-        n = 5
-        for i in range(n):
-            X = x + (-78 + 156 * (i + .5) / n) * k * w; H_ = (150 + 150 * math.sin(math.pi * (i + .5) / n)) * k * q * (.82 + .18 * math.sin(t * (11 + 2 * i) + i * 1.9 + seed))
-            X2 = x + (-78 + 156 * (i + 1) / n) * k * w; low = y - (30 + 34 * math.sin(math.pi * (i + 1) / n)) * k * q * (i < n - 1)
-            c.curve_to(X - 22 * k * w, y - H_ * .5, X + 10 * k * w * math.sin(t * 9 + i), y - H_ * .82, X + 6 * k * math.sin(t * 7 + i), y - H_); c.curve_to(X + 14 * k * w, y - H_ * .6, X2 - 4 * k * w, y - H_ * .4, X2, low)
-        c.curve_to(x + 80 * k * w, y + 26 * k * w, x - 80 * k * w, y + 26 * k * w, x - 78 * k * w, y); c.close_path(); c.set_source_rgba(*col, a); c.fill()
+    L = [(-52, 34, 190, 1.1), (-26, 40, 285, 2.3), (4, 46, 350, 3.7), (32, 38, 260, 5.2), (54, 30, 170, 6.4)]
+    for col, q, dy in (((.90, .22, .06), 1.0, 0), ((.99, .56, .10), .74, 2), ((1, .90, .46), .44, 2)):
+        for i, (px, r, h, p) in enumerate(L):
+            if q < .5 and i in (0, 4):
+                continue
+            H_ = h * q * (.84 + .16 * math.sin(t * (9 + 1.7 * i) + p + seed)); w = r * (q * .55 + .45 if q < 1 else 1); sw = 16 * math.sin(t * (6 + i) + p + seed); X = x + px * (q * .4 + .6) * k
+            tipx, tipy = X + sw * k, y - H_ * k; w *= k
+            c.move_to(tipx, tipy); c.curve_to(tipx + 4 * k, tipy + H_ * .35 * k, X + w * 1.15, y - H_ * .34 * k, X + w, y - 14 * k); c.curve_to(X + w * .9, y + (24 + dy) * k, X - w * .9, y + (24 + dy) * k, X - w, y - 14 * k); c.curve_to(X - w * 1.15, y - H_ * .30 * k, tipx - 10 * k, tipy + H_ * .42 * k, tipx, tipy); c.close_path()
+        c.set_source_rgba(*col, a); c.fill()
 
 
 def pail(c, x, y, k, t=0.0, gold=0.0, ripple=0.0, sh=.4):
@@ -163,28 +164,46 @@ def a1(c, t, u, d):                                             # three simple t
         tt(c, s, 130, x, 240, pop(t, w), -3, "#ffe27a", NOTEXT)
 
 
+def arm_(c, x, y, k, rot=0, who=None, part="fore_fist", ext=1200, col=None):
+    """Only an arm, its hand at x, y. rot 0: it comes from above, 90 from the right, -90 from the left (palm up). col: the sleeve that ends at a bare elbow."""
+    w = who or MDN; J = w.c["J"][part]; r, mid, u_ = w.cap[part]; r += 1.5; mid = -mid
+
+    def sleeve(y1):
+        c.rectangle(mid - r, -ext, 2 * r, ext + y1); c.set_source_rgb(*(col or AC.HUE[id(u_)])); c.fill()
+        for s in (-1, 1):
+            c.move_to(mid + s * r, -ext); c.line_to(mid + s * r, y1)
+        c.set_source_rgb(*INK[:3]); c.set_line_width(4.5); c.stroke()
+    c.save(); c.translate(x, y); c.rotate(math.radians(rot)); c.scale(k, k); c.translate(0, -math.dist(*J))
+    if not col:
+        sleeve(4)
+    w._p(c, part, J[0], 0, J[1])
+    if col:
+        r *= 1.16; sleeve(r * .52); rr(c, mid - r * 1.05, r * .30, 2.1 * r, r * .46, 10); c.set_source_rgb(*[min(1, v * 1.10) for v in col]); c.fill_preserve(); c.set_source_rgb(*INK[:3]); c.set_line_width(4.5); c.stroke()
+    c.restore()
+
+
 def hand_(c, x, y, k, rot=0, who=None):
     """Only a hand that comes from above."""
-    w = who or MDN; J = w.c["J"]; c.save(); c.translate(x, y); c.rotate(math.radians(rot)); c.scale(k, k); c.translate(0, -math.dist(*J["fore_fist"])); w._p(c, "fore_fist", J["fore_fist"][0], 0, J["fore_fist"][1]); c.restore()
+    arm_(c, x, y, k, rot, who)
 
 
 @shot(2)
 def a2(c, t, u, d):                                             # the paper goes in wet and comes out burning
     a, b = T(2, "काग़ज़") - .1, T(2, "आग") - .12
-    spot(c, 960, 990, 560); wx, wy = water(960, 1010, 2.5)
+    spot(c, 960, 990, 560); wx, wy = water(960, 1200, 2.5)
     z = mix(1.0, 1.10, u / d); c.save(); c.translate(960, 600); c.scale(z, z); c.translate(-960, -600)
-    pail(c, 960, 1010, 2.5, t, .75, 1 if a < t < b else .3)
+    pail(c, 960, 1200, 2.5, t, .75, 1 if a < t < b else .3)
     q = ez(t, a, a + .55) - ez(t, b - .55, b - .1)              # down and up again
-    y = mix(-260, wy - 40, ez(t, a - .3, a + .5)) if t < b - .55 else mix(wy - 40, wy - 330, ez(t, b - .55, b))
+    y = mix(-400, wy - 180, ez(t, a - .3, a + .5)) if t < b - .55 else mix(wy - 180, wy - 540, ez(t, b - .55, b))
     if t > a - .3:
-        c.save(); c.rectangle(-200, -900, 2400, wy + 930); c.clip(); c.save(); c.translate(960, y); c.rotate(.06 * math.sin(t * 5)); box(c, -62, -20, 124, 190, 6, (.97, .95, .88), INK, 5, 0); c.restore()
+        c.save(); c.rectangle(-200, -900, 2400, wy + 930); c.clip(); c.save(); c.translate(960, y); c.rotate(.06 * math.sin(t * 5)); box(c, -58, -20, 116, 320, 6, (.97, .95, .88) if t < b - .4 else (.98, .93, .72), INK, 5, 0); c.restore()
         if t > b:
-            flame(c, 960, y + 160, 1.25 * min(1, (t - b) / .25 + .2), t)
+            flame(c, 960, y + 308, .92 * min(1, (t - b) / .25 + .2), t)
         hand_(c, 960, y - 6, 1.35, 0)
         c.restore()
     c.restore()
     if t > b:
-        flash(c, t - b, .8, .16); tt(c, "आग!!", 290, 1520, 330, pop(t, b) * (1 + .03 * math.sin(t * 21)), 7, "#ffe27a", "#a01808"); embers_(c, t, 26, 960, 700)
+        flash(c, t - b, .8, .16); tt(c, "आग!!", 290, 1500, 380, pop(t, b) * (1 + .03 * math.sin(t * 21)), 7, "#ffe27a", "#a01808"); embers_(c, t, 26, 960, 700)
 
 
 def embers_(c, t, n, x, y, w=460):
@@ -271,11 +290,11 @@ def b10(c, t, u, d):
 def b11(c, t, u, d):                                            # one, two, ten minutes
     a = T(11, "और पानी") - .1; g = ez(t, a, T(11, "परत") + .3)
     z = ez(t, a, a + 1.4)
-    loc(c, "petrol:stage", mix(960, 1180, z), mix(570, 640, z), mix(1.05, 1.75, z), lambda: stirring(c, t, 760, 1240, 1.40, 1250, 985, 1.6, "warm" if t < a else "happy", g, 1), 0, 3)
+    loc(c, "petrol:stage", mix(960, 1330, z), mix(570, 700, z), mix(1.05, 1.85, z), lambda: stirring(c, t, 760, 1240, 1.40, 1250, 985, 1.6, "warm" if t < a else "happy", g, 1), 0, 3)
     for n, w, e in ((1, T(11, "एक मिनट।"), T(11, "दो")), (2, T(11, "दो"), T(11, "दस")), (10, T(11, "दस"), a + .2)):
         if w - .1 <= t < e - .1:
             clock(c, 330, 230, 130, n * 6, pop(t, w - .1), t); tt(c, f"{n} मिनट", 130, 330, 440, pop(t, w - .1), 0, "#ffffff", NOTEXT)
-    tt(c, "सुनहरी परत!", 190, 620, 190, pop(t, T(11, "सुनहरी") - .1), -3, "#ffe27a", "#5a3208")
+    tt(c, "सुनहरी परत!", 170, 1370, 130, pop(t, T(11, "सुनहरी") - .1), -3, "#ffe27a", "#5a3208")
 
 
 @shot(12)

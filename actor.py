@@ -40,9 +40,11 @@ def _round(a, o, p0, p1, top=False):
     disc = np.clip(r - far + .5, 0, 1) * 255
     al = np.where(d > -r * .2, np.maximum(al * (d <= 0), np.where(d > -2, disc, 0)), al)
     out = np.dstack([np.clip(v, 0, 255), al]).astype(np.uint8)
+    HUE[id(u)] = tuple(base[::-1] / 255)
     return out, o, (r, -mid if top else mid, u)
 
 
+HUE = {}                                                         # the plain colour at a round joint
 TRACE = None                                                     # a list here collects where every arm goes, for the check of crossing hands
 
 
