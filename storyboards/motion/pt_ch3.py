@@ -45,7 +45,7 @@ def close_(c, pair, x, y, k, t, n=None, seed=0, flip=False, open0=False):
 def c22(c, t, u, d):
     a, b = T(22, "वैज्ञानिक") - .1, T(22, "बोतलें") - .1
     def go():
-        man(c, CHA, 700, 1240, 1.42, t, "warm", {"arm_n": {"hand": (900 + 22 * math.sin(t * 7), 330 + 12 * math.cos(t * 7)), "shape": "fist"}}, Q.hold_f(t, 960, 285, lambda q: (tool(q, FLASK, .5, .20, 1.15, 158))), col=INDOOR, look=(.6, .4))
+        man(c, CHA, 700, 1240, 1.42, t, "warm", {"arm_n": {"hand": (850 + 20 * math.sin(t * 7), 335 + 12 * math.cos(t * 7)), "shape": "fist"}}, Q.hold_f(t, 1010, 290, lambda q: (tool(q, FLASK, .5, .20, 1.15, 158))), col=INDOOR, look=(.6, .4))
         thing(c, TUB, 1160, 960, 2.2); suds(c, t, 1150, 860, 230, 18)
     sink_(c, t, u, d, go, blur=3)
     chip(c, "चंदू", 330, 190, pop(t, T(22, "चंदू") - .05), BLUE, 130, "#ffffff", -3)
@@ -249,7 +249,7 @@ def d38(c, t, u, d):                                            # while they dan
     else:
         w = t - a
         def go():
-            man(c, CHA, 700, 1240, 1.36, t, "sad", {"arm_n": {"hand": (900 + 18 * math.sin(t * 4), 330 + 10 * math.cos(t * 4)), "shape": "fist"}}, Q.hold_f(t, 960, 300, lambda q: tool(q, FLASK, .5, .20, 1.1, 158)), col=(.05, .05, .12, .26), tears=0, look=(.5, .7)); thing(c, TUB, 1160, 965, 2.1); suds(c, t, 1150, 880, 220, 10)
+            man(c, CHA, 700, 1240, 1.36, t, "sad", {"arm_n": {"hand": (850 + 16 * math.sin(t * 4), 335 + 10 * math.cos(t * 4)), "shape": "fist"}}, Q.hold_f(t, 1010, 305, lambda q: tool(q, FLASK, .5, .20, 1.1, 158)), col=(.05, .05, .12, .26), tears=0, look=(.5, .7)); thing(c, TUB, 1160, 965, 2.1); suds(c, t, 1150, 880, 220, 10)
         loc(c, "petrol:sink", 960, 560, 1.04 + .02 * w, go, 0, 2, .62)
 
 

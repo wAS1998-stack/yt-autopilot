@@ -404,7 +404,7 @@ def l93(c, t, u, d):                                            # look at the st
     loc(c, "petrol:stage", mix(960, SX, z), mix(570, SY, z), mix(1.05, 2.1, z), go, 0, 2)
     tt(c, "चमत्कार!", 180, 1260, 190, pop(t, T(93, "चमत्कार") - .1) * (1 - ez(t, a - .5, a - .3)), -3, "#ffe27a", "#7a1010")
     if t > a:
-        k = pop(t, a + .5); c.save(); c.translate(960, 540); c.scale(1, 1.75); c.arc(0, 0, 230 * k, 0, 7); c.restore(); c.set_source_rgb(.92, .12, .08); c.set_line_width(18); c.stroke() if k > .03 else c.new_path(); tt(c, "डंडा देखिए!", 170, 1500, 860, pop(t, T(93, "डंडा") - .05), 3, "#ffffff", "#7a1010")
+        k = pop(t, a + .5); c.save(); c.translate(1090, 455); c.rotate(.12); c.scale(1, 2.1); c.arc(0, 0, 165 * k, 0, 7); c.restore(); c.set_source_rgb(.92, .12, .08); c.set_line_width(18); c.stroke() if k > .03 else c.new_path(); tt(c, "डंडा देखिए!", 170, 1500, 860, pop(t, T(93, "डंडा") - .05), 3, "#ffffff", "#7a1010")
 
 
 @shot(None)
