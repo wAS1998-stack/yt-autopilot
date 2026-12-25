@@ -484,8 +484,48 @@ def _radionoise():                                   # an old radio looks for it
     return (x + c + w) * np.minimum(1, t / .05) * np.minimum(1, (2.8 - t) / .5)
 
 
+def _oldphone():                                     # the bell of a black telephone: two rings
+    t = T(2.1)
+    on = ((t % 1.05) < .72).astype(np.float32)
+    on = np.convolve(on, np.ones(300, np.float32) / 300, "same")
+    tr = .5 + .5 * np.sign(np.sin(2 * np.pi * 21 * t))
+    a = sum(g * np.sin(2 * np.pi * f * t) for f, g in ((1180, 1), (1480, .8), (2370, .5), (2980, .35), (4400, .15)))
+    return room(a * (.35 + .65 * np.convolve(tr, np.ones(260) / 260, "same")) * on, .25, .8)
 
-MADE.update({"radionoise": _radionoise, "diesel": _diesel, "airbrake": _airbrake, "goat": _goat, "cooker": _cooker, "shutterup": _shutterup, "squeak": _squeak, "groan": _groan})
+
+def _growl():                                        # an empty stomach
+    t = T(1.5)
+    f = 62 + 34 * np.sin(2 * np.pi * 1.1 * t) + 22 * np.sin(2 * np.pi * 3.7 * t + 1)
+    q = (np.cumsum(f) / SR) % 1
+    x = flt(np.exp(-q * 6), 70, 480) + flt(noise(len(t), 61), 120, 420) * .35 * (.5 + .5 * np.sin(2 * np.pi * 9 * t))
+    return x * np.sin(np.pi * t / 1.5) ** .6
+
+
+def _sizzle(d=5.0):                                  # dough in hot butter
+    t = T(d)
+    n = len(t)
+    c = (np.random.default_rng(62).random(n) > .9982).astype(np.float32) * np.random.default_rng(63).uniform(.3, 1, n).astype(np.float32) * 9
+    return flt(noise(n, 64), 3200, 11000) * .5 * (.8 + .2 * np.sin(2 * np.pi * .7 * t)) + flt(c, 1500, 9000) * .9
+
+
+def _walla(d=6.0, k=16, seed=65, fast=1.0):          # many people at once; no words
+    rng = np.random.default_rng(seed)
+    n = int(d * SR)
+    y = np.zeros(n, np.float32)
+    t = T(d)[:n]
+    for i in range(k):
+        f0 = rng.choice([rng.uniform(95, 150), rng.uniform(180, 260)]) * (1 + .10 * np.sin(2 * np.pi * rng.uniform(.3, .9) * t + rng.uniform(0, 6)) + .05 * np.sin(2 * np.pi * rng.uniform(1.5, 3) * t))
+        q = (np.cumsum(f0) / SR + rng.random()) % 1
+        b = np.exp(-q * 7) - .15
+        gate = np.clip(np.sin(2 * np.pi * rng.uniform(3.2, 5.4) * fast * t + rng.uniform(0, 6)) + .35, 0, 1) * np.clip(np.sin(2 * np.pi * rng.uniform(.25, .6) * t + rng.uniform(0, 6)) + .55, 0, 1)
+        a, c = rng.uniform(420, 820), rng.uniform(1050, 2300)
+        y += (flt(b, a * .8, a * 1.25) + .55 * flt(b, c * .88, c * 1.14)) * gate * rng.uniform(.4, 1)
+    r = room(y, .45, .9)[:n]
+    return r * np.minimum(1, t / .25) * np.minimum(1, (d - t) / .5)
+
+
+
+MADE.update({"oldphone": _oldphone, "growl": _growl, "sizzle": _sizzle, "walla": _walla, "wallafast": lambda: _walla(5.0, 20, 66, 1.35), "radionoise": _radionoise, "diesel": _diesel, "airbrake": _airbrake, "goat": _goat, "cooker": _cooker, "shutterup": _shutterup, "squeak": _squeak, "groan": _groan})
 
 
 def loop(x, n, xf=.6):
