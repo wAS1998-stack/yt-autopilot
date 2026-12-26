@@ -10,7 +10,7 @@ import stage
 def over(u): u=min(1,max(0,u)); return 1+2.2*(u-1)**3+1.2*(u-1)**2 if u<1 else 1
 FADE=np.ones((PH,1),np.float32); FADE[:70,0]=np.linspace(0,1,70); FADE[-90:,0]=np.linspace(1,0,90); FADE=np.repeat(FADE,W,1)
 HL=[txt(s,z,c,'#140a06',14) for (s,z),c in zip(Z['head'],(Y,WH))]; BR=txt('KISSA FILES',44,'#ffb93c','#140a06',6)
-TH=cv2.resize(cv2.imread(f"/home/claude/Kissa Files - {Z['name']} thumbnail 1.jpg"),(984,554),interpolation=cv2.INTER_AREA)
+TH=cv2.resize(cv2.imread(f"/home/claude/Kissa Files - {Z['name']} {Z.get('card','thumbnail 1')}.jpg"),(984,554),interpolation=cv2.INTER_AREA)
 E1,E2=txt('पूरी कहानी',170,Y,'#140a06',18),txt('channel पर देखो',112,WH,'#7a0a08',14)
 CX=[960]                                                          # texts of the film stay inside the upright window and above the subtitles
 def fit(w,x):

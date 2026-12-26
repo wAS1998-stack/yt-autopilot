@@ -19,7 +19,7 @@ def fan5(q, k=1.0):
 
 def T1(c):                                                      # he counts trains, somebody counts his money
     c.save(); c.translate(960, 560); c.scale(1.16, 1.16); c.translate(-960, -600); loc(c, "train:pf_n", 960, 538, 1.0, None, 0, 4, .80); train_(c, 3560, 716, 2.05, .4, 3, 0, 1, 0, 1, False, None); c.restore(); light(c, GLOW, 1010, 900, 9, .30)
-    rim(c, lambda q: SAH.draw(q, 1610, 1470, 1.74, {"legs": False, "flip": True, "head": 4, "arm_n": {"up": -8, "bend": 16}, "arm_f": {"up": 12, "bend": 134, "shape": "fist"}, "hold_f": lambda s: fan5(s, .82), "face": {"look": (.45, .35), "brow": (-4, -6), "lid": .16, "wide": 1.05, "iris": .9, "mouth": {"open": .30, "wide": 1.15, "smile": 1}, "tears": 0, "sweat": 0, "t": 1}}), w=11)
+    rim(c, lambda q: SAH.draw(q, 1610, 1470, 1.74, {"legs": False, "flip": True, "head": 4, "arm_n": {"up": -8, "bend": 16}, "arm_f": {"up": 12, "bend": 134, "shape": "fist"}, "hold_f": lambda s: (s.save(), s.scale(-1, 1), fan5(s, .82), s.restore()), "face": {"look": (.45, .35), "brow": (-4, -6), "lid": .16, "wide": 1.05, "iris": .9, "mouth": {"open": .30, "wide": 1.15, "smile": 1}, "tears": 0, "sweat": 0, "t": 1}}), w=11)
     rim(c, lambda q: SUR.draw(q, 330, 1480, 1.84, {"legs": False, "head": -3, **Q.rest_n(0), **Q.hold_f(0, 830, 150, lambda s: tool(s, DIARY, .46, .90, .66, -4)), "front": CARD, "face": {"look": (.8, -.25), "brow": (14, -10), "lid": 0, "wide": 1.35, "iris": .9, "mouth": {"open": .55, "wide": 1.05, "smile": .8}, "tears": 0, "sweat": 0, "t": 1}}), w=11)
     big(c, "नौकरी: TRAIN गिनो!", 960, 128, 205, "#ffe027", "#7a0a08", -1)
 
