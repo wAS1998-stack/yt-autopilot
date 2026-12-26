@@ -1,0 +1,511 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "20014",
+   "who": "raghu",
+   "text": "मैं चलाऊँगा।",
+   "style": "quiet man, calm, certain",
+   "lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father."
+  },
+  {
+   "id": "20018",
+   "who": "raghu",
+   "text": "ये जूता मैं इसे ख़ुद पहनाऊँगा। पहले जन्मदिन पर। वादा।",
+   "style": "quiet father, deep promise",
+   "lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father."
+  },
+  {
+   "id": "20023",
+   "who": "raghu",
+   "text": "बकरी को जाने दे। उसे मशीन नहीं उठानी।",
+   "style": "quiet man, dry humour",
+   "lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father."
+  },
+  {
+   "id": "20027",
+   "who": "raghu",
+   "text": "कोई हाथ नहीं लगाएगा! पहले बिजली बंद करवाओ।",
+   "style": "firm, loud, careful",
+   "lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father."
+  },
+  {
+   "id": "20058",
+   "who": "raghu",
+   "text": "एक साल का जूता लिया था, मुनिया... अब ये भी छोटा हो जाएगा।",
+   "style": "father alone, voice breaking",
+   "lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father."
+  },
+  {
+   "id": "20060",
+   "who": "raghu",
+   "text": "जो काम हाथ में लिया है... उस पर खरोंच नहीं आने दूँगा।",
+   "style": "quiet man, wiping tears, firm",
+   "lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father."
+  },
+  {
+   "id": "20022",
+   "who": "puck",
+   "text": "उस्ताद, मैं तो रेसिंग ड्राइवर बनने आया था! यहाँ तो बकरी भी... ओवरटेक कर गई!",
+   "style": "young man, desperate, very funny",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "20032",
+   "who": "puck",
+   "text": "उस्ताद, इससे तेज़ तो मेरी दादी चलती है!",
+   "style": "young man, exhausted, funny",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "20038",
+   "who": "puck",
+   "text": "उस्ताद! हम जन्मदिन से पहले घर होंगे!",
+   "style": "young man, bursting with joy",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "20054",
+   "who": "puck",
+   "text": "धीरे, उस्ताद... और धीरे।",
+   "style": "young man, whisper, careful, grown up",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "20059",
+   "who": "puck",
+   "text": "उस्ताद... वापस चलें?",
+   "style": "young man, very gentle",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "20068",
+   "who": "puck",
+   "text": "पार हो गए! उस्ताद, पार हो गए!",
+   "style": "young man, screaming with joy",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "20071",
+   "who": "puck",
+   "text": "साहब, अब तो बता दो... ये है क्या?",
+   "style": "young man, begging, curious",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "21021",
+   "who": "puck",
+   "text": "काका! दो पराठे। नहीं... चार! नहीं... छह!",
+   "style": "very hungry young man, excited, funny",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "21025",
+   "who": "puck",
+   "text": "अरे! मेरा पर्स! मेरा पर्स... कहीं गिर गया!",
+   "style": "young man pretending badly, nervous, funny",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "21042",
+   "who": "puck",
+   "text": "कल ही जाऊँगा। काका के बीस रुपये... लौटाने हैं।",
+   "style": "young man, happy, sure of himself",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "21055",
+   "who": "puck",
+   "text": "रख लो दीदी। ये शायद... आपसे गिर गए थे।",
+   "style": "young man, soft smile, moved",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "22027",
+   "who": "puck",
+   "text": "साहब... जो ट्रेन खड़ी है, उसे एक बार गिनूँ... या दो बार?",
+   "style": "young man, honestly confused, very funny",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "22057",
+   "who": "puck",
+   "text": "दादा... घर पर मत बताना।",
+   "style": "young man, broken, whispering, no joke left",
+   "lead": "The speaker is GOLU, a young, funny, warm-hearted Indian man in his early twenties; in the last two lines he is first honestly confused, then broken and whispering."
+  },
+  {
+   "id": "20017",
+   "who": "radha",
+   "text": "अभी तो इसके पैर... मेरी उँगली जितने हैं।",
+   "style": "young mother, laughing softly, tired and happy",
+   "lead": "The speaker is RADHA, a gentle young Indian mother of thirty, soft warm voice."
+  },
+  {
+   "id": "20049",
+   "who": "radha",
+   "text": "मुनिया... देखो, पापा! पापा के पास जाओ।",
+   "style": "young mother, soft, calling a baby",
+   "lead": "The speaker is RADHA, a gentle young Indian mother of thirty, soft warm voice."
+  },
+  {
+   "id": "21009",
+   "who": "bade",
+   "text": "साहब, मुझे पैसे बाँटने हैं। थोड़ी सुरक्षा मिलेगी?",
+   "style": "polite calm man of fifty, a little shy",
+   "lead": "The speaker is GOLU at the age of fifty, a rich but humble and playful Indian man, warm medium-deep voice."
+  },
+  {
+   "id": "21015",
+   "who": "bade",
+   "text": "एक उधार है साहब। बीस रुपये का।",
+   "style": "soft, smiling, deep",
+   "lead": "The speaker is GOLU at the age of fifty, a rich but humble and playful Indian man, warm medium-deep voice."
+  },
+  {
+   "id": "21061",
+   "who": "bade",
+   "text": "नाम? अरे... मेरी गाड़ी छूट रही है!",
+   "style": "man of fifty, playful excuse, hurrying away, funny",
+   "lead": "The speaker is GOLU at the age of fifty, a rich but humble and playful Indian man, warm medium-deep voice."
+  },
+  {
+   "id": "21068",
+   "who": "bade",
+   "text": "काका... अट्ठाईस साल पहले, आपने मेरा गिरा हुआ नोट लौटाया था। बीस रुपये का।",
+   "style": "man of fifty, voice trembling, respectful",
+   "lead": "The speaker is GOLU at the age of fifty, a rich but humble and playful Indian man, warm medium-deep voice."
+  },
+  {
+   "id": "21074",
+   "who": "bade",
+   "text": "नहीं काका। सूद तो... अभी भी बाक़ी है।",
+   "style": "man of fifty, smiling through tears",
+   "lead": "The speaker is GOLU at the age of fifty, a rich but humble and playful Indian man, warm medium-deep voice."
+  },
+  {
+   "id": "21031",
+   "who": "kaka",
+   "text": "बेटा... ये शायद आपसे गिर गया था।",
+   "style": "dhaba owner of forty-five, deep kind voice, calm, almost no emotion",
+   "lead": "The speaker is KAKA, the owner of a small Indian roadside eatery, deep, slow, very kind voice, a man of few words."
+  },
+  {
+   "id": "21067",
+   "who": "kaka",
+   "text": "आज कुछ नहीं बना बेटा। कल से तो... ये ढाबा भी नहीं।",
+   "style": "the same dhaba owner, now seventy-three, tired, gentle",
+   "lead": "The speaker is KAKA, the owner of a small Indian roadside eatery, deep, slow, very kind voice, a man of few words."
+  },
+  {
+   "id": "21070",
+   "who": "kaka",
+   "text": "याद नहीं बेटा... यहाँ तो बहुतों के नोट गिरते थे।",
+   "style": "old man, a small humble smile",
+   "lead": "The speaker is KAKA, the owner of a small Indian roadside eatery, deep, slow, very kind voice, a man of few words."
+  },
+  {
+   "id": "21073",
+   "who": "kaka",
+   "text": "ये... ये तो बहुत ज़्यादा है बेटा।",
+   "style": "old man, shaken, almost crying",
+   "lead": "The speaker is KAKA, the owner of a small Indian roadside eatery, deep, slow, very kind voice, a man of few words."
+  },
+  {
+   "id": "21077",
+   "who": "kaka",
+   "text": "बेटा... ये शायद आपसे गिर गया था।",
+   "style": "old man, soft laughter in the voice, deep love",
+   "lead": "The speaker is KAKA, the owner of a small Indian roadside eatery, deep, slow, very kind voice, a man of few words."
+  },
+  {
+   "id": "22009",
+   "who": "suraj",
+   "text": "पाँच बजकर बारह मिनट। सत्रह डिब्बे। पर आज... तीन मिनट लेट है।",
+   "style": "quiet confident young man, quick and exact",
+   "lead": "The speaker is SURAJ, a shy, gentle, very precise Indian village boy of twenty-two."
+  },
+  {
+   "id": "22032",
+   "who": "suraj",
+   "text": "हाँ माँ, बहुत बड़ा कमरा मिला है। पंखा भी है। और खाना... बहुत अच्छा है।",
+   "style": "young man on the phone, pretending to be happy, tired",
+   "lead": "The speaker is SURAJ, a shy, gentle, very precise Indian village boy of twenty-two."
+  },
+  {
+   "id": "22038",
+   "who": "suraj",
+   "text": "माँ... लग गई! नौकरी लग गई!",
+   "style": "young man, overjoyed, voice breaking",
+   "lead": "The speaker is SURAJ, a shy, gentle, very precise Indian village boy of twenty-two."
+  },
+  {
+   "id": "22045",
+   "who": "suraj",
+   "text": "नौकरी है चाचा। ट्रेन गिनता हूँ।",
+   "style": "young man, proud",
+   "lead": "The speaker is SURAJ, a shy, gentle, very precise Indian village boy of twenty-two."
+  },
+  {
+   "id": "22066",
+   "who": "suraj",
+   "text": "साहब... मुझे गिनने की आदत है। उनकी गाड़ी ग्यारह बार आई थी। ये रहा नंबर। तारीख़ भी। और समय भी।",
+   "style": "young man, shy, then sure, exact",
+   "lead": "The speaker is SURAJ, a shy, gentle, very precise Indian village boy of twenty-two."
+  },
+  {
+   "id": "22015",
+   "who": "dada",
+   "text": "शहर में एक साहब मिले हैं बेटा। रेलवे में भर्ती करवा देते हैं। मैं कोई कमीशन नहीं लेता। बस... गाँव के बच्चों का भला हो जाए।",
+   "style": "old retired soldier of seventy-eight, honest, dignified, hopeful",
+   "lead": "The speaker is DADA, a retired Indian soldier of seventy-eight, upright, honest, slow deep voice."
+  },
+  {
+   "id": "22062",
+   "who": "dada",
+   "text": "सरहद पर पीठ नहीं दिखाई थी... आज भी नहीं दिखाऊँगा।",
+   "style": "old soldier, quiet steel, proud",
+   "lead": "The speaker is DADA, a retired Indian soldier of seventy-eight, upright, honest, slow deep voice."
+  },
+  {
+   "id": "22078",
+   "who": "dada",
+   "text": "नौकरी परीक्षा से मिलती है बेटा... लिफ़ाफ़े से नहीं।",
+   "style": "old soldier teaching children, wise, warm",
+   "lead": "The speaker is DADA, a retired Indian soldier of seventy-eight, upright, honest, slow deep voice."
+  },
+  {
+   "id": "22005",
+   "who": "bhima",
+   "text": "बेटा... ऐसी नौकरी तो मैंने तीस साल में कभी देखी ही नहीं।",
+   "style": "old railway porter of fifty-eight, rough warm voice, puzzled",
+   "lead": "The speaker is BHIMA, an old Indian railway porter of fifty-eight, rough warm voice."
+  },
+  {
+   "id": "22044",
+   "who": "bhima",
+   "text": "बेटा, महीने भर से देख रहा हूँ। दिन भर लिखते क्या रहते हो?",
+   "style": "old porter, curious, friendly",
+   "lead": "The speaker is BHIMA, an old Indian railway porter of fifty-eight, rough warm voice."
+  },
+  {
+   "id": "22047",
+   "who": "bhima",
+   "text": "कौन सी गाड़ी, कितने डिब्बे... ये सब तो कंट्रोल रूम को पहले से पता होता है बेटा। तुम्हें... रखा किसने है?",
+   "style": "old porter, gentle, worried, the big question",
+   "lead": "The speaker is BHIMA, an old Indian railway porter of fifty-eight, rough warm voice."
+  },
+  {
+   "id": "22020",
+   "who": "sahab",
+   "text": "वेलकम टू रेलवेज़! कल मेडिकल होगा। और हाँ... पैसे बाहर ही दे देना। अंदर कैमरा लगा है।",
+   "style": "smooth confident con man of forty, sweet, fast, lowering the voice at the end, funny",
+   "lead": "The speaker is a smooth Indian con man of forty who plays a big officer, charming, fast, oily."
+  },
+  {
+   "id": "22026",
+   "who": "sahab",
+   "text": "ध्यान से सुनो! हर आने वाली ट्रेन गिनो। हर जाने वाली ट्रेन गिनो। हर डिब्बा गिनो। और किसी से... बात मत करना।",
+   "style": "the same con man, playing a strict officer, important",
+   "lead": "The speaker is a smooth Indian con man of forty who plays a big officer, charming, fast, oily."
+  },
+  {
+   "id": "22036",
+   "who": "sahab",
+   "text": "बधाई हो! ट्रेनिंग पूरी! ये रहा सर्टिफ़िकेट। ये आई-डी कार्ड। और ये... जॉइनिंग लेटर!",
+   "style": "the con man, loud and festive like a show host",
+   "lead": "The speaker is a smooth Indian con man of forty who plays a big officer, charming, fast, oily."
+  },
+  {
+   "id": "22018",
+   "who": "gacrux",
+   "text": "कंगन फिर बन जाएँगे। तू बस एक बार... काला कोट पहनकर दिखा दे।",
+   "style": "village mother of fifty, proud, soft, holding back tears",
+   "lead": "The speaker is a simple Indian village mother of fifty, warm, soft, holding back tears; the last line is a poor tea-stall woman of forty, surprised, calling after a customer."
+  },
+  {
+   "id": "22075",
+   "who": "gacrux",
+   "text": "गिनती पूरी हो गई? चल... रोटी ठंडी हो रही है।",
+   "style": "mother, very soft, smiling through tears, full of love",
+   "lead": "The speaker is a simple Indian village mother of fifty, warm, soft, holding back tears; the last line is a poor tea-stall woman of forty, surprised, calling after a customer."
+  },
+  {
+   "id": "21054",
+   "who": "gacrux",
+   "text": "भैया! आपके अठारह रुपये... रह गए!",
+   "style": "poor tea woman of forty, honest, calling after him",
+   "lead": "The speaker is a simple Indian village mother of fifty, warm, soft, holding back tears; the last line is a poor tea-stall woman of forty, surprised, calling after a customer."
+  },
+  {
+   "id": "20007",
+   "who": "fenrir",
+   "text": "ओए कछुए! आज पहुँचेगा... या अगली दीवाली पर?",
+   "style": "young driver, laughing loudly, teasing",
+   "lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+  },
+  {
+   "id": "20012",
+   "who": "fenrir",
+   "text": "पाँच किलोमीटर? ये नौकरी नहीं है भाई... ये सज़ा है!",
+   "style": "young driver, shocked, laughing",
+   "lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+  },
+  {
+   "id": "20075",
+   "who": "fenrir",
+   "text": "सुना तुमने? कछुआ... जीत गया!",
+   "style": "young driver, amazed, respectful",
+   "lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+  },
+  {
+   "id": "21007",
+   "who": "fenrir",
+   "text": "भाई साहब, रुको! मैं भी बहुत ग़रीब हूँ!",
+   "style": "man running, out of breath, funny, begging loudly",
+   "lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+  },
+  {
+   "id": "21026",
+   "who": "fenrir",
+   "text": "वाह! पराठे पेट में... और पर्स हवा में! मुफ़्तखोर!",
+   "style": "mocking waiter, loud, sarcastic",
+   "lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+  },
+  {
+   "id": "21041",
+   "who": "fenrir",
+   "text": "गोलू सेठ! मैंने तो पहले ही कहा था... लड़का हीरा है!",
+   "style": "the same waiter, now flattering, sweet as sugar, funny",
+   "lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+  },
+  {
+   "id": "22008",
+   "who": "fenrir",
+   "text": "ओए पूछताछ खिड़की! शाम वाली गाड़ी कब आएगी?",
+   "style": "young village man, teasing, laughing",
+   "lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+  },
+  {
+   "id": "21010",
+   "who": "orus",
+   "text": "पैसे... बाँटने हैं?! आपकी तबीयत तो ठीक है ना?",
+   "style": "stern police inspector, totally confused",
+   "lead": "The speaker is an Indian police inspector of forty-five, deep firm voice, a good man under a hard face."
+  },
+  {
+   "id": "21014",
+   "who": "orus",
+   "text": "एक बात बताइए। आप ये सब... करते क्यों हैं?",
+   "style": "the same inspector, now quiet and moved",
+   "lead": "The speaker is an Indian police inspector of forty-five, deep firm voice, a good man under a hard face."
+  },
+  {
+   "id": "22064",
+   "who": "orus",
+   "text": "बाबूजी, सबूत क्या है? आपको तो उसका असली नाम भी नहीं पता।",
+   "style": "police inspector of forty-five, serious but kind",
+   "lead": "The speaker is an Indian police inspector of forty-five, deep firm voice, a good man under a hard face."
+  },
+  {
+   "id": "20046",
+   "who": "chacha",
+   "text": "अंदर आओ बेटा। दाल है, रोटी है। पैसे की बात की... तो कुछ नहीं मिलेगा!",
+   "style": "old kind uncle, warm, pretending to be strict",
+   "lead": "The speaker is an old kind Indian roadside-restaurant owner of sixty-five, warm rough voice."
+  },
+  {
+   "id": "20064",
+   "who": "engineer",
+   "text": "ये पुल हमने बनाया है बेटा। जब तक तुम्हारी गाड़ी इस पर है... मैं इसके नीचे खड़ा रहूँगा।",
+   "style": "old engineer, calm, proud, fatherly",
+   "lead": "The speaker is an old respected Indian bridge engineer of sixty-eight, calm and dignified."
+  }
+ ],
+ "takes": [
+  {
+   "who": "raghu",
+   "voice": "Iapetus",
+   "name": "raghu",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "puck",
+   "voice": "Puck",
+   "name": "puck",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "radha",
+   "voice": "Vindemiatrix",
+   "name": "radha",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "bade",
+   "voice": "Schedar",
+   "name": "bade",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "kaka",
+   "voice": "Umbriel",
+   "name": "kaka",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "suraj",
+   "voice": "Zubenelgenubi",
+   "name": "suraj",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "dada",
+   "voice": "Algieba",
+   "name": "dada",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "bhima",
+   "voice": "Iapetus",
+   "name": "bhima",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "sahab",
+   "voice": "Sadachbia",
+   "name": "sahab",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "gacrux",
+   "voice": "Gacrux",
+   "name": "gacrux",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "fenrir",
+   "voice": "Fenrir",
+   "name": "fenrir",
+   "model": "gemini-2.5-flash-preview-tts"
+  },
+  {
+   "who": "orus",
+   "voice": "Orus",
+   "name": "orus",
+   "model": "gemini-2.5-flash-preview-tts"
+  },
+  {
+   "who": "chacha",
+   "voice": "Enceladus",
+   "name": "chacha",
+   "model": "gemini-2.5-flash-preview-tts"
+  },
+  {
+   "who": "engineer",
+   "voice": "Sadaltager",
+   "name": "engineer",
+   "model": "gemini-2.5-flash-preview-tts"
+  }
+ ]
+}
