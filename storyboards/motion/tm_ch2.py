@@ -213,7 +213,7 @@ def f44(c, t, u, d):                                            # first the oxyg
     moh(c, t, u, d, lambda: (fig(c, CYL, 1400, 1010, 1.45, 0, 0, sway=0), man(c, BIR, 640, 1250, 1.50, t, "firm", Q.rest_n(t), Q.point_f(t, lv(t), 56) if t < a else Q.finger_f(t, lv(t)), say=44, col=(.03, .05, .20, .22), look=(.7, .1))), (1.07, 1.18), 960, 570, 4, 1.0, True)
     k = pop(t, a)
     if k > .03:
-        tt(c, "Oxygen + आग", 120, 1130, 170, k, -2, "#ffffff", "#0c2038"); cross_(c, 1130, 170, 120, ez(t, T(44, "कभी") - .1, T(44, "कभी") + .25), 26)
+        tt(c, "Oxygen + आग", 120, 1130, 170, k, -2, "#ffffff", "#0c2038"); cross_(c, 1226, 166, 104, ez(t, T(44, "कभी") - .1, T(44, "कभी") + .25), 26)
 
 
 def under(c, t, q, star=0.0, thumb=None):

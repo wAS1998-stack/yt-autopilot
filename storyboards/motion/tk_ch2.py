@@ -108,7 +108,7 @@ def d34(c, t, u, d):                                            # and somebody l
     a = T(34, "कोई हँसा।") - .1
     vil(c, t, u, d, lambda: people_line(c, t, 1010), (1.10, 1.20), 960, 600, 3 if t > a else 0, .72)
     if t > a:
-        for i, (x, y, s) in enumerate(((1560, 240, 150), (1330, 420, 120), (1680, 480, 100))):
+        for i, (x, y, s) in enumerate(((1490, 160, 146), (1165, 150, 112), (890, 130, 92))):
             tt(c, "हा हा!", s, x, y - 14 * abs(math.sin(t * 6 + i)), pop(t, a + .16 * i), (6, -5, 8)[i], "#ffe27a", "#7a1010")
 
 

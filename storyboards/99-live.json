@@ -1,0 +1,50 @@
+{
+"gemini": "live",
+"live": [
+"gemini-live-1",
+"gemini-3.8-live"
+],
+"tries": 2,
+"lines": [
+{
+"id": "20027",
+"who": "raghu",
+"text": "कोई हाथ नहीं लगाएगा! पहले बिजली बंद करवाओ।",
+"style": "firm, loud, careful",
+"lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father.",
+"voice": "Iapetus"
+},
+{
+"id": "20058",
+"who": "raghu",
+"text": "एक साल का जूता लिया था, मुनिया... अब ये भी छोटा हो जाएगा।",
+"style": "father alone, voice breaking",
+"lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father.",
+"voice": "Iapetus"
+},
+{
+"id": "20060",
+"who": "raghu",
+"text": "जो काम हाथ में लिया है... उस पर खरोंच नहीं आने दूँगा।",
+"style": "quiet man, wiping tears, firm",
+"lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father.",
+"voice": "Iapetus"
+},
+{
+"id": "21041",
+"who": "fenrir",
+"text": "गोलू सेठ! मैंने तो पहले ही कहा था... लड़का हीरा है!",
+"style": "the same waiter, now flattering, sweet as sugar, funny",
+"lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty.",
+"voice": "Fenrir"
+},
+{
+"id": "20064",
+"who": "engineer",
+"text": "ये पुल हमने बनाया है बेटा। जब तक तुम्हारी गाड़ी इस पर है... मैं इसके नीचे खड़ा रहूँगा।",
+"style": "old engineer, calm, proud, fatherly",
+"lead": "The speaker is an old respected Indian bridge engineer of sixty-eight, calm and dignified.",
+"voice": "Sadaltager"
+}
+]
+}

@@ -75,6 +75,14 @@ def main(job, out):
     if not os.environ.get("GEMINI_API_KEY"):
         raise SystemExit("GEMINI_API_KEY is not saved in the repository secrets yet")
     out = Path(out)
+    if job.get("live"):                           # single lines with the live models
+        import live_voice
+        rep = live_voice.record(job, out)
+        if not rep:
+            raise SystemExit("no line was recorded")
+        words(rep, out)
+        json.dump(rep, open(out / "report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return
     out.mkdir(parents=True, exist_ok=True)
     if job.get("models"):
         r = requests.get(BASE[:-1] + "?pageSize=300", headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=60)
