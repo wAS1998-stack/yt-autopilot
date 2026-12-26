@@ -1,0 +1,155 @@
+{
+"gemini": "gemini-2.5-flash-preview-tts",
+"lines": [
+{
+"id": "20014",
+"who": "raghu",
+"text": "मैं चलाऊँगा।",
+"style": "quiet man, calm, certain",
+"lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father."
+},
+{
+"id": "20018",
+"who": "raghu",
+"text": "ये जूता मैं इसे ख़ुद पहनाऊँगा। पहले जन्मदिन पर। वादा।",
+"style": "quiet father, deep promise",
+"lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father."
+},
+{
+"id": "20023",
+"who": "raghu",
+"text": "बकरी को जाने दे। उसे मशीन नहीं उठानी।",
+"style": "quiet man, dry humour",
+"lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father."
+},
+{
+"id": "20027",
+"who": "raghu",
+"text": "कोई हाथ नहीं लगाएगा! पहले बिजली बंद करवाओ।",
+"style": "firm, loud, careful",
+"lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father."
+},
+{
+"id": "20058",
+"who": "raghu",
+"text": "एक साल का जूता लिया था, मुनिया... अब ये भी छोटा हो जाएगा।",
+"style": "father alone, voice breaking",
+"lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father."
+},
+{
+"id": "20060",
+"who": "raghu",
+"text": "जो काम हाथ में लिया है... उस पर खरोंच नहीं आने दूँगा।",
+"style": "quiet man, wiping tears, firm",
+"lead": "The speaker is RAGHU, a quiet patient Indian truck driver of forty-five, deep calm voice, few words, a loving father."
+},
+{
+"id": "20007",
+"who": "fenrir",
+"text": "ओए कछुए! आज पहुँचेगा... या अगली दीवाली पर?",
+"style": "young driver, laughing loudly, teasing",
+"lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+},
+{
+"id": "20012",
+"who": "fenrir",
+"text": "पाँच किलोमीटर? ये नौकरी नहीं है भाई... ये सज़ा है!",
+"style": "young driver, shocked, laughing",
+"lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+},
+{
+"id": "20075",
+"who": "fenrir",
+"text": "सुना तुमने? कछुआ... जीत गया!",
+"style": "young driver, amazed, respectful",
+"lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+},
+{
+"id": "21007",
+"who": "fenrir",
+"text": "भाई साहब, रुको! मैं भी बहुत ग़रीब हूँ!",
+"style": "man running, out of breath, funny, begging loudly",
+"lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+},
+{
+"id": "21026",
+"who": "fenrir",
+"text": "वाह! पराठे पेट में... और पर्स हवा में! मुफ़्तखोर!",
+"style": "mocking waiter, loud, sarcastic",
+"lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+},
+{
+"id": "21041",
+"who": "fenrir",
+"text": "गोलू सेठ! मैंने तो पहले ही कहा था... लड़का हीरा है!",
+"style": "the same waiter, now flattering, sweet as sugar, funny",
+"lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+},
+{
+"id": "22008",
+"who": "fenrir",
+"text": "ओए पूछताछ खिड़की! शाम वाली गाड़ी कब आएगी?",
+"style": "young village man, teasing, laughing",
+"lead": "The speaker is MUKESH, a loud, cheeky, teasing Indian man of about thirty."
+},
+{
+"id": "20064",
+"who": "engineer",
+"text": "ये पुल हमने बनाया है बेटा। जब तक तुम्हारी गाड़ी इस पर है... मैं इसके नीचे खड़ा रहूँगा।",
+"style": "old engineer, calm, proud, fatherly",
+"lead": "The speaker is an old respected Indian bridge engineer of sixty-eight, calm and dignified."
+}
+],
+"takes": [
+{
+"who": "raghu",
+"voice": "Iapetus",
+"name": "raghu1",
+"model": "gemini-2.5-flash-preview-tts",
+"ids": [
+"20014",
+"20018",
+"20023"
+]
+},
+{
+"who": "fenrir",
+"voice": "Fenrir",
+"name": "fenrir1",
+"model": "gemini-2.5-flash-preview-tts",
+"ids": [
+"20012",
+"20075",
+"22008"
+]
+},
+{
+"who": "engineer",
+"voice": "Sadaltager",
+"name": "engineer",
+"model": "gemini-2.5-flash-preview-tts"
+},
+{
+"who": "raghu",
+"voice": "Iapetus",
+"name": "raghu2",
+"model": "gemini-2.5-flash-preview-tts",
+"ids": [
+"20027",
+"20058",
+"20060"
+]
+},
+{
+"who": "fenrir",
+"voice": "Fenrir",
+"name": "fenrir2",
+"model": "gemini-2.5-flash-preview-tts",
+"ids": [
+"21007",
+"21026",
+"21041"
+]
+}
+]
+}
