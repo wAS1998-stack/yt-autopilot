@@ -62,7 +62,7 @@ def e41(c, t, u, d):                                            # the same man, 
 @shot(42)
 def e42(c, t, u, d):
     a = T(42, "काका") - .1
-    pl(c, "office", t, u, d, lambda: man(c, GOLU, 640, 1260, 1.50, t, "happy", Q.rest_n(t), Q.hold_f(t, 1160, 150, lambda s: thing(s, REDBOOK, 60, -40, 1.05, -8)), say=42, col=OFFC, look=(.5, .2), smile=1), (1.07, 1.16), 940, 565, 5); k = pop(t, T(42) - .05); c.save(); c.translate(1480, 330); c.rotate(.04); cal(c, 0, 0, .92 * k, "कल", "पक्का!", (.16, .42, .26), 150); c.restore(); n20(c, 1600, 850, 1.25 * pop(t, a), -5)
+    pl(c, "office", t, u, d, lambda: man(c, GOLU, 640, 1260, 1.50, t, "happy", Q.rest_n(t), Q.hold_f(t, 1160, 150, lambda s: thing(s, REDBOOK, 60, -40, 1.05, -8)), say=42, col=OFFC, look=(.5, .2), smile=1), (1.07, 1.16), 940, 565, 5); k = pop(t, T(42) - .05); c.save(); c.translate(1480, 330); c.rotate(.04); cal(c, 0, 0, .92 * k, "कल", "पक्का!", (.16, .42, .26), 150); c.restore(); n20(c, 1694, 884, 1.2 * pop(t, a), -5)
 
 
 @shot(43)
@@ -171,7 +171,7 @@ def f54(c, t, u, d):
 @shot(55)
 def f55(c, t, u, d):                                            # the same words, passed on
     a = T(55, "ये शायद...") - .1
-    pl(c, "teastall", t, u, d, lambda: (man(c, GOLU, 760, 1280, 1.62, t, "warm", Q.chest_n(GOLU, t) if t > a else Q.rest_n(t), Q.give_f(t, lv(t) * .5, -8), say=55, col=FOGC, look=(-.5, 0), smile=.8), breath(c, t, 900, 500, 1.0)), (1.10, 1.24), 930, 555, 6)
+    pl(c, "teastall", t, u, d, lambda: (man(c, GOLU, 760, 1280, 1.62, t, "warm", Q.chest_n(GOLU, t) if t > a else Q.rest_n(t), Q.give_f(t, lv(t) * .5, 12), say=55, col=FOGC, look=(-.5, 0), smile=.8), breath(c, t, 900, 500, 1.0)), (1.10, 1.24), 930, 555, 6)
 
 
 @shot(56)

@@ -58,7 +58,7 @@ def c21(c, t, u, d):                                            # two, four, six
         if w <= t < e:
             tt(c, s, 380, 1420, 330, pop(t, w), (-5, 4, -3)[i], "#ffe27a", "#7a1010")
             for j in range((2, 4, 6)[i]):
-                thing(c, PARA, 1190 + 230 * (j % 3), 690 + 170 * (j // 3), .66 * pop(t, w + .05 * j), 0)
+                thing(c, PARA, 1424 + 188 * (j % 3), 690 + 150 * (j // 3), .57 * pop(t, w + .05 * j), 0)
 
 
 @shot(22)
@@ -96,7 +96,7 @@ def c24(c, t, u, d):                                            # this pocket, t
 @shot(25)
 def c25(c, t, u, d):
     a = T(25, "कहीं") - .1
-    pl(c, "dhaba", t, u, d, lambda: (tint(c, lambda: [fig(c, QUEUE[i], x, 990, 1.05, t, i, i > 1) for i, x in enumerate((1560, 1720))], (.10, .06, .10, .25)), man(c, GOLU, 760, 1260, 1.50, t, "stun", Q.head_both(GOLU, t) if t < a else Q.shrug(t, lv(t)), say=25, col=FIRE, look=(.3, 0), sweat=4)), (1.06, 1.15), 950, 570, 4)
+    pl(c, "dhaba", t, u, d, lambda: (tint(c, lambda: [fig(c, QUEUE[i], x, 990, 1.05, t, i, i > 1) for i, x in enumerate((1560, 1720))], (.10, .06, .10, .25)), man(c, GOLU, 760, 1260, 1.50, t, "stun", Q.head_both(GOLU, t) if t < a else {**Q.shrug(t, lv(t)), "arm_f": {"up": 42 + 6 * lv(t), "bend": 74 + 8 * lv(t)}}, say=25, col=FIRE, look=(.3, 0), sweat=4)), (1.06, 1.15), 950, 570, 4)
 
 
 @shot(26)

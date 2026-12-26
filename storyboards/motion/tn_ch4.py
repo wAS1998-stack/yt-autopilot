@@ -177,7 +177,7 @@ def n80(c, t, u, d):
         w = t - a; pl(c, "pf_d", t, w, 9, lambda: tint(c, lambda: fig(c, B5_WRITE, 1480, 1000, 1.42, t, 0, sway=.3), (.3, .3, .5, .2)), (1.04, 1.14), 960, 570, 2, .8, back=lambda: tr1(c, 600 + 330 * w, t, 1, 5, 1.5))
         for i, (s, wd, col, z) in enumerate((("June – July 2022", "June", BLUE, 98), ("नई दिल्ली station", "नई", (.10, .08, .07), 98), ("28 लोग", "28", RED, 110), ("1 महीना, रोज़ 8 घंटे", "पूरे", GOLD, 98))):
             chip(c, s, 510, 200 + 190 * i, pop(t, T(80, wd) - .1), col, z, "#ffffff", (-2, 1, -2, 1)[i])
-        chip(c, "Police शिकायत के मुताबिक़", 1400, 118, pop(t, T(80, "Police") - .1), GREEN, 76)
+        chip(c, "Police शिकायत के मुताबिक़", 1400, 206, pop(t, T(80, "Police") - .1), GREEN, 76)
 
 
 @shot(81)

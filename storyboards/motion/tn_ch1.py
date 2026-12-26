@@ -123,7 +123,7 @@ def a3(c, t, u, d):                                             # what every hom
     if t < b:
         pl(c, "ticket:field", t, u, 4, lambda: (fig(c, OLDMAN, 700, 960, 1.35, t, 0), box(c, 1120, 520, 420, 210, 14, (.62, .42, .22), INK, 8) if t > a else None, word(c, txt("ज़मीन", 84, "#ffffff", "#2a1408", 6), 1330, 584, pop(t, a)), word(c, txt("बिक गई", 92, "#ffe27a", "#2a1408", 6), 1330, 674, pop(t, T(3, "बेची") - .05)), [(c.rectangle(x, 726, 18, 190), c.set_source_rgb(.40, .26, .13), c.fill()) for x in (1170, 1470)] if t > a else None), (1.04, 1.12), 960, 580)
     elif t < e:
-        w = t - b; paper(c, t, ((.16, .06, .10), (.40, .16, .24))); light(c, GLOW, 960, 540, 10, .7); k = pop(t, b); thing(c, BANGLES, 960, 540, 2.6 * k, 4 * math.sin(t * 2)); tt(c, "माँ के कंगन", 160, 960, 900, k, 0, "#ffffff", NOTEXT)
+        w = t - b; paper(c, t, ((.16, .06, .10), (.40, .16, .24))); light(c, GLOW, 960, 540, 10, .7); k = pop(t, b); thing(c, BANGLES, 960, 470, 2.6 * k, 4 * math.sin(t * 2)); tt(c, "माँ के कंगन", 160, 960, 826, k, 0, "#ffffff", NOTEXT)
     else:
         w = t - e; pl(c, "village", t, w, 3, None, (1.05, 1.12), 960, 560, 6, .7)
         for i in range(14):

@@ -227,11 +227,10 @@ def b12(c, t, u, d):                                            # three notes, t
 
 @shot(13)
 def b13(c, t, u, d):                                            # the hard man wipes his eyes
-    a = T(13, "रूमाल") - .15; q = ez(t, a, a + .5); h = (720 + 14 * math.sin(t * 7), -210 + 6 * math.cos(t * 7))
-    pl(c, "bazaar", t, u, d, lambda: (man(c, COP, 760, 1280, 1.64, t, "cry", Q.rest_n(t), Q.mixp(Q.rest_f(t), {"arm_f": {"up": 92, "bend": 118, "shape": "fist"}}, q) if False else Q.rest_f(t), col=LAMP, look=(.4, .2), tears=2, lid=.35)), (1.12, 1.26), 920, 545, 7, .92)
-    if t > a:
-        thing(c, HANKY, mix(1300, 800, q) + 16 * math.sin(t * 7) * q, mix(900, 395, q) + 7 * math.cos(t * 7) * q, .95, 14 * math.sin(t * 7) * q)
-        arm_(c, mix(1350, 840, q) + 16 * math.sin(t * 7) * q, mix(980, 480, q), 1.30, 146, COP, "fore_fist", 1200, (.72, .58, .36))
+    a = T(13, "रूमाल") - .25; q = ez(t, a, a + .45); C = COP.c; J, k = C["J"], C["head_k"]; ex, ey = C["eyes"][0]
+    x, y = J["neck_b"][0] + (ex - J["neck"][0]) * k, J["neck_b"][1] + (ey - J["neck"][1]) * k; j = math.sin(t * 7) * q
+    wipe = {"arm_n": {"hand": (x + 2 + 13 * j, y + 62 + 5 * abs(j)), "elbow": -1, "shape": "fist", "short": .94, "short_f": .92}, "hold_n": lambda s: thing(s, HANKY, 6, -44, .62, 14 * j)}
+    pl(c, "bazaar", t, u, d, lambda: man(c, COP, 760, 1280, 1.64, t, "cry", {**Q.near(COP, Q.rest_n(t), wipe, q), "hold_n": wipe["hold_n"]} if 0 < q < 1 else wipe if q >= 1 else Q.rest_n(t), Q.rest_f(t), col=LAMP, look=(.4, .2), tears=2, lid=.35), (1.12, 1.26), 920, 545, 7, .92)
 
 
 @shot(14)
