@@ -23,7 +23,7 @@ def M1(c):                                                      # old goes in, y
     OSETH = AC.Actor(str(VM / "seth_old.png"), {**AC.SETH, "white": True, "fade": 40}); rim(c, lambda q: face(q, OSETH, 330, 1470, 1.80, look=(.7, .05), brow=(16, -12), wide=1.35, mouth={"open": .55, "wide": .9, "smile": -.1}, head=2), w=10)
     rim(c, lambda q: face(q, YSETH, 1600, 1470, 1.80, True, look=(.6, .05), brow=(16, -10), wide=1.3, mouth={"open": .75, "wide": 1.2, "smile": 1}, head=-2), w=10)
     big(c, "60", 560, 165, 300, "#ffffff", "#22120c", -4); side_(c, 800, 1010, 160, 64); big(c, "25?!", 1390, 165, 300, "#ffe027", "#7a0a08", 3)
-    big(c, "टाइम मशीन?", 965, 965, 190, "#ffe027", "#7a0a08", -1)
+    big(c, "टाइम मशीन?", 800, 960, 196, "#ffe027", "#7a0a08", -1)
 
 
 def M2(c):                                                      # without words: the hand finds a star under the paint

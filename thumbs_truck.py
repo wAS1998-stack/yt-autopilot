@@ -20,7 +20,7 @@ def R1(c):                                                      # one week becom
     rim(c, lambda q: truck_(q, 2010, 900, .80, .4, 0), w=7)
     rim(c, lambda q: face(q, RAGB, 360, 1430, 1.96, look=(.7, -.1), brow=(10, 2), wide=1.1, mouth={"open": 0, "wide": 1.0, "smile": .5}, head=2), w=11)
     big(c, "7 दिन", 800, 135, 170, "#ffffff", "#22120c", -3); strike(c, 640, 170, 965, 100); big(c, "1 साल?!", 1440, 170, 262, "#ffe027", "#7a0a08", 2)
-    big(c, "74 पहिये!", 1230, 985, 180, "#ffffff", "#0c2038", -1)
+    big(c, "74 पहिये!", 900, 975, 196, "#ffffff", "#0c2038", -1)
 
 
 def R2(c):                                                      # what is under the cloth
