@@ -86,15 +86,20 @@ def d28(c, t, u, d):                                            # heat, crowd, f
 mixt = lambda a, b, u: tuple(mix(x, y, u) for x, y in zip(a, b))
 
 
+def scratch(who, t):
+    """The near hand scratches the back of the head."""
+    (ex, ey), (cx, cy) = Q.ear(who); return {"arm_n": {"hand": (ex - 26 + 6 * math.sin(t * 9), ey - 74 + 5 * math.sin(t * 9)), "elbow": -1, "shape": "fist", "short": .86, "short_f": .86}}
+
+
 @shot(29)
 def d29(c, t, u, d):                                            # wrong every evening, never wrong
     b = T(29, "और सूरज...") - .1; e = T(29, "एक बार") - .1
-    half(c, True, lambda: (c.translate(-440, 0), pl(c, "pf_d", t, u, d, lambda: gol(c, 1010, 1260, 1.42, t, "worry", Q.near(GOW, Q.rest_n(t), Q.hip_n(GOW, t), 1) if False else Q.rest_n(t), Q.finger_f(t, .5), col=EVEN, look=(.4, -.5)), (1.08, 1.14), 980, 570, 5), dusky(c, .10, (.6, .25, .05))))
+    half(c, True, lambda: (c.translate(-440, 0), pl(c, "pf_d", t, u, d, lambda: gol(c, 1010, 1260, 1.42, t, "worry", scratch(GOW, t), Q.rest_f(t), col=EVEN, look=(.4, -.5)), (1.08, 1.14), 980, 570, 5), dusky(c, .10, (.6, .25, .05))))
     half(c, False, lambda: (c.translate(440, 0), pl(c, "pf_d", t, u, d, lambda: sur(c, 900, 1260, 1.42, t, "calm" if t < b else "warm", Q.rest(t), col=EVEN, look=(.5, 0), smile=.7), (1.08, 1.14), 980, 570, 5), dusky(c, .10, (.6, .25, .05))))
     c.rectangle(952, 0, 16, 1080); c.set_source_rgb(1, .96, .86); c.fill(); g = T(29, "ग़लत") - .1
-    for x, s, w, ok, y in ((270, "21?", T(29, "हर") - .1, 0, 300), (1650, "22", b, 1, 300)):
-        k = pop(t, w); sheet_(c, x, y, .82 * k, -5 if not ok else 4, 400, 460, lambda s_, s=s, ok=ok: (word(s_, txt("डिब्बे", 64, "#1b2a5a", "#ffffff", 0), 0, -160), word(s_, txt(s, 210, "#1b1410", "#ffffff", 0), 0, 20)))
-    cross_(c, 270, 320, 120, ez(t, g, g + .4), 30) if t > g else None; tick(c, 1650, 480, 2.4, (.10, .60, .28), ez(t, e, e + .4)) if t > e else None; chip(c, "गोलू", 270, 880, pop(u, .1), GOLD, 110); chip(c, "सूरज", 1650, 880, pop(t, b), GREEN, 110)
+    for x, s, w, ok, y in ((806, "21?", T(29, "हर") - .1, 0, 250), (1650, "22", b, 1, 300)):
+        k = pop(t, w); sheet_(c, x, y, (.82 if ok else .64) * k, -5 if not ok else 4, 400, 460, lambda s_, s=s, ok=ok: (word(s_, txt("डिब्बे", 64, "#1b2a5a", "#ffffff", 0), 0, -160), word(s_, txt(s, 210, "#1b1410", "#ffffff", 0), 0, 20)))
+    cross_(c, 806, 262, 96, ez(t, g, g + .4), 26) if t > g else None; tick(c, 1650, 480, 2.4, (.10, .60, .28), ez(t, e, e + .4)) if t > e else None; chip(c, "गोलू", 270, 880, pop(u, .1), GOLD, 110); chip(c, "सूरज", 1650, 880, pop(t, b), GREEN, 110)
 
 
 @shot(30)
@@ -147,7 +152,7 @@ def nice(c, t, i):
 @shot(32)
 def e32(c, t, u, d):                                            # a kind lie on the phone
     m = [T(32, "बड़ा") - .1, T(32, "पंखा") - .1, T(32, "और खाना...") - .1]; i = sum(t > w for w in m) - 1
-    two(c, t, u, lambda: sur(c, 990, 1240, 1.42, t, "warm", ph(SUR, t), Q.give_f(t, lv(t) * .7, -8), say=32, col=NITE, look=(.4, -.1), smile=.5, brow=(14, -8), lid=.24), lambda: man(c, SAV, 930, 1270, 1.36, t, "happy", ph(SAV, t), Q.rest_f(t), col=HOMEY, flip=True, look=(.2, -.3), mouth={"open": .04, "wide": 1.1, "smile": 1}), "train:pf_n", "train:home_in")
+    two(c, t, u, lambda: sur(c, 990, 1240, 1.42, t, "warm", ph(SUR, t), Q.rest_f(t), say=32, col=NITE, look=(.4, -.1), smile=.5, brow=(14, -8), lid=.24), lambda: man(c, SAV, 930, 1270, 1.36, t, "happy", ph(SAV, t), Q.rest_f(t), col=HOMEY, flip=True, look=(.2, -.3), mouth={"open": .04, "wide": 1.1, "smile": 1}), "train:pf_n", "train:home_in")
     if i >= 0:
         think(c, 1690, 196, pop(t, m[i]), lambda: (c.save(), c.scale(.86, .86), nice(c, t, i), c.restore()), 1545, 420, 158)
         lab = ("Platform", "Platform का पंखा", "दो biscuit")[i]; chip(c, lab, 330, 130, pop(t, m[i] + .35), (.10, .08, .07), 74, "#ffffff", -3)
@@ -211,7 +216,7 @@ def e39(c, t, u, d):                                            # a drum, sweets
     if t < a:
         pl(c, "village", t, u, 3, lambda: tint(c, lambda: (fig(c, CHEER5, 1130, 985 - 22 * abs(math.sin(t * 7)), 1.25, t, 1, sway=3), fig(c, KIDS_, 1600, 1005 - 16 * abs(math.sin(t * 8)), 1.20, t, 2, sway=3), fig(c, DRUMMER, 620, 1015 - 14 * abs(math.sin(t * 9)), 1.55, t, 0, sway=4)), SUNS), (1.06, 1.12), 960, 590); confetti(c, t, 90, 1)
     elif t < b:
-        w = t - a; pl(c, "village", t, w, 3, lambda: (tint(c, lambda: (fig(c, QUEUE[2], 1300, 1010, 1.55, t, 1, True), fig(c, OLDWOMAN, 1560, 1010, 1.40, t, 2, True)), SUNS), man(c, SAV, 540, 1250, 1.44, t, "happy", Q.rest_n(t), {**Q.give_f(t, .5, 6), "hold_f": lambda s: tool(s, SWEETS, .42, 1.0, .62, 0)}, col=SUNS, look=(.6, 0))), (1.06, 1.14), 960, 580, 2); chip(c, "उधार की मिठाई", 1330, 104, pop(t, T(39, "उधार") - .1), GOLD, 96, "#ffffff", 2)
+        w = t - a; pl(c, "village", t, w, 3, lambda: (tint(c, lambda: (fig(c, QUEUE[2], 1440, 1010, 1.50, t, 1, True), fig(c, OLDWOMAN, 1680, 1010, 1.36, t, 2, True)), SUNS), man(c, SAV, 540, 1250, 1.44, t, "happy", Q.rest_n(t), {**Q.give_f(t, .5, 6), "hold_f": lambda s: tool(s, SWEETS, .42, 1.0, .62, 0)}, col=SUNS, look=(.6, 0))), (1.06, 1.14), 960, 580, 2); chip(c, "उधार की मिठाई", 1330, 104, pop(t, T(39, "उधार") - .1), GOLD, 96, "#ffffff", 2)
     else:
         w = t - b; q = ez(t, b, b + 3); light_ = 9 * q; pl(c, "village", t, w, 4, lambda: (light(c, GLOW, 900, 420, 9, .75), tint(c, lambda: fig(c, D_SAL, 900, 1015, 1.78, t, 0, sway=.2), SUNS)), (1.06, 1.24), 940, 520)
 
