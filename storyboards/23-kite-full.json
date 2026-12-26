@@ -1,0 +1,819 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "pahalwan",
+   "text": "वो काटा...!",
+   "style": "an Indian kite flier on a rooftop, shouting with joy, long and loud, full of triumph",
+   "lead": "The speaker is a huge loud Indian wrestler of thirty-five on a rooftop, comic."
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "उस दिन आसमान में तीन सौ पतंगें थीं। और फिर... एक काली पतंग आई।",
+   "style": "storyteller, bright at first, then a sudden chill, slow"
+  },
+  {
+   "id": "3",
+   "who": "narrator",
+   "text": "दस मिनट में उसने... चालीस पतंगें काट दीं।",
+   "style": "slow disbelief, every word heavier"
+  },
+  {
+   "id": "4",
+   "who": "narrator",
+   "text": "उसकी डोर इतनी पतली... कि दिखती नहीं थी। और इतनी पक्की... कि टूटती नहीं थी।",
+   "style": "low, curious, suspense"
+  },
+  {
+   "id": "5",
+   "who": "narrator",
+   "text": "पूरे शहर ने एक ही सवाल पूछा... उड़ा कौन रहा है? बस एक आदमी ने... नहीं पूछा।",
+   "style": "building, then quiet and strange"
+  },
+  {
+   "id": "6",
+   "who": "narrator",
+   "text": "वही आदमी... जिससे उस एक शाम ने, सब कुछ छीन लिया।",
+   "style": "soft, deep, a hook"
+  },
+  {
+   "id": "7",
+   "who": "narrator",
+   "text": "असली नाम किसी को याद नहीं था। पूरा शहर बस इतना कहता था... उस्ताद।",
+   "style": "warm storyteller, respect"
+  },
+  {
+   "id": "8",
+   "who": "narrator",
+   "text": "उस्ताद मांझा बनाते थे। पतंग की वो डोर... जो दूसरी डोर को काट दे।",
+   "style": "plain, proud"
+  },
+  {
+   "id": "9",
+   "who": "narrator",
+   "text": "दो खंभे। बीच में तना हुआ सूती धागा। और हाथ में... चावल की लेई, रंग, और पिसा हुआ काँच।",
+   "style": "listing, visual, rhythmic"
+  },
+  {
+   "id": "10",
+   "who": "narrator",
+   "text": "यही लेई, नंगे हाथों से, पूरे धागे पर चढ़ती थी। सुबह से शाम। आगे... पीछे। आगे... पीछे।",
+   "style": "rhythmic like walking up and down, a little tired"
+  },
+  {
+   "id": "11",
+   "who": "narrator",
+   "text": "चालीस साल में उँगलियों पर इतने निशान पड़े... कि हाथ की लकीरें ही मिट गईं।",
+   "style": "quiet, moved"
+  },
+  {
+   "id": "12",
+   "who": "ustad",
+   "text": "जो डोर दूसरे को काटती है ना बेटा... वो पहले बनाने वाले को काटती है।",
+   "style": "old craftsman, gentle, wise, half a smile",
+   "lead": "The speaker is USTAD, an Indian kite string maker of sixty-five, soft slow deep voice, dry humour, very kind, a man of few words."
+  },
+  {
+   "id": "13",
+   "who": "narrator",
+   "text": "संक्रांति से पहले उनकी दुकान पर लंबी लाइन लगती थी। लोग मांझा नहीं माँगते थे। कहते थे... उस्ताद वाला देना।",
+   "style": "lively, proud"
+  },
+  {
+   "id": "14",
+   "who": "narrator",
+   "text": "और लाइन में सबसे आगे... गोलू। मोहल्ले का सबसे बड़ा पतंगबाज़। जो आज तक... एक भी पेंच नहीं जीता था।",
+   "style": "amused, comic timing, dry punch at the end"
+  },
+  {
+   "id": "15",
+   "who": "golu",
+   "text": "उस्ताद! इस बार ऐसा मांझा दो... कि मैं भी किसी को काट दूँ!",
+   "style": "excited young man, begging, funny",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses."
+  },
+  {
+   "id": "16",
+   "who": "ustad",
+   "text": "मांझा तो वही है बेटा। काटना... उड़ाने वाले को आता है।",
+   "style": "teasing, dry humour, warm",
+   "lead": "The speaker is USTAD, an Indian kite string maker of sixty-five, soft slow deep voice, dry humour, very kind, a man of few words."
+  },
+  {
+   "id": "17",
+   "who": "narrator",
+   "text": "सब हँस पड़े। गोलू भी हँसा। पर वो बात... कहीं अंदर चुभ गई।",
+   "style": "laughing, then a small sad drop"
+  },
+  {
+   "id": "18",
+   "who": "narrator",
+   "text": "फिर आई संक्रांति। और वो... काली पतंग।",
+   "style": "festive, then dark and slow"
+  },
+  {
+   "id": "19",
+   "who": "narrator",
+   "text": "पहले मास्टर जी कटे। फिर लाला जी। फिर वो पहलवान... जो सात साल से नहीं कटा था।",
+   "style": "fast, comic, counting them off"
+  },
+  {
+   "id": "20",
+   "who": "pahalwan",
+   "text": "अरे कौन है रे?! हिम्मत है तो सामने आ!",
+   "style": "furious wrestler on a roof, shouting, funny",
+   "lead": "The speaker is a huge loud Indian wrestler of thirty-five on a rooftop, comic."
+  },
+  {
+   "id": "21",
+   "who": "narrator",
+   "text": "आख़िर में छत पर आए... ख़ुद उस्ताद। पूरा शहर चुप हो गया।",
+   "style": "sudden silence, great respect, suspense"
+  },
+  {
+   "id": "22",
+   "who": "narrator",
+   "text": "दो डोरें मिलीं। एक पल... दो पल...",
+   "style": "barely a whisper, holding breath, very slow"
+  },
+  {
+   "id": "23",
+   "who": "narrator",
+   "text": "और कट गई... उस्ताद की पतंग। चालीस साल में पहली बार।",
+   "style": "shock, then deep sadness"
+  },
+  {
+   "id": "24",
+   "who": "narrator",
+   "text": "अगली सुबह, दुकान के बाहर कोई लाइन नहीं थी। बस गोलू था... हमेशा की तरह।",
+   "style": "empty, quiet, then a tiny smile"
+  },
+  {
+   "id": "25",
+   "who": "ustad",
+   "text": "ये उँगली में क्या हुआ?",
+   "style": "old man, casual, soft",
+   "lead": "The speaker is USTAD, an Indian kite string maker of sixty-five, soft slow deep voice, dry humour, very kind, a man of few words."
+  },
+  {
+   "id": "26",
+   "who": "golu",
+   "text": "वो... दरवाज़े में आ गई, उस्ताद!",
+   "style": "young man, too quick, a silly little laugh",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses."
+  },
+  {
+   "id": "27",
+   "who": "narrator",
+   "text": "गोलू की दरवाज़ों से... पुरानी दुश्मनी थी।",
+   "style": "very dry humour"
+  },
+  {
+   "id": "28",
+   "who": "narrator",
+   "text": "पर उस दिन से सब एक ही चीज़ माँग रहे थे। वो वाला। चाइनीज़ मांझा।",
+   "style": "spreading like a rumour, low"
+  },
+  {
+   "id": "29",
+   "who": "narrator",
+   "text": "आधे से भी कम दाम। और टूटता भी नहीं।",
+   "style": "tempting, like a salesman"
+  },
+  {
+   "id": "30",
+   "who": "narrator",
+   "text": "साल भर में, उस्ताद के सौ में से नब्बे ग्राहक चले गए।",
+   "style": "heavy, slow"
+  },
+  {
+   "id": "31",
+   "who": "narrator",
+   "text": "जिन खंभों पर कभी मांझा सूखता था... वहाँ अब कपड़े सूखते थे।",
+   "style": "very soft, aching"
+  },
+  {
+   "id": "32",
+   "who": "narrator",
+   "text": "एक दिन गोलू ने देखा... उस्ताद अपनी सबसे पुरानी चरखी बेच रहे थे।",
+   "style": "quiet shock"
+  },
+  {
+   "id": "33",
+   "who": "golu",
+   "text": "नहीं उस्ताद! मैं पता लगाऊँगा... ये धागा आता कहाँ से है!",
+   "style": "young man, sudden decision, voice shaking a little",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses."
+  },
+  {
+   "id": "34",
+   "who": "ustad",
+   "text": "पता लगाना बेटा। पर सच जो भी निकले... उससे भागना मत।",
+   "style": "old man, slow, deep, he means more than he says",
+   "lead": "The speaker is USTAD, an Indian kite string maker of sixty-five, soft slow deep voice, dry humour, very kind, a man of few words."
+  },
+  {
+   "id": "35",
+   "who": "narrator",
+   "text": "और इस तरह शुरू हुई... मोहल्ले के पहले जासूस की, पहली जाँच।",
+   "style": "playful detective tone"
+  },
+  {
+   "id": "36",
+   "who": "narrator",
+   "text": "शक नंबर एक... मोबाइल। लोग पतंग छोड़कर गेम में लग गए होंगे।",
+   "style": "detective, thinking aloud"
+  },
+  {
+   "id": "37",
+   "who": "narrator",
+   "text": "पर नहीं। आसमान तो आज भी भरा हुआ था। पतंगें वही थीं... बस डोर बदल गई थी।",
+   "style": "shaking the idea off, then a sharp discovery"
+  },
+  {
+   "id": "38",
+   "who": "narrator",
+   "text": "शक नंबर दो... चाइना। नाम ही चाइनीज़ था! तो माल भी... वहीं से आता होगा।",
+   "style": "sure of himself, a little too sure"
+  },
+  {
+   "id": "39",
+   "who": "narrator",
+   "text": "गोलू पहुँचा, शहर की सबसे बड़ी पतंग की दुकान पर।",
+   "style": "storyteller, forward"
+  },
+  {
+   "id": "40",
+   "who": "golu",
+   "text": "भैया... वो... चाइनीज़ मांझा मिलेगा?",
+   "style": "young man whispering, nervous, funny",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses."
+  },
+  {
+   "id": "41",
+   "who": "lala",
+   "text": "चाइनीज़?! ना भैया ना! वो तो बंद है! हम शरीफ़ लोग हैं!",
+   "style": "loud shopkeeper, deeply offended, theatrical, very funny",
+   "lead": "The speaker is a loud, theatrical Indian kite shop owner of fifty, very comic."
+  },
+  {
+   "id": "42",
+   "who": "narrator",
+   "text": "फिर उसने दाएँ देखा। बाएँ देखा। और धीरे से बोला...",
+   "style": "slow comic suspense"
+  },
+  {
+   "id": "43",
+   "who": "lala",
+   "text": "कितनी चरखी दूँ?",
+   "style": "the same shopkeeper, now a sly whisper, very funny",
+   "lead": "The speaker is a loud, theatrical Indian kite shop owner of fifty, very comic."
+  },
+  {
+   "id": "44",
+   "who": "narrator",
+   "text": "उस रात, उस्ताद के आँगन में... उस धागे की पेशी हुई।",
+   "style": "like a court case at night, mysterious"
+  },
+  {
+   "id": "45",
+   "who": "narrator",
+   "text": "पहली जाँच... पानी। सूती धागा डूबते ही भीग गया। और ये? सूखा का सूखा।",
+   "style": "careful, like an experiment, surprised"
+  },
+  {
+   "id": "46",
+   "who": "narrator",
+   "text": "दूसरी जाँच... आग। सूती धागा राख बना। और ये... पिघलकर मोती बन गया।",
+   "style": "careful, then real wonder"
+  },
+  {
+   "id": "47",
+   "who": "ustad",
+   "text": "ये धागा है ही नहीं बेटा। ये तो... प्लास्टिक है।",
+   "style": "old craftsman, stunned, quiet",
+   "lead": "The speaker is USTAD, an Indian kite string maker of sixty-five, soft slow deep voice, dry humour, very kind, a man of few words."
+  },
+  {
+   "id": "48",
+   "who": "narrator",
+   "text": "तीसरा सुराग था चरखी के नीचे। एक फटी हुई पर्ची। और उस पर... बहुत छोटे-छोटे अक्षर।",
+   "style": "leaning closer, whispering"
+  },
+  {
+   "id": "49",
+   "who": "golu",
+   "text": "लिखा है... पतंग उड़ाने के लिए... नहीं है?!",
+   "style": "young man reading slowly, then shocked",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses."
+  },
+  {
+   "id": "50",
+   "who": "narrator",
+   "text": "जिस धागे से पूरा शहर पतंग उड़ा रहा था... वो पतंग के लिए बना ही नहीं था!",
+   "style": "big reveal, astonished"
+  },
+  {
+   "id": "51",
+   "who": "narrator",
+   "text": "तो फिर किसके लिए बना था? और उसे शहर में... ला कौन रहा था?",
+   "style": "two questions, suspense"
+  },
+  {
+   "id": "52",
+   "who": "narrator",
+   "text": "शहर के बाहर एक गोदाम था। दिन में ताला। और रात में... ट्रक।",
+   "style": "dark, thriller, slow"
+  },
+  {
+   "id": "53",
+   "who": "narrator",
+   "text": "रात के एक बजे। गोलू बोरियों के पीछे छुपा था। साँस रोके।",
+   "style": "whisper, tense"
+  },
+  {
+   "id": "54",
+   "who": "ajnabi",
+   "text": "जल्दी उतारो! सुबह होने से पहले... वापस पहुँचना है।",
+   "style": "mysterious man at night, hushed, breathy, hard",
+   "lead": "The speaker is a mysterious Indian stranger of forty, breathy, quiet, sly."
+  },
+  {
+   "id": "55",
+   "who": "narrator",
+   "text": "वो आवाज़ सुनकर गोलू काँप गया। ये आवाज़... वो पहले भी सुन चुका था।",
+   "style": "cold shiver, mystery"
+  },
+  {
+   "id": "56",
+   "who": "narrator",
+   "text": "पर वापस... कहाँ? उसके दिमाग़ में एक ही नाम घूमा। चाइना!",
+   "style": "thinking, then a comic jump"
+  },
+  {
+   "id": "57",
+   "who": "narrator",
+   "text": "और फिर गोलू ने वो किया... जो कोई समझदार आदमी नहीं करता।",
+   "style": "dry comic suspense"
+  },
+  {
+   "id": "58",
+   "who": "narrator",
+   "text": "वो उसी ट्रक में... चढ़ गया।",
+   "style": "short, punchy"
+  },
+  {
+   "id": "59",
+   "who": "golu",
+   "text": "अरे बाप रे! बिना पासपोर्ट... चाइना जा रहा हूँ!",
+   "style": "young man in the dark, panicking whisper, very funny",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses."
+  },
+  {
+   "id": "60",
+   "who": "narrator",
+   "text": "अँधेरे में उसने हिसाब लगाया। पहले पहाड़ आएँगे। फिर बर्फ़। फिर... वो बड़ी सी दीवार।",
+   "style": "imagining, comic, dreamy"
+  },
+  {
+   "id": "61",
+   "who": "narrator",
+   "text": "पर ट्रक तो... सुबह होते-होते ही रुक गया।",
+   "style": "sudden stop, puzzled"
+  },
+  {
+   "id": "62",
+   "who": "narrator",
+   "text": "गोलू ने काँपते हाथ से पर्दा हटाया। बाहर एक आदमी खड़ा था। हाथ में केतली। और वो बोला...",
+   "style": "slow suspense, building"
+  },
+  {
+   "id": "63",
+   "who": "chai",
+   "text": "चाय पियोगे भैया? दस रुपये।",
+   "style": "cheerful tea seller, completely ordinary, relaxed",
+   "lead": "The speaker is a cheerful, relaxed Indian tea seller of thirty-five."
+  },
+  {
+   "id": "64",
+   "who": "golu",
+   "text": "तुम... तुम्हें हिंदी आती है?!",
+   "style": "young man, totally amazed, very funny",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses."
+  },
+  {
+   "id": "65",
+   "who": "chai",
+   "text": "तो और क्या आएगी भैया? ये तो अपना ही देश है!",
+   "style": "tea seller, laughing, puzzled",
+   "lead": "The speaker is a cheerful, relaxed Indian tea seller of thirty-five."
+  },
+  {
+   "id": "66",
+   "who": "narrator",
+   "text": "सामने एक फ़ैक्ट्री थी। और अंदर... मीलों लंबा, वही चमकता हुआ धागा।",
+   "style": "slow discovery, awe"
+  },
+  {
+   "id": "67",
+   "who": "narrator",
+   "text": "ना कोई पहाड़ आया था। ना कोई बॉर्डर। चाइनीज़ मांझा... यहीं बन रहा था। हमारे अपने देश में।",
+   "style": "the big twist, slow, clear, strong"
+  },
+  {
+   "id": "68",
+   "who": "narrator",
+   "text": "बाहर से आता था तो बस... कच्चा प्लास्टिक।",
+   "style": "low, factual"
+  },
+  {
+   "id": "69",
+   "who": "golu",
+   "text": "तो फिर इसे... चाइनीज़ क्यों कहते हैं?",
+   "style": "young man, confused, honest question",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses."
+  },
+  {
+   "id": "70",
+   "who": "chai",
+   "text": "नाम बिकता है भैया! सीधा प्लास्टिक बोल देंगे... तो ख़रीदेगा कौन?",
+   "style": "tea seller, street-smart, amused",
+   "lead": "The speaker is a cheerful, relaxed Indian tea seller of thirty-five."
+  },
+  {
+   "id": "71",
+   "who": "narrator",
+   "text": "यानी वो नाम भी... एक चाल थी। और असल में ये धागा बना था... मछली पकड़ने के लिए!",
+   "style": "second twist, astonished"
+  },
+  {
+   "id": "72",
+   "who": "narrator",
+   "text": "भारी से भारी मछली खींच लो... टूटे नहीं। किसी ने उसी धागे पर काँच चढ़ाया, नाम बदला... और आसमान में छोड़ दिया।",
+   "style": "explaining the trick, step by step, dark at the end"
+  },
+  {
+   "id": "73",
+   "who": "narrator",
+   "text": "और दुकानदार? सूती मांझे के सौ रुपये पर उसे बचते थे बीस। इस वाले पर... पूरे पचास।",
+   "style": "cold arithmetic"
+  },
+  {
+   "id": "74",
+   "who": "narrator",
+   "text": "गोलू भागा... सीधा थाने।",
+   "style": "fast, energetic"
+  },
+  {
+   "id": "75",
+   "who": "inspector",
+   "text": "शाबाश बेटा! इस धागे पर तो दो हज़ार सत्रह से रोक है!",
+   "style": "police inspector, pleased, firm",
+   "lead": "The speaker is a strict but fair Indian police inspector of forty-five."
+  },
+  {
+   "id": "76",
+   "who": "narrator",
+   "text": "उसी रात छापा पड़ा। चरखियों से भरी पूरी गाड़ी... ज़ब्त।",
+   "style": "fast action, triumph"
+  },
+  {
+   "id": "77",
+   "who": "narrator",
+   "text": "गोलू ख़ुशी से दौड़ता हुआ उस्ताद के घर पहुँचा। पर वहाँ... पुलिस पहले से खड़ी थी।",
+   "style": "happy running, then a sudden stop, dread"
+  },
+  {
+   "id": "78",
+   "who": "inspector",
+   "text": "माफ़ कीजिए उस्ताद... काँच तो आपके मांझे में भी है। यहाँ ये भी... मना है।",
+   "style": "the same inspector, now sad and respectful",
+   "lead": "The speaker is a strict but fair Indian police inspector of forty-five."
+  },
+  {
+   "id": "79",
+   "who": "golu",
+   "text": "पर साहब! ये तो असली है!",
+   "style": "young man, desperate",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses."
+  },
+  {
+   "id": "80",
+   "who": "inspector",
+   "text": "असली है बेटा। पर उड़ती हुई चिड़िया को... असली-नक़ली नहीं पता होता।",
+   "style": "inspector, soft, serious, true",
+   "lead": "The speaker is a strict but fair Indian police inspector of forty-five."
+  },
+  {
+   "id": "81",
+   "who": "narrator",
+   "text": "उस्ताद ने एक पल सोचा। फिर अपनी सारी चरखियाँ... ख़ुद उठाकर दे दीं।",
+   "style": "very quiet, great dignity"
+  },
+  {
+   "id": "82",
+   "who": "narrator",
+   "text": "उस रात आँगन में बस दो लोग थे। और गोलू की नज़र... ऊपर नहीं उठ रही थी।",
+   "style": "night, guilty silence, suspense"
+  },
+  {
+   "id": "83",
+   "who": "golu",
+   "text": "उस्ताद... एक बात छुपाई है आपसे। वो... वो काली पतंग...",
+   "style": "young man, breaking voice, ashamed, stops in the middle",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses."
+  },
+  {
+   "id": "84",
+   "who": "ustad",
+   "text": "तेरी थी।",
+   "style": "old man, very calm, soft, no anger at all",
+   "lead": "The speaker is USTAD, an Indian kite string maker of sixty-five, soft slow deep voice, dry humour, very kind, a man of few words."
+  },
+  {
+   "id": "85",
+   "who": "narrator",
+   "text": "गोलू की साँस... रुक गई।",
+   "style": "whisper, shock"
+  },
+  {
+   "id": "86",
+   "who": "ustad",
+   "text": "दरवाज़े में दबी उँगली पर... इतनी सीधी लकीर नहीं बनती बेटा।",
+   "style": "old man, gentle detective, a sad smile",
+   "lead": "The speaker is USTAD, an Indian kite string maker of sixty-five, soft slow deep voice, dry humour, very kind, a man of few words."
+  },
+  {
+   "id": "87",
+   "who": "narrator",
+   "text": "उस्ताद को पहले दिन से पता था। इसीलिए तो उन्होंने वो सवाल... कभी पूछा ही नहीं।",
+   "style": "the last piece falls into place, moved"
+  },
+  {
+   "id": "88",
+   "who": "narrator",
+   "text": "संक्रांति से एक रात पहले, एक अनजान आदमी ने गोलू को एक चरखी थमाई थी। मुफ़्त में।",
+   "style": "flashback, mysterious"
+  },
+  {
+   "id": "89",
+   "who": "ajnabi",
+   "text": "पैसे नहीं चाहिए। बस... कल एक बार उड़ा देना।",
+   "style": "mysterious man, breathy, friendly like a snake",
+   "lead": "The speaker is a mysterious Indian stranger of forty, breathy, quiet, sly."
+  },
+  {
+   "id": "90",
+   "who": "narrator",
+   "text": "गोदाम वाली... वही आवाज़।",
+   "style": "cold whisper"
+  },
+  {
+   "id": "91",
+   "who": "narrator",
+   "text": "गोलू को लगा, उसकी किस्मत उड़ रही है। पर उस दिन जो उड़ा था... वो पतंग नहीं थी। वो एक विज्ञापन था।",
+   "style": "bitter, clever, slow reveal"
+  },
+  {
+   "id": "92",
+   "who": "golu",
+   "text": "मैं तो बस... एक बार जीतना चाहता था उस्ताद।",
+   "style": "young man crying quietly",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses."
+  },
+  {
+   "id": "93",
+   "who": "ustad",
+   "text": "सब यही चाहते हैं बेटा। इसीलिए तो... वो धागा बिकता है।",
+   "style": "old man, forgiving, deep and wise",
+   "lead": "The speaker is USTAD, an Indian kite string maker of sixty-five, soft slow deep voice, dry humour, very kind, a man of few words."
+  },
+  {
+   "id": "94",
+   "who": "narrator",
+   "text": "तो मांझा वाले को किसने ख़त्म किया? ना मोबाइल ने। ना चाइना ने। एक झूठे नाम ने। आधे दाम ने। और हमारी उस ज़िद ने... कि हारना नहीं है।",
+   "style": "the verdict, strong, clear, every short sentence a hit"
+  },
+  {
+   "id": "95",
+   "who": "narrator",
+   "text": "अगली सुबह उस्ताद ने वो किया, जो चालीस साल में कभी नहीं किया था। बिना काँच का... धागा बनाया।",
+   "style": "new morning, hopeful, quiet pride"
+  },
+  {
+   "id": "96",
+   "who": "golu",
+   "text": "पर उस्ताद... ये तो टूट जाएगा! इसे ख़रीदेगा कौन?",
+   "style": "young man, worried, honest",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses."
+  },
+  {
+   "id": "97",
+   "who": "ustad",
+   "text": "जो टूट जाता है ना बेटा... वही किसी को बचा लेता है।",
+   "style": "old man, warm, the wisest line of the story, slow",
+   "lead": "The speaker is USTAD, an Indian kite string maker of sixty-five, soft slow deep voice, dry humour, very kind, a man of few words."
+  },
+  {
+   "id": "98",
+   "who": "narrator",
+   "text": "अगली संक्रांति पर, दुकान पर एक नया बोर्ड लगा। यहाँ मिलता है... टूटने वाला धागा।",
+   "style": "smiling, warm, amused"
+  },
+  {
+   "id": "99",
+   "who": "narrator",
+   "text": "पहले दिन तीन ग्राहक आए। दूसरे दिन... तीस।",
+   "style": "happy, light"
+  },
+  {
+   "id": "100",
+   "who": "narrator",
+   "text": "और गोलू? उसकी पतंग उस दिन भी कट गई। और वो पहली बार... हारकर मुस्कुराया।",
+   "style": "warm, soft laugh, moved"
+  },
+  {
+   "id": "101",
+   "who": "narrator",
+   "text": "अब सच क्या है? दिसंबर दो हज़ार पच्चीस में गुजरात पुलिस ने, पकड़ी गई चरखियों का पीछा किया... और पहुँची देश के अंदर ही एक फ़ैक्ट्री तक। कुल दो करोड़ चौंतीस लाख का माल पकड़ा गया।",
+   "style": "clear honest documentary tone"
+  },
+  {
+   "id": "102",
+   "who": "narrator",
+   "text": "कारोबारी ख़ुद बताते हैं... ये धागा नोएडा, सोनीपत और बेंगलुरु जैसी जगहों से आता रहा है। चाइनीज़ नाम इसलिए, क्योंकि इसका कच्चा प्लास्टिक... ज़्यादातर चाइना का बताया जाता है।",
+   "style": "documentary tone, careful"
+  },
+  {
+   "id": "103",
+   "who": "narrator",
+   "text": "बरेली के एक पुराने कारोबारी ने बताया था... उनका धंधा नब्बे परसेंट तक गिर गया।",
+   "style": "documentary tone, sad"
+  },
+  {
+   "id": "104",
+   "who": "narrator",
+   "text": "इस धागे से हर साल लोग और पक्षी घायल होते हैं। इसीलिए दो हज़ार सत्रह से इस पर पूरे देश में रोक है। दिल्ली में तो काँच वाला सूती मांझा भी मना है।",
+   "style": "documentary tone, serious, caring"
+  },
+  {
+   "id": "105",
+   "who": "narrator",
+   "text": "उस्ताद, गोलू, काली पतंग और ट्रक का सफ़र... ये हमारी कल्पना है।",
+   "style": "honest, gentle"
+  },
+  {
+   "id": "106",
+   "who": "narrator",
+   "text": "अब आप बताइए। आपने कभी किसी की पतंग काटी है... या हमेशा आपकी ही कटी है? कमेंट में लिखिए... काटी, या कटी!",
+   "style": "friendly, playful, inviting"
+  },
+  {
+   "id": "107",
+   "who": "narrator",
+   "text": "और इस संक्रांति, सादा सूती धागा लीजिए। पतंग कट जाए... तो कट जाने दीजिए। कटी हुई पतंग... फिर उड़ सकती है।",
+   "style": "soft closing line, wise, deeply warm, slow"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "13",
+    "14",
+    "17",
+    "18",
+    "19",
+    "21",
+    "22",
+    "23",
+    "24",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32"
+   ],
+   "name": "n1"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "42",
+    "44",
+    "45",
+    "46",
+    "48",
+    "50",
+    "51",
+    "52",
+    "53",
+    "55",
+    "56",
+    "57",
+    "58",
+    "60",
+    "61",
+    "62",
+    "66",
+    "67",
+    "68",
+    "71"
+   ],
+   "name": "n2"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "72",
+    "73",
+    "74",
+    "76",
+    "77",
+    "81",
+    "82",
+    "85",
+    "87",
+    "88",
+    "90",
+    "91",
+    "94",
+    "95",
+    "98",
+    "99",
+    "100",
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "ustad",
+   "voice": "Algieba",
+   "name": "ustad",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "golu",
+   "voice": "Puck",
+   "name": "golu",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "lala",
+   "voice": "Sadachbia",
+   "name": "lala",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "ajnabi",
+   "voice": "Enceladus",
+   "name": "ajnabi",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "chai",
+   "voice": "Zubenelgenubi",
+   "name": "chai",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "inspector",
+   "voice": "Orus",
+   "name": "inspector",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "pahalwan",
+   "voice": "Fenrir",
+   "name": "pahalwan",
+   "model": "gemini-3.1-flash-tts-preview"
+  }
+ ]
+}
