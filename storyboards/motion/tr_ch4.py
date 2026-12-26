@@ -132,7 +132,7 @@ def h74(c, t, u, d):
 @shot(75)
 def h75(c, t, u, d):
     a = T(75, "कछुआ...") - .1; b = T(75, "जीत") - .1
-    pl(c, "depot", t, u, d, lambda: (fig(c, DRIVERS3, 1540, 1040, 1.45, t, 0, sway=1.2), man(c, MUK, 540, 1240, 1.44, t, "stun", Q.phone_arm(MUK, t, EAR), Q.give_f(t, lv(t), -4), say=75, col=SUN_, look=(.6, 0), smile=.7)), (1.06, 1.14), 950, 570, 4); k = pop(t, a); turtle(c, 1130, 450, .95 * k, t); tt(c, "जीत गया!", 180, 1130, 170, pop(t, b), -3, "#ffe27a", "#7a1010")
+    pl(c, "depot", t, u, d, lambda: (fig(c, DRIVERS3, 1660, 1040, 1.42, t, 0, sway=1.2), man(c, MUK, 480, 1240, 1.44, t, "stun", Q.phone_arm(MUK, t, EAR), Q.give_f(t, lv(t), -4), say=75, col=SUN_, look=(.6, 0), smile=.7)), (1.06, 1.14), 950, 570, 4); k = pop(t, a); turtle(c, 1130, 450, .95 * k, t); tt(c, "जीत गया!", 180, 1130, 170, pop(t, b), -3, "#ffe27a", "#7a1010")
 
 
 @shot(76)
@@ -206,13 +206,13 @@ def i82(c, t, u, d):                                            # the shoe fits
     loc(c, "truck:yard", 960, 880, mix(1.9, 2.0, u / d), None, 0, 7)
     for i, x in enumerate((700, 1190)):                         # two small legs
         for g_, col in ((9, INK[:3]), (0, (.78, .50, .34))):
-            rr(c, x - 74 - g_, -60, 148 + 2 * g_, 690 + g_, 60); c.set_source_rgb(*col); c.fill()
+            rr(c, x - 74 - g_, -60, 148 + 2 * g_, 640 + g_, 60); c.set_source_rgb(*col); c.fill()
         c.rectangle(x - 40, 0, 18, 600); c.set_source_rgba(1, 1, 1, .12); c.fill()
     c.move_to(420, -20); c.line_to(1500, -20); c.line_to(1540, 210)
     for i in range(8):
         c.curve_to(1500 - 144 * i, 262, 1440 - 144 * i, 262, 1396 - 144 * i, 214)
     c.close_path(); c.set_source_rgb(.96, .76, .24); c.fill_preserve(); c.set_source_rgb(*INK[:3]); c.set_line_width(9); c.stroke()
-    thing(c, SHOE, 740, 700, 3.6, 0); thing(c, SHOE, mix(1700, 1230, q), mix(420, 700, q), 3.6, mix(-20, 0, q)); tt(c, "बिलकुल सही!", 180, 960, 930, pop(t, a), -2, "#ffe27a", "#7a1010") if t > a else None
+    thing(c, SHOE, 740, 640, 3.6, 0); thing(c, SHOE, mix(1700, 1230, q), mix(420, 640, q), 3.6, mix(-20, 0, q)); tt(c, "बिलकुल सही!", 150, 960, 872, pop(t, a), -2, "#ffe27a", "#7a1010") if t > a else None
     for i in range(7):
         k = ez(t, a, a + .3) * abs(math.sin(t * 4 + i * 1.3)); star_(c, 420 + 180 * i, 480 + 90 * (i % 2), 34, k, 45 + 30 * t, (1, 1, 1), (.95, .8, .3))
 

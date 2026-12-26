@@ -29,7 +29,7 @@ def h66(c, t, u, d):                                            # the last time 
 @shot(67)
 def h67(c, t, u, d):
     a = T(67, "कल") - .1
-    dho(c, t, u, d, lambda: (man(c, BAD, 1560, 1250, 1.38, t, "worry", Q.rest(t), col=LOWL, flip=True, look=(.6, 0)), man(c, KAO, 560, 1250, 1.46, t, "sad", Q.rest_n(t), Q.give_f(t, lv(t), -4), say=67, col=LOWL, look=(.6, 0) if t < a else (.2, .5), lid=.2)), (1.06, 1.14), 960, 570, 4, 1.05)
+    dho(c, t, u, d, lambda: (man(c, BAD, 1660, 1250, 1.38, t, "worry", Q.rest(t), col=LOWL, flip=True, look=(.6, 0)), man(c, KAO, 510, 1250, 1.46, t, "sad", Q.rest_n(t), Q.give_f(t, lv(t), -4), say=67, col=LOWL, look=(.6, 0) if t < a else (.2, .5), lid=.2)), (1.06, 1.14), 960, 570, 4, 1.05)
 
 
 @shot(68)
@@ -142,11 +142,12 @@ def i80(c, t, u, d):                                            # every note car
 def i81(c, t, u, d):                                            # the old man gives away his savings
     a, b = T(81, "उन्होंने") - .1, T(81, "और ख़ुद") - .1
     if t < b:
-        dho(c, t, u, 4, None, (1.4, 1.5), 860, 640, 8, 1.0); k = pop(t, T(81) + .1); light(c, GLOW, 960, 560, 9 * k, .7); thing(c, TINBOX, 960, 560, 2.5 * k, 2 * math.sin(t * 2)); tt(c, "ज़िंदगी भर की बचत", 140, 960, 180, pop(t, T(81, "जमा-पूँजी") - .1), 0, "#ffffff", NOTEXT)
+        dho(c, t, u, 4, None, (1.4, 1.5), 860, 640, 8, 1.0); k = pop(t, T(81) + .1); light(c, GLOW, 960, 560, 9 * k, .7); thing(c, TINBOX, 960, 560, 2.5 * k, 2 * math.sin(t * 2))
         for i in range(8):
             v = ((t - a) * .8 - i * .12) % 1 if t > a else -1
             if v > 0:
                 n20(c, 960 + (220 + 420 * v) * math.cos(i * 2.4), 470 - 360 * math.sin(math.pi * v) + 90 * (i % 3), .55, 60 * v * (1 if i % 2 else -1), ("₹10", "₹20", "₹50")[i % 3], ((.90, .80, .56), PINK, (.80, .72, .90))[i % 3])
+        tt(c, "ज़िंदगी भर की बचत", 140, 960, 150, pop(t, T(81, "जमा-पूँजी") - .1), 0, "#ffffff", NOTEXT)
     else:
         w = t - b; x = mix(420, 980, min(1, w / 3.2)); pl(c, "bazaar", t, w, 3, lambda: (tint(c, lambda: fig(c, KO_WALK, x, 1010 - 12 * abs(math.sin(t * 6)), 1.62, t, 0, rot=2 * math.sin(t * 6), sway=0), LAMP), fig(c, OLDWOMAN, 1500, 1005, 1.30, t, 1, True), fig(c, KIDBOY, 1680, 1010, 1.2, t, 2) if False else fig(c, QUEUE[3], 1690, 1005, 1.25, t, 2, True)), (1.05, 1.14), 1000, 600); hearts(c, t, x + 100, 480, 6, 200, 300, 1.2)
 
@@ -181,7 +182,7 @@ def k84(c, t, u, d):
 
 @shot(85)
 def k85(c, t, u, d):
-    a = T(85, "उसे") - .1; pl(c, "dhaba", t, u, d, None, (1.05, 1.12), 960, 560, 8, .55); chip(c, "purse खोने का बहाना ✓" if False else "Purse खोने का बहाना", 960, 200, pop(t, T(85, "purse") - .1), (.10, .08, .07), 100); k = pop(t, a); n20(c, 960, 560, 2.8 * k, -5 + 2 * math.sin(t * 2), "$20", (.72, .84, .66), .8 * min(1, k)); tt(c, "ऐसे ही!", 160, 960, 880, pop(t, T(85, "ऐसे") - .1), 0, "#ffe27a", NOTEXT)
+    a = T(85, "उसे") - .1; pl(c, "dhaba", t, u, d, None, (1.05, 1.12), 960, 560, 8, .55); chip(c, "purse खोने का बहाना ✓" if False else "Purse खोने का बहाना", 960, 200, pop(t, T(85, "purse") - .1), (.10, .08, .07), 100); k = pop(t, a); n20(c, 960, 560, 2.8 * k, -5 + 2 * math.sin(t * 2), "$20", (.72, .84, .66), .8 * min(1, k)); tt(c, "ऐसे ही!", 140, 960, 842, pop(t, T(85, "ऐसे") - .1), 0, "#ffe27a", NOTEXT)
 
 
 @shot(86)

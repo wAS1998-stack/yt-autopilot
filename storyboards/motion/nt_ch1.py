@@ -189,7 +189,7 @@ def thn(c, t, u, d, f, z=(1.04, 1.12), cx=960, cy=560, blur=3):
 
 @shot(9)
 def b9(c, t, u, d):
-    thn(c, t, u, d, lambda: (man(c, COP, 1520, 1240, 1.42, t, "calm", Q.rest(t), col=ROOMY, flip=True, look=(.6, 0)), man(c, BAD, 540, 1240, 1.42, t, "warm", Q.chest_n(BAD, t), Q.give_f(t, lv(t), -6), say=9, col=ROOMY, look=(.6, 0), smile=.7)), (1.05, 1.13), 960, 570, 4)
+    thn(c, t, u, d, lambda: (man(c, COP, 1620, 1240, 1.42, t, "calm", Q.rest(t), col=ROOMY, flip=True, look=(.6, 0)), man(c, BAD, 490, 1240, 1.42, t, "warm", Q.chest_n(BAD, t), Q.give_f(t, lv(t), -6), say=9, col=ROOMY, look=(.6, 0), smile=.7)), (1.05, 1.13), 960, 570, 4)
 
 
 @shot(10)
@@ -236,7 +236,7 @@ def b13(c, t, u, d):                                            # the hard man w
 
 @shot(14)
 def b14(c, t, u, d):
-    pl(c, "bazaar", t, u, d, lambda: (man(c, BAD, 1500, 1250, 1.42, t, "warm", Q.rest(t), col=LAMP, flip=True, look=(.6, 0)), man(c, COP, 560, 1250, 1.46, t, "sad", Q.chest_n(COP, t), Q.give_f(t, lv(t), -6), say=14, col=LAMP, look=(.6, 0), tears=1)), (1.06, 1.14), 960, 570, 6)
+    pl(c, "bazaar", t, u, d, lambda: (man(c, BAD, 1610, 1250, 1.42, t, "warm", Q.rest(t), col=LAMP, flip=True, look=(.6, 0)), man(c, COP, 500, 1250, 1.46, t, "sad", Q.chest_n(COP, t), Q.give_f(t, lv(t), -6), say=14, col=LAMP, look=(.6, 0), tears=1)), (1.06, 1.14), 960, 570, 6)
 
 
 @shot(15)

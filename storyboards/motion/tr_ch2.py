@@ -40,9 +40,9 @@ def c24(c, t, u, d):                                            # what everybody
 @shot(25)
 def c25(c, t, u, d):
     a = T(25, "पर दादी") - .1
-    pl(c, "street", t, u, d, lambda: (fig(c, AMAZED, 330, 1020, 1.32, t, 0, sway=2), fig(c, LAUGHB[0], 820, 1020, 1.40, t, 1, sway=2), fig(c, DADI, 1230, 1040, 1.62, t, 2, sway=1.6), fig(c, LAUGHG[0], 1610, 1020, 1.36, t, 3, True, sway=2)), (1.05, 1.14), 960, 580, 2, 1 if t < a else .55)
+    pl(c, "street", t, u, d, lambda: (fig(c, AMAZED, 330, 1020, 1.32, t, 0, sway=2), fig(c, LAUGHB[0], 690, 1020, 1.40, t, 1, sway=2), fig(c, DADI, 1190, 1040, 1.62, t, 2, sway=1.6), fig(c, LAUGHG[0], 1610, 1020, 1.36, t, 3, True, sway=2)), (1.05, 1.14), 960, 580, 2, 1 if t < a else .55)
     if t > a:
-        k = pop(t, a); light(c, GLOW, 960, 480, 9 * k, .7); thing(c, COOKER, 960, 480, 1.7 * k, 4 * math.sin(t * 2)); chip(c, "याद रखिएगा...", 960, 860, pop(t, T(25, "याद") - .1), (.10, .08, .07), 120)
+        k = pop(t, a); light(c, GLOW, 960, 290, 8 * k, .7); thing(c, COOKER, 960, 262, 1.25 * k, 4 * math.sin(t * 2)); chip(c, "याद रखिएगा...", 960, 860, pop(t, T(25, "याद") - .1), (.10, .08, .07), 120)
 
 
 @shot(26)
@@ -147,7 +147,7 @@ def girders(c, q):
 
 @shot(34)
 def d34(c, t, u, d):
-    b = T(34, "150") - .1; x = mix(260, 640, ez(u, 0, d)); oldb(c, t, u, d, lambda: truck_(c, x, 398, .42, t, x), (1.04, 1.16), 760, 480); tt(c, "150 टन!", 280, 1180, 230, pop(t, b), -3, "#ffe27a", "#7a1010"); chip(c, "कमज़ोर पुल", 960, 860, pop(t, T(34, "कमज़ोर") - .1), RED, 120)
+    b = T(34, "150") - .1; x = mix(260, 640, ez(u, 0, d)); oldb(c, t, u, d, lambda: truck_(c, x, 398, .42, t, x), (1.04, 1.16), 760, 480); tt(c, "150 टन!", 280, 1180, 230, pop(t, b), -3, "#ffe27a", "#7a1010"); chip(c, "कमज़ोर पुल", 960, 815, pop(t, T(34, "कमज़ोर") - .1), RED, 120)
 
 
 @shot(35)

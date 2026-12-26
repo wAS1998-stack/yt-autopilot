@@ -102,13 +102,13 @@ def c25(c, t, u, d):
 @shot(26)
 def c26(c, t, u, d):
     a, b = T(26, "और purse") - .1, T(26, "मुफ़्तखोर!") - .1
-    pl(c, "dhaba", t, u, d, lambda: (man(c, GOLU, 1650, 1250, 1.34, t, "worry", Q.rest(t), col=FIRE, flip=True, look=(.5, .3), sweat=4), man(c, MUK, 560, 1250, 1.46, t, "greed", Q.hip_n(MUK, t), Q.give_f(t, lv(t), -6) if t < b else Q.point_f(t, lv(t), 74), say=26, col=FIRE, look=(.6, 0), smile=.8)), (1.06, 1.14), 960, 570, 4)
+    pl(c, "dhaba", t, u, d, lambda: (man(c, GOLU, 1730, 1250, 1.34, t, "worry", Q.rest(t), col=FIRE, flip=True, look=(.5, .3), sweat=4), man(c, MUK, 490, 1250, 1.46, t, "greed", Q.hip_n(MUK, t), Q.give_f(t, lv(t), -6) if t < b else Q.finger_f(t, lv(t)), say=26, col=FIRE, look=(.6, 0), smile=.8)), (1.06, 1.14), 960, 570, 4)
     if a < t < b:                                                # a purse with wings
         w = t - a; x, y = 960 + 50 * math.sin(t * 2), 250 - 34 * math.sin(t * 5); s = .7 + .3 * math.sin(t * 22)
         for sg in (-1, 1):
             c.save(); c.translate(x + sg * 80, y - 8); c.scale(sg, s); c.move_to(0, 0); c.curve_to(50, -90, 150, -100, 190, -60); c.curve_to(150, -40, 160, -10, 110, 0); c.curve_to(90, 26, 40, 26, 0, 14); c.close_path(); c.set_source_rgb(1, 1, 1); c.fill_preserve(); c.set_source_rgb(*INK[:3]); c.set_line_width(7); c.stroke(); c.restore()
         c.save(); c.translate(x, y); c.scale(pop(t, a), pop(t, a)); box(c, -100, -60, 200, 124, 18, (.46, .26, .13), INK, 8); c.rectangle(-100, -14, 200, 8); c.set_source_rgba(.15, .07, .03, .6); c.fill(); c.arc(0, -8, 15, 0, 7); c.set_source_rgb(.95, .78, .30); c.fill_preserve(); c.set_source_rgb(*INK[:3]); c.set_line_width(4); c.stroke(); c.restore()
-    stamp(c, "मुफ़्तखोर!", 960, 230, t - b, -7, RED, 170)
+    stamp(c, "मुफ़्तखोर!", 1110, 190, t - b, -7, RED, 160)
 
 
 @shot(27)
@@ -207,13 +207,13 @@ def d36(c, t, u, d):                                            # whose note was
 def d37(c, t, u, d):                                            # he had known from the start
     a, b, e, g = T(37, "फिर भी") - .1, T(37, "भिखारी") - .1, T(37, "बस") - .1, T(37, "ये शायद") - .1
     def go():
-        light(c, GLOW, 900, 640, 10, .45); tint(c, lambda: fig(c, K_GIVE, 1130, 1020, 1.72, t, 0, sway=.5), FIRE)
-    pl(c, "dhaba", t, u, d, go, (1.05, 1.26), 1020, 590, 3, .92)
+        light(c, GLOW, 900, 640, 10, .45); tint(c, lambda: fig(c, K_GIVE, 1230, 1020, 1.50, t, 0, sway=.5), FIRE)
+    pl(c, "dhaba", t, u, d, go, (1.05, 1.13), 1020, 600, 3, .92)
     if t < e:
         for i, (s, q) in enumerate((("चोर", a + .5), ("भिखारी", b))):
             k = pop(t, q); chip(c, s, 420, 330 + 250 * i, k, (.24, .10, .08), 150, "#ffffff", -3 + 5 * i); cross_(c, 420, 330 + 250 * i, 130, ez(t, q + .25, q + .55), 28) if t > q + .25 else None
     else:
-        k = pop(t, g); bubble(c, "ये शायद आपसे गिर गया था", 700, 200, k, 1, 100) if k > .03 else None; hearts(c, t, 1130, 420, 5, 200, 280, 1.0) if t > g else None
+        k = pop(t, g); bubble(c, "ये शायद आपसे गिर गया था", 590, 150, k, 1, 84) if k > .03 else None; hearts(c, t, 1240, 470, 5, 200, 280, 1.0) if t > g else None
 
 
 @shot(38)

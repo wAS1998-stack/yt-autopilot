@@ -109,7 +109,7 @@ def e48(c, t, u, d):                                            # she learns to 
 @shot(49)
 def e49(c, t, u, d):
     a = T(49, "पापा के") - .1
-    pl(c, "yard", t, u, d, lambda: (man(c, RAD, 560, 1230, 1.38, t, "warm", Q.rest_n(t), Q.point_f(t, lv(t), 58) if t < a else Q.give_f(t, lv(t), -4), say=49, col=SUN_, look=(.6, .3), smile=1), fig(c, CRAWL, mix(1080, 1240, u / d), 1010 - 6 * abs(math.sin(t * 6)), 1.55, t, 0, rot=2 * math.sin(t * 6), sway=0)), (1.06, 1.15), 960, 575, 4); c.save(); c.translate(1690, 760); c.rotate(.12); c.scale(.36, .36); bigphone(c, 0, 0, 1, lambda: (c.set_source_rgb(.05, .07, .18), c.paint(), act(c, RAGB, 0, 560, 1.05, t, NITE, legs=False, sh=0, **{**MOOD["warm"], **Q.rest(t), "look": (-.3, 0)}))); c.restore()
+    pl(c, "yard", t, u, d, lambda: (man(c, RAD, 500, 1230, 1.38, t, "warm", Q.rest_n(t), Q.point_f(t, lv(t), 58) if t < a else Q.give_f(t, lv(t), -4), say=49, col=SUN_, look=(.6, .3), smile=1), fig(c, CRAWL, mix(1240, 1370, u / d), 1010 - 6 * abs(math.sin(t * 6)), 1.55, t, 0, rot=2 * math.sin(t * 6), sway=0)), (1.06, 1.15), 960, 575, 4); c.save(); c.translate(1755, 740); c.rotate(.12); c.scale(.36, .36); bigphone(c, 0, 0, 1, lambda: (c.set_source_rgb(.05, .07, .18), c.paint(), act(c, RAGB, 0, 560, 1.05, t, NITE, legs=False, sh=0, **{**MOOD["warm"], **Q.rest(t), "look": (-.3, 0)}))); c.restore()
 
 
 @shot(50)
@@ -155,7 +155,7 @@ def f54(c, t, u, d):
 
 @shot(55)
 def f55(c, t, u, d):
-    paper(c, t, ((.10, .05, .12), (.28, .12, .26))); cal(c, 640, 540, 1.45 * pop(u, .02), "July 2020", "8", (.80, .30, .42), 320); tt(c, "पहला", 210, 1400, 430, pop(t, T(55, "8") - .1), -2, "#ffffff", NOTEXT); tt(c, "जन्मदिन", 240, 1400, 660, pop(t, T(55, "8") + .1), 2, "#ffb0c8", "#5a1030")
+    paper(c, t, ((.10, .05, .12), (.28, .12, .26))); cal(c, 640, 540, 1.45 * pop(u, .02), "July 2020", "8", (.80, .30, .42), 320); tt(c, "पहला", 190, 1460, 430, pop(t, T(55, "8") - .1), -2, "#ffffff", NOTEXT); tt(c, "जन्मदिन", 206, 1460, 640, pop(t, T(55, "8") + .1), 2, "#ffb0c8", "#5a1030")
 
 
 @shot(56)

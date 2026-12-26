@@ -51,7 +51,7 @@ def e40(c, t, u, d):
 @shot(41)
 def e41(c, t, u, d):                                            # the same man, now sweet as sugar
     a = T(41, "लड़का") - .1
-    pl(c, "office", t, u, d, lambda: (man(c, GOLU, 1580, 1250, 1.36, t, "happy", Q.rest(t), col=OFFC, flip=True, look=(.6, 0)), man(c, MUK, 560, 1250, 1.46, t, "greed", Q.chest_n(MUK, t), Q.give_f(t, lv(t), -6), say=41, col=OFFC, look=(.6, 0), smile=1, lean=4)), (1.06, 1.14), 960, 570, 4); k = pop(t, a)
+    pl(c, "office", t, u, d, lambda: (man(c, GOLU, 1700, 1250, 1.36, t, "happy", Q.rest(t), col=OFFC, flip=True, look=(.6, 0)), man(c, MUK, 490, 1250, 1.46, t, "greed", Q.chest_n(MUK, t), Q.give_f(t, lv(t), -6), say=41, col=OFFC, look=(.6, 0), smile=1, lean=4)), (1.06, 1.14), 960, 570, 4); k = pop(t, a)
     if k > .03:                                                 # a diamond
         c.save(); c.translate(1080, 300); c.scale(1.5 * k, 1.5 * k); P_ = [(-110, -30), (-60, -86), (60, -86), (110, -30), (0, 100)]; c.move_to(*P_[0]); [c.line_to(*p) for p in P_[1:]]; c.close_path(); c.set_source_rgb(.62, .88, 1); c.fill_preserve(); c.set_source_rgb(*INK[:3]); c.set_line_width(8); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
         for p, q in (((-110, -30), (110, -30)), ((-60, -86), (-36, -30)), ((60, -86), (36, -30)), ((-36, -30), (0, 100)), ((36, -30), (0, 100))):
@@ -88,7 +88,7 @@ def e44(c, t, u, d):                                            # all of it gone
 @shot(45)
 def e45(c, t, u, d):                                            # one dark thought, two seconds
     a = T(45, "और मन") - .1
-    pl(c, "petrol:street", t, u, d, lambda: (fog(c, t, .16, 820), act(c, GOLU, 780, 990, .60, t, (.03, .04, .16, .34), **{**MOOD["sad"], **Q.rest(t), "look": (.8, 0)}), thing(c, PADLOCK, 1205, 720, .52, 3 * math.sin(t * .8))), (1.06, 1.30), 960, 620, 0, .82); q = ez(t, a, a + .8); dusky(c, .34 * q, (.10, .01, .03)); k = pop(t, a + .2); think(c, 1330, 280, k, lambda: tt(c, "...", 260, 0, -60, 1, 0, "#5a0a0a", "#ffffff"), 860, 420, 190) if k > .03 else None
+    pl(c, "petrol:street", t, u, d, lambda: (fog(c, t, .16, 820), act(c, GOLU, 780, 990, .60, t, (.03, .04, .16, .34), **{**MOOD["sad"], **Q.rest(t), "look": (.8, 0)}), thing(c, PADLOCK, 1205, 720, .52, 3 * math.sin(t * .8))), (1.06, 1.30), 960, 620, 0, .82); q = ez(t, a, a + .8); dusky(c, .34 * q, (.10, .01, .03)); k = pop(t, a + .2); think(c, 1330, 280, k, lambda: tt(c, "...", 260, 0, 4, 1, 0, "#5a0a0a", "#ffffff"), 860, 420, 190) if k > .03 else None
 
 
 @shot(46)
@@ -198,6 +198,7 @@ def f58(c, t, u, d):                                            # and so the sec
         pl(c, "bazaar", t, u, 4, lambda: (fog(c, t, .22, 760), giver(c, mix(500, 900, u / 4), 1010, 1.45, t, False, 1, LAMP), fog(c, t + 30, .22, 1000)), (1.05, 1.18), 940, 600)
     else:
         i = max(0, sum(1 for q in m if t > q) - 1); w = t - (m[i] if t > m[0] else a); sky(c, (.06, .06, .12), (.16, .14, .22)); light(c, GLOW, 960, 560, 11, .55); who = (DID, MUK, COP, DID, GOLU)[i]; q = ez(w, 0, .26); arm_(c, mix(200, 760, q), 600, 2.0, -90, BAD, "fore_fist", 1400); n20(c, mix(400, 960, q), 580, 1.5, -4 + 3 * i, "₹" + ("10", "10", "20", "50", "50")[i], ((.90, .80, .56), (.72, .84, .66), PINK, (.80, .72, .90), (.72, .80, .90))[i], .6)
+        g = cairo.LinearGradient(0, 0, 420, 0); g.add_color_stop_rgba(0, .03, .03, .07, 1); g.add_color_stop_rgba(.42, .03, .03, .07, .92); g.add_color_stop_rgba(1, .03, .03, .07, 0); c.rectangle(-60, -60, 480, 1200); c.set_source(g); c.fill()          # he stays in the dark
         arm_(c, mix(1800, 1210, q), 640, 2.0, 92, who, "fore_open", 1400, {MUK: None, DID: None}.get(who, (.80, .53, .34))); tt(c, "दिसंबर", 150, 960, 170, 1, 0, "#ffffff", NOTEXT)
 
 

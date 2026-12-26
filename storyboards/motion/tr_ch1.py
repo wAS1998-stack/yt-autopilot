@@ -199,7 +199,7 @@ def a4(c, t, u, d):
 
 @shot(5)
 def a5(c, t, u, d):                                             # and a very small shoe
-    a = T(5, "एक नन्हा") - .3; cabin(c, t, u, d, (1.05, 1.9), 950, mix(420, 330, ez(t, a, a + 1.5)), 6, .5 * ez(t, a, a + .6)); tt(c, "एक नन्हा जूता?", 150, 960, 900, pop(t, T(5, "जूता।") - .1) * (1 - ez(t, T(5, "और इस"), T(5, "और इस") + .2)), 0, "#ffffff", NOTEXT); dark(c, ez(t, VO.span[5][1] + .25, VO.span[5][1] + .6))
+    a = T(5, "एक नन्हा") - .3; cabin(c, t, u, d, (1.05, 1.9), 950, mix(420, 330, ez(t, a, a + 1.5)), 6, .5 * ez(t, a, a + .6)); tt(c, "एक नन्हा जूता?", 150, 960, 815, pop(t, T(5, "जूता।") - .1) * (1 - ez(t, T(5, "और इस"), T(5, "और इस") + .2)), 0, "#ffffff", NOTEXT); dark(c, ez(t, VO.span[5][1] + .25, VO.span[5][1] + .6))
 
 
 @shot(5, None, VO.span[5][1] + .6 - VO.span[5][0])
@@ -216,7 +216,7 @@ def b6(c, t, u, d):
 
 @shot(7)
 def b7(c, t, u, d):
-    pl(c, "depot", t, u, d, lambda: (fig(c, DRIVERS3, 1560, 1030, 1.56, t, 0, sway=1.6), man(c, MUK, 480, 1240, 1.42, t, "happy", Q.belly_n(MUK, t, 1), Q.give_f(t, lv(t), -2), say=7, col=SUN_, look=(.6, 0), smile=1)), (1.05, 1.13), 960, 570, 4)
+    pl(c, "depot", t, u, d, lambda: (fig(c, DRIVERS3, 1660, 1030, 1.50, t, 0, sway=1.6), man(c, MUK, 430, 1240, 1.42, t, "happy", Q.belly_n(MUK, t, 1), Q.give_f(t, lv(t), -2), say=7, col=SUN_, look=(.6, 0), smile=1)), (1.05, 1.13), 960, 570, 4)
 
 
 @shot(8)
@@ -260,7 +260,7 @@ def b11(c, t, u, d):                                            # the paper says
 @shot(12)
 def b12(c, t, u, d):
     a = T(12, "ये सज़ा") - .1
-    pl(c, "depot", t, u, d, lambda: (fig(c, DRIVERS3, 1500, 1030, 1.55, t, 0, sway=1.6), man(c, MUK, 600, 1240, 1.44, t, "stun" if t < a else "happy", Q.rest_n(t), Q.give_f(t, lv(t)), say=12, col=SUN_, look=(.6, 0), smile=.9)), (1.06, 1.14), 950, 570, 4); stamp(c, "सज़ा!", 1470, 250, t - a, -9, RED, 170)
+    pl(c, "depot", t, u, d, lambda: (fig(c, DRIVERS3, 1650, 1030, 1.50, t, 0, sway=1.6), man(c, MUK, 520, 1240, 1.44, t, "stun" if t < a else "happy", Q.rest_n(t), Q.give_f(t, lv(t)), say=12, col=SUN_, look=(.6, 0), smile=.9)), (1.06, 1.14), 950, 570, 4); stamp(c, "सज़ा!", 1560, 220, t - a, -9, RED, 170)
 
 
 @shot(13)
@@ -298,7 +298,7 @@ def b17(c, t, u, d):
 @shot(18)
 def b18(c, t, u, d):
     a = T(18, "वादा।") - .1
-    pl(c, "yard", t, u, d, lambda: man(c, RAG, 620, 1250, 1.50, t, "warm", Q.rest_n(t), {"arm_f": {"hand": (1190 + 3 * math.sin(t * 1.7), 40 + 4 * math.sin(t * 2.2)), "shape": "fist", "over": True}, "hold_f": lambda s: shoe_(s, 34, -8, 1.15, 5 * math.sin(t * 2.2))}, say=18, col=SUN_, look=(.55, .1), smile=.7), (1.08, 1.18), 930, 560, 5); chip(c, "पहला जन्मदिन", 1420, 230, pop(t, T(18, "पहले") - .1), (.80, .30, .42), 110, "#ffffff", 3); tt(c, "वादा।", 210, 1420, 470, pop(t, a), -3, "#ffe27a", "#7a1010")
+    pl(c, "yard", t, u, d, lambda: man(c, RAG, 620, 1250, 1.50, t, "warm", Q.rest_n(t), {"arm_f": {"hand": (1190 + 3 * math.sin(t * 1.7), 40 + 4 * math.sin(t * 2.2)), "shape": "fist", "over": True}, "hold_f": lambda s: shoe_(s, 34, -8, 1.15, 5 * math.sin(t * 2.2))}, say=18, col=SUN_, look=(.55, .1), smile=.7), (1.08, 1.18), 930, 560, 5); chip(c, "पहला जन्मदिन", 1420, 230, pop(t, T(18, "पहले") - .1), (.80, .30, .42), 110, "#ffffff", 3); tt(c, "वादा।", 200, 1590, 480, pop(t, a), -3, "#ffe27a", "#7a1010")
 
 
 @shot(19)
