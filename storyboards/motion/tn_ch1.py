@@ -102,7 +102,7 @@ def num_(c, s, x, y, k, col="#ffe27a", size=300, rot=-3):
 def a1(c, t, u, d):
     a, b = T(1, "गले") - .15, T(1, "और हाथ") - .15
     if t < a:
-        X = mix(300, 3600, min(1, u / 7.5)); pl(c, "pf_d", t, u, 6, lambda: (tint(c, lambda: fig(c, B5_WRITE, 1290, 985, 1.45, t, 0, sway=.3), DAY_), tint(c, lambda: fig(c, S_WRITE, 700, 1030, 1.55, t, 1, sway=.4), DAY_)), (1.03, 1.12), 960, 580, back=lambda: tr1(c, X, t, 1, 3, 1.5)); chip(c, "28 नौजवान", 420, 180, pop(t, T(1, "28") - .1), BLUE, 130, "#ffffff", -3)
+        X = mix(300, 3600, min(1, u / 7.5)); pl(c, "pf_d", t, u, 6, lambda: (tint(c, lambda: fig(c, B5_WRITE, 1290, 985, 1.45, t, 0, sway=.3), DAY_), tint(c, lambda: fig(c, S_WRITE, 700, 1030, 1.55, t, 1, sway=.4), DAY_)), (1.03, 1.12), 960, 580, back=lambda: tr1(c, X, t, 1, 3, 1.5)); chip(c, "28 नौजवान", 1330, 190, pop(t, T(1, "28") - .1), BLUE, 130, "#ffffff", -3)
     elif t < b:
         w = t - a; pl(c, "pf_d", t, w, 3, lambda: sur(c, 760, 1290, 1.80, t, "calm", Q.rest(t), col=DAY_, look=(.6, -.1), smile=.5), (1.16, 1.30), 930, 640, 7)
     else:
@@ -166,8 +166,8 @@ def vtr(c, x, t, go=1.0, n=6, k=.40):
 @shot(7)
 def b7(c, t, u, d):
     a = T(7, "और दिमाग़") - .1
-    pl(c, "village", t, u, d, lambda: man(c, SUR, 1130, 1260, 1.48, t, "calm", Q.rest_n(t), Q.finger_f(t, .3) if t > a else Q.rest_f(t), col=SUNS, look=(.4, -.1), smile=.6, lid=.1), (1.05, 1.15), 1050, 580, 3, back=lambda: vtr(c, 500 + 620 * u, t)); chip(c, "सूरज, 22 साल", 420, 170, pop(t, T(7, "सूरज।") - .05), GOLD, 120, "#ffffff", -3)
-    for i, (s, x, y) in enumerate((("5:12", 1500, 150), ("6:40", 1720, 290), ("9:05", 1480, 330), ("12:25", 1740, 470), ("17 डिब्बे", 760, 260), ("22 डिब्बे", 800, 440))):
+    pl(c, "village", t, u, d, lambda: man(c, SUR, 1130, 1260, 1.48, t, "calm", Q.rest_n(t), Q.finger_f(t, .3) if t > a else Q.rest_f(t), col=SUNS, look=(.4, -.1), smile=.6, lid=.1), (1.05, 1.15), 1050, 580, 3, back=lambda: vtr(c, 500 + 620 * u, t)); chip(c, "सूरज, 22 साल", 390, 130, pop(t, T(7, "सूरज।") - .05), GOLD, 112, "#ffffff", -3)
+    for i, (s, x, y) in enumerate((("5:12", 1500, 150), ("6:40", 1720, 290), ("9:05", 1480, 330), ("12:25", 1740, 470), ("17 डिब्बे", 700, 350), ("22 डिब्बे", 620, 540))):
         chip(c, s, x, y + 7 * math.sin(t * 2 + i), pop(t, a + .12 + .13 * i), (BLUE, GREEN, RED, GOLD, (.42, .16, .40), BLUE)[i], 88, "#ffffff", (-4, 4, 3, -4, 3, -3)[i])
 
 
@@ -209,9 +209,9 @@ def b11(c, t, u, d):                                            # one, two, thre
             thing(c, COACH if j else ENGINE_, x + W_ / 2, 620 + 2 * math.sin(t * 40 + i), 1.62)
     c.restore()
     if 0 < q:
-        num_(c, n if q < 1 else 17, 960, 250, 1 + .12 * max(0, 1 - ((q * 17.9) % 1) * 3) if q < 1 else pop(t, T(11, "सत्रह") - .05), "#ffffff" if q < 1 else "#8af0a8", 380)
+        num_(c, n if q < 1 else 17, 960, 215, 1 + .12 * max(0, 1 - ((q * 17.9) % 1) * 3) if q < 1 else pop(t, T(11, "सत्रह") - .05), "#ffffff" if q < 1 else "#8af0a8", 380)
     if q >= 1:
-        tick(c, 1290, 250, 2.6, (.10, .60, .28), ez(t, T(11, "एक कम") - .1, T(11, "एक कम") + .3)); man(c, SUR, 960, 1290, 1.44, t, "calm", Q.rest(t), col=SUNS, look=(.4, 0), smile=.8)
+        tick(c, 1290, 215, 2.6, (.10, .60, .28), ez(t, T(11, "एक कम") - .1, T(11, "एक कम") + .3)); man(c, SUR, 960, 1330, 1.40, t, "calm", Q.rest(t), col=SUNS, look=(.4, 0), smile=.8)
 
 
 @shot(12)
@@ -228,8 +228,8 @@ def b13(c, t, u, d):                                            # three times, a
     a = T(13, "तीनों") - .1; paper(c, t, ((.10, .12, .20), (.24, .28, .44)))
     for i in range(3):
         k = pop(t, T(13) + .1 + .22 * i); w = a + .25 + .28 * i
-        sheet_(c, 420 + 540 * i, 520, k, (-4, 2, 5)[i], 430, 580, lambda s, i=i: (word(s, txt(f"परीक्षा {i + 1}", 78, "#1b2a5a", "#ffffff", 0), 0, -215), lines_(s, -165, -130, 330, 7, 48))); stamp(c, ("-3 number", "-2 number", "-4 number")[i], 420 + 540 * i, 600, t - w, -12 + 6 * i, RED, 92)
-    tt(c, "फिर रह गया...", 130, 960, 950, pop(t, T(13, "रह") - .1), 0, "#ffffff", NOTEXT)
+        sheet_(c, 420 + 540 * i, 430, k, (-4, 2, 5)[i], 430, 580, lambda s, i=i: (word(s, txt(f"परीक्षा {i + 1}", 78, "#1b2a5a", "#ffffff", 0), 0, -215), lines_(s, -165, -130, 330, 7, 48))); stamp(c, ("-3 number", "-2 number", "-4 number")[i], 420 + 540 * i, 510, t - w, -12 + 6 * i, RED, 92)
+    tt(c, "फिर रह गया...", 124, 960, 860, pop(t, T(13, "रह") - .1), 0, "#ffffff", NOTEXT)
 
 
 @shot(14)
@@ -269,6 +269,14 @@ def pcell(c, x, y, k, rot, ring=0.0, t=0.0):
     c.save(); c.translate(x + ring * 4 * math.sin(t * 60), y); c.rotate(math.radians(rot)); c.scale(k, k); cell(c, 1.0); c.restore()
 
 
+def two_ph(n):
+    """One or two ringing phones in a fist."""
+    def f(s):
+        for i in range(n):
+            s.save(); s.rotate(math.radians((-10, 16)[i] if n > 1 else -6)); s.translate((-16, 30)[i] if n > 1 else 0, -70); s.scale(.92, .92); cell(s, 1.0); s.restore()
+    return f
+
+
 @shot(19)
 def c19(c, t, u, d):
     a, b, e = T(19, "महँगा") - .1, T(19, "चमकते") - .1, T(19, "और दो") - .1
@@ -279,15 +287,14 @@ def c19(c, t, u, d):
     elif t < e:
         w = t - b; pl(c, "office_out", t, w, 2.4, lambda: act(c, SAH, 760 + 60 * w, 1000, 1.90, t, DAY_, **{**MOOD["sly"], **run(760, 1240, b - .2, b + 2.6, t, 1.9, 15.0)[1], **Q.rest(t)}), (1.05, 1.08), 960, 620, 3); [star_(c, 860 + 330 * i, 880, 60, abs(math.sin(t * 6 + i)), 45, (1, 1, 1), (.8, .7, .5)) for i in range(2)]
     else:
-        w = t - e; pl(c, "office_out", t, w, 3, lambda: man(c, SAH, 900, 1260, 1.52, t, "greed", {"arm_n": {"up": -12, "bend": 118, "shape": "fist"}}, {"arm_f": {"up": 62, "bend": 66, "shape": "fist"}}, col=DAY_, look=(.3, 0), smile=.9), (1.08, 1.16), 930, 570, 6)
-        for i, (x, y, r) in enumerate(((520, 560, -14), (1330, 420, 12), (1490, 640, 20))):
-            pcell(c, x, y, 1.5 * pop(t, e + .15 + .22 * i), r, 1 if (t * 2 + i) % 3 < 1 else 0, t); chip(c, str(i + 1), x + 110, y - 150, pop(t, e + .2 + .22 * i), RED, 90)
+        w = t - e; pl(c, "office_out", t, w, 3, lambda: man(c, SAH, 900, 1295, 1.52, t, "greed", {"arm_n": {"up": -12, "bend": 118, "shape": "fist"}, "hold_n": two_ph(1)}, {"arm_f": {"up": 40, "bend": 96, "shape": "fist"}, "hold_f": two_ph(2)}, col=DAY_, look=(.3, 0), smile=.9), (1.08, 1.16), 930, 570, 6)
+        tt(c, "2 हाथ, 3 phone!", 140, 960, 100, pop(t, T(19, "तीन") - .1), -2, "#ffe27a", "#7a1010")
 
 
 @shot(20)
 def c20(c, t, u, d):                                            # a clue nobody hears
     a, b = T(20, "और हाँ...") - .1, T(20, "अंदर") - .1
-    pl(c, "office_out", t, u, d, lambda: (man(c, SUR, 1660, 1240, 1.30, t, "calm" if t < a else "doubt", Q.rest(t), col=DAY_, flip=True, look=(.6, 0)), man(c, SAH, 580, 1250, 1.48, t, "greed" if t < a else "sly", Q.chest_n(SAH, t), Q.give_f(t, lv(t), -4) if t < b else Q.finger_f(t, lv(t)), say=20, col=DAY_, look=(.6, 0), smile=.9, lean=0 if t < a else 6)), (1.06, 1.15), 960, 570, 4); k = pop(t, b)
+    pl(c, "office_out", t, u, d, lambda: (man(c, SUR, 1735, 1240, 1.28, t, "calm" if t < a else "doubt", Q.rest(t), col=DAY_, flip=True, look=(.6, 0)), man(c, SAH, 540, 1250, 1.46, t, "greed" if t < a else "sly", Q.chest_n(SAH, t), Q.give_f(t, lv(t), -4) if t < b else Q.finger_f(t, lv(t)), say=20, col=DAY_, look=(.6, 0), smile=.9, lean=0 if t < a else 6)), (1.06, 1.15), 960, 570, 4); k = pop(t, b)
     if k > .03:                                                 # a small camera
         c.save(); c.translate(1130, 250); c.scale(1.5 * k, 1.5 * k); c.rotate(.12 * math.sin(t * 2)); box(c, -90, -44, 170, 88, 14, (.92, .93, .95), INK, 7); c.arc(86, 0, 34, 0, 7); c.set_source_rgb(.10, .11, .15); c.fill_preserve(); c.set_source_rgb(*INK[:3]); c.set_line_width(7); c.stroke(); c.arc(86, 0, 15, 0, 7); c.set_source_rgb(.35, .65, .95); c.fill(); c.arc(-60, -18, 8, 0, 7); c.set_source_rgb(.95, .15, .10) if t % .8 < .4 else c.set_source_rgb(.35, .1, .1); c.fill(); c.restore()
 

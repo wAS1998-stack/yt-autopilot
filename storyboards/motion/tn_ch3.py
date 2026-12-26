@@ -193,7 +193,7 @@ def h58(c, t, u, d):                                            # the fork
 def h59(c, t, u, d):                                            # keep quiet, or be the first to be blamed
     a, b, e = T(59, "Police") - .15, T(59, "पहली") - .15, T(59, "क्योंकि") - .15
     if t < a:
-        pl(c, "village", t, u, 3, lambda: (tint(c, lambda: [fig(c, s, x, 1005, k, t, i, x > 900) for i, (s, x, k) in enumerate(((OLDMAN, 420, 1.35), (QUEUE[2], 620, 1.40), (OLDWOMAN, 1330, 1.40), (QUEUE[4], 1530, 1.45)))], SUNS), act(c, DAD, 960, 1010, .60, t, SUNS, **{**MOOD["sad"], **Q.rest(t), "tears": 0})), (1.05, 1.14), 960, 580, 0, .95); chip(c, "इज़्ज़त बची रहेगी", 960, 150, pop(t, T(59, "इज़्ज़त") - .1), GREEN, 120)
+        pl(c, "village", t, u, 3, lambda: (tint(c, lambda: [fig(c, s, x, 1005, k, t, i, x > 900) for i, (s, x, k) in enumerate(((OLDMAN, 420, 1.35), (QUEUE[2], 620, 1.40), (OLDWOMAN, 1330, 1.40), (QUEUE[4], 1530, 1.45)))], SUNS), act(c, DAD, 960, 1010, .54, t, SUNS, **{**MOOD["sad"], **Q.rest(t), "tears": 0})), (1.04, 1.10), 960, 600, 0, .95); chip(c, "इज़्ज़त बची रहेगी", 960, 108, pop(t, T(59, "इज़्ज़त") - .1), GREEN, 104)
     elif t < e:
         w = t - a; q = ez(t, b, b + .5); pl(c, "thana_out", t, w, 4, lambda: man(c, DADB, 960, 1290, 1.50, t, "firm" if t < b else "worry", Q.rest(t), col=DAY_, look=(.1, 0)), (1.05, 1.12), 960, 580, 5, .75)
         for i, (x, y, r) in enumerate(((600, 420, -84), (1320, 400, 84), (520, 640, -96), (1400, 620, 96), (640, 190, -72), (1280, 170, 72))):
@@ -201,7 +201,7 @@ def h59(c, t, u, d):                                            # keep quiet, or
             if k > .02:
                 q_ = math.radians(r); dx, dy = (1 - k) * 700 * math.copysign(1, r), 0; arm_(c, x + dx + 8 * math.sin(t * 5 + i), y, 1.20, r, (SAV, BHI, MUK, SUR, GOW, SAV)[i], "fore_point", 900)
     else:
-        w = t - e; pl(c, "village", t, w, 4, lambda: (act(c, DAD, 620, 1000, .60, t, SUNS, **{**MOOD["warm"], **run(420, 620, e, e + 3, t, .6, 9.0)[1], **Q.rest(t)}), tint(c, lambda: fig(c, B5_WRITE, 1180, 985, 1.20, t, 1, sway=1), SUNS)), (1.06, 1.12), 940, 580, 0, .95); old_(c, None, .3) if False else None; dusky(c, .22, (.35, .20, .05)); tt(c, "इन्हें लाए... वही थे", 130, 960, 170, pop(t, T(59, "वही") - .1), 0, "#ffffff", NOTEXT)
+        w = t - e; pl(c, "village", t, w, 4, lambda: (act(c, DAD, 620, 1000, .60, t, SUNS, **{**MOOD["warm"], **run(420, 620, e, e + 3, t, .6, 9.0)[1], **Q.rest(t)}), tint(c, lambda: fig(c, B5_WRITE, 1180, 985, 1.20, t, 1, sway=1), SUNS)), (1.06, 1.12), 940, 580, 0, .95); old_(c, None, .3) if False else None; dusky(c, .22, (.35, .20, .05)); tt(c, "इन्हें लाए... वही थे", 124, 1290, 200, pop(t, T(59, "वही") - .1), 0, "#ffffff", NOTEXT)
 
 
 @shot(60)

@@ -66,7 +66,7 @@ def k69(c, t, u, d):                                            # what lay in on
     if t < a:
         for x, y in ((560, 540), (1360, 540)):
             light(c, GLOW, x, y, 6.5, .55 * ez(t, m[0] if x < 900 else m[1], (m[0] if x < 900 else m[1]) + .3))
-        thing(c, STAMPS5, 560, 520, 2.0 * pop(t, m[0]), 1.5 * math.sin(t * 2)); chip(c, "नक़ली मुहरें", 560, 800, pop(t, m[0] + .1), RED, 116); thing(c, IDCARDS, 1360, 500, 2.0 * pop(t, m[1]), 2 * math.sin(t * 2)); chip(c, "नक़ली card", 1360, 800, pop(t, m[1] + .1), RED, 116)
+        thing(c, STAMPS5, 560, 520, 2.0 * pop(t, m[0]), 1.5 * math.sin(t * 2)); chip(c, "नक़ली मुहरें", 560, 800, pop(t, m[0] + .1), RED, 116); thing(c, IDCARDS, 1360, 440, 2.0 * pop(t, m[1]), 2 * math.sin(t * 2)); chip(c, "नक़ली card", 1360, 800, pop(t, m[1] + .1), RED, 116)
     else:
         light(c, GLOW, 960, 560, 9, .7); k = pop(t, m[2]); [thing(c, NBOOKS, 960 + 430 * (i - 1), 590 + 14 * (i % 2), (1.35, 1.6, 1.35)[i] * pop(t, a + .12 * i), 0) for i in (0, 2, 1)]; num_(c, "40", 960, 180, k, "#ffe27a", 300); chip(c, "अगली भर्ती के लिए", 960, 880, pop(t, a + .1), RED, 100)
 
@@ -115,7 +115,7 @@ def m74(c, t, u, d):                                            # she asks for n
 @shot(75)
 def m75(c, t, u, d):                                            # is the counting over?
     a = T(75, "चल...") - .1
-    pl(c, "home_in", t, u, d, lambda: (light(c, GLOW, 1100, 500, 10, .35), sur(c, 1500, 1240, 1.36, t, "cry" if t < a else "warm", Q.rest(t), card=False, col=HOMEY, flip=True, look=(.6, .1), tears=2 if t < a else 1), man(c, SAV, 560, 1250, 1.46, t, "warm", Q.chest_n(SAV, t), Q.give_f(t, lv(t), -4), say=75, col=HOMEY, look=(.6, 0), smile=.8, tears=1)), (1.07, 1.20), 960, 565, 5); hearts(c, t, 1040, 420, 5, 170, 260, .8) if t > a else None
+    pl(c, "home_in", t, u, d, lambda: (light(c, GLOW, 1100, 500, 10, .35), sur(c, 1600, 1240, 1.34, t, "cry" if t < a else "warm", Q.rest(t), card=False, col=HOMEY, flip=True, look=(.6, .1), tears=2 if t < a else 1), man(c, SAV, 520, 1250, 1.46, t, "warm", Q.chest_n(SAV, t), Q.give_f(t, lv(t), -6), say=75, col=HOMEY, look=(.6, 0), smile=.8, tears=1)), (1.07, 1.20), 960, 565, 5); hearts(c, t, 1040, 420, 5, 170, 260, .8) if t > a else None
 
 
 def blanket(c, t):

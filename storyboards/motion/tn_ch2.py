@@ -47,10 +47,10 @@ def d26(c, t, u, d):                                            # the officer wh
 def d27(c, t, u, d):                                            # the best question of the day
     b = T(27, "या") - .15; e = VO.span[27][1]
     def go():
-        man(c, SAH, 1500, 1245, 1.44, t, "calm" if t < b else "stun", Q.rest(t) if t < e - .1 else Q.head_both(SAH, t), col=DAY_, flip=True, look=(.6, 0)); gol(c, 560, 1245, 1.46, t, "calm", Q.rest_n(t), Q.finger_f(t, lv(t)), say=27, col=DAY_, look=(.6, 0), brow=(12, -9))
+        man(c, SAH, 1580, 1245, 1.42, t, "calm" if t < b else "stun", Q.rest(t) if t < e - .1 else Q.head_both(SAH, t), col=DAY_, flip=True, look=(.6, 0)); gol(c, 480, 1245, 1.46, t, "calm", Q.rest_n(t), Q.finger_f(t, lv(t)), say=27, col=DAY_, look=(.6, 0), brow=(12, -9))
     pl(c, "pf_d", t, u, d, go, (1.05, 1.13), 960, 570, 2, back=lambda: tr1(c, 1500, t, 0, 3, 1.5)); chip(c, "खड़ी train", 1010, 330, pop(t, T(27, "खड़ी") - .1), BLUE, 90, "#ffffff", -3)
     for i, w in enumerate(("एक", "या")):
-        tt(c, ("1 बार?", "2 बार?")[i], 170, 800 + 440 * i, 140, pop(t, T(27, w) - .05), (-4, 4)[i], ("#ffffff", "#ffe27a")[i], "#7a1010")
+        tt(c, ("1 बार?", "2 बार?")[i], 164, 740 + 500 * i, 130, pop(t, T(27, w) - .05), (-4, 4)[i], ("#ffffff", "#ffe27a")[i], "#7a1010")
 
 
 def thermo(c, x, y, k, q, t):
@@ -136,7 +136,7 @@ def e31(c, t, u, d):
     for i, (q_, wq, s, w, col) in enumerate(R):
         y = 130 + 168 * i; chip(c, q_, 520, y, pop(t, T(31, wq) - .15), (.10, .08, .07), 100); chip(c, s, 1370, y, pop(t, T(31, w) - .1), col, 100, "#ffffff", (-2, 2, -2)[i])
     for i in range(3):
-        v = (t * .40 + i * .33) % 1; tt(c, "z", 70 + 50 * v, 640 + 90 * v, 760 - 160 * v, 1, 10, "#ffffff", "#0c1a38", 1 - v)
+        v = (t * .40 + i * .33) % 1; tt(c, "z", 70 + 50 * v, 850 + 110 * v, 610 - 170 * v, 1, 10, "#ffffff", "#0c1a38", 1 - v)
 
 
 def nice(c, t, i):
