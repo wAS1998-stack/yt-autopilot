@@ -22,7 +22,7 @@ def M1(c):                                                      # old goes in, y
     rim(c, lambda q: mach(q, 960, 800, 1.62, .4), w=8, col=(.80, .95, 1))
     OSETH = AC.Actor(str(VM / "seth_old.png"), {**AC.SETH, "white": True, "fade": 40}); rim(c, lambda q: face(q, OSETH, 330, 1470, 1.80, look=(.7, .05), brow=(16, -12), wide=1.35, mouth={"open": .55, "wide": .9, "smile": -.1}, head=2), w=10)
     rim(c, lambda q: face(q, YSETH, 1600, 1470, 1.80, True, look=(.6, .05), brow=(16, -10), wide=1.3, mouth={"open": .75, "wide": 1.2, "smile": 1}, head=-2), w=10)
-    big(c, "65", 560, 165, 300, "#ffffff", "#22120c", -4); side_(c, 800, 1010, 160, 64); big(c, "25?!", 1390, 165, 300, "#ffe027", "#7a0a08", 3)
+    big(c, "60", 560, 165, 300, "#ffffff", "#22120c", -4); side_(c, 800, 1010, 160, 64); big(c, "25?!", 1390, 165, 300, "#ffe027", "#7a0a08", 3)
     big(c, "टाइम मशीन?", 965, 965, 190, "#ffe027", "#7a0a08", -1)
 
 

@@ -89,7 +89,7 @@ def e46(c, t, u, d):                                            # the uncle who 
 @shot(47)
 def e47(c, t, u, d):
     a = T(47, "और एक") - .1
-    dhb(c, t, u, d, lambda: (act(c, CHA, 420, 960, .52, t, (.55, .28, .08, .10), **{**MOOD["warm"], **Q.rest_n(t), **Q.give_f(t, .2)}), [act(c, w_, x, 990, .50, t, (.40, .20, .10, .16), **{**MOOD["warm"], **Q.rest_n(t), "arm_f": {"up": 24, "bend": 92, "shape": "open"}, "hold_f": lambda s: thing(s, THALI, 70, -10, 1.15, 0), "flip": True}) for w_, x in ((RAGB, 900), (GOLU, 1220), (MUK, 1590))] if True else None), 1.0, (1.03, 1.14), 960, 590); chip(c, "पूरा महीना", 420, 150, pop(t, T(47, "पूरा") - .05), GREEN, 120, "#ffffff", -3); tt(c, "₹0", 260, 1690, 190, pop(t, a), 3, "#ffe27a", "#7a1010")
+    dhb(c, t, u, d, lambda: (act(c, CHA, 420, 960, .52, t, (.55, .28, .08, .10), **{**MOOD["warm"], **Q.rest_n(t), **Q.give_f(t, .2)}), [act(c, w_, x, 990, .50, t, (.40, .20, .10, .16), **{**MOOD["warm"], **Q.rest_n(t), "arm_f": {"up": 24, "bend": 92, "shape": "open"}, "hold_f": lambda s: thing(s, THALI, 70, -10, 1.15, 0), "flip": True}) for w_, x in ((RAGB, 900), (GOLU, 1220), (MUK, 1590))] if True else None), 1.0, (1.03, 1.14), 960, 590); chip(c, "पूरा महीना", 270, 100, pop(t, T(47, "पूरा") - .05), GREEN, 92, "#ffffff", -3); tt(c, "₹0", 260, 1690, 190, pop(t, a), 3, "#ffe27a", "#7a1010")
 
 
 def call_(c, t, f):

@@ -58,7 +58,7 @@ def c26(c, t, u, d):                                            # too low
 @shot(27)
 def c27(c, t, u, d):
     a = T(27, "पहले") - .1
-    pl(c, "street", t, u, d, lambda: man(c, RAG, 740, 1280, 1.62, t, "angry", Q.rest_n(t), Q.finger_f(t, lv(t)) if t > a else {"arm_f": {"up": 74, "bend": 12, "shape": "open"}}, say=27, col=SUN_, look=(.5, 0)), (1.12, 1.24), 920, 550, 6); chip(c, "पहले बिजली बंद!", 1330, 190, pop(t, a), RED, 110, "#ffffff", 3)
+    pl(c, "street", t, u, d, lambda: man(c, RAG, 740, 1280, 1.62, t, "angry", Q.rest_n(t), Q.finger_f(t, lv(t)) if t > a else {"arm_f": {"up": 74, "bend": 12, "shape": "open"}}, say=27, col=SUN_, look=(.5, 0)), (1.12, 1.24), 920, 550, 6); chip(c, "पहले बिजली बंद!", 1430, 150, pop(t, a), RED, 100, "#ffffff", 3)
 
 
 def lever(c, x, y, k, on):

@@ -292,7 +292,7 @@ def b16(c, t, u, d):
 @shot(17)
 def b17(c, t, u, d):
     a = T(17, "मेरी") - .1
-    pl(c, "yard", t, u, d, lambda: (man(c, RAD, 620, 1240, 1.44, t, "warm", Q.rest_n(t), Q.finger_f(t, .2) if t > a else Q.rest_f(t), say=17, col=SUN_, look=(.55, .35), smile=1), fig(c, NEWBORN, 1330, 1020, 2.1, t, 0, sway=.4)), (1.07, 1.16), 950, 570, 4)
+    pl(c, "yard", t, u, d, lambda: (man(c, RAD, 620, 1240, 1.44, t, "warm", Q.rest_n(t), Q.finger_f(t, .2) if t > a else Q.rest_f(t), say=17, col=SUN_, look=(.55, .35), smile=.45), fig(c, NEWBORN, 1330, 1020, 2.1, t, 0, sway=.4)), (1.07, 1.16), 950, 570, 4)
 
 
 @shot(18)

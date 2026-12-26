@@ -27,7 +27,12 @@ def steel(c, t, w=0.0, col=SILVER, dim=.0):
 
 @shot(24)
 def d24(c, t, u, d):                                            # every seam ends with a star
-    a = T(24, "हर जोड़") - .1; b = T(24, "एक तारा।") - .15; q = ez(t, a, b - .3); metal(c, (.50, .50, .55)); z = mix(1, 1.25, ez(t, b - .3, VO.span[24][1])); c.save(); c.translate(1330, 560); c.scale(z, z); c.translate(-1330, -560)
+    a = T(24, "हर जोड़") - .1; b = T(24, "एक तारा।") - .15; q = ez(t, a, b - .3)
+    if t < a:                                                   # the man with the odd habit
+        shop(c, t, u, 3, lambda: man(c, BIR, 760, 1300, 1.72, t, "warm", Q.rest_n(t), Q.finger_f(t, .3), col=SUN, look=(.6, -.1), smile=1), (1.06, 1.16), 960, 560, 6)
+        tt(c, "अजीब आदत!", 150, 1440, 190, pop(t, T(24, "अजीब") - .1), 3, "#ffe27a", "#2a1a08")
+        return
+    metal(c, (.50, .50, .55)); z = mix(1, 1.25, ez(t, b - .3, VO.span[24][1])); c.save(); c.translate(1330, 560); c.scale(z, z); c.translate(-1330, -560)
     seam(c, -60, 590, 1200, 560, 100, max(.02, q)); x = mix(-60, 1200, q)
     if t < b - .2:
         spark(c, t, x + 30, mix(590, 560, q), 26, 1.3) if t > a else None
