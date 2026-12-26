@@ -58,7 +58,7 @@ def frame(i):
         k=.80+.20*over(e/.28); w,h=int(984*k),int(554*k); x0,y0=(W-w)//2,900-h//2; cv2.rectangle(a,(x0-9,y0-9),(x0+w+8,y0+h+8),(255,255,255,0),-1); a[y0:y0+h,x0:x0+w,:3]=cv2.resize(TH,(w,h),interpolation=cv2.INTER_AREA)
     s,c=ctx(a)
     if e<0:
-        k=1+.22*max(0,1-t/.22)**2; word(c,HL[0],W/2,136,k*min(1,980/HL[0].get_width())); word(c,HL[1],W/2,262,k*min(1,980/HL[1].get_width()))
+        k=1+.22*max(0,1-t/.22)**2; dy=Z.get('gap',(0,0)); word(c,HL[0],W/2,136+dy[0],k*min(1,980/HL[0].get_width())); word(c,HL[1],W/2,262+dy[1],k*min(1,980/HL[1].get_width()))
         cy=Z.get('cap',{}).get(S[max([j for j in range(len(S)) if t>=CU[j]-1e-6] or [0])][1].__name__,1450)
         for q0,q1,s_,col in CAPS:
             if q0<=t<q1:
@@ -83,6 +83,7 @@ if len(AR)>3 and AR[2]=='part': part(int(AR[3]),int(AR[4]),AR[5]); sys.exit()
 assert len(AR)==2 or AR[2:]==['sound'],AR
 import sound as SN,soundfile as sf
 src=f"/home/claude/Kissa Files - {Z.get('out',Z['name'])} FINAL 1080p.mp4"; O=f'/tmp/bf/k/out/{film}'; os.makedirs(O,exist_ok=True)
+if not os.path.exists(src): src=O+'/a.m4a'                       # the finished sound is enough while the film is still being drawn
 x=np.frombuffer(sp.run(['ffmpeg','-v','error','-ss',str(Z.get('ass',0)),'-i',src,'-t',str(END+.25),'-f','f32le','-ac','2','-ar','48000','-'],capture_output=True).stdout,np.float32).reshape(-1,2).copy(); m=np.zeros((int(N/FPS*SR),2),np.float32); f=int(.3*SR); x[-f:]*=np.linspace(1,0,f)[:,None]; m[:len(x)]=x[:len(m)]
 for n,at,v in (('boom-hit-strong',.02,.55),('whoosh-fast-medium',-.18,.35),('notification-success-clear',.30,.30)):
     y=SN.load(n); k=int((END+at)*SR); y=y if y.ndim==2 else np.stack([y,y],1); q=min(len(y),len(m)-k); m[k:k+q]+=y[:q]*v

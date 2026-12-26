@@ -83,7 +83,8 @@ def e45(c, t, u, d):
 @shot(46)
 def e46(c, t, u, d):                                            # the uncle who will not be paid
     a = T(46, "पैसे") - .1
-    dhb(c, t, u, d, lambda: man(c, CHA, 700, 1250, 1.50, t, "warm" if t < a else "firm", Q.rest_n(t), Q.give_f(t, lv(t)) if t < a else Q.finger_f(t, lv(t)), say=46, col=(.55, .28, .08, .10), look=(.5, 0), smile=.9 if t < a else .3), 1.0, (1.08, 1.18), 860, 570, 5); k = pop(t, T(46, "दाल") - .1); thing(c, THALI, 1420, 420, 1.35 * k, 2 * math.sin(t * 1.4)); note_(c, 1420, 760, 1.5 * pop(t, a), -6, "₹"); cross_(c, 1420, 760, 110, ez(t, T(46, "कुछ") - .1, T(46, "कुछ") + .25), 30) if t > a else None
+    k = pop(t, T(46, "दाल") - .1); hold = {"arm_f": {"up": 26 + 1.5 * math.sin(t * 1.6), "bend": 92, "shape": "open"}, "hold_f": lambda s: thing(s, THALI, 70, -10, 1.0 * k, 0)}
+    dhb(c, t, u, d, lambda: man(c, CHA, 700, 1250, 1.50, t, "warm" if t < a else "firm", Q.rest_n(t), hold if t < a else Q.finger_f(t, lv(t)), say=46, col=(.55, .28, .08, .10), look=(.5, 0), smile=.9 if t < a else .3), 1.0, (1.08, 1.18), 860, 570, 5); note_(c, 1650, 470, 1.6 * pop(t, a), -6, "₹"); cross_(c, 1650, 470, 118, ez(t, T(46, "कुछ") - .1, T(46, "कुछ") + .25), 30) if t > a else None
 
 
 @shot(47)
