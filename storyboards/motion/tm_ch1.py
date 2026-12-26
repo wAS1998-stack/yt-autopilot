@@ -123,7 +123,7 @@ def a6(c, t, u, d):
 
 @shot(6, None, VO.span[6][1] + .85 - VO.span[6][0])
 def a6t(c, t, u, d):                                            # title
-    spot(c, 1340, 990, 640, .20); mach(c, 1340, 1000, 1.12, t, 1.3); act(c, SETH, 900, 1010, .52, t, DEEP, **{**MOOD["warm"], **Q.rest(t)}) if u > .2 else None
+    spot(c, 1340, 990, 640, .20); mach(c, 1340, 1000, 1.12, t, 1.3)
     tt(c, "₹25 करोड़ की", 170, 640, 200, pop(u, .05), -3, "#ffe27a", "#7a1010"); tt(c, "टाइम मशीन!", 260, 700, 430, pop(u, .25), -3, "#8fd0ff", "#0c2038"); tt(c, "एक असली मामले से प्रेरित", 70, 470, 620, pop(u, .7), 0, "#ffffff", NOTEXT)
 
 
@@ -199,7 +199,7 @@ def b11(c, t, u, d):
 def b12(c, t, u, d):
     def go():
         fig(c, OLDMAN, 1480, 1000, 1.5, t, 1, True); fig(c, COUPLE, 1750, 1000, 1.45, t, 2, True); man(c, SETH, 760, 1240, 1.45, t, "greed", Q.belly_n(SETH, t), Q.rest_f(t), col=SUN, look=(.6, -.1))
-    moh(c, t, u, d, go, (1.06, 1.16), 940, 570, 3); chip(c, "सेठ जी", 400, 200, pop(t, T(12, "सेठ") - .05), RED, 130, "#ffffff", -3); number_(c, "60 साल", 1330, 230, pop(t, T(12, "60") - .1), size=220, t=t)
+    moh(c, t, u, d, go, (1.06, 1.16), 940, 570, 3); chip(c, "सेठ जी", 400, 200, pop(t, T(12, "सेठ") - .05), RED, 130, "#ffffff", -3); number_(c, "60 साल", 1420, 220, pop(t, T(12, "60") - .1), size=220, t=t)
 
 
 def wed(c, x, y, k, t=0.0, aged=False, frame=False):
@@ -227,7 +227,7 @@ def bedr(c, t, u, d, f, z=(1.05, 1.13), cx=960, cy=570, blur=3, k=1.0):
 
 @shot(14)
 def b14(c, t, u, d):
-    bedr(c, t, u, d, lambda: (man(c, SETH, 560, 1240, 1.36, t, "warm", Q.belly_n(SETH, t), Q.rest_f(t), col=HOMEY, look=(.6, 0)), man(c, SAV, 1400, 1240, 1.36, t, "warm", Q.hip_n(SAV, t), Q.give_f(t, lv(t), -8), say=14, col=HOMEY, flip=True, look=(.6, 0), smile=.9)))
+    bedr(c, t, u, d, lambda: (man(c, SETH, 460, 1240, 1.36, t, "warm", Q.belly_n(SETH, t), Q.rest_f(t), col=HOMEY, look=(.6, 0)), man(c, SAV, 1540, 1240, 1.36, t, "warm", Q.hip_n(SAV, t), Q.give_f(t, lv(t), -10), say=14, col=HOMEY, flip=True, look=(.6, 0), smile=.9)))
 
 
 @shot(15)
@@ -243,7 +243,7 @@ def c16(c, t, u, d):
     loc(c, "machine:cabin", 960, 600, mix(1.04, 1.16, u / d), go, 0, 3, .85); light(c, BLUE_L, 960, 480, 9, .35)
     for i in range(6):                                          # music in the air
         v = (t * .22 + i / 6) % 1; x, y = 1300 + 420 * v + 40 * math.sin(t + i), 640 - 420 * v; c.arc(x, y, 17, 0, 7); c.set_source_rgba(1, 1, 1, .9 * math.sin(math.pi * v)); c.fill(); c.move_to(x + 15, y); c.line_to(x + 15, y - 66); c.line_to(x + 40, y - 52); c.set_line_width(7); c.stroke()
-    chip(c, "पहली बैठक मुफ़्त!", 480, 170, pop(t, T(16, "मुफ़्त") - .1), GREEN, 100, "#ffffff", -3)
+    chip(c, "पहली बैठक मुफ़्त!", 420, 104, pop(t, T(16, "मुफ़्त") - .1), GREEN, 88, "#ffffff", -3)
 
 
 @shot(17)
@@ -266,7 +266,7 @@ def c18(c, t, u, d):
 
 @shot(19)
 def c19(c, t, u, d):
-    moh(c, t, u, d, lambda: (man(c, SETH, 1450, 1240, 1.34, t, "happy", Q.chest_n(SETH, t), Q.rest_f(t), col=SUN, flip=True, look=(.6, 0)), man(c, GOLU, 520, 1240, 1.42, t, "sly", Q.rest_n(t), Q.give_f(t, lv(t)), say=19, col=SUN, look=(.7, 0), smile=1)), (1.06, 1.14), 960, 570, 4)
+    moh(c, t, u, d, lambda: (man(c, SETH, 1560, 1240, 1.34, t, "happy", Q.chest_n(SETH, t), Q.rest_f(t), col=SUN, flip=True, look=(.6, 0)), man(c, GOLU, 480, 1240, 1.42, t, "sly", Q.rest_n(t), Q.give_f(t, lv(t)), say=19, col=SUN, look=(.7, 0), smile=1)), (1.06, 1.14), 960, 570, 4)
 
 
 @shot(20)
@@ -285,4 +285,4 @@ def c21(c, t, u, d):
 
 @shot(22)
 def c22(c, t, u, d):
-    paper(c, t, ((.18, .08, .08), (.40, .18, .14))); cal(c, 600, 540, 1.40 * pop(u, .02), "आख़िरी तारीख़", "इतवार", (.80, .14, .12), 160); k = pop(t, T(22, "वही") - .1); tt(c, "वही", 200, 1390, 380, k, -3, "#ffffff", "#7a1010"); tt(c, "सालगिरह!", 230, 1390, 620, k * (1 + .02 * math.sin(t * 7)), 3, "#ffe27a", "#7a1010")
+    paper(c, t, ((.18, .08, .08), (.40, .18, .14))); cal(c, 600, 540, 1.40 * pop(u, .02), "आख़िरी तारीख़", "इतवार", (.80, .14, .12), 160); k = pop(t, T(22, "वही") - .1); tt(c, "वही", 180, 1440, 380, k, -3, "#ffffff", "#7a1010"); tt(c, "सालगिरह!", 190, 1440, 610, k * (1 + .02 * math.sin(t * 7)), 3, "#ffe27a", "#7a1010")

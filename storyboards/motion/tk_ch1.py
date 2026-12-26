@@ -168,7 +168,7 @@ def a2(c, t, u, d):
 @shot(3)
 def a3(c, t, u, d):
     p, b = buyer(c, t, 3, [(MILK, 1620, 1.42, T(3) - 9), (OLDMAN, 1180, 1.62, T(3) - .15)], "पास भी", "ख़रीदा", u)
-    pass_(c, 1640, 210, .60, 4); pass_(c, 1190, 210, .60 * pop(t, p), -3, glow=.4); tkt(c, 330, 300, .66, -8); tkt(c, 660, 420, .86 * pop(t, b), 5, glow=.6); tt(c, "?!", 300, 930, 620, pop(t, b + .35), 6, "#ffe27a", "#7a1010")
+    pass_(c, 1640, 210, .60, 4); pass_(c, 1190, 160, .56 * pop(t, p), -3, glow=.4); tkt(c, 330, 300, .66, -8); tkt(c, 660, 420, .86 * pop(t, b), 5, glow=.6); tt(c, "?!", 300, 930, 620, pop(t, b + .35), 6, "#ffe27a", "#7a1010")
 
 
 @shot(4)
@@ -187,7 +187,7 @@ def a5(c, t, u, d):
 
 @shot(5, None, VO.span[5][1] + .6 - VO.span[5][0])
 def a5t(c, t, u, d):                                            # title
-    loc(c, "ticket:station_n", mix(700, 760, u / d), 640, mix(1.30, 1.38, u / d), lambda: tbl(c, 640, 950, .78, t, .75), 0, 2, .75)
+    loc(c, "ticket:station_n", mix(700, 760, u / d), 640, mix(1.30, 1.38, u / d), lambda: tbl(c, 560, 960, .78, t, .75), 0, 2, .75)
     tt(c, "पेड़ के नीचे", 190, 1250, 230, pop(u, .05), -3, "#ffe27a", "#7a1010"); tt(c, "रेलवे स्टेशन!", 220, 1250, 450, pop(u, .25), -3, "#ffffff", "#7a1010"); tt(c, "सच्ची घटना से प्रेरित", 72, 1250, 620, pop(u, .7), 0, "#ffe9b0", NOTEXT)
 
 
@@ -238,7 +238,7 @@ def desk(c, t, x=1010, y=1180, k=1.75):
 
 @shot(9)
 def b9(c, t, u, d):
-    stn(c, t, u, d, lambda: (man(c, GOLU, 640, 1240 - 8 * abs(math.sin(t * 8)), 1.42, t, "happy", Q.rest_n(t), Q.cheer(t) if False else Q.give_f(t, lv(t), 20), say=9, col=OUTD, look=(.6, 0), smile=1), desk(c, t, 1130, 1230, 1.7), line_(c, t, 1510, 3, 1180, 1.72, 210, 1)), (1.05, 1.14), 960, 570, 4)
+    stn(c, t, u, d, lambda: (man(c, GOLU, 640, 1240 - 8 * abs(math.sin(t * 8)), 1.42, t, "happy", Q.rest_n(t), Q.give_f(t, lv(t), 34), say=9, col=OUTD, look=(.6, 0), smile=1), desk(c, t, 1080, 1370, 1.6), line_(c, t, 1510, 3, 1180, 1.72, 210, 1)), (1.05, 1.14), 960, 570, 4)
 
 
 @shot(10)
@@ -321,7 +321,7 @@ def b16(c, t, u, d):                                            # out comes the 
         def go():
             hold = (lambda s: (s.save(), s.scale(-1, 1), pass_(s, -40, -110, .42, -6), s.restore())) if q > .5 else (lambda s: (s.save(), s.scale(-1, 1), tkt(s, -40, -90, .40, 6), s.restore())) if g > .5 else None
             man(c, SHA, 1180, 1240, 1.44, t, "warm", Q.rest_n(t), {"arm_f": {"up": mix(10, 44, max(q, g)), "bend": mix(18, 96, max(q, g)), "shape": "fist" if hold else "open"}, "hold_f": hold}, col=OUTD, flip=True, look=(.5, .45 if t < w else 0), smile=.8); desk(c, t, 420, 1230, 1.7)
-        stn(c, t, t - p, 5, go, (1.07, 1.17), 980, 570, 4); tkt(c, 620, 330, 1.1 * pop(t, T(16, "ख़रीद") - .1), -6, glow=.6)
+        stn(c, t, t - p, 5, go, (1.07, 1.17), 980, 570, 4); tkt(c, 560, 250, 1.0 * pop(t, T(16, "ख़रीद") - .1), -6, glow=.6)
 
 
 @shot(17)

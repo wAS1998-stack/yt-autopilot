@@ -48,6 +48,14 @@ def tt(c, s, size, x, y, k=1.0, rot=0, col="#ffffff", edge="#7a1010", a=1.0, ew=
         word(c, txt(s, size, col, edge, max(4, int(size * .1)) if ew is None else ew), x, y, k, rot, a)
 
 
+def inr(n):
+    """A number written the Indian way: 4,80,000."""
+    s = str(int(n)); h, out = s[:-3], s[-3:]
+    while h:
+        out, h = h[-2:] + "," + out, h[:-2]
+    return out
+
+
 def talk_fig(c, pair, n, x, y, k, t, seed=0, open0=True, flip=False, **q):
     """A whole figure that speaks: its mouth opens and shuts with the voice."""
     a, b = VO.span[n] if n else (0, 0)

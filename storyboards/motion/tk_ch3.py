@@ -53,7 +53,7 @@ def lanterns(c, t, items, v=0.0, col=STN_N, flip=False):
 def g48(c, t, u, d):
     a, b = T(48, "सब खेतों") - .12, T(48, "Train") - .12
     if t < a:
-        eve(c, t, u, 5, lambda: (man(c, VER, 1520, 1240, 1.36, t, "doubt", Q.rest(t), col=OUTD, flip=True, look=(.6, 0)), man(c, SETH, 540, 1240, 1.42, t, "worry", Q.rest_n(t), Q.give_f(t, lv(t), -6), say=48, col=OUTD, look=(.6, 0))), (1.05, 1.13), 960, 570, 4)
+        eve(c, t, u, 5, lambda: (man(c, VER, 1600, 1240, 1.36, t, "doubt", Q.rest(t), col=OUTD, flip=True, look=(.6, 0)), man(c, SETH, 500, 1240, 1.42, t, "worry", Q.rest_n(t), Q.give_f(t, lv(t), -6), say=48, col=OUTD, look=(.6, 0))), (1.05, 1.13), 960, 570, 4)
     elif t < b:
         def go():
             for i, (s, x, y, k) in enumerate(((GRANNY, 330, 930, 1.1), (QUEUE[1], 1250, 900, .92), (QUEUE[4], 1500, 930, 1.0), (QUEUE[5], 620, 900, .92))):
@@ -215,7 +215,7 @@ def h65(c, t, u, d):                                            # so near
 def h66(c, t, u, d):                                            # a light on the rails
     q = ez(u, 0, d + .4)
     def back():
-        light(c, GLOW, mix(-60, 60, q), 620, mix(2, 9, q), .85); c.move_to(-40, 640); c.line_to(1900 * q, 560); c.line_to(1900 * q, 730); c.close_path(); g = cairo.LinearGradient(0, 0, 1700, 0); g.add_color_stop_rgba(0, 1, .94, .70, .50 * q); g.add_color_stop_rgba(1, 1, .94, .70, 0); c.set_source(g); c.fill()
+        light(c, GLOW, mix(-60, 60, q), 620, mix(2, 9, q), .85); c.move_to(-40, 640); c.line_to(1900 * q, 560); c.line_to(1900 * q, 730); c.close_path(); g = cairo.LinearGradient(0, 0, max(1, 1860 * q), 0); g.add_color_stop_rgba(0, 1, .94, .70, .62 * min(1, q * 1.6)); g.add_color_stop_rgba(1, 1, .94, .70, 0); c.set_source(g); c.fill()
     nstn(c, t, u, d, lambda: (act(c, GOLU, 800, 950, .46, t, STN_N, **{**MOOD["fear"], **Q.rest(t), "flip": True}), tbl(c, 980, 975, .74, t, .5)), (1.05, 1.18), 780, 610, back=back)
 
 

@@ -18,7 +18,7 @@ def d26(c, t, u, d):
         def go():
             paper(c, t, ((.40, .28, .16), (.66, .50, .32))); tt(c, "रेलवे का हिसाब", 130, 960, 150, pop(t, a), 0, "#ffffff", NOTEXT)
             for x, s, h, w, col in ((620, "ख़र्च", 520, "हिसाब", (.76, .24, .18)), (1300, "कमाई", 120, "कमाई", (.16, .52, .30))):
-                q = ez(t, T(26, w) - .1, T(26, w) + .5); box(c, x - 150, 850 - h * q, 300, h * q + 2, 10, col, INK, 8) if q > .02 else None; tt(c, s, 110, x, 925, pop(t, T(26, w) - .1), 0, "#ffffff", NOTEXT)
+                q = ez(t, T(26, w) - .1, T(26, w) + .5); box(c, x - 150, 800 - h * q, 300, h * q + 2, 10, col, INK, 8) if q > .02 else None; tt(c, s, 110, x, 868, pop(t, T(26, w) - .1), 0, "#ffffff", NOTEXT)
             tt(c, "बहुत कम!", 130, 1300, 640, pop(t, T(26, "बहुत") - .1), -3, "#ffe27a", "#7a1010")
         old_(c, go, .20)
     else:
@@ -62,7 +62,7 @@ def d28(c, t, u, d):                                            # milk, onions, 
 @shot(29)
 def d29(c, t, u, d):
     a = T(29, "हमारा") - .1
-    stn(c, t, u, d, lambda: man(c, GOLU, 740, 1290, 1.62, t, "sad", Q.rest(t) if t < a else Q.chest_n(GOLU, t), Q.rest_f(t), say=29, col=OUTD, tears=0 if t < a else 1, look=(.45, .2)), (1.12, 1.24), 920, 550, 6, .92); tt(c, "गाँव रुक गया", 170, 1370, 240, pop(t, T(29, "गाँव") - .1), -3, "#ffffff", NOTEXT)
+    stn(c, t, u, d, lambda: man(c, GOLU, 740, 1290, 1.62, t, "sad", Q.rest(t) if t < a else Q.chest_n(GOLU, t), Q.rest_f(t), say=29, col=OUTD, tears=0 if t < a else 1, look=(.45, .2)), (1.12, 1.24), 920, 550, 6, .92); tt(c, "गाँव रुक गया", 160, 1440, 220, pop(t, T(29, "गाँव") - .1), -3, "#ffffff", NOTEXT)
 
 
 @shot(30)
@@ -143,7 +143,7 @@ def e39(c, t, u, d):
     if t < b:
         vil(c, t, u, 6, None, (1.05, 1.14), 960, 640, 5, .85); fig(c, TIN_, 960, 1010, 2.0, 0, 0, sway=0)
         money(c, (260, 300), (930, 640), t - a, 22, "₹", 260, 36) if t > a else None; money(c, (1660, 300), (990, 640), t - a - .15, 22, "₹", 260, 36) if t > a + .15 else None
-        v = ez(t, T(39, "पाँच") - .6, T(39, "जुटे।") + .1); tt(c, f"₹{int(v * 50) * 10000:,}".replace("500,000", "5,00,000").replace("00,000", "00,000"), 230, 960, 210, pop(t, T(39, "पाँच") - .6), -2, "#ffe27a", "#7a1010") if t > T(39, "पाँच") - .6 else None
+        v = ez(t, T(39, "पाँच") - .6, T(39, "जुटे।") + .1); tt(c, "₹" + inr(int(v * 50) * 10000), 230, 960, 210, pop(t, T(39, "पाँच") - .6), -2, "#ffe27a", "#7a1010") if t > T(39, "पाँच") - .6 else None
     elif t < e:
         w = t - b; stn(c, t, w, 3, lambda: (fig(c, SWEEP, 760 + 60 * math.sin(w * 3.2), 985, 1.55, 0, 0, sway=0, rot=3 * math.sin(w * 6.4)), [(c.save(), c.translate(930 + 60 * math.sin(w * 3.2) + 90 * ((w * 1.3 + i * .2) % 1), 960 - 70 * ((w * 1.3 + i * .2) % 1)), c.scale(.35, .25), c.translate(-100, -100), P.put(c, PUFF, 1, .5 * (1 - (w * 1.3 + i * .2) % 1)), c.restore()) for i in range(5)]), (1.12, 1.20), 900, 620)
     else:
@@ -156,7 +156,7 @@ def e39(c, t, u, d):
                     for j in range(5):
                         c.rectangle(-22, -14 + 9 * j, 44, 3); c.set_source_rgba(.2, .15, .15, .5); c.fill()
                     c.restore()
-        loc(c, "ticket:station", 1330, 490, mix(2.3, 2.55, w / 3), go); chip(c, "TIME TABLE", 960, 900, pop(t, T(39, "timetable") - .1), BLUE, 120)
+        loc(c, "ticket:station", 1330, 490, mix(2.3, 2.55, w / 3), go); chip(c, "TIME TABLE", 960, 850, pop(t, T(39, "timetable") - .1), BLUE, 120)
 
 
 @shot(40)
@@ -181,7 +181,7 @@ def e41(c, t, u, d):                                            # no office, so 
 @shot(42)
 def e42(c, t, u, d):
     a = T(42, "पेड़") - .1; h = 10 * abs(math.sin(t * 7))
-    stn(c, t, u, d, lambda: (man(c, GOLU, 660, 1250 - h, 1.50, t, "happy", Q.hip_n(GOLU, t), Q.give_f(t, lv(t), 12), say=42, col=OUTD, look=(.5, 0), smile=1), desk(c, t, 1300, 1230, 1.7)), (1.06, 1.16), 940, 570, 4); tt(c, "STATION MASTER!", 142, 1310, 180, pop(t, T(42, "station") - .1), -3, "#ffe27a", "#7a1010")
+    stn(c, t, u, d, lambda: (man(c, GOLU, 660, 1250 - h, 1.50, t, "happy", Q.hip_n(GOLU, t), Q.give_f(t, lv(t), 30), say=42, col=OUTD, look=(.5, 0), smile=1), desk(c, t, 1250, 1370, 1.6)), (1.06, 1.16), 940, 570, 4); tt(c, "STATION MASTER!", 122, 1340, 150, pop(t, T(42, "station") - .1), -3, "#ffe27a", "#7a1010")
 
 
 # ---------- 6. the first thief, the first month
@@ -215,7 +215,7 @@ def f44(c, t, u, d):
 @shot(45)
 def f45(c, t, u, d):
     a = T(45, "इसीलिए") - .1
-    wagon(c, t, u, d, lambda: (man(c, MUK, 1540, 1240, 1.30, t, "sad", Q.rest(t), col=INDOOR, flip=True, look=(.6, .2), tears=0), man(c, GOLU, 600, 1240, 1.42, t, "sly", Q.rest_n(t), Q.finger_f(t, lv(t)), say=45, col=INDOOR, look=(.6, 0), smile=1)), (1.06, 1.14), 960, 570, 4); tt(c, "DOUBLE!", 240, 1080, 220, pop(t, T(45, "double") - .1), 5, "#ffe27a", "#7a1010")
+    wagon(c, t, u, d, lambda: (man(c, MUK, 1540, 1240, 1.30, t, "sad", Q.rest(t), col=INDOOR, flip=True, look=(.6, .2), tears=0), man(c, GOLU, 600, 1240, 1.42, t, "sly", Q.rest_n(t), Q.finger_f(t, lv(t)), say=45, col=INDOOR, look=(.6, 0), smile=1)), (1.06, 1.14), 960, 570, 4); tt(c, "DOUBLE!", 210, 1050, 160, pop(t, T(45, "double") - .1), 5, "#ffe27a", "#7a1010")
 
 
 @shot(46)
@@ -233,7 +233,7 @@ def f47(c, t, u, d):                                            # one jalebi for
         vil(c, t, u, 3, lambda: (fig(c, CHEER5, 1180, 1010 - 18 * abs(math.sin(t * 7)), 1.70, t, 0), fig(c, DRUMMER, 480, 1020 - 10 * abs(math.sin(t * 12)), 1.75, t, 1, rot=2 * math.sin(t * 12))), (1.05, 1.13), 960, 590); confetti(c, u + .6, 80)
     else:
         w = t - a; vil(c, t, w, 5, lambda: (fig(c, CHEER5, 1470, 1010, 1.35, t, 0) if t < b else people_faces(c, t), man(c, SETH, 520, 1240, 1.40, t, "greed", Q.belly_n(SETH, t), Q.hold_f(t, 1010, 250, lambda s: thing(s, JALEBI, 60, -40, .92, 0)), col=OUTD, look=(.6, .1), smile=1)), (1.06, 1.16), 940, 570, 3)
-        tt(c, "1", 320, 1010, 190, pop(t, b), -4, "#ffe27a", "#7a1010"); chip(c, "जलेबी, पूरा गाँव", 1450, 180, pop(t, e - .5), RED, 100, "#ffffff", 3)
+        tt(c, "1", 300, 950, 190, pop(t, b), -4, "#ffe27a", "#7a1010"); chip(c, "जलेबी, पूरा गाँव", 1450, 180, pop(t, e - .5), RED, 100, "#ffffff", 3)
 
 
 def people_faces(c, t):

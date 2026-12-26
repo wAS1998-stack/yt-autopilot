@@ -41,7 +41,7 @@ def j76(c, t, u, d):                                            # he comes all t
 
 @shot(77)
 def j77(c, t, u, d):
-    dug(c, t, u, d, lambda: (man(c, GOLU, 1600, 1240, 1.36, t, "calm", Q.rest(t), col=(.12, .14, .18, .08), flip=True, look=(.6, .3)), man(c, MUK, 470, 1240, 1.40, t, "sly", Q.hip_n(MUK, t), Q.give_f(t, lv(t), -6), say=77, col=(.12, .14, .18, .08), look=(.6, 0), smile=.7)), (1.05, 1.13), 960, 570, 4)
+    dug(c, t, u, d, lambda: (man(c, GOLU, 1670, 1240, 1.36, t, "calm", Q.rest(t), col=(.12, .14, .18, .08), flip=True, look=(.6, .3)), man(c, MUK, 470, 1240, 1.40, t, "sly", Q.hip_n(MUK, t), Q.give_f(t, lv(t), -6), say=77, col=(.12, .14, .18, .08), look=(.6, 0), smile=.7)), (1.05, 1.13), 960, 570, 4)
 
 
 @shot(78)
@@ -94,7 +94,7 @@ def k82(c, t, u, d):                                            # an old man wit
     a, b = T(82, "वर्मा") - .1, T(82, "उन्होंने") - .1; g = T(82, "और गोलू") - .1; q = ez(t, g, g + .8)
     if t < b:
         x = mix(1700, 900, ez(u, 0, 2.6)); st = x > 905
-        newst(c, t, u, 4, lambda: (fig(c, CHEER5, 470, 920, 1.15, t, 0), fig(c, COUPLE, 1400, 940, 1.1, t, 2, True), act(c, OVER, x, 1020, .56, t, OUTD, **{**MOOD["warm"], **Q.rest(t), "flip": True, "near": (10 * math.sin(t * 6) * st, 6), "far": (-10 * math.sin(t * 6) * st, 6)})), (1.05, 1.14), 960, 610); chip(c, "वर्मा जी", 960, 180, pop(t, a), BLUE, 150, "#ffffff", -3)
+        newst(c, t, u, 4, lambda: (fig(c, CHEER5, 470, 920, 1.15, t, 0), fig(c, COUPLE, 1400, 940, 1.1, t, 2, True), act(c, OVER, x, 1020, .56, t, OUTD, **{**MOOD["warm"], **Q.rest(t), "flip": True, "near": (10 * math.sin(t * 6) * st, 6), "far": (-10 * math.sin(t * 6) * st, 6)})), (1.05, 1.14), 960, 610); chip(c, "वर्मा जी", 1400, 190, pop(t, a), BLUE, 150, "#ffffff", -3)
     else:
         def go():
             man(c, GOLU, 1540, 1240, 1.36, t, "stun", Q.rest_n(t), {"arm_f": {"up": mix(12, 42, q), "bend": mix(16, 84, q), "shape": "fist" if q > .85 else "open"}, "hold_f": (lambda s: thing(s, FLAG_, -30, -120, .70, 6)) if q > .85 else None}, col=OUTD, flip=True, look=(.55, .3))
@@ -105,7 +105,7 @@ def k82(c, t, u, d):                                            # an old man wit
 @shot(83)
 def k83(c, t, u, d):
     a = T(83, "Station") - .1
-    newst(c, t, u, d, lambda: man(c, OVER, 800, 1330, 1.76, t, "warm", Q.chest_n(OVER, t) if t > a else Q.rest_n(t), Q.give_f(t, lv(t), -4) if t < a else Q.rest_f(t), say=83, col=OUTD, look=(.45, 0), smile=.9, tears=2 if t > a else 0), (1.12, 1.26), 920, 545, 7); tt(c, "Station master साहब", 98, 1420, 190, pop(t, a), -2, "#ffe27a", "#7a1010")
+    newst(c, t, u, d, lambda: man(c, OVER, 800, 1330, 1.76, t, "warm", Q.chest_n(OVER, t) if t > a else Q.rest_n(t), Q.give_f(t, lv(t), -4) if t < a else Q.rest_f(t), say=83, col=OUTD, look=(.45, 0), smile=.9, tears=2 if t > a else 0), (1.12, 1.26), 920, 545, 7); tt(c, "Station master साहब", 86, 1450, 170, pop(t, a), -2, "#ffe27a", "#7a1010")
 
 
 @shot(84)

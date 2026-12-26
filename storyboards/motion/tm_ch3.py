@@ -26,7 +26,7 @@ def g50(c, t, u, d):
         w = t - a; q = ez(t, a, a + 1.6)
         def go():
             light(c, GLOW, 1290, 560, 7, .35); stranger(c, mix(1900, 1240, q), 1240, 1.42, t, "calm", None, (.5, 0)); man(c, BIR, 480, 1240, 1.36, t, "calm", Q.rest(t), col=(.10, .08, .06, .10), look=(.6, 0))
-        fact_(c, t, w, 4, go, (1.05, 1.14)); tt(c, "काला चश्मा...", 130, 1330, 180, pop(t, b), 3, "#ffffff", "#2a1a08")
+        fact_(c, t, w, 4, go, (1.05, 1.14)); tt(c, "काला चश्मा...", 116, 1330, 104, pop(t, b), 3, "#ffffff", "#2a1a08")
 
 
 @shot(51)
@@ -60,7 +60,7 @@ def g53(c, t, u, d):
 @shot(54)
 def h54(c, t, u, d):
     def go():
-        x, p, g = steps(-200, 1320, T(54) - .3, VO.span[54][1] + .3, t, .72); act(c, BIR, x, 1010, .72, t, SUN, **{**MOOD["fear"], **p, "look": (.6, 0)}); act(c, SETH, 1640, 1010, .72, t, SUN, **{**MOOD["happy"], **Q.rest(t), "flip": True})
+        x, p, g = steps(-200, 1320, T(54) - .3, VO.span[54][1] + .3, t, .62); act(c, BIR, x, 1010, .62, t, SUN, **{**MOOD["fear"], **p, "look": (.6, 0)}); act(c, SETH, 1640, 1010, .62, t, SUN, **{**MOOD["happy"], **Q.rest(t), "flip": True})
     moh(c, t, u, d, go, (1.04, 1.16), 1000, 600); cap_card(c, "इतवार की सुबह", u, 2.6, 960, 150, 100)
 
 
@@ -121,7 +121,7 @@ def h60(c, t, u, d):
 def h61(c, t, u, d):
     a = T(61, "phone") - .15
     def go():
-        fig(c, PHONER, 1330, 1000, 1.5, 0, 0, sway=0, rot=2 * math.sin(t * 40) * 0); man(c, SAV, 760, 1240, 1.42, t, "calm" if t < a else "sly", {**Q.chest_n(SAV, t)} if t < a else Q.phone_arm(SAV, t, EAR), Q.rest_f(t), col=HOMEY, look=(.6, .1), smile=.4)
+        man(c, SAV, 760, 1240, 1.42, t, "calm" if t < a else "sly", {**Q.chest_n(SAV, t)} if t < a else Q.phone_arm(SAV, t, EAR), Q.rest_f(t), col=HOMEY, look=(.6, .1), smile=.4)
     bedr(c, t, u, d, go, (1.08, 1.20), 960, 560, 4)
 
 
@@ -170,7 +170,7 @@ def i65(c, t, u, d):                                            # a wet cloth
 @shot(66)
 def i66(c, t, u, d):                                            # he pays the fine first
     a = T(66, "ये लीजिए") - .1; b = T(66, "अब...") - .1
-    gr(c, t, u, d, lambda: (man(c, PRO, 1480, 1240, 1.36, t, "calm" if t < a else "stun", Q.rest(t), col=SUN, flip=True, look=(.6, 0)), man(c, BIR, 520, 1240, 1.42, t, "calm", Q.rest_n(t), Q.give_f(t, lv(t)) if t < a else Q.hold_f(t, 1005, 130, lambda s: note_(s, 34, -46, 1.15, -8)) if t < b else Q.point_f(t, lv(t), 66), say=66, col=SUN, look=(.7, 0), smile=.7)), (1.06, 1.16), 960, 570, 3); tt(c, "छू लूँ?", 220, 1000, 200, pop(t, T(66, "छू लूँ?") - .05), -3, "#ffe27a", "#7a1010")
+    gr(c, t, u, d, lambda: (man(c, PRO, 1600, 1240, 1.36, t, "calm" if t < a else "stun", Q.rest(t), col=SUN, flip=True, look=(.6, 0)), man(c, BIR, 520, 1240, 1.42, t, "calm", Q.rest_n(t), Q.give_f(t, lv(t)) if t < a else Q.hold_f(t, 1005, 130, lambda s: note_(s, 34, -46, 1.15, -8)) if t < b else Q.finger_f(t, lv(t)), say=66, col=SUN, look=(.7, 0), smile=.7)), (1.06, 1.16), 960, 570, 3); tt(c, "छू लूँ?", 220, 1000, 200, pop(t, T(66, "छू लूँ?") - .05), -3, "#ffe27a", "#7a1010")
 
 
 @shot(67)
@@ -224,7 +224,7 @@ def i71(c, t, u, d):                                            # sixty less thi
 
 @shot(72)
 def i72(c, t, u, d):
-    gr(c, t, u, d, lambda: (man(c, PRO, 1460, 1240, 1.34, t, "calm", Q.rest(t), col=SUN, flip=True, look=(.6, 0), sweat=1), man(c, BIR, 560, 1240, 1.42, t, "calm", Q.rest_n(t), Q.give_f(t, lv(t)), say=72, col=SUN, look=(.7, 0), smile=.7)), (1.06, 1.12), 960, 570, 4)
+    gr(c, t, u, d, lambda: (man(c, PRO, 1600, 1240, 1.34, t, "calm", Q.rest(t), col=SUN, flip=True, look=(.6, 0), sweat=1), man(c, BIR, 560, 1240, 1.42, t, "calm", Q.rest_n(t), Q.give_f(t, lv(t)), say=72, col=SUN, look=(.7, 0), smile=.7)), (1.06, 1.12), 960, 570, 4)
 
 
 @shot(73)
@@ -256,7 +256,7 @@ def i75(c, t, u, d):                                            # one second of 
 
 @shot(76)
 def i76(c, t, u, d):
-    gr(c, t, u, d, lambda: (fig(c, LAUGHB[0], 1560, 1040, 1.8, t, 3, True), man(c, GOLU, 700, 1250, 1.50, t, "happy", Q.belly_n(GOLU, t, 1), Q.give_f(t, lv(t), 10), say=76, col=SUN, look=(.7, 0), smile=1)), (1.08, 1.18), 920, 560, 4); chip(c, "Class 5 में admission!", 1300, 190, pop(t, T(76, "School") - .1), BLUE, 90, "#ffffff", 3)
+    gr(c, t, u, d, lambda: (fig(c, LAUGHB[0], 1690, 1040, 1.8, t, 3, True), man(c, GOLU, 640, 1250, 1.50, t, "happy", Q.belly_n(GOLU, t, 1), Q.give_f(t, lv(t), 10), say=76, col=SUN, look=(.7, 0), smile=1)), (1.08, 1.18), 920, 560, 4); chip(c, "Class 5 में admission!", 1130, 120, pop(t, T(76, "School") - .1), BLUE, 84, "#ffffff", 2)
 
 
 @shot(77)

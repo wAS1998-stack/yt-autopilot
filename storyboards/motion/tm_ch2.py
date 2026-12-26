@@ -43,7 +43,7 @@ def d25(c, t, u, d):
     a = T(25, "हाथ फेरे...") - .1; q = .5 - .5 * math.cos((t - a) * 2.2) if t > a else 0; J = BIR.c["J"]["hip"]
     def go():
         fig(c, GATE, 1390, 1010, 1.75, 0, 0, sway=0); man(c, BIR, 640, 1240, 1.42, t, "calm", Q.rest_n(t), {"arm_f": {"hand": ((mix(1130, 1200, q) - 640) / 1.42 + J[0], (mix(560, 760, q) - 1240) / 1.42 + J[1]), "shape": "open"}} if t > a - .3 else Q.rest_f(t), col=SUN, look=(.7, mix(-.2, .3, q)), lid=.45 if t > a else .1)
-    shop(c, t, u, d, go, (1.06, 1.18), 1000, 570, 3); tt(c, "किसका काम?", 150, 480, 190, pop(t, T(25, "किसके") - .1), -3, "#ffe27a", NOTEXT)
+    shop(c, t, u, d, go, (1.06, 1.18), 1000, 570, 3); tt(c, "किसका काम?", 130, 420, 112, pop(t, T(25, "किसके") - .1), -3, "#ffe27a", NOTEXT)
 
 
 @shot(26)
@@ -56,7 +56,7 @@ def d26(c, t, u, d):
 
 @shot(27)
 def d27(c, t, u, d):
-    shop(c, t, u, d, lambda: (man(c, BIR, 1480, 1240, 1.30, t, "calm", Q.rest(t), col=SUN, flip=True, look=(.6, 0)), man(c, GOLU, 600, 1240, 1.45, t, "happy", Q.belly_n(GOLU, t, 1), Q.give_f(t, lv(t)), say=27, col=SUN, look=(.7, 0), smile=1)), (1.07, 1.16), 940, 570, 4); tt(c, "जासूस?!", 190, 1040, 190, pop(t, T(27, "जासूस?") - .1), 3, "#ffe27a", "#7a1010")
+    shop(c, t, u, d, lambda: (man(c, BIR, 1590, 1240, 1.30, t, "calm", Q.rest(t), col=SUN, flip=True, look=(.6, 0)), man(c, GOLU, 540, 1240, 1.45, t, "happy", Q.belly_n(GOLU, t, 1), Q.give_f(t, lv(t)), say=27, col=SUN, look=(.7, 0), smile=1)), (1.07, 1.16), 940, 570, 4); tt(c, "जासूस?!", 190, 1040, 190, pop(t, T(27, "जासूस?") - .1), 3, "#ffe27a", "#7a1010")
 
 
 @shot(28)
@@ -64,7 +64,7 @@ def d28(c, t, u, d):
     a = T(28, "टाँके") - .15
     def go():
         fig(c, LAUGHB[0], 330, 1020, 1.8, t, 1); fig(c, LAUGHG[0], 1590, 1020, 1.8, t, 2, True); fig(c, MUSCLE, 1340, 1020, 1.55, t, 3) if False else None; man(c, BIR, 960, 1240, 1.38, t, "sad", Q.rest(t), col=SUN, tears=0, look=(.2, .6))
-    shop(c, t, u, d, go, (1.05, 1.14), 960, 570, 3); stamp(c, "टाँके वाला", 960, 300, t - a, -7, RED, 170)
+    shop(c, t, u, d, go, (1.05, 1.14), 960, 570, 3); stamp(c, "टाँके वाला", 960, 170, t - a, -5, RED, 150)
 
 
 @shot(29)
@@ -135,10 +135,10 @@ def e35(c, t, u, d):                                            # his hand in th
     else:
         w = t - a; q = ez(t, b, b + .8); J = SETH.c["J"]["hip"]
         def go():
-            man(c, SETH, 960, 1240, 1.36, t, "worry", Q.rest_n(t), {"arm_f": {"hand": ((mix(1370, 1230, q) - 960) / 1.36 + J[0], (mix(560, 650, q) - 1240) / 1.36 + J[1]), "shape": "open"}, "hold_f": lambda s: thing(s, BANGLES, 20, -44, .62, 0) if t > b else None}, col=(.04, .05, .18, .30), look=(.75, .2))
+            man(c, SETH, 960, 1240, 1.36, t, "worry", Q.rest_n(t), {"arm_f": {"hand": ((mix(1370, 1300, q) - 960) / 1.36 + J[0], (mix(560, 800, q) - 1240) / 1.36 + J[1]), "shape": "open"}, "hold_f": lambda s: thing(s, BANGLES, 24, -46, .74, 0) if t > b else None}, col=(.04, .05, .18, .30), look=(.75, .2))
         bedr(c, t, w, 5, go, (1.10, 1.30), 1130, 560, 3, .62); dusky(c, .20)
         if t > b:
-            light(c, GLOW, 1180, 560, 4 * q, .6 * q)
+            light(c, GLOW, 1240, 760, 4 * q, .6 * q)
 
 
 @shot(36)
@@ -181,7 +181,7 @@ def f40(c, t, u, d):
         j = 2.5 * math.sin(t * 57); metal(c); seam(c, -40, 560 + j, 860, 548 + j, 92); seam(c, 1060, 552 - j, 1980, 540 - j, 92, 1, (.56, .55, .56), 3); c.move_to(840, 520); c.line_to(900, 560); c.line_to(880, 590); c.line_to(960, 545); c.line_to(1000, 600); c.line_to(1080, 530); c.line_to(1010, 520); c.line_to(950, 500); c.close_path(); c.set_source_rgb(.04, .05, .08); c.fill()
         for i in range(16):
             v = (t * 1.5 + i / 16) % 1; q = -1.57 + .9 * math.sin(i * 2.4); X, Y = 955 + 560 * v * math.cos(q), 540 + 520 * v * math.sin(q); c.save(); c.translate(X, Y); c.scale(.6 + 1.8 * v, .5 + 1.5 * v); c.translate(-100, -100); P.put(c, PUFF, 1, .7 * (1 - v)); c.restore()
-        dusky(c, .34); light(c, BLUE_L, 955, 550, 5, .5); tt(c, "जोड़ खुल गया!", 170, 960, 880, pop(t, T(40, "खुल") - .1), -2, "#ffffff", "#0c2038")
+        dusky(c, .34); light(c, BLUE_L, 955, 550, 5, .5); tt(c, "जोड़ खुल गया!", 160, 960, 810, pop(t, T(40, "खुल") - .1), -2, "#ffffff", "#0c2038")
     else:
         paper(c, t, ((.06, .07, .18), (.14, .16, .36))); clock(c, 560, 520, 250, 120, pop(t, a), t); tt(c, "सुबह", 180, 1340, 360, pop(t, a), 0, "#ffffff", "#0c2038"); tt(c, "महा-पैकेज!", 200, 1340, 600, pop(t, T(40, "महा-पैकेज") - .1), -3, "#ffe27a", "#7a1010")
 
@@ -262,4 +262,4 @@ def f48(c, t, u, d):
 
 @shot(49)
 def f49(c, t, u, d):                                            # time turns back
-    q = ez(u, 0, d); moh(c, t, u, d, lambda: man(c, BIR, 820, 1400, 2.05, t, "stun", Q.rest(t), col=(.05, .07, .22, .20), look=(.2, -.5)), (1.36, 1.50), 900, 540, 7, 1.0, True); dark(c, .30 + .35 * q); clock(c, 960, 520, 300, -u * u * 420, pop(u, .02), None); dark(c, ez(u, d - .35, d), (.9, .8, .6))
+    q = ez(u, 0, d); moh(c, t, u, d, lambda: man(c, BIR, 820, 1400, 2.05, t, "stun", Q.rest(t), col=(.05, .07, .22, .20), look=(.2, -.5)), (1.36, 1.50), 900, 540, 7, 1.0, True); dark(c, .30 + .35 * q); clock(c, 1500, 480, 270, -u * u * 420, pop(u, .02), None); dark(c, ez(u, d - .35, d), (.9, .8, .6))
