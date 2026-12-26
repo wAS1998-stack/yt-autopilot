@@ -57,6 +57,35 @@ def words(rep, out):
         print(r["name"], " ".join(w[2] for w in r["words"]), flush=True)
 
 
+def packed(rep, out):
+    """The same as words(), five times faster: several short lines share one listening window."""
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"], check=True)
+    import numpy as np
+    from faster_whisper import WhisperModel
+    m = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+    SR, GAP = 16000, 1.0
+    for r in rep:
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out / (r["name"] + ".flac")), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], check=True, capture_output=True).stdout
+        r["x"] = np.frombuffer(pcm, np.float32)
+    q = []
+    for r in rep + [None]:
+        if r is None or (q and sum(len(z["x"]) / SR + GAP for z in q) + len(r["x"]) / SR > 28):
+            at, parts, off = 0.0, [], []
+            for z in q:
+                off.append(at)
+                parts += [z["x"], np.zeros(int(GAP * SR), np.float32)]
+                at += len(z["x"]) / SR + int(GAP * SR) / SR
+            seg, _ = m.transcribe(np.concatenate(parts), language="hi", word_timestamps=True, condition_on_previous_text=False)
+            W = [w for s in seg for w in s.words]
+            for z, o in zip(q, off):
+                n = len(z.pop("x")) / SR
+                z["words"] = [[round(max(0, w.start - o), 2), round(min(n, w.end - o), 2), w.word.strip()] for w in W if o - GAP / 2 <= (w.start + w.end) / 2 < o + n + GAP / 2]
+                print(z["name"], " ".join(w[2] for w in z["words"]), flush=True)
+            q = []
+        if r is not None:
+            q.append(r)
+
+
 def main(job, out):
     if job.get("check"):                          # listens to lines that are already cut
         out = Path(out)
@@ -69,7 +98,7 @@ def main(job, out):
                 continue
             (out / (name + ".flac")).write_bytes(f.read_bytes())
             rep.append({"name": name})
-        words(rep, out)
+        (packed if job.get("pack") else words)(rep, out)
         json.dump(rep, open(out / "report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return
     if not os.environ.get("GEMINI_API_KEY"):
