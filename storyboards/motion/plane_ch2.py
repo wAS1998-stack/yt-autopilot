@@ -35,7 +35,7 @@ def s10b(c, t, u, d):                                           # twelve tables
         act(c, GOLU, 800, 1030, .56, t, WARM, (.5, .5), smile=.1, lean=9, arm_n={"up": 4, "bend": 14}, arm_f={"hand": (940 + 60 * math.sin(t * 6), 270)})
         act(c, SETH, 1440, 990, .55, t, WARM, (.3, .3), flip=True, **stir(t))
     loc(c, "inside", mix(760, 980, ez(u, 0, d)), 600, mix(1.25, 1.12, u / d), go)
-    chip(c, "12 table", 1340, 180, pop(u, .5), RED, 84)
+    chip(c, "12 table", 1090, 150, pop(u, .5), RED, 84)
 
 
 @shot(10, "पर सामने")
@@ -475,7 +475,7 @@ def s25c(c, t, u, d):
     def go():
         act(c, SETH, 900, 1600, 2.1, t, NIGHT_, (.55, -.5), (12, -8), .02, wide=1.18, sweat=3, legs=False, arm_n={"up": 4, "bend": 14}, arm_f={"up": 4, "bend": 14})
     loc(c, "stall@n", 960, 540, mix(1.1, 1.3, u / d), go, 0, 7)
-    stamp(c, "अंदाज़ा!", 1400, 300, t - T(25, "अंदाज़े"), -8, RED, 150)
+    stamp(c, "अंदाज़ा!", 1540, 300, t - T(25, "अंदाज़े"), -8, RED, 150)
 
 
 G_TOP, G_SKY, G_LOW = plate("gap", 0, 411), plate("gap", 416, 520, dark=.8), plate("gap", 525, None)

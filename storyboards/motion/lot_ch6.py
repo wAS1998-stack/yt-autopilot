@@ -76,11 +76,10 @@ def f49(c, t, u, d):                                            # the two number
 def f50(c, t, u, d):                                            # nobody asks him
     q = T(50, "किसी")
     def go():
+        for i, x in enumerate((90, 350, 620)):                  # the others in the line look past him
+            tint(c, lambda: fig(c, QUEUE[(i * 2 + 1) % 6], x, 955 + 14 * (i % 2), 1.30, t, i), (.10, .09, .16, .22))
         fig(c, BABA[0], 960, 1000, 1.32, t, 2)
     loc(c, "5:lane", mix(930, 980, u / d), 620, mix(1.10, 1.3, u / d), go, 0, 2)
-    for i in range(5):                                          # everybody else pushes past
-        x = (-300 + ((t - T(50)) * (420 + 60 * i) + 460 * i) % 2700)
-        tint(c, lambda: carry(c, QUEUE[(i * 2 + 1) % 6], x, 1290 + 30 * (i % 2), 1.5, t, i, 7), (.08, .07, .14, .55))
     think(c, 1470, 290, .9 * pop(t, T(50, "कि")), lambda: word(c, txt("आपको क्या चाहिए?", 60, "#1b0d08", "#ffffff", 0), 0, 0, 1), 1170, 400) if t > q else None
 
 
@@ -176,7 +175,7 @@ def g55b(c, t, u, d):
             c.rectangle(X + i * w / 7, 128, w / 7 + 1, 830); g = .62 + .16 * (i % 2); c.set_source_rgb(g * .9, g * .30, g * .30); c.fill()
         c.restore()
     if t > T(55, "वही"):
-        stamp(c, "वही LINE!", 960, 330, t - T(55, "वही"), -6, RED, 180)
+        stamp(c, "वही LINE!", 960, 790, t - T(55, "वही"), -5, RED, 170)
 
 
 @shot(56)
@@ -412,7 +411,7 @@ def h76b(c, t, u, d):
         man(c, MUK, 960, 1010, .52, t, "stun", Q.rest(t) if t < a else Q.head_both(MUK, t), col=(.35, .15, .10, .12), legs=True)
     loc(c, "5:mela", 960, mix(600, 640, u / d), mix(1.03, 1.3, ez(t, a - .3, a + .3)), go)
     backs(c, t, 1200, 1.0, 3, (.10, .04, .06, .72), amp=14)
-    chip(c, "अकेला Mukesh", 960, 110, pop(t, T(76, "Mukesh")), RED, 92, "#ffffff", -3)
+    chip(c, "अकेला Mukesh", 960, 88, pop(t, T(76, "Mukesh")), RED, 84, "#ffffff", -2)
 
 
 @shot(77)

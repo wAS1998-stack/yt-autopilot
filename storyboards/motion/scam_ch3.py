@@ -170,7 +170,7 @@ def c30b(c, t, u, d):                                           # a boss over hi
         boss_wall(c, t, 1240, 1080, mix(1.7, 1.95, u / d))
         man(c, PIN, 620, 1200, 1.15, t, "fear", Q.rest(t), col=COLD, look=(.6, -.5), head=-4)
     loc(c, "p_room", 960, 560, mix(1.04, 1.14, u / d), go, 0, 4, .85)
-    chip(c, "Boss", 1420, 170, pop(t, T(30, "boss")), RED, 110, "#ffffff", 3)
+    chip(c, "Boss", 1700, 250, pop(t, T(30, "boss")), RED, 110, "#ffffff", 3)
 
 
 @shot(31)
@@ -180,7 +180,7 @@ def c31(c, t, u, d):
         light(c, RED_L, 1200, 260, 6, .25 + .2 * lv(t))
         man(c, PIN, 560 + 3 * TREM(t), 1200, 1.25, t, "fear", ph(PIN, t), Q.rest_f(t), col=COLD)
     loc(c, "p_room", 960, 560, 1.06 + .05 * lv(t), go, 0, 4, .75)
-    word(c, txt("₹3,000 किसको?", 110, "#ffffff", "#7a1010", 13), 1330, 190, pop(t, T(31, "3,000")))
+    word(c, txt("₹3,000 किसको?", 104, "#ffffff", "#7a1010", 13), 1090, 150, pop(t, T(31, "3,000")))
 
 
 @shot(32)

@@ -23,7 +23,7 @@ def S2(c):                                                      # he has a pass 
     paper(c, .3, ((.10, .16, .30), (.22, .40, .62))); light(c, GLOW, 1240, 420, 10, .4)
     rim(c, lambda q: pass_(q, 1130, 330, 1.12, -7), w=9); rim(c, lambda q: tkt(q, 1430, 690, .98, 8), w=9)
     rim(c, lambda q: face(q, VER, 420, 1430, 2.02, look=(.85, -.1), brow=(20, -14), wide=1.45, mouth={"open": .9, "wide": .95, "smile": -.2}, head=2, sweat=3), w=11)
-    big(c, "पास है... फिर भी?", 1180, 965, 190, "#ffe027", "#7a0a08", -1)
+    big(c, "पास है... फिर भी?", 1050, 960, 178, "#ffe027", "#7a0a08", -1)
 
 
 def S3(c):                                                      # the night of the lanterns, without words

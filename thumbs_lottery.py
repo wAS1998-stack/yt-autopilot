@@ -59,7 +59,7 @@ def C2_(c):                                                     # five days apar
     bgd(c, "5:lane_n", 960, 1920, 560, 600, 1.25, None, 1, lambda: (light(c, GLOW, 672, 530, 4, .5), window_boy(c, 1.0, cake=False))); bolt(c)
     c.save(); c.rectangle(0, 0, 945, H); c.clip(); rim(c, lambda q: (glad(q, 480, 1220, 1.06), fig(q, GARLAND, 482, 1130, 1.12, 0, 0, sway=0))); c.restore()
     c.save(); c.rectangle(975, 0, 945, H); c.clip(); rim(c, lambda q: hiding(q, 1590, 1330, 1.60, True, 1)); c.restore()
-    big(c, "जीते ₹25 करोड़", 480, 965, 158, "#ffe027", "#7a0a08", -2); big(c, "5 दिन बाद...", 1440, 965, 178, "#ffffff", "#c1120e", 2)
+    big(c, "जीते ₹25 करोड़", 480, 965, 158, "#ffe027", "#7a0a08", -2); big(c, "5 दिन बाद!", 1360, 965, 172, "#ffffff", "#c1120e", 2)
 
 
 def C3_(c):                                                     # everybody wants, he has nothing

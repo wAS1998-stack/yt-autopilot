@@ -82,8 +82,8 @@ def f54(c, t, u, d):                                            # all the same, 
     a = T(54, "वही बाल्टी।") - .1; b = T(54, "बस डंडे") - .1; g = T(54, "काँच") - .12
     if t < a:
         def go():
-            fig(c, HEADM2[0], 1330, 1030, 1.80, t, 2); act(c, ASH, 1640, 1030, .76, t, INDOOR, **{**MOOD["calm"], **Q.rest(t), "flip": True}); act(c, CHA, 1040, 1030, .72, t, INDOOR, **{**MOOD["calm"], **Q.rest(t), "flip": True}); x, p, q = steps(-120, 520, T(54) - .2, a, t, .72); act(c, MDN, x, 1030, .72, t, INDOOR, **{**MOOD["happy"], **p})
-        lab_(c, t, u, 4, go, (1.03, 1.10), 960, 580); cap_card(c, "अगली सुबह", u, 2.6, 960, 150, 100)
+            fig(c, HEADM2[0], 1450, 1030, 1.80, t, 2); act(c, ASH, 1730, 1030, .76, t, INDOOR, **{**MOOD["calm"], **Q.rest(t), "flip": True}); act(c, CHA, 1170, 1030, .72, t, INDOOR, **{**MOOD["calm"], **Q.rest(t), "flip": True}); x, p, q = steps(-120, 440, T(54) - .2, a, t, .72); act(c, MDN, x, 1030, .72, t, INDOOR, **{**MOOD["happy"], **p})
+        lab_(c, t, u, 4, go, (1.03, 1.10), 960, 580); cap_card(c, "अगली सुबह", u, 2.6, 790, 130, 92)
     else:
         lab_(c, t, u, d, None, (1.05, 1.14), 960, 540, 7, .50); q = ez(t, b, b + .5)
         P_ = lambda w: pop(t, T(54, w) - .1); Y, K = mix(470, 300, q), mix(1, .62, q)
@@ -170,9 +170,9 @@ def f60(c, t, u, d):                                            # a stone, a win
                 else:
                     thing(c, s, 260 + vx * .75 + 14 * i, 985 + 5 * (i % 4), .42, i * 50, ky=.5)
             fig(c, STONE_, mix(250, 700, min(1, w / .7)), 1000 if w > .55 else mix(300, 1000, (w / .55) ** 2), .9, 0, 0, sway=0)
-        loc(c, "petrol:lab", 900 + 16 * q * math.sin(t * 70), 570, mix(1.06, 1.12, w / 3), go); flash(c, w, .8, .12)
+        loc(c, "petrol:lab", 960 + 14 * q * math.sin(t * 70), 562, mix(1.03, 1.07, w / 3), go); flash(c, w, .8, .12)
         if t > b:
-            stamp(c, "TEST बंद!", 980, 330, t - b - .1, -8, RED, 190)
+            stamp(c, "TEST बंद!", 450, 330, t - b - .1, -8, RED, 160)
 
 
 @shot(61)

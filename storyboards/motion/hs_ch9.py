@@ -113,7 +113,7 @@ def i91(c, t, u, d):                                            # what it was wo
         loc(c, "6:field_e", 960, 590, mix(1.04, 1.14, u / 4), lambda: home(c, 1200, 950, .43, t, wheels=False, lit=.8, col=SUN))
         k = pop(t, T(91, "डेढ़") - .1)
         if k > .03:
-            c.save(); c.translate(430, 420); c.rotate(-.08 + .03 * math.sin(t * 2)); c.scale(k, k); box(c, -330, -130, 660, 260, 26, (.98, .94, .80), INK, 9); c.arc(-280, 0, 22, 0, 7); c.set_source_rgb(*INK); c.fill(); word(c, txt("₹1,50,00,000", 104, "#0f5a30", "#ffffff", 0), 24, 0); c.restore()
+            c.save(); c.translate(430, 420); c.rotate(-.08 + .03 * math.sin(t * 2)); c.scale(k, k); box(c, -375, -125, 750, 250, 26, (.98, .94, .80), INK, 9); c.arc(-325, 0, 20, 0, 7); c.set_source_rgb(*INK); c.fill(); word(c, txt("₹1,50,00,000", 98, "#0f5a30", "#ffffff", 0), 26, 0); c.restore()
     else:
         w = t - a
         def go():
@@ -200,7 +200,7 @@ def j96(c, t, u, d):                                            # a telephone of
     if t < a:
         q = ez(t, T(96, "खिसकाकर") - .2, T(96, "खिसकाकर") + 1.0)
         x = mix(1000, 800, q); shadow(c, x, 960, 420, .5); tower(c, x, 960, .92)
-        chip(c, "1930, America", 420, 170, pop(t, T(96, "1930,") - .1), BLUE, 84, "#ffffff", -3); word(c, txt("10,000 टन", 170, "#ffe27a", "#140a06", 16), 1540, 180, pop(t, T(96, "10,000")), 3)
+        chip(c, "1930, America", 420, 170, pop(t, T(96, "1930,") - .1), BLUE, 84, "#ffffff", -3); word(c, txt("10,000 टन", 150, "#ffe27a", "#140a06", 15), 1470, 190, pop(t, T(96, "10,000")), 3)
     elif t < b:                                                 # seen from above
         q = ez(t, a + .1, a + 1.5)
         c.rectangle(0, 470, 1920, 150); c.rectangle(1150, 0, 150, 1080); c.set_source_rgba(.25, .24, .24, .9); c.fill()

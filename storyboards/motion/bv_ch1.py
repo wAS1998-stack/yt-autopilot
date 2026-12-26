@@ -117,8 +117,8 @@ def a1b(c, t, u, d):                                            # and a wooden b
         for i in range(12):
             if v > .15:                                         # the air rushes past
                 X = 560 + 74 * i; c.move_to(X, 1180 - (i * 311 + t * 2900) % 1400); c.rel_line_to(0, 150); c.set_source_rgba(1, 1, 1, .5 * min(1, v)); c.set_line_width(6); c.set_line_cap(RND); c.stroke()
-        k = .66 + .80 * e
-        c.save(); c.translate(mix(980, 940, s) + 20 * e, 470 + 90 * e + 14 * math.sin(t * 5) * e); c.rotate(2.1 * v + .2 * math.sin(t * 3)); c.scale(k, k); c.translate(0, -CH_ / 2); box_(c, t); c.restore()
+        k = mix(.26, .62, s) + .84 * e                          # out of the door, towards us
+        c.save(); c.translate(mix(966, 940, s) + 20 * e, mix(650, 560, e) + 14 * math.sin(t * 5) * e); c.rotate(2.1 * v + .10 * s * math.sin(t * 3)); c.scale(k, k); c.translate(0, -CH_ / 2); box_(c, t); c.restore()
 
 
 @shot(2)

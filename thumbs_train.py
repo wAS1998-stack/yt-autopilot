@@ -28,7 +28,7 @@ def T2(c):                                                      # the wrong lett
     paper(c, .3, ((.10, .05, .06), (.46, .12, .10))); light(c, GLOW, 1260, 480, 12, .6)
     rim(c, lambda q: idcard(q, 1270, 470, 1.84, -5), w=12); c.save(); c.translate(1270, 470); c.rotate(math.radians(-5)); ring_(c, 1.84 * 98, -1.84 * 142, 84, 88, 0, 20); c.restore()
     rim(c, lambda q: face(q, SUR, 330, 1420, 1.96, look=(.85, -.1), brow=(20, -14), wide=1.5, mouth={"open": .95, "wide": .95, "smile": -.3}, head=-3, sweat=2), w=11)
-    big(c, "नौकरी थी ही नहीं!", 1120, 945, 196, "#ffe027", "#7a0a08", -1)
+    big(c, "नौकरी थी ही नहीं!", 1040, 940, 186, "#ffe027", "#7a0a08", -1)
 
 
 def T3(c):                                                      # the porter's question

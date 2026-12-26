@@ -9,7 +9,7 @@ def j79(c, t, u, d):
         def go():
             x, p, g = steps(-60, 1060, T(79) - .5, a + .5, t, .66); act(c, HAR, x, 985, .66, t, SUN, **{**MOOD["calm"], **p})
         loc(c, "beaver:trail", mix(760, 980, u / 3), 600, mix(1.06, 1.14, u / 3), go)
-        cap_card(c, "एक साल बाद", u, 3.4, 1200, 170, 110)
+        cap_card(c, "एक साल बाद", u, 3.4, 1500, 230, 104)
     else:
         w = t - a; loc(c, "beaver:trail", 960, 540, mix(1.12, 1.26, w / 3), lambda: man(c, HAR, 780, 1290, 1.72, t, "stun" if t > T(79, "यक़ीन") - .3 else "calm", Q.rest(t), col=SUN, look=(.6, -.1)), 0, 5)
 
@@ -101,9 +101,9 @@ def k83(c, t, u, d):                                            # wrong label
 def k84(c, t, u, d):
     a = T(84, "और film") - .1
     stall(c, t, u, d, "stun", "happy", (Q.belly_n(SETH, t), Q.rest_f(t)), (Q.rest_n(t), Q.give_f(t, lv(t))), None, 84)
-    k = pop(t, T(84, "बीवर") - .1); thing(c, YSIT, 800, 300, 1.1 * k) if k > .03 else None
-    k = pop(t, a); thing(c, CAN, 1110, 300, 1.25 * k, 6 * math.sin(t * 3)) if k > .03 else None
-    chip(c, "दोनों ग़लत पते पर", 960, 130, pop(t, T(84, "भी!")), GOLD, 90)
+    k = pop(t, T(84, "बीवर") - .1); thing(c, YSIT, 800, 336, 1.05 * k) if k > .03 else None
+    k = pop(t, a); thing(c, CAN, 1110, 326, 1.2 * k, 6 * math.sin(t * 3)) if k > .03 else None
+    chip(c, "दोनों ग़लत पते पर", 960, 96, pop(t, T(84, "भी!")), GOLD, 90)
 
 
 @shot(85)

@@ -42,7 +42,7 @@ def P3(c):                                                      # the wood that 
     paper(c, .3, ((.05, .11, .18), (.12, .34, .50))); light(c, GLOW, 640, 420, 9, .45)
     rim(c, lambda q: dial(q, 610, 1040, 2.75, 675, lying(None, 1.02)), w=10)
     rim(c, lambda q: face(q, CHA, 1500, 1430, 1.95, True, look=(.75, .1), brow=(20, -14), wide=1.5, mouth={"open": .75, "wide": .9, "smile": -.2}, head=-3), w=10)
-    big(c, "हल्का कैसे?!", 1330, 960, 200, "#ffe027", "#7a0a08", -2)
+    big(c, "हल्का कैसे?!", 1210, 955, 190, "#ffe027", "#7a0a08", -2)
     big(c, "900", 1165, 120, 200, "#ffffff", "#22120c", -3); c.move_to(1005, 156); c.line_to(1330, 86); c.set_source_rgb(.93, .08, .06); c.set_line_width(26); c.set_line_cap(RND); c.stroke()
 
 

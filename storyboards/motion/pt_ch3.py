@@ -320,8 +320,8 @@ def d43(c, t, u, d):
 @shot(44)
 def d44(c, t, u, d):
     a = T(44, "विज्ञान") - .1
-    lab_(c, t, u, d, lambda: (close_(c, HEADM, 1180, 1330, 2.7, t, 44, 1), man(c, CHA, 330, 1270, 1.26, t, "sad", Q.rest(t), col=INDOOR, tears=0, look=(.6, -.3))), (1.08, 1.22), 960, 560, 5)
-    tt(c, "तू बोतल धो!", 190, 640, 190, pop(t, T(44, "बोतल") - .1), -4, "#ffffff", "#7a1010")
+    lab_(c, t, u, d, lambda: (close_(c, HEADM, 1290, 1480, 2.5, t, 44, 1), man(c, CHA, 330, 1270, 1.26, t, "sad", Q.rest(t), col=INDOOR, tears=0, look=(.6, -.3))), (1.08, 1.22), 960, 560, 5)
+    tt(c, "तू बोतल धो!", 180, 520, 170, pop(t, T(44, "बोतल") - .1), -4, "#ffffff", "#7a1010")
 
 
 @shot(45)

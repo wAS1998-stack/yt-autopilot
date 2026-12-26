@@ -82,9 +82,9 @@ def h70(c, t, u, d):                                            # the same wonde
         w = t - b
         def go():
             folk(c, t, (130, 360, 1560, 1790), 960, 1.35, 0, None, 30)
-            for i, (f_, x, k) in enumerate(((LAUGHB[0], 590, 1.6), (LAUGHG[0], 1340, 1.6), (JUMPER[0], 960, 1.8))):
-                fig(c, f_, x, 1010 - (110 if i == 2 else 46) * abs(math.sin(w * 5.2 + i * 1.1)), k, t, i, i == 1)
-        loc(c, "petrol:square", 960, 570, mix(1.06, 1.14, w / 2), go); confetti(c, w, 90); tt(c, "PETROL! PETROL!", 190, 960, 170, pop(t, b + .05), -2, "#ffe27a", "#7a1010")
+            for i, (f_, x, k) in enumerate(((LAUGHB[0], 590, 1.32), (LAUGHG[0], 1340, 1.32), (JUMPER[0], 960, 1.30))):
+                fig(c, f_, x, 1010 - (80 if i == 2 else 40) * abs(math.sin(w * 5.2 + i * 1.1)), k, t, i, i == 1)
+        loc(c, "petrol:square", 960, 570, mix(1.06, 1.14, w / 2), go); confetti(c, w, 90); tt(c, "PETROL! PETROL!", 176, 960, 138, pop(t, b + .05), -2, "#ffe27a", "#7a1010")
 
 
 @shot(71)
@@ -378,7 +378,7 @@ def l91(c, t, u, d):
                 if k > .05:
                     act(c, who, x, 1000, .72 * k, t, SUN, **{**MOOD["warm"], **Q.rest(t)})
             k = pop(t, T(91, "इतवार") - .05); dial(c, 1600, 1000, 1.25 * k, 0, None, False) if k > .03 else None
-        loc(c, "petrol:door", 960, 560, mix(1.03, 1.10, u / 5), go, 0, 3); stamp(c, "कल्पना", 960, 300, t - T(91, "कल्पना") + .05, -8, RED, 200)
+        loc(c, "petrol:door", 960, 560, mix(1.03, 1.10, u / 5), go, 0, 3); stamp(c, "कल्पना", 860, 650, t - T(91, "कल्पना") + .05, -8, RED, 190)
     else:
         w = t - a; paper(c, t, ((.20, .05, .04), (.50, .14, .08))); k = pop(t, a); c.save(); c.translate(960, 420); c.scale(k, k); pail(c, 0, 250, 1.35, t, 1, .4); flame(c, 0, water(0, 250, 1.35)[1] + 6, .95, t); c.restore(); q = ez(t, T(91, "मत") - .15, T(91, "मत") + .25)
         c.save(); c.translate(960, 380); c.arc(0, 0, 330 * k, 0, 7); c.set_source_rgb(.92, .10, .08); c.set_line_width(34); c.stroke(); c.rotate(math.radians(-45)); c.move_to(-314 * q, 0); c.line_to(314 * q, 0); c.set_line_width(34); c.stroke() if q > 0 else c.new_path(); c.restore()

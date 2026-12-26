@@ -377,9 +377,14 @@ def hall(c, t, u, d, f, cx=960, cy=560, z=(1.04, 1.12), blur=0, br=1.0, up=0.0, 
 def b15(c, t, u, d):                                            # a painter asks
     def go():
         fig(c, QUEUE[2], 560, 1010, 1.55, t, 1, rot=1.4 * lv(t) * math.sin(t * 7)); man(c, DAY, 1560, 1210, 1.2, t, "calm", Q.rest(t), col=SUN, flip=True)
-        c.save(); c.translate(690, 640 + 8 * math.sin(t * 4)); c.rotate(.5); c.rectangle(-8, 0, 16, 130); c.set_source_rgb(.6, .38, .2); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke(); box(c, -34, -46, 68, 52, 6, (.35, .62, .86), INK, 5, 0); c.restore()
+        c.save(); c.translate(676, 1012); shadow(c, 0, 0, 120, .35)                    # his paint pail with the brush in it
+        c.save(); c.translate(26, -120); c.rotate(.34); c.rectangle(-8, -150, 16, 150); c.set_source_rgb(.6, .38, .2); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke(); c.restore()
+        c.arc(0, -112, 74, math.pi, 2 * math.pi); c.set_source_rgb(*INK); c.set_line_width(6); c.stroke()
+        c.move_to(-76, -112); c.line_to(-60, 0); c.line_to(60, 0); c.line_to(76, -112); c.close_path(); c.set_source_rgb(.72, .74, .76); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(6); c.stroke()
+        c.save(); c.translate(0, -112); c.scale(1, .26); c.arc(0, 0, 76, 0, 2 * math.pi); c.restore(); c.set_source_rgb(.35, .62, .86); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
+        c.move_to(-58, -96); c.curve_to(-52, -40, -40, -44, -36, -92); c.close_path(); c.set_source_rgb(.35, .62, .86); c.fill(); c.restore()
     hall(c, t, u, d, go)
-    bubble(c, "रंग कर दूँ?", 640, 160, pop(t, T(15, "रंग") - .1), -1, 74)
+    bubble(c, "रंग कर दूँ?", 880, 190, pop(t, T(15, "रंग") - .1), -1, 74)
 
 
 @shot(16)

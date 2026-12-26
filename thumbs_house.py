@@ -44,7 +44,7 @@ def D2(c):                                                      # the machine ag
 def D3(c):                                                      # what was behind the cloth
     dark_hall(c, 0, 1010, 450, 1.55, lambda: None, 0, 1010, 450, 3.4, .16)
     rim(c, lambda q: face(q, MUK, 330, 1330, 1.72, look=(.8, -.1), brow=(16, -12), mouth={"open": .75, "wide": 1.0, "smile": .3}, **{**Q.rest_n(0), "arm_f": {"up": 104, "bend": 20, "shape": "fist"}, "hold_f": lambda z: tool(z, HAMMER_, .93, .90, 1.35, 50)}))
-    big(c, "दीवार में क्या था?", 1130, 950, 205, "#ffe027", "#7a0a08", -2)
+    big(c, "दीवार में क्या था?", 1050, 945, 196, "#ffe027", "#7a0a08", -2)
 
 
 for n, f in (("thumbnail_1", D1), ("thumbnail_2", D2), ("thumbnail_3", D3)):
