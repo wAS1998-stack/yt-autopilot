@@ -1,0 +1,162 @@
+{
+ "gemini": "live",
+ "live": [
+  "gemini-live-1",
+  "gemini-3.8-live"
+ ],
+ "tries": 1,
+ "lines": [
+  {
+   "id": "1",
+   "who": "pahalwan",
+   "text": "वो काटा...!",
+   "style": "an Indian kite flier on a rooftop, shouting with joy, long and loud, full of triumph",
+   "lead": "The speaker is a huge loud Indian wrestler of thirty-five on a rooftop, comic.",
+   "voice": "Fenrir"
+  },
+  {
+   "id": "15",
+   "who": "golu",
+   "text": "उस्ताद! इस बार ऐसा मांझा दो... कि मैं भी किसी को काट दूँ!",
+   "style": "excited young man, begging, funny",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses.",
+   "voice": "Puck"
+  },
+  {
+   "id": "20",
+   "who": "pahalwan",
+   "text": "अरे कौन है रे?! हिम्मत है तो सामने आ!",
+   "style": "furious wrestler on a roof, shouting, funny",
+   "lead": "The speaker is a huge loud Indian wrestler of thirty-five on a rooftop, comic.",
+   "voice": "Fenrir"
+  },
+  {
+   "id": "26",
+   "who": "golu",
+   "text": "वो... दरवाज़े में आ गई, उस्ताद!",
+   "style": "young man, too quick, a silly little laugh",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses.",
+   "voice": "Puck"
+  },
+  {
+   "id": "33",
+   "who": "golu",
+   "text": "नहीं उस्ताद! मैं पता लगाऊँगा... ये धागा आता कहाँ से है!",
+   "style": "young man, sudden decision, voice shaking a little",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses.",
+   "voice": "Puck"
+  },
+  {
+   "id": "40",
+   "who": "golu",
+   "text": "भैया... वो... चाइनीज़ मांझा मिलेगा?",
+   "style": "young man whispering, nervous, funny",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses.",
+   "voice": "Puck"
+  },
+  {
+   "id": "49",
+   "who": "golu",
+   "text": "लिखा है... पतंग उड़ाने के लिए... नहीं है?!",
+   "style": "young man reading slowly, then shocked",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses.",
+   "voice": "Puck"
+  },
+  {
+   "id": "54",
+   "who": "ajnabi",
+   "text": "जल्दी उतारो! सुबह होने से पहले... वापस पहुँचना है।",
+   "style": "mysterious man at night, hushed, breathy, hard",
+   "lead": "The speaker is a mysterious Indian stranger of forty, breathy, quiet, sly.",
+   "voice": "Enceladus"
+  },
+  {
+   "id": "59",
+   "who": "golu",
+   "text": "अरे बाप रे! बिना पासपोर्ट... चाइना जा रहा हूँ!",
+   "style": "young man in the dark, panicking whisper, very funny",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses.",
+   "voice": "Puck"
+  },
+  {
+   "id": "64",
+   "who": "golu",
+   "text": "तुम... तुम्हें हिंदी आती है?!",
+   "style": "young man, totally amazed, very funny",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses.",
+   "voice": "Puck"
+  },
+  {
+   "id": "69",
+   "who": "golu",
+   "text": "तो फिर इसे... चाइनीज़ क्यों कहते हैं?",
+   "style": "young man, confused, honest question",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses.",
+   "voice": "Puck"
+  },
+  {
+   "id": "75",
+   "who": "inspector",
+   "text": "शाबाश बेटा! इस धागे पर तो दो हज़ार सत्रह से रोक है!",
+   "style": "police inspector, pleased, firm",
+   "lead": "The speaker is a strict but fair Indian police inspector of forty-five.",
+   "voice": "Orus"
+  },
+  {
+   "id": "78",
+   "who": "inspector",
+   "text": "माफ़ कीजिए उस्ताद... काँच तो आपके मांझे में भी है। यहाँ ये भी... मना है।",
+   "style": "the same inspector, now sad and respectful",
+   "lead": "The speaker is a strict but fair Indian police inspector of forty-five.",
+   "voice": "Orus"
+  },
+  {
+   "id": "79",
+   "who": "golu",
+   "text": "पर साहब! ये तो असली है!",
+   "style": "young man, desperate",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses.",
+   "voice": "Puck"
+  },
+  {
+   "id": "80",
+   "who": "inspector",
+   "text": "असली है बेटा। पर उड़ती हुई चिड़िया को... असली-नक़ली नहीं पता होता।",
+   "style": "inspector, soft, serious, true",
+   "lead": "The speaker is a strict but fair Indian police inspector of forty-five.",
+   "voice": "Orus"
+  },
+  {
+   "id": "83",
+   "who": "golu",
+   "text": "उस्ताद... एक बात छुपाई है आपसे। वो... वो काली पतंग...",
+   "style": "young man, breaking voice, ashamed, stops in the middle",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses.",
+   "voice": "Puck"
+  },
+  {
+   "id": "89",
+   "who": "ajnabi",
+   "text": "पैसे नहीं चाहिए। बस... कल एक बार उड़ा देना।",
+   "style": "mysterious man, breathy, friendly like a snake",
+   "lead": "The speaker is a mysterious Indian stranger of forty, breathy, quiet, sly.",
+   "voice": "Enceladus"
+  },
+  {
+   "id": "92",
+   "who": "golu",
+   "text": "मैं तो बस... एक बार जीतना चाहता था उस्ताद।",
+   "style": "young man crying quietly",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses.",
+   "voice": "Puck"
+  },
+  {
+   "id": "96",
+   "who": "golu",
+   "text": "पर उस्ताद... ये तो टूट जाएगा! इसे ख़रीदेगा कौन?",
+   "style": "young man, worried, honest",
+   "lead": "The speaker is GOLU, a young, funny, energetic Indian man of twenty who loves kites and always loses.",
+   "voice": "Puck"
+  }
+ ]
+}
