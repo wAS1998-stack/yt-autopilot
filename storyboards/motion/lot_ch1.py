@@ -210,7 +210,7 @@ def a4(c, t, u, d):                                             # they shout his
     c.save(); c.translate(j * math.sin(t * 50), 0)
     loc(c, "5:lane_n", 1050, 620, mix(1.55, 1.68, u / d), lambda: (light(c, GLOW, 1050, 600, 4, .5), line_up(c, t, 3, 1480, -110, 860, .98, True, 2, DUSKY, 9), line_up(c, t, 3, 640, 110, 860, .98, False, 0, DUSKY, 9)), 0, 0)
     backs(c, t, 1200, 1.05, 3, amp=16); c.restore()
-    word(c, txt("बाहर आओ!", 170, "#ffffff", "#7a1010", 16), 960, 180, pop(t, T(4, "बाहर")) * (1 + .1 * lv(t)), -3)
+    word(c, txt("बाहर आओ!", 126, "#ffffff", "#7a1010", 13), 985, 150, pop(t, T(4, "बाहर")) * (1 + .1 * lv(t)), -3)
 
 
 @shot(5)

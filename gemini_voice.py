@@ -62,9 +62,13 @@ def main(job, out):
         out = Path(out)
         out.mkdir(parents=True, exist_ok=True)
         rep = []
-        for f in sorted(Path(job["check"]).glob("*.flac")):
-            (out / f.name).write_bytes(f.read_bytes())
-            rep.append({"name": f.stem})
+        many = "," in str(job["check"])             # several films at once: 18-machine-cut/05 becomes 18005
+        for f in sorted((q for d in str(job["check"]).split(",") for q in Path(d.strip()).glob("*.flac")), key=str):
+            name = f"{f.parent.name.split('-')[0]}{int(f.stem):03d}" if many else f.stem
+            if job.get("only") and name not in job["only"]:
+                continue
+            (out / (name + ".flac")).write_bytes(f.read_bytes())
+            rep.append({"name": name})
         words(rep, out)
         json.dump(rep, open(out / "report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return
