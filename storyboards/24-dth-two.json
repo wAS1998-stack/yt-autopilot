@@ -1,0 +1,35 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "20",
+   "who": "narrator",
+   "text": "फिर आई, दो अक्टूबर दो हज़ार तीन। आसमान से एक नई चीज़ उतरी। डी टी एच! सीधे सैटेलाइट से, आपकी छत पर।",
+   "style": "wonder, energy, big moment"
+  },
+  {
+   "id": "90",
+   "who": "narrator",
+   "text": "तो सबक़? लोग ना तार ख़रीदते हैं, ना छतरी। लोग आराम ख़रीदते हैं। और जो आज हार गया है... उसे मरा हुआ मत समझिए।",
+   "style": "wise, strong, slow last line"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "20"
+   ],
+   "name": "n20"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "90"
+   ],
+   "name": "n90"
+  }
+ ]
+}
