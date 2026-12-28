@@ -1,0 +1,63 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "narrator",
+   "text": "ये हैं गुड्डू भैया। जिनके आते ही... पूरा मोहल्ला छत पर चढ़ जाता था!",
+   "style": "storyteller, warm, proud introduction, big smile, energy"
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "फिर, सिर्फ़ डेढ़ साल में... एक करोड़ घरों से छतरियाँ, ग़ायब!",
+   "style": "sudden dark turn, shocking fact, every word clear, hits the last word hard"
+  },
+  {
+   "id": "3",
+   "who": "narrator",
+   "text": "चार हज़ार की छतरी... कबाड़ के भाव।",
+   "style": "low, sad, slow"
+  },
+  {
+   "id": "4",
+   "who": "narrator",
+   "text": "तो सवाल है... डी टी एच वाले को, किसने मारा?",
+   "style": "detective, thriller, slow, hits the question hard"
+  },
+  {
+   "id": "5",
+   "who": "narrator",
+   "text": "शक, चार लोगों पर है। मुफ़्त वाली छतरी! मोबाइल! ख़ुद कंपनी!",
+   "style": "detective naming suspects one by one, sharp and fast, a clear stop after every name"
+  },
+  {
+   "id": "6",
+   "who": "narrator",
+   "text": "और चौथा वो... जो बरसों पहले, मर चुका था।",
+   "style": "whispering, chilling, very slow, a frightening secret"
+  },
+  {
+   "id": "7",
+   "who": "narrator",
+   "text": "पर आज रात... वो वापस आ रहा है।",
+   "style": "dark, close to the microphone, slow, final"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "name": "n1"
+  }
+ ]
+}
