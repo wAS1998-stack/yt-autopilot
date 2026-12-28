@@ -16,6 +16,8 @@ GW, GH = 240, 135                       # coarse grid for the warp maps
 MODEL = Path(__file__).parent / "models" / "midas-small.onnx"
 MODEL_URL = "https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx"
 _net = None
+NOW = 0.0                               # the film second that is being drawn
+TALK = lambda t: 1.0                    # how open a speaking mouth is at that second
 
 
 def depth(img):
@@ -191,6 +193,14 @@ class Shot:
             ux, uy = (mx - x * I) / (r * J), (my - y * J) / (r * J)
             g = np.exp(-(ux * ux + uy * uy))
             return (mx - g * ux * r * J * a).astype(np.float32), (my - g * (uy - .5) * r * J * a).astype(np.float32)
+        if n == "jaw":                                    # jaw x y ang w open chin: a mouth that is drawn open closes when the voice is silent (TALK gives 0..1)
+            x, y, ang, wd, op, chin = w[1:7]                # x y = middle of the upper teeth edge, ang = where the jaw points (90 = down)
+            nx, ny = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+            ux, uy = mx - x * I, my - y * J
+            a, b = (ux * nx + uy * ny) / J, (-ux * ny + uy * nx) / J
+            D = op * .8 * (1 - float(TALK(NOW)))
+            g = D * ss(0, op, a + D * ss(0, op, a)) * (1 - ss(chin, chin + 3.2 * op, a)) * np.exp(-(b / wd) ** 4)
+            return (mx + g * J * nx).astype(np.float32), (my + g * J * ny).astype(np.float32)
         if n == "shiver":
             a = w[1] * (math.sin(t * 71) + .6 * math.sin(t * 113))
             return mx, (my + ss(.45, .7, d) * a).astype(np.float32)

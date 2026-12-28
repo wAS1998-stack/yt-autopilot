@@ -55,6 +55,9 @@ def main(job_path, i0, i1, out, stills=None):
     sb = json.load(open(job["storyboard"]))
     D, V, N = load(job), views(job, sb), job["frames"]
     wide_only = set(job.get("wide_only", []))
+    if job.get("talk"):
+        env = np.load(job["talk"])
+        M.TALK = lambda t: env[min(len(env) - 1, max(0, int(round(t * FPS))))]
     for v in V:
         v["twist"] = sb["scenes"][v["s"]].get("kick") == "twist"
         v["hard"] = f"{v['s']}.{v['p']}" in job.get("hard", [])
@@ -81,6 +84,7 @@ def main(job_path, i0, i1, out, stills=None):
     def pic(n, i):
         v = V[n]
         t0 = next(x["i0"] for x in V if x["s"] == v["s"] and x["p"] == v["p"])
+        M.NOW = i / FPS
         return shot(n).frame((i - v["i0"]) / (v["i1"] - v["i0"]), (i - t0) / FPS)
 
     brand, mini = E.text("KISSA FILES", 30, E.AMBER, "bold"), E.mascot(54, 1.0)
