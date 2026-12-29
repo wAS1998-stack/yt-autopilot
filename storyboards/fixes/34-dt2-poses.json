@@ -1,0 +1,123 @@
+{
+ "raw": true,
+ "ref_width": 1024,
+ "style": "Everything else stays exactly as in the given picture. No text, no letters, no religious items.",
+ "pictures": {
+  "d01b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man in the picture has tilted his umbrella a little to one side and has lifted one long thin arm that points straight at us. His face is still completely black.",
+   "ref": "library/4ff5221262c24570b643.jpg"
+  },
+  "d02b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The door is now open a hand's breadth and in the dark gap one frightened eye and a part of an old man's face with a white moustache look out. The hand is lowered. The iron lion on the door is a plain iron ring now.",
+   "ref": "library/696f3af60d8e5d38b092.jpg"
+  },
+  "d03b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man under the umbrella has bent far forward toward the old man and holds one long thin finger up. His face is still completely black.",
+   "ref": "library/59814fa5c0ed2c2052e8.jpg"
+  },
+  "d04b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The dark man with the umbrella far behind has turned around and walks away, we see his back. The young man stretches one arm out toward him and shouts with open mouth. His arm has no wound and no blood, only dust.",
+   "ref": "library/592fb212240fcc2bce7f.jpg"
+  },
+  "d05b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: His foot has slipped off the pole, both his hands have lost the pole, his mouth and eyes are wide open in horror, he begins to fall backwards, a bright lightning in the sky.",
+   "ref": "library/61d74754e50ac7bffb27.jpg"
+  },
+  "d06b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man in the red shirt has turned away and walks off with a wave of his hand, seen from behind. The young man looks at the ground, his eyes full of tears.",
+   "ref": "library/15cf2760449022305221.jpg"
+  },
+  "d07b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: He points at the dish with his other hand and laughs so hard that tears come from his eyes, his body bent forward.",
+   "ref": "library/acfb58d7d80e7809b81b.jpg"
+  },
+  "d08b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: His smile is completely gone, he has taken the phone a little away from his ear and stares at it in shock.",
+   "ref": "library/5921a6e2a673b04e755d.jpg"
+  },
+  "d09b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The old man now shakes his head and points with his other hand toward the lane below. The younger man has lowered the spanner, his mouth is open.",
+   "ref": "library/601d08ea29ec5c30c11f.jpg"
+  },
+  "d10b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: He has pulled back in fear, both hands before his open mouth, his eyes are wide open and look straight at us.",
+   "ref": "library/df20bb43d2b8485d5ef1.jpg"
+  },
+  "d12b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: He has pushed the cap up with one finger and one eye is wide open and looks sharply to the side. His body has not moved.",
+   "ref": "library/723d86e21a16bc57e02a.jpg"
+  },
+  "d14b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: He has stopped, turned his head to the side with a confused face and holds the torch up, the lane behind him is completely empty. The men behind him are gone.",
+   "ref": "library/23aea8844efa636f66ac.jpg"
+  },
+  "d17b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: He has pulled the shutter up to his chest with a strong jerk, his teeth are clenched, bright green light floods over his whole body.",
+   "ref": "library/8ef630e46b94be57b137.jpg"
+  },
+  "d20b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: He has turned his head sharply over his shoulder, his mouth is open in shock.",
+   "ref": "library/c5bdb498f0165c39bdf8.jpg"
+  },
+  "d21b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The chair has turned half to the side: the dark profile of an old man with white hair is visible, his face still in black shadow, he holds one thin glowing thread between two fingers.",
+   "ref": "library/7cbd255270dbaafa0fc7.jpg"
+  },
+  "d23b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man in the yellow t-shirt has pulled back with wide open eyes and his hand on his chest, the old man looks down with a small sad smile. The small statue on the shelf at the right is now a plain wooden box.",
+   "ref": "library/c6e05131e20098eb4e0a.jpg"
+  },
+  "d24b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: A small smile appears on his face while two tears run down his cheeks, his eyes look up at someone in front of him.",
+   "ref": "library/71c99eb9f27ac9d8e2b1.jpg"
+  },
+  "d25b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: He has pulled one ticket out of the fan with two fingers and winks with one eye, his gold tooth shines. The painted posters beside the white board are now plain dark red curtains.",
+   "ref": "library/308e743eb994283bc662.jpg"
+  },
+  "n16b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man on the roof has turned the dish to the other side and leans out with his hand behind his ear to hear better. The woman in the window holds her head with both hands and shouts.",
+   "ref": "library/a04ffe9f4f70c930564d.jpg"
+  },
+  "n17b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The woman now throws both hands up in the air with a happy shout. The television behind her shows a clear colourful picture and the two children jump for joy.",
+   "ref": "library/ae38ee56364525d32680.jpg"
+  },
+  "n18b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: His eyes look up at the bird on his cap, his cheeks are blown up, he shakes with the effort, the bird has opened its wings.",
+   "ref": "library/5757861cb55379c92dae.jpg"
+  },
+  "n30b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: He has bent down and holds the empty pole with one hand and looks up along it with an open mouth.",
+   "ref": "library/dc148491f16f0a7f327b.jpg"
+  },
+  "n32b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: He has pulled his face away from the window bars with both hands on his cheeks, mouth and eyes wide open in shock.",
+   "ref": "library/4aa77ede30ae2e797eaf.jpg"
+  },
+  "n43b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: His eyes are closed now, two tears run down his cheeks, his lips are pressed together.",
+   "ref": "library/fdc589008b7624fc0bd7.jpg"
+  },
+  "d04a": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The young man's arm has no wound and no blood any more, only wet skin; he holds it with a face full of pain.",
+   "ref": "library/592fb212240fcc2bce7f.jpg"
+  },
+  "d11b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The fingers are wide open and stiff, the spanner has left the hand and falls down in the air below it. The three men in the background are gone, the roof behind is completely empty.",
+   "ref": "library/1876c4d6c4ed4a05d4f5.jpg"
+  },
+  "d22a": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The person in the bottom right corner is now a thin young man with wet curly black hair in a clean bright yellow t-shirt who sits on the ground with his back to us, no blood and no wounds anywhere. The street behind is empty: no other people, no dogs.",
+   "ref": "library/2e00b40b886d821684d7.jpg"
+  },
+  "d22b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The person in the bottom right corner is gone. The street behind is empty: no other people, no dogs, no blood. The man in the red shirt has turned away from us and walks off down the rainy street with bent head under the umbrella, we see his back.",
+   "ref": "library/2e00b40b886d821684d7.jpg"
+  },
+  "n40d": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: His smile is gone, he looks down at the thin glowing thread in his fingers with wet sad eyes. The screen with the map at the right now shows only a plain green line chart.",
+   "ref": "library/6b7662548761d3e8cb08.jpg"
+  }
+ }
+}
