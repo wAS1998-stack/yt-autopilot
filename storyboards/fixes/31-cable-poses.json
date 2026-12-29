@@ -1,5 +1,6 @@
 {
  "raw": true,
+ "ref_width": 1024,
  "style": "Everything else stays exactly as in the given picture. No text, no letters, no religious items.",
  "pictures": {
   "c01b": {
@@ -113,6 +114,18 @@
   "c53b": {
    "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The shutter of the small shop is now completely closed and the man walks away alone down the empty lane with a small bag. The young man on the roof has lowered his arms and bent his head.",
    "ref": "library/e32e1c024769240f11c0.jpg"
+  },
+  "c04b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The walking man is completely gone. The long street with all its closed shutters is empty.",
+   "ref": "library/8d5724714a75a9db8598.jpg"
+  },
+  "c44b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: All the cut black cables are gone, the wooden poles are bare. The man has lowered the pliers and leans his forehead against the pole with closed eyes.",
+   "ref": "library/6d1b8c0128a1a96ec49e.jpg"
+  },
+  "c22b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man now holds the giant remote control with both hands and points it at a window like a gun, laughing with open mouth. The neighbours duck their heads in fear, one plate of sweets falls.",
+   "ref": "library/b1eaaf89f631794a5be4.jpg"
   },
   "c55b": {
    "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The rolling shutter has moved up a little, the green light is brighter and in the light under the shutter the black shadow of two standing legs can be seen.",

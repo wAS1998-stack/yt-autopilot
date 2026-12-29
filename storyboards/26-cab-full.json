@@ -1,0 +1,715 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "narrator",
+   "text": "और आज रात, वो लाल कॉपी, पहली बार खुलेगी।",
+   "style": "dark, close, slow, final promise",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "नमस्ते! ये है किस्सा फ़ाइल्स। पिछली फ़ाइल में, वी सी आर वाला मरा था। और उसका क़ातिल, मुस्कुराता हुआ, निकल गया था। आज, उसी क़ातिल की बारी है।",
+   "style": "strong confident host, energy, then low and sharp",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "3",
+   "who": "narrator",
+   "text": "हर शक के साथ, एक सुराग़ मिलेगा। और सबसे बड़ा सुराग़, एक आठ साल की बच्ची के पास है। देखते हैं, लाल कॉपी का राज़, आप पहले पकड़ते हैं, या मैं।",
+   "style": "playful challenge, detective, curious",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "4",
+   "who": "narrator",
+   "text": "जनवरी उन्नीस सौ इक्यानवे। दूर देश में, एक जंग छिड़ी। और लोगों ने वो जंग, टी-वी पर, लाइव देखी।",
+   "style": "serious, big moment",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "5",
+   "who": "narrator",
+   "text": "पर हमारे यहाँ, वो तस्वीरें, सिर्फ़ बड़े-बड़े होटलों में दिखती थीं। आम घर में तो, वही सरकारी चैनल। वही खेती, वही समाचार।",
+   "style": "explaining, then dry comic drop",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "6",
+   "who": "narrator",
+   "text": "और उसी होटल में, चाय पहुँचाने वाला एक लड़का, टी-वी के सामने जम गया। उसके दिमाग़ में, एक ख़तरनाक आइडिया आया।",
+   "style": "curious, a secret smile, idea is born",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "7",
+   "who": "narrator",
+   "text": "जब एक छतरी, पूरे होटल को टी-वी दिखा सकती है, तो पूरे मोहल्ले को क्यों नहीं?",
+   "style": "excited young voice, dreaming",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "8",
+   "who": "narrator",
+   "text": "उसने उधार लिया, छत पर छतरी लगाई, और एक छत से दूसरी छत, काली तार फेंकनी शुरू कर दी।",
+   "style": "fast, adventurous",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "9",
+   "who": "narrator",
+   "text": "पहले ग्राहक थे, शर्मा जी। उन्होंने तार पकड़ी, और पूछा, बेटा, ये रस्सी कपड़े सुखाने के लिए है?",
+   "style": "amused, plays an innocent old uncle in the question",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "10",
+   "who": "narrator",
+   "text": "बबलू बोला, चाचा जी, इस रस्सी में, पूरी दुनिया है!",
+   "style": "proud, dramatic",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "11",
+   "who": "narrator",
+   "text": "शर्मा जी ने पूरी दुनिया देखी। और अगले दिन, उसी तार पर, अपनी गीली लुंगी टाँग दी। बस, पूरे मोहल्ले की दुनिया, रुक गई!",
+   "style": "warm, building, comic punch",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "12",
+   "who": "narrator",
+   "text": "महीने का दाम, सिर्फ़ पच्चीस रुपये। और पहले महीने के ग्राहक, चार घर।",
+   "style": "humble beginning",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "13",
+   "who": "narrator",
+   "text": "फिर उन्नीस सौ बानवे से, नए-नए हिंदी चैनल आने लगे। सीरियल, गाने, क्रिकेट। चार घर, चालीस हुए। और चालीस, पूरे सौ!",
+   "style": "rising excitement",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "14",
+   "who": "narrator",
+   "text": "पर जिस दिन सौवाँ घर जुड़ा, उसी रात, बबलू ने एक अजीब काम किया। वो बाज़ार से, दो कॉपी ख़रीदकर लाया। एक नीली। और एक लाल।",
+   "style": "suddenly quiet, secret, suspense",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "15",
+   "who": "narrator",
+   "text": "नीली कॉपी, दुकान की मेज़ पर रहती थी। जो चाहे, देख ले। पर लाल कॉपी, सीधे ताले में।",
+   "style": "low, mysterious",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "16",
+   "who": "narrator",
+   "text": "क्यों? पूरे मोहल्ले में, ये सवाल, सिर्फ़ एक इंसान ने पूछा। और उसकी उम्र थी, आठ साल।",
+   "style": "suspense, soft surprise at the end",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "17",
+   "who": "narrator",
+   "text": "अब बबलू, बबलू नहीं रहा। वो बबलू भैया था! और पूरे मोहल्ले का रिमोट, उसकी जेब में था।",
+   "style": "grand, a king arrives",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "18",
+   "who": "narrator",
+   "text": "कौन सा चैनल साफ़ आएगा, और किस पर सिर्फ़ मच्छर नाचेंगे, ये भी वही तय करता था।",
+   "style": "playful, teasing",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "19",
+   "who": "narrator",
+   "text": "एक बार शर्मा जी ने, पैसे देने में देर कर दी। बस! अगले सात दिन, उनके हर चैनल पर, सिर्फ़ खेती आई।",
+   "style": "comic, dry punch",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "20",
+   "who": "narrator",
+   "text": "आठवें दिन, शर्मा जी हाथ जोड़कर आए। बोले, बबलू बेटा, मैं टमाटर उगाना सीख गया। अब तो मैच लगा दे!",
+   "style": "very funny, plays a desperate old uncle",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "21",
+   "who": "narrator",
+   "text": "पर बबलू भैया के पास, इससे भी बड़ा हथियार था। सिर्फ़ तीन शब्द। तार, काट दूँगा!",
+   "style": "building, then a loud threat",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "22",
+   "who": "narrator",
+   "text": "ये सुनते ही, भाभी जी रो पड़ती थीं। भैया, कुछ भी काट लो, तार मत काटो। आज सीरियल में शादी है!",
+   "style": "funny, plays a crying begging woman",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "23",
+   "who": "narrator",
+   "text": "ये तीन शब्द, याद रखिएगा। ये, वापस आएँगे।",
+   "style": "quiet warning to the viewer",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "24",
+   "who": "narrator",
+   "text": "अब आती है, वो रात। शटर गिर चुका था। बबलू भैया ने पहले दरवाज़ा देखा। फिर खिड़की। फिर ताला खोला, और लाल कॉपी में, कुछ लिखने लगे।",
+   "style": "thriller, hushed, step by step",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "25",
+   "who": "narrator",
+   "text": "तभी, पीछे से, एक आवाज़ आई। पापा, इस लाल कॉपी में क्या है?",
+   "style": "sudden, then soft like a small child",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "26",
+   "who": "narrator",
+   "text": "बबलू भैया का हाथ, वहीं रुक गया। पीछे खड़ी थी, उनकी आठ साल की बेटी, पिंकी।",
+   "style": "frozen moment, slow",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "27",
+   "who": "narrator",
+   "text": "उन्होंने कॉपी, पीठ के पीछे छुपाई। और बोले, इसमें, भूत हैं बेटा। इसे कभी मत खोलना।",
+   "style": "nervous, then chilling and slow",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "28",
+   "who": "narrator",
+   "text": "पिंकी ने धीरे से पूछा, कितने भूत हैं, पापा?",
+   "style": "whisper, a scared curious child",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "29",
+   "who": "narrator",
+   "text": "और यहीं, बबलू भैया, हँसे नहीं। उन्होंने बस, कॉपी बंद कर दी।",
+   "style": "very quiet, chilling",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "30",
+   "who": "narrator",
+   "text": "पिंकी को लगा, पापा मज़ाक़ कर रहे हैं। वो मज़ाक़, नहीं था।",
+   "style": "soft, then dark and slow",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "31",
+   "who": "narrator",
+   "text": "सस्पेक्ट नंबर एक। छतरी!",
+   "style": "detective, strong announcement",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "32",
+   "who": "narrator",
+   "text": "दो हज़ार तीन में, आसमान से, बिना तार वाला टी-वी उतरा। और उसे मोहल्ले में लाया कौन? बबलू भैया का, अपना चेला। गुड्डू!",
+   "style": "dramatic, betrayal",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "33",
+   "who": "narrator",
+   "text": "गुड्डू ने, अपने उस्ताद को क्यों छोड़ा? वो एक अलग ज़ख़्म है। वो फ़ाइल, इसके बाद खुलेगी।",
+   "style": "mysterious, teasing",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "34",
+   "who": "narrator",
+   "text": "छतरी ने, केबल को चोट तो दी। पर दो हज़ार ग्यारह में भी, देश के क़रीब नौ करोड़ चालीस लाख घर, केबल से ही टी-वी देखते थे।",
+   "style": "factual, surprised, number very clear",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "35",
+   "who": "narrator",
+   "text": "यानी छतरी ने, घायल किया। जान नहीं ली। तो फिर, जान किसने ली?",
+   "style": "detective, doubt, big question",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "36",
+   "who": "narrator",
+   "text": "सस्पेक्ट नंबर दो। काला डिब्बा!",
+   "style": "detective, strong announcement",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "37",
+   "who": "narrator",
+   "text": "दो हज़ार ग्यारह में क़ानून बदला। और नवंबर दो हज़ार बारह से, बड़े शहरों में, बिना डिजिटल बॉक्स के, केबल वाला टी-वी बंद!",
+   "style": "breaking news, strong last word",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "38",
+   "who": "narrator",
+   "text": "लोग ख़ुश थे। पिक्चर साफ़ आएगी, चैनल ज़्यादा आएँगे। पूरे मोहल्ले में, बस एक आदमी था, जो ख़ुश नहीं था।",
+   "style": "light and happy, then slow and dark",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "39",
+   "who": "narrator",
+   "text": "जो बबलू भैया, छतरी से नहीं डरे, वो हथेली जितने एक डिब्बे को देखकर, सफ़ेद पड़ गए।",
+   "style": "puzzled, tense",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "40",
+   "who": "narrator",
+   "text": "हर घर में डिब्बा, वो ख़ुद लगाते थे। और हर डिब्बे के साथ, उनका हाथ, थोड़ा और काँपता था।",
+   "style": "tense, quiet",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "41",
+   "who": "narrator",
+   "text": "एक डिब्बा। दस डिब्बे। पचास। और फिर, पूरे सौ।",
+   "style": "counting, each one heavier",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "42",
+   "who": "narrator",
+   "text": "अगले ही महीने, कंपनी का लिफ़ाफ़ा आया। अंदर था, महीने का हिसाब। और रक़म, पहले से, पाँच गुना!",
+   "style": "suspense, then shock",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "43",
+   "who": "narrator",
+   "text": "रुकिए! यहीं पर, इस फ़ाइल का, सबसे बड़ा सुराग़ है।",
+   "style": "stops suddenly, sharp, to the viewer",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "44",
+   "who": "narrator",
+   "text": "मोहल्ला वही। तार वही। घर वही, पूरे सौ। तो फिर हिसाब, पाँच गुना कैसे हो गया?",
+   "style": "listing clues fast, then a big puzzled question",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "45",
+   "who": "narrator",
+   "text": "पिंकी अब बड़ी हो चुकी थी। उसने बिल देखा, और भड़क गई। पापा, ये तो ग़लत है! मैं कंपनी से बात करूँ?",
+   "style": "lively, then angry like a young woman",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "46",
+   "who": "narrator",
+   "text": "बबलू भैया ने, नज़रें झुका लीं। और बोले, नहीं बेटा। बिल, सही है।",
+   "style": "slow, broken, very low",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "47",
+   "who": "narrator",
+   "text": "और यही बात, सबसे डरावनी थी।",
+   "style": "whisper, chilling",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "48",
+   "who": "narrator",
+   "text": "सस्पेक्ट नंबर तीन। मोबाइल!",
+   "style": "detective, strong announcement",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "49",
+   "who": "narrator",
+   "text": "सस्ता इंटरनेट आया। और पूरा टी-वी, लोगों की जेब में चला गया।",
+   "style": "quick, matter of fact",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "50",
+   "who": "narrator",
+   "text": "फिर फ़रवरी दो हज़ार उन्नीस से, केबल का नया हिसाब। एक सौ तीस रुपये की फ़ीस, और चैनल के पैसे अलग। ज़्यादातर लोगों का बिल, बढ़ गया।",
+   "style": "clear, factual",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "51",
+   "who": "narrator",
+   "text": "और एक शाम, भाभी जी ने, ख़ुद दरवाज़ा खटखटाया। वही भाभी जी, जो कभी रोती थीं। धीरे से बोलीं, भैया, तार, काट दो।",
+   "style": "slow, something is wrong, soft and ashamed at the end",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "52",
+   "who": "narrator",
+   "text": "वही तीन शब्द। पर इस बार, काँप कोई और रहा था।",
+   "style": "heavy, sad irony",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "53",
+   "who": "narrator",
+   "text": "फिर शर्मा जी आए। हाथ में, टमाटर की टोकरी थी। बोले, मेरी भी काट दे बेटा। और ये ले, घर के टमाटर।",
+   "style": "sad and funny, plays a guilty kind old uncle",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "54",
+   "who": "narrator",
+   "text": "सौ घर। फिर साठ। फिर तीस। फिर, नौ।",
+   "style": "counting down, each one heavier",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "55",
+   "who": "narrator",
+   "text": "तो केस बंद? क़ातिल, मोबाइल? नहीं! क्योंकि एक चीज़, अब भी नहीं जुड़ रही। वो, पाँच गुना।",
+   "style": "quick, then stops hard, suspicious",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "56",
+   "who": "narrator",
+   "text": "आपने जवाब पकड़ लिया? तो अभी, कमेंट में लिख दीजिए। क्योंकि अब, ताला खुलने वाला है।",
+   "style": "challenging, friendly, then dark",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "57",
+   "who": "narrator",
+   "text": "उस रात, बिजली नहीं थी। पिंकी, दुकान का पुराना सामान समेट रही थी। और एक टूटे डिब्बे के नीचे, उसे कुछ चमकता दिखा। एक चाबी।",
+   "style": "hushed thriller, discovery",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "58",
+   "who": "narrator",
+   "text": "बीस साल पुराना ताला। चाबी घूमी। एक आवाज़। और सामने, वही लाल कॉपी।",
+   "style": "breath held, very slow",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "59",
+   "who": "narrator",
+   "text": "उसे भूत वाली बात याद आई। उसने साँस रोकी। और पहला पन्ना, पलटा।",
+   "style": "whisper, maximum suspense",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "60",
+   "who": "narrator",
+   "text": "पन्ने पर, नाम ही नाम थे। मोहल्ले के, हर घर का नाम। पूरे सौ।",
+   "style": "quiet, puzzled, reading",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "61",
+   "who": "narrator",
+   "text": "फिर उसने, नीली कॉपी उठाई। वही महीना। वही मोहल्ला। पर नाम, सिर्फ़ बीस।",
+   "style": "slow, confused, then struck",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "62",
+   "who": "narrator",
+   "text": "लाल में सौ। नीली में बीस। तो बाक़ी अस्सी घर, कहाँ गए?",
+   "style": "detective, building",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "63",
+   "who": "narrator",
+   "text": "तभी, अँधेरे से एक आवाज़ आई। वो अस्सी घर ही, भूत हैं बेटा।",
+   "style": "sudden, then a deep broken old voice, very slow",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "64",
+   "who": "narrator",
+   "text": "पीछे, बबलू भैया खड़े थे। हाथ में मोमबत्ती। और आँखें, झुकी हुई।",
+   "style": "soft shock, slow",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "65",
+   "who": "narrator",
+   "text": "राज़ ये था। पैसा, सौ घरों से आता था। पर ऊपर कंपनी को बताया जाता था, सिर्फ़ बीस। बाक़ी अस्सी घर, काग़ज़ पर, थे ही नहीं!",
+   "style": "the big reveal, strong, everything falls into place",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "66",
+   "who": "narrator",
+   "text": "बबलू भैया बोले, सब करते थे बेटा। पूरे देश में। पिंकी ने कहा, सब करते थे पापा, इसीलिए तो, वो डिब्बा आया।",
+   "style": "ashamed and weak, then a hurt honest daughter",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "67",
+   "who": "narrator",
+   "text": "और ये, सिर्फ़ कहानी नहीं है। अनुमान है, कि देश भर में, सौ में से क़रीब बीस घर ही, काग़ज़ पर दिखाए जाते थे।",
+   "style": "serious, struck by the number",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "68",
+   "who": "narrator",
+   "text": "उस डिब्बे का एक काम था, साफ़ पिक्चर। और दूसरा काम? घर गिनना!",
+   "style": "sharp twist, strong last words",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "69",
+   "who": "narrator",
+   "text": "हर डिब्बे का, अपना नंबर। जिस दिन सौवाँ डिब्बा लगा, उस दिन, अस्सी भूत, ज़िंदा हो गए। और यही था, वो पाँच गुना।",
+   "style": "dramatic, chilling, the puzzle is solved",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "70",
+   "who": "narrator",
+   "text": "और जब डिब्बा लेना ही था, तो लोगों ने छतरी भी देख ली। फिर मोबाइल भी। दरवाज़ा एक बार खुला, तो बंद नहीं हुआ।",
+   "style": "inevitable, rhythmic",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "71",
+   "who": "narrator",
+   "text": "पिंकी ने, पुराने पन्ने पलटे। पहला झूठ, सिर्फ़ एक घर का था। फिर पाँच। फिर बीस। फिर अस्सी। झूठ भी, केबल की तरह फैलता है। एक घर से, दूसरे घर।",
+   "style": "quiet counting, then wise and memorable",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "72",
+   "who": "narrator",
+   "text": "तो छतरी, डिब्बा, मोबाइल, इन सबने बस धक्का दिया। असली क़ातिल का नाम, कॉपी के पहले पन्ने पर था। सबसे ऊपर।",
+   "style": "dramatic verdict, building to the name",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "73",
+   "who": "narrator",
+   "text": "बबलू। अपनी ही लिखावट में।",
+   "style": "the final hit, very slow, low, powerful",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "74",
+   "who": "narrator",
+   "text": "वो टूट गए। बोले, उस रात मैंने, अस्सी घर नहीं छुपाए थे। मैंने, अपनी मौत छुपाई थी।",
+   "style": "deep regret, nearly crying, slow",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "75",
+   "who": "narrator",
+   "text": "उसी रात, लाल कॉपी जला दी गई। और अगली शाम, शटर आख़िरी बार गिरा। सामने की छत से, कोई चुपचाप देख रहा था। गुड्डू।",
+   "style": "bittersweet, slow, a mysterious last name",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "76",
+   "who": "narrator",
+   "text": "और उसके बाद, बबलू भैया को, किसी ने नहीं देखा।",
+   "style": "soft, empty, mysterious",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "77",
+   "who": "narrator",
+   "text": "अब सच। दो हज़ार अठारह में, पैसे वाले टी-वी के, पंद्रह करोड़ दस लाख घर थे। दो हज़ार चौबीस तक, ग्यारह करोड़ दस लाख। यानी चार करोड़ घर, कम।",
+   "style": "clear documentary tone, numbers slow",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "78",
+   "who": "narrator",
+   "text": "केबल वालों के संगठन के मुताबिक़, छह साल में, क़रीब बहत्तर हज़ार केबल वाले बंद हुए। और पाँच लाख सतहत्तर हज़ार से ज़्यादा नौकरियाँ गईं।",
+   "style": "documentary, struck by the numbers",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "79",
+   "who": "narrator",
+   "text": "अट्ठाईस हज़ार केबल वालों से पूछा गया। सौ में से तिरानवे ने कहा, कमाई घट गई।",
+   "style": "documentary, honest",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "80",
+   "who": "narrator",
+   "text": "बबलू भैया, पिंकी, और ये मोहल्ला, हमारी कल्पना हैं। पर वो छुपाए हुए घर, सच में थे।",
+   "style": "honest, gentle, then firm",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "81",
+   "who": "narrator",
+   "text": "तो सबक़? धंधे को, बाहर वाला बाद में मारता है। पहले मारता है वो झूठ, जो हम, अपनी ही कॉपी में लिखते हैं।",
+   "style": "wise, strong, slow last words",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "82",
+   "who": "narrator",
+   "text": "अब बताइए, आपके केबल वाले का नाम क्या था? और उसने कौन सा मैच, आख़िरी ओवर में काटा था? कमेंट में लिखिए।",
+   "style": "friendly, playful, inviting",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "83",
+   "who": "narrator",
+   "text": "पर रुकिए। एक चीज़, अब भी नहीं जुड़ रही।",
+   "style": "stops suddenly, low, mysterious",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "84",
+   "who": "narrator",
+   "text": "वो दुकान, बरसों से बंद है। शटर पर ज़ंग है। तो फिर हर रात, उसके नीचे से, ये हरी रोशनी, किसकी आती है?",
+   "style": "whisper, thriller, a chilling question",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "85",
+   "who": "narrator",
+   "text": "जवाब, अगली फ़ाइल में है। सब्सक्राइब कर लीजिए। क्योंकि अब बारी, छतरी वाले की है।",
+   "style": "light, then a dark thriller ending",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22"
+   ],
+   "name": "n1"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "name": "n2"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63",
+    "64",
+    "65",
+    "66"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "67",
+    "68",
+    "69",
+    "70",
+    "71",
+    "72",
+    "73",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84",
+    "85"
+   ],
+   "name": "n4"
+  }
+ ]
+}

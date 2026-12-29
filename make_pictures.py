@@ -20,7 +20,10 @@ if job.get("raw"):                                       # puppet parts and back
         extra = {k: j[k] for k in ("size", "background", "output_format") if k in j}
         if ref and not str(ref).endswith(".png"):               # the service wants a PNG
             import cv2
-            cv2.imwrite(f"/tmp/ref_{key}.png", cv2.imread(str(ref)))
+            pic = cv2.imread(str(ref))
+            if job.get("ref_width"):                          # a smaller sample costs less
+                pic = cv2.resize(pic, (job["ref_width"], round(pic.shape[0] * job["ref_width"] / pic.shape[1])), interpolation=cv2.INTER_AREA)
+            cv2.imwrite(f"/tmp/ref_{key}.png", pic)
             ref = f"/tmp/ref_{key}.png"
         text = f"{j['prompt']} {job['style']}"
         for a in range(3):
