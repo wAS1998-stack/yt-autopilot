@@ -1,0 +1,73 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "narrator",
+   "text": "ये हैं बबलू भैया। केबल वाले बबलू भैया! इनके हाथ की एक तार में, पूरे मोहल्ले की शाम बंद थी।",
+   "style": "proud, dramatic introduction, big energy, then the last words turn dark",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "पर हर रात, शटर गिराकर, ये एक लाल कॉपी में, चुपचाप कुछ लिखते थे। और फिर, उस पर ताला।",
+   "style": "low, secretive, slow and tense, almost whispering, a hard stop before the last words",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "3",
+   "who": "narrator",
+   "text": "एक रात, उनकी आठ साल की बेटी ने पूछ लिया। पापा, इसमें क्या है? बबलू भैया का चेहरा उतर गया। बोले, इसमें भूत हैं। इसे कभी मत खोलना।",
+   "style": "soft and curious for the child's question, then sudden fear, the words bhoot hain are chilling and slow, the last sentence is a warning",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "4",
+   "who": "narrator",
+   "text": "फिर एक दिन, बबलू भैया ग़ायब! और देश भर के, क़रीब बहत्तर हज़ार केबल वाले भी। तो सवाल है, केबल वाले को, किसने मारा?",
+   "style": "shock on the word gayab, strong and clear number, then a slow heavy detective question",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "5",
+   "who": "narrator",
+   "text": "छतरी ने? काले डिब्बे ने? मोबाइल ने? नहीं! क़ातिल का नाम, उसी लाल कॉपी के, पहले पन्ने पर लिखा था।",
+   "style": "three fast sharp questions, then a hard no, then very low, slow and mysterious",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "6",
+   "who": "narrator",
+   "text": "बीस साल बाद, बेटी को एक चाबी मिली। और उसने, वो ताला, खोल दिया।",
+   "style": "hushed, breath held, slow, a big suspense stop before the last two words",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "7",
+   "who": "narrator",
+   "text": "पहला पन्ना देखते ही, उसके हाथ से, मोमबत्ती गिर गई।",
+   "style": "whispering, terrified, very slow, a long stop before the candle falls",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "name": "charon"
+  },
+  {
+   "who": "narrator",
+   "voice": "Algenib",
+   "name": "algenib",
+   "model": "gemini-3.8-flash-lite-tts"
+  },
+  {
+   "who": "narrator",
+   "voice": "Fenrir",
+   "name": "fenrir",
+   "model": "gemini-3.8-flash-lite-tts"
+  }
+ ]
+}
