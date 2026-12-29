@@ -1,0 +1,27 @@
+{
+ "gemini": "gemini-3.8-flash-lite-tts",
+ "lines": [
+  {
+   "id": "55",
+   "who": "pinkyb",
+   "text": "पापा, ये बिल तो ग़लत है! मैं कंपनी से बात करूँ?",
+   "style": "young woman of twenty-four, confident, protective, a little angry",
+   "lead": "The speaker is PINKY, a clever warm young Indian woman of twenty-four speaking Hindi to her father, natural."
+  },
+  {
+   "id": "78",
+   "who": "pinkyb",
+   "text": "सब करते थे पापा... इसीलिए तो, वो डिब्बा आया।",
+   "style": "young woman, hurt, honest, tears in her voice, slow",
+   "lead": "The speaker is PINKY, a clever warm young Indian woman of twenty-four speaking Hindi to her father, natural."
+  }
+ ],
+ "takes": [
+  {
+   "who": "pinkyb",
+   "voice": "Kore",
+   "name": "pinkyb",
+   "model": "gemini-3.8-flash-lite-tts"
+  }
+ ]
+}
