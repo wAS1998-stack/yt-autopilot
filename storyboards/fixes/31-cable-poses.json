@@ -1,0 +1,122 @@
+{
+ "raw": true,
+ "style": "Everything else stays exactly as in the given picture. No text, no letters, no religious items.",
+ "pictures": {
+  "c01b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man has pulled the bundle of black cables down to his chest with both fists and laughs loudly with open mouth. All televisions are switched off and all windows are dark, the people in the windows hold their heads in shock.",
+   "ref": "library/9bd34f45fff95237804e.jpg"
+  },
+  "c08b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The red book is now wide open, its old yellow pages are full of tiny unreadable scribble rows, warm golden light shines up from the pages. Only one hand is still on the page. The three people are gone, behind the table there is only dark empty room.",
+   "ref": "library/93fc038e569235921855.jpg"
+  },
+  "c09b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The padlock has just sprung open: its metal bow is up and free, the key is still inside, bright golden sparks fly. The two people are gone, only the hand with the key and a sky blue sleeve are visible, behind them only a dark room.",
+   "ref": "library/9def0a7bf4abfc8d5eb4.jpg"
+  },
+  "c11b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The young man with the tea tray has just had a brilliant idea: his eyes are wide open and shining, his mouth is open in a big happy smile, he leans forward toward the television and one tea glass slides off his tilted tray.",
+   "ref": "library/239481decfdc67ec5f6b.jpg"
+  },
+  "c13b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The young man has jumped up and stands on the wall with a big happy smile, one fist in the air and the other arm pointing at the glowing dish on the far hotel.",
+   "ref": "library/23e89878b208b9d81f20.jpg"
+  },
+  "c14b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The black cable now hangs stretched right across the lane from roof to roof, the boy on the far roof has caught it with both hands, the young man throws both arms up in victory with open mouth, the people below clap with raised hands.",
+   "ref": "library/c6d5f79ea8b4ae478fdc.jpg"
+  },
+  "c15b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The bald man now speaks with wide open mouth and raised eyebrows and pulls the cable down with his whole hand. The young man above has slapped his hand on his own forehead.",
+   "ref": "library/23cb840f9be7c44ded98.jpg"
+  },
+  "c16b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The bald man has jumped back in fright, his bucket flies through the air and water splashes. The young man on the roof leans far over the wall with both arms stretched toward the lungi, shouting with a huge open mouth.",
+   "ref": "library/b5f11f0e0781a5d6913c.jpg"
+  },
+  "c17b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The television now shows only grey static noise without a picture. Everybody in the room is suddenly shocked and disappointed: open mouths, hands on heads, arms thrown up. The young man at the door has a frightened face.",
+   "ref": "library/2626f9d3d92703fae7e8.jpg"
+  },
+  "c19b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man now presses the red notebook against his chest under one arm, the blue one lies on the table, he lays one finger on his lips as a sign to keep silent and looks straight at us with a sly secret look.",
+   "ref": "library/657295a7063bfdfd1018.jpg"
+  },
+  "c21b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The little girl has leaned further around the door, both hands over her mouth, her eyes huge with surprise about something secret she sees in the room, warm light on her face.",
+   "ref": "library/d85d3fcba1f9a53f8084.jpg"
+  },
+  "c23b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man has jumped up from the sofa and stands with both hands folded in begging and wide open crying mouth, very funny, the watering can falls over.",
+   "ref": "library/cfd6c6f1d88e4743cc8c.jpg"
+  },
+  "c24b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The iron pliers are now closed and the black cable is cut in two with bright sparks, both ends jump away, the man laughs with a huge open mouth.",
+   "ref": "library/e3abd211431a0eafc23c.jpg"
+  },
+  "c26b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The rolling shutter is almost completely down, through the last narrow gap only the man's suspicious eyes and the light of his lamp can be seen.",
+   "ref": "library/4f0a6079487f059eb298.jpg"
+  },
+  "c27b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man has suddenly turned his head around to the little girl in the door, his face shocked and frightened, one hand slams the red book shut. The girl has taken one step into the room.",
+   "ref": "library/29e1eeee282ccef78136.jpg"
+  },
+  "c28b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The little girl now speaks with open mouth and frightened eyes, she has pulled her hand back from the red book and holds both hands in front of her chest.",
+   "ref": "library/4c798c4563df9dc45740.jpg"
+  },
+  "c29b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man now leans toward us, very serious and frightened, holds the red book tight against his chest with one arm and raises one finger as a warning, mouth a little open.",
+   "ref": "library/c6c9b5ae61755bbdd627.jpg"
+  },
+  "c30b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The two people are gone. Instead Pinky, a clever 24-year-old Indian woman with one long black braid, round glasses and a sky blue kurta, stands behind the open book with a shocked open mouth and both hands on her cheeks, blue light on her face. The ghostly houses fly higher and are more.",
+   "ref": "library/61838a9892d401cd2c0a.jpg"
+  },
+  "c38a": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: One moment earlier: the man sits calmly at the table and holds the closed brown envelope in both hands and looks at it. The long paper roll is not there, the floor is empty.",
+   "ref": "library/d15bf4fd05cd01ee1ea1.jpg"
+  },
+  "c39b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man in the foreground has turned his head and looks at her with sad guilty eyes and holds up one hand to stop her. The young woman has lowered the paper and looks surprised and worried.",
+   "ref": "library/d0efc6c8efdf9c0d0d7b.jpg"
+  },
+  "c42b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man's smile is completely gone, his mouth is slightly open and his eyes look down, hurt. The woman holds one hand over her mouth with tears in her eyes.",
+   "ref": "library/b1904406f2909a6384e0.jpg"
+  },
+  "c45b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The young woman now sits upright and holds the old brass key close in front of her glasses beside the candle flame, eyes wide open, mouth slightly open.",
+   "ref": "library/851a2286f5bae638fd92.jpg"
+  },
+  "c46a": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: One moment earlier: the lid of the green trunk is still closed with an open padlock hanging on it, both hands of the young woman lie on the lid, she looks at it tense and afraid, the red book is not visible.",
+   "ref": "library/f98ce48c5bcaf7f96e14.jpg"
+  },
+  "c47b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The two people are gone. Instead Pinky, a clever 24-year-old Indian woman with one long black braid, round glasses and a sky blue kurta, sits behind the table and looks shocked from the left book to the right one, one hand on each book, mouth open. Both books stay exactly the same.",
+   "ref": "library/cea7204834aabf9f32b9.jpg"
+  },
+  "c48b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man has raised his eyes and looks straight at us, wet guilty eyes, mouth slightly open as if he speaks, the candle flame flickers to the side.",
+   "ref": "library/a9ee182398d23bef0a23.jpg"
+  },
+  "c49b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The young woman now cries and hugs her father tightly, he holds her with both arms and closes his eyes. The red book lies on the table beside the candle.",
+   "ref": "library/96fbec3bdc32c7dccf85.jpg"
+  },
+  "c52b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The man has opened his wet red eyes and looks straight at us, his mouth is open as if he speaks, more tears on his cheeks.",
+   "ref": "library/7d96ced4aa4e1f827137.jpg"
+  },
+  "c53b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The shutter of the small shop is now completely closed and the man walks away alone down the empty lane with a small bag. The young man on the roof has lowered his arms and bent his head.",
+   "ref": "library/e32e1c024769240f11c0.jpg"
+  },
+  "c55b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the place, the framing, the size and position of everything, the clothes, faces, colours and the comic ink style exactly the same. Change only this: The rolling shutter has moved up a little, the green light is brighter and in the light under the shutter the black shadow of two standing legs can be seen.",
+   "ref": "library/362db9f2acfc278e8671.jpg"
+  }
+ }
+}

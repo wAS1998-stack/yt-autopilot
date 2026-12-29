@@ -18,6 +18,10 @@ if job.get("raw"):                                       # puppet parts and back
         ref = j.get("ref")
         ref = None if not ref else str(out / ref) if (out / ref).exists() else ref
         extra = {k: j[k] for k in ("size", "background", "output_format") if k in j}
+        if ref and not str(ref).endswith(".png"):               # the service wants a PNG
+            import cv2
+            cv2.imwrite(f"/tmp/ref_{key}.png", cv2.imread(str(ref)))
+            ref = f"/tmp/ref_{key}.png"
         text = f"{j['prompt']} {job['style']}"
         for a in range(3):
             try:
