@@ -1,0 +1,751 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "narrator",
+   "text": "ये हैं बबलू भैया। इनके हाथ में जो तार है... उसमें, पूरे मोहल्ले की शाम बंद है!",
+   "style": "storyteller, warm, proud introduction, big smile, energy"
+  },
+  {
+   "id": "2",
+   "who": "narrator",
+   "text": "पर इनकी दुकान में, एक लाल कॉपी भी है। जो हमेशा... ताले में रहती है।",
+   "style": "sudden drop to a secret, low, mysterious, slow at the end"
+  },
+  {
+   "id": "3",
+   "who": "narrator",
+   "text": "फिर एक दिन... बबलू भैया ग़ायब! और देश भर के, क़रीब बहत्तर हज़ार केबल वाले भी।",
+   "style": "sudden dark turn, shocking fact, hits the word gone hard, every word clear"
+  },
+  {
+   "id": "4",
+   "who": "narrator",
+   "text": "तो सवाल है... केबल वाले को, किसने मारा?",
+   "style": "detective, thriller, slow, hits the question hard"
+  },
+  {
+   "id": "5",
+   "who": "narrator",
+   "text": "शक, चार पर है। छतरी! काला डिब्बा! मोबाइल!",
+   "style": "detective naming suspects one by one, sharp and fast, a clear stop after every name"
+  },
+  {
+   "id": "6",
+   "who": "narrator",
+   "text": "और चौथा नाम... उसी लाल कॉपी के, पहले पन्ने पर लिखा है।",
+   "style": "whispering, chilling, very slow, a frightening secret"
+  },
+  {
+   "id": "7",
+   "who": "narrator",
+   "text": "आज रात... वो ताला खुलेगा।",
+   "style": "dark, close to the microphone, slow, final"
+  },
+  {
+   "id": "8",
+   "who": "narrator",
+   "text": "पिछली फ़ाइल में, वी सी आर वाला मरा था। और उसका क़ातिल... मुस्कुराता हुआ निकल गया था।",
+   "style": "bright host, confident, then a sly pause"
+  },
+  {
+   "id": "9",
+   "who": "narrator",
+   "text": "आज, उसी क़ातिल की बारी है।",
+   "style": "low, sharp, thriller"
+  },
+  {
+   "id": "10",
+   "who": "narrator",
+   "text": "जनवरी उन्नीस सौ इक्यानवे। दूर देश में, एक जंग छिड़ी। और लोगों ने वो जंग... टी-वी पर लाइव देखी।",
+   "style": "documentary, serious, big moment"
+  },
+  {
+   "id": "11",
+   "who": "narrator",
+   "text": "पर हमारे यहाँ, वो तस्वीरें सिर्फ़ बड़े-बड़े होटलों में दिखती थीं। आम घर में तो... वही सरकारी चैनल।",
+   "style": "explaining, then dry comic drop"
+  },
+  {
+   "id": "12",
+   "who": "narrator",
+   "text": "और उसी होटल में चाय पहुँचाने वाले, एक लड़के के दिमाग़ में... बत्ती जली।",
+   "style": "storyteller, curious, a smile, idea is born"
+  },
+  {
+   "id": "13",
+   "who": "bablu",
+   "text": "जब एक छतरी पूरे होटल को टी-वी दिखा सकती है... तो पूरे मोहल्ले को क्यों नहीं?",
+   "style": "excited young man of twenty-two talking to himself, dreaming, hungry for success",
+   "lead": "The speaker is BABLU BHAIYA, an Indian neighbourhood cable TV man with a rough voice: first an excited young man of twenty-two, then a loud funny bossy man, and in the last lines a tired older father, slow, soft and full of regret."
+  },
+  {
+   "id": "14",
+   "who": "narrator",
+   "text": "बबलू ने उधार लेकर, छत पर छतरी लगाई। और एक छत से दूसरी छत... काली तार फेंकनी शुरू कर दी।",
+   "style": "energetic, adventurous, fast"
+  },
+  {
+   "id": "15",
+   "who": "narrator",
+   "text": "पहला ग्राहक... शर्मा जी।",
+   "style": "amused, short"
+  },
+  {
+   "id": "16",
+   "who": "sharma",
+   "text": "ये काली रस्सी किसलिए है बेटा? कपड़े सुखाने के लिए?",
+   "style": "innocent curious uncle, completely serious question, very funny",
+   "lead": "The speaker is SHARMA JI, an innocent excitable Indian uncle of fifty-five, very comic and natural."
+  },
+  {
+   "id": "17",
+   "who": "bablu",
+   "text": "चाचा जी! इस रस्सी में... पूरी दुनिया है!",
+   "style": "proud young salesman, dramatic, big promise",
+   "lead": "The speaker is BABLU BHAIYA, an Indian neighbourhood cable TV man with a rough voice: first an excited young man of twenty-two, then a loud funny bossy man, and in the last lines a tired older father, slow, soft and full of regret."
+  },
+  {
+   "id": "18",
+   "who": "narrator",
+   "text": "शर्मा जी ने पूरी दुनिया देखी। और फिर उसी तार पर... अपनी गीली लुंगी टाँग दी।",
+   "style": "warm, then a dry comic punch"
+  },
+  {
+   "id": "19",
+   "who": "bablu",
+   "text": "चाचा जी! लुंगी हटाओ! दुनिया रुक गई है!",
+   "style": "young man shouting in panic from a roof, very funny",
+   "lead": "The speaker is BABLU BHAIYA, an Indian neighbourhood cable TV man with a rough voice: first an excited young man of twenty-two, then a loud funny bossy man, and in the last lines a tired older father, slow, soft and full of regret."
+  },
+  {
+   "id": "20",
+   "who": "narrator",
+   "text": "महीने का दाम, सिर्फ़ पच्चीस रुपये। और पहले महीने के ग्राहक... चार घर।",
+   "style": "warm, humble beginning"
+  },
+  {
+   "id": "21",
+   "who": "narrator",
+   "text": "फिर उन्नीस सौ बानवे से, नए-नए हिंदी चैनल आने लगे। सीरियल, गाने, क्रिकेट। चार घर, चालीस हुए। और चालीस... पूरे सौ!",
+   "style": "rising excitement, building, proud"
+  },
+  {
+   "id": "22",
+   "who": "narrator",
+   "text": "और जिस दिन सौवाँ घर जुड़ा... उसी रात, बबलू दो कॉपी ख़रीदकर लाया। एक नीली। एक लाल।",
+   "style": "suddenly quiet, secret, slow, suspense"
+  },
+  {
+   "id": "23",
+   "who": "narrator",
+   "text": "नीली कॉपी, दुकान की मेज़ पर रहती थी। जो चाहे, देख ले। पर लाल कॉपी... सीधे ताले में।",
+   "style": "low, mysterious, every word clear"
+  },
+  {
+   "id": "24",
+   "who": "narrator",
+   "text": "क्यों? पूरे मोहल्ले में, ये सवाल सिर्फ़ एक इंसान ने पूछा। और उसकी उम्र थी... आठ साल।",
+   "style": "curious, suspense, soft surprise at the end"
+  },
+  {
+   "id": "25",
+   "who": "narrator",
+   "text": "अब बबलू, बबलू नहीं रहा। वो बबलू भैया था। और पूरे मोहल्ले का रिमोट... उसकी जेब में था।",
+   "style": "grand, amused, king is here"
+  },
+  {
+   "id": "26",
+   "who": "narrator",
+   "text": "कौन सा चैनल साफ़ आएगा, और किस पर सिर्फ़ मच्छर नाचेंगे... ये भी वही तय करता था।",
+   "style": "playful, teasing"
+  },
+  {
+   "id": "27",
+   "who": "narrator",
+   "text": "एक बार शर्मा जी ने, पैसे देने में देर कर दी। बस! अगले सात दिन, उनके हर चैनल पर... सिर्फ़ खेती आई।",
+   "style": "comic storytelling, dry punch at the end"
+  },
+  {
+   "id": "28",
+   "who": "sharma",
+   "text": "बबलू बेटा! मैं टमाटर उगाना सीख गया! अब तो मैच लगा दे!",
+   "style": "desperate uncle begging, nearly crying, very funny",
+   "lead": "The speaker is SHARMA JI, an innocent excitable Indian uncle of fifty-five, very comic and natural."
+  },
+  {
+   "id": "29",
+   "who": "narrator",
+   "text": "और तीन शब्द ऐसे थे, जिनसे पूरा मोहल्ला काँपता था।",
+   "style": "building, playful suspense"
+  },
+  {
+   "id": "30",
+   "who": "bablu",
+   "text": "तार... काट दूँगा!",
+   "style": "local cable boss, loud, threatening, dramatic, very funny",
+   "lead": "The speaker is BABLU BHAIYA, an Indian neighbourhood cable TV man with a rough voice: first an excited young man of twenty-two, then a loud funny bossy man, and in the last lines a tired older father, slow, soft and full of regret."
+  },
+  {
+   "id": "31",
+   "who": "bhabhi",
+   "text": "नहीं बबलू भैया! कुछ भी काट लो, तार मत काटो! आज मेरे सीरियल में शादी है!",
+   "style": "housewife begging in panic, crying and shouting, very funny",
+   "lead": "The speaker is an Indian housewife of forty, lively, loud, very funny, natural; in her last line she is older, soft and ashamed."
+  },
+  {
+   "id": "32",
+   "who": "narrator",
+   "text": "ये तीन शब्द याद रखिएगा। ये... वापस आएँगे।",
+   "style": "direct to the viewer, quiet warning, mysterious"
+  },
+  {
+   "id": "33",
+   "who": "narrator",
+   "text": "पर हर रात, शटर गिरने के बाद... उस दुकान में एक अजीब चीज़ होती थी।",
+   "style": "dark turn, whisper, thriller"
+  },
+  {
+   "id": "34",
+   "who": "narrator",
+   "text": "बबलू भैया पहले दरवाज़ा देखते। फिर खिड़की। फिर ताला खोलते... और लाल कॉपी में, चुपचाप कुछ लिखते।",
+   "style": "step by step, tense, hushed"
+  },
+  {
+   "id": "35",
+   "who": "narrator",
+   "text": "एक रात, उनकी आठ साल की बेटी पिंकी... दबे पाँव, पीछे आकर खड़ी हो गई।",
+   "style": "whisper, soft suspense"
+  },
+  {
+   "id": "36",
+   "who": "pinky",
+   "text": "पापा... इस लाल कॉपी में क्या है?",
+   "style": "eight-year-old girl, soft, very curious, innocent",
+   "lead": "The speaker is PINKY, a sweet curious eight-year-old Indian girl speaking Hindi, a real small child voice."
+  },
+  {
+   "id": "37",
+   "who": "bablu",
+   "text": "इसमें? इसमें... भूत हैं बेटा। इसे कभी मत खोलना।",
+   "style": "father caught by surprise, nervous small laugh, then serious and low",
+   "lead": "The speaker is BABLU BHAIYA, an Indian neighbourhood cable TV man with a rough voice: first an excited young man of twenty-two, then a loud funny bossy man, and in the last lines a tired older father, slow, soft and full of regret."
+  },
+  {
+   "id": "38",
+   "who": "pinky",
+   "text": "कितने भूत हैं पापा?",
+   "style": "eight-year-old girl, whispering, wide eyes, scared and curious",
+   "lead": "The speaker is PINKY, a sweet curious eight-year-old Indian girl speaking Hindi, a real small child voice."
+  },
+  {
+   "id": "39",
+   "who": "narrator",
+   "text": "बबलू भैया हँसे नहीं। उन्होंने बस... कॉपी बंद कर दी।",
+   "style": "very quiet, chilling"
+  },
+  {
+   "id": "40",
+   "who": "narrator",
+   "text": "पिंकी को लगा, पापा मज़ाक़ कर रहे हैं। वो मज़ाक़... नहीं था।",
+   "style": "soft, then dark and slow"
+  },
+  {
+   "id": "41",
+   "who": "narrator",
+   "text": "सस्पेक्ट नंबर एक। छतरी!",
+   "style": "detective, strong, announcing"
+  },
+  {
+   "id": "42",
+   "who": "narrator",
+   "text": "दो हज़ार तीन में, आसमान से बिना तार वाला टी-वी उतरा। और उसे मोहल्ले में लाया कौन? बबलू भैया का अपना चेला... गुड्डू।",
+   "style": "dramatic, betrayal, a pause before the name"
+  },
+  {
+   "id": "43",
+   "who": "narrator",
+   "text": "गुड्डू ने अपने उस्ताद को क्यों छोड़ा? वो एक अलग ज़ख़्म है। वो फ़ाइल... इसके बाद खुलेगी।",
+   "style": "mysterious, teasing, slow"
+  },
+  {
+   "id": "44",
+   "who": "narrator",
+   "text": "पर दो हज़ार ग्यारह में भी, देश के क़रीब नौ करोड़ चालीस लाख घर... केबल से ही टी-वी देखते थे।",
+   "style": "factual, surprised, numbers very clear"
+  },
+  {
+   "id": "45",
+   "who": "narrator",
+   "text": "यानी छतरी ने चोट दी... पर जान नहीं ली। तो फिर, जान किसने ली?",
+   "style": "detective, doubt, building"
+  },
+  {
+   "id": "46",
+   "who": "narrator",
+   "text": "सस्पेक्ट नंबर दो। काला डिब्बा!",
+   "style": "detective, strong, announcing"
+  },
+  {
+   "id": "47",
+   "who": "narrator",
+   "text": "दो हज़ार ग्यारह में क़ानून बदला। और नवंबर दो हज़ार बारह से, बड़े शहरों में... बिना डिजिटल बॉक्स के, केबल वाला टी-वी बंद!",
+   "style": "serious news tone, strong last word"
+  },
+  {
+   "id": "48",
+   "who": "narrator",
+   "text": "लोग ख़ुश थे। पिक्चर साफ़ आएगी, चैनल ज़्यादा आएँगे। पूरे मोहल्ले में, बस एक आदमी था... जो ख़ुश नहीं था।",
+   "style": "light and happy, then slow and dark"
+  },
+  {
+   "id": "49",
+   "who": "narrator",
+   "text": "जो आदमी छतरी से नहीं डरा... वो हथेली जितने एक डिब्बे को देखकर, सफ़ेद पड़ गया।",
+   "style": "puzzled, tense, slow"
+  },
+  {
+   "id": "50",
+   "who": "narrator",
+   "text": "हर घर में डिब्बा, वो ख़ुद लगाते थे। और हर डिब्बे के साथ... उनका हाथ, थोड़ा और काँपता था।",
+   "style": "quiet, tense, thriller"
+  },
+  {
+   "id": "51",
+   "who": "narrator",
+   "text": "एक डिब्बा। दस डिब्बे। पूरे सौ डिब्बे।",
+   "style": "counting, slow, each one heavier"
+  },
+  {
+   "id": "52",
+   "who": "narrator",
+   "text": "फिर एक सुबह, कंपनी का लिफ़ाफ़ा आया। अंदर, महीने का हिसाब। और रक़म... पहले से, पाँच गुना!",
+   "style": "suspense, then shock on the last words"
+  },
+  {
+   "id": "53",
+   "who": "narrator",
+   "text": "रुकिए! यहीं पर, इस फ़ाइल का सबसे बड़ा सुराग़ है।",
+   "style": "stops suddenly, sharp, direct to the viewer"
+  },
+  {
+   "id": "54",
+   "who": "narrator",
+   "text": "मोहल्ला वही। तार वही। घर वही, पूरे सौ। तो फिर हिसाब... पाँच गुना कैसे हो गया?",
+   "style": "detective, listing clues, then a big puzzled question"
+  },
+  {
+   "id": "55",
+   "who": "pinkyb",
+   "text": "पापा, ये बिल तो ग़लत है! मैं कंपनी से बात करूँ?",
+   "style": "young woman of twenty-four, confident, protective, a little angry",
+   "lead": "The speaker is PINKY, a clever warm young Indian woman of twenty-four speaking Hindi to her father, natural."
+  },
+  {
+   "id": "56",
+   "who": "bablu",
+   "text": "नहीं बेटा। बिल... सही है।",
+   "style": "tired father, broken, very low, a long pause before the last words",
+   "lead": "The speaker is BABLU BHAIYA, an Indian neighbourhood cable TV man with a rough voice: first an excited young man of twenty-two, then a loud funny bossy man, and in the last lines a tired older father, slow, soft and full of regret."
+  },
+  {
+   "id": "57",
+   "who": "narrator",
+   "text": "और यही बात... सबसे डरावनी थी।",
+   "style": "whisper, chilling"
+  },
+  {
+   "id": "58",
+   "who": "narrator",
+   "text": "सस्पेक्ट नंबर तीन। मोबाइल!",
+   "style": "detective, strong, announcing"
+  },
+  {
+   "id": "59",
+   "who": "narrator",
+   "text": "सस्ता इंटरनेट आया। और पूरा टी-वी... लोगों की जेब में चला गया।",
+   "style": "matter of fact, light"
+  },
+  {
+   "id": "60",
+   "who": "narrator",
+   "text": "फिर फ़रवरी दो हज़ार उन्नीस से, केबल का नया हिसाब। एक सौ तीस रुपये की फ़ीस, और चैनल के पैसे अलग। ज़्यादातर लोगों का बिल... बढ़ गया।",
+   "style": "clear, factual, a small sigh"
+  },
+  {
+   "id": "61",
+   "who": "narrator",
+   "text": "और एक शाम, भाभी जी ने ख़ुद दरवाज़ा खटखटाया। इस बार... बबलू भैया का।",
+   "style": "slow, something is wrong"
+  },
+  {
+   "id": "62",
+   "who": "bhabhi",
+   "text": "बबलू भैया... एक काम था। वो... तार काट दो।",
+   "style": "housewife, older now, hesitating, ashamed, soft",
+   "lead": "The speaker is an Indian housewife of forty, lively, loud, very funny, natural; in her last line she is older, soft and ashamed."
+  },
+  {
+   "id": "63",
+   "who": "narrator",
+   "text": "वही तीन शब्द। पर इस बार... काँप कोई और रहा था।",
+   "style": "very slow, heavy, sad irony"
+  },
+  {
+   "id": "64",
+   "who": "sharma",
+   "text": "मेरी भी काट दे बेटा। और ये ले... घर के टमाटर।",
+   "style": "old uncle, guilty, kind, trying to smile, sad and funny",
+   "lead": "The speaker is SHARMA JI, an innocent excitable Indian uncle of fifty-five, very comic and natural."
+  },
+  {
+   "id": "65",
+   "who": "narrator",
+   "text": "सौ घर। फिर साठ। फिर तीस। फिर... नौ।",
+   "style": "counting down, slow, each one heavier, sad"
+  },
+  {
+   "id": "66",
+   "who": "narrator",
+   "text": "तो केस बंद? क़ातिल मोबाइल? नहीं! क्योंकि एक चीज़, अब भी नहीं जुड़ रही। वो... पाँच गुना।",
+   "style": "detective, quick, then stops, suspicious"
+  },
+  {
+   "id": "67",
+   "who": "narrator",
+   "text": "आपने जवाब पकड़ लिया? तो अभी कमेंट में लिख दीजिए। क्योंकि अब... ताला खुलने वाला है।",
+   "style": "challenging the viewer, friendly, then dark"
+  },
+  {
+   "id": "68",
+   "who": "narrator",
+   "text": "उस रात बिजली नहीं थी। पिंकी, दुकान का पुराना सामान समेट रही थी। और एक डिब्बे के नीचे... उसे एक चाबी मिली।",
+   "style": "hushed, slow thriller, discovery"
+  },
+  {
+   "id": "69",
+   "who": "narrator",
+   "text": "बीस साल पुराना ताला। एक आवाज़। और सामने... वही लाल कॉपी।",
+   "style": "barely breathing, very slow, tense"
+  },
+  {
+   "id": "70",
+   "who": "narrator",
+   "text": "उसे भूत वाली बात याद आई। उसने साँस रोकी। और पहला पन्ना... पलटा।",
+   "style": "whisper, maximum suspense"
+  },
+  {
+   "id": "71",
+   "who": "narrator",
+   "text": "पन्ने पर, नाम ही नाम थे। मोहल्ले के हर घर का नाम। पूरे सौ।",
+   "style": "quiet, puzzled, reading"
+  },
+  {
+   "id": "72",
+   "who": "narrator",
+   "text": "फिर उसने नीली कॉपी उठाई। वही महीना। वही मोहल्ला। पर नाम... सिर्फ़ बीस।",
+   "style": "slow, confused, then struck"
+  },
+  {
+   "id": "73",
+   "who": "narrator",
+   "text": "लाल में सौ। नीली में बीस। तो बाक़ी अस्सी घर... कहाँ गए?",
+   "style": "detective, building, every number clear"
+  },
+  {
+   "id": "74",
+   "who": "bablu",
+   "text": "वो अस्सी घर ही... भूत हैं बेटा।",
+   "style": "old father's voice from the dark, deep, broken, very slow",
+   "lead": "The speaker is BABLU BHAIYA, an Indian neighbourhood cable TV man with a rough voice: first an excited young man of twenty-two, then a loud funny bossy man, and in the last lines a tired older father, slow, soft and full of regret."
+  },
+  {
+   "id": "75",
+   "who": "narrator",
+   "text": "पीछे, बबलू भैया खड़े थे। हाथ में मोमबत्ती। और आँखें... झुकी हुई।",
+   "style": "soft shock, slow"
+  },
+  {
+   "id": "76",
+   "who": "narrator",
+   "text": "सौ घरों से पैसा आता था। पर ऊपर कंपनी को बताया जाता था... सिर्फ़ बीस। बाक़ी अस्सी, काग़ज़ पर थे ही नहीं!",
+   "style": "the big reveal, clear, strong, everything falls into place"
+  },
+  {
+   "id": "77",
+   "who": "bablu",
+   "text": "सब करते थे बेटा। पूरे देश में।",
+   "style": "old father, weak excuse, ashamed, quiet",
+   "lead": "The speaker is BABLU BHAIYA, an Indian neighbourhood cable TV man with a rough voice: first an excited young man of twenty-two, then a loud funny bossy man, and in the last lines a tired older father, slow, soft and full of regret."
+  },
+  {
+   "id": "78",
+   "who": "pinkyb",
+   "text": "सब करते थे पापा... इसीलिए तो, वो डिब्बा आया।",
+   "style": "young woman, hurt, honest, tears in her voice, slow",
+   "lead": "The speaker is PINKY, a clever warm young Indian woman of twenty-four speaking Hindi to her father, natural."
+  },
+  {
+   "id": "79",
+   "who": "narrator",
+   "text": "और ये सिर्फ़ कहानी नहीं है। अनुमान है, कि देश भर में, सौ में से क़रीब बीस घर ही... काग़ज़ पर दिखाए जाते थे।",
+   "style": "documentary, serious, struck by the number"
+  },
+  {
+   "id": "80",
+   "who": "narrator",
+   "text": "उस डिब्बे का एक काम था, साफ़ पिक्चर। और दूसरा काम... घर गिनना!",
+   "style": "sharp, the twist, strong last words"
+  },
+  {
+   "id": "81",
+   "who": "narrator",
+   "text": "हर डिब्बे का अपना नंबर। हर घर का अपना हिसाब। जिस दिन सौवाँ डिब्बा लगा... उस दिन अस्सी भूत, ज़िंदा हो गए।",
+   "style": "dramatic, building, chilling last words"
+  },
+  {
+   "id": "82",
+   "who": "narrator",
+   "text": "और जब डिब्बा लेना ही था, तो लोगों ने छतरी भी देख ली। फिर मोबाइल भी। दरवाज़ा एक बार खुला... तो बंद नहीं हुआ।",
+   "style": "everything connects, inevitable, rhythmic"
+  },
+  {
+   "id": "83",
+   "who": "narrator",
+   "text": "पिंकी ने पुराने पन्ने पलटे। पहला झूठ, सिर्फ़ एक घर का था। फिर पाँच। फिर बीस। फिर अस्सी।",
+   "style": "quiet, slow counting, sad"
+  },
+  {
+   "id": "84",
+   "who": "narrator",
+   "text": "झूठ भी, केबल की तरह फैलता है। एक घर से... दूसरे घर।",
+   "style": "wise, soft, memorable"
+  },
+  {
+   "id": "85",
+   "who": "narrator",
+   "text": "तो छतरी, डिब्बा, मोबाइल... इन सबने बस धक्का दिया। असली क़ातिल का नाम, कॉपी के पहले पन्ने पर था। सबसे ऊपर।",
+   "style": "dramatic verdict, building to the name"
+  },
+  {
+   "id": "86",
+   "who": "narrator",
+   "text": "बबलू। अपनी ही लिखावट में।",
+   "style": "the final hit, very slow, low, powerful"
+  },
+  {
+   "id": "87",
+   "who": "bablu",
+   "text": "उस रात मैंने, अस्सी घर नहीं छुपाए थे। मैंने... अपनी मौत छुपाई थी।",
+   "style": "old man, deep regret, nearly crying, very slow, honest",
+   "lead": "The speaker is BABLU BHAIYA, an Indian neighbourhood cable TV man with a rough voice: first an excited young man of twenty-two, then a loud funny bossy man, and in the last lines a tired older father, slow, soft and full of regret."
+  },
+  {
+   "id": "88",
+   "who": "narrator",
+   "text": "अगली शाम, बबलू भैया ने दुकान का शटर गिराया। सामने की छत से, कोई चुपचाप देख रहा था। गुड्डू।",
+   "style": "quiet, bittersweet, slow"
+  },
+  {
+   "id": "89",
+   "who": "narrator",
+   "text": "और उसके बाद, बबलू भैया को... किसी ने नहीं देखा।",
+   "style": "very soft, mysterious, empty"
+  },
+  {
+   "id": "90",
+   "who": "narrator",
+   "text": "अब सच। दो हज़ार अठारह में, पैसे वाले टी-वी के पंद्रह करोड़ दस लाख घर थे। दो हज़ार चौबीस तक, ग्यारह करोड़ दस लाख। यानी चार करोड़ घर... कम।",
+   "style": "clear documentary tone, numbers slow"
+  },
+  {
+   "id": "91",
+   "who": "narrator",
+   "text": "केबल वालों के संगठन के मुताबिक़, छह साल में क़रीब बहत्तर हज़ार केबल वाले बंद हुए। और पाँच लाख सतहत्तर हज़ार से ज़्यादा नौकरियाँ गईं।",
+   "style": "documentary tone, serious, struck by the numbers"
+  },
+  {
+   "id": "92",
+   "who": "narrator",
+   "text": "अट्ठाईस हज़ार केबल वालों से पूछा गया। सौ में से तिरानवे ने कहा... कमाई घट गई।",
+   "style": "documentary, honest, soft at the end"
+  },
+  {
+   "id": "93",
+   "who": "narrator",
+   "text": "बबलू भैया, पिंकी और ये मोहल्ला, हमारी कल्पना हैं। पर वो छुपाए हुए घर... सच में थे।",
+   "style": "honest, gentle, then firm"
+  },
+  {
+   "id": "94",
+   "who": "narrator",
+   "text": "तो सबक़? धंधे को, बाहर वाला बाद में मारता है। पहले मारता है वो झूठ... जो हम अपनी ही कॉपी में लिखते हैं।",
+   "style": "wise, strong, slow last line"
+  },
+  {
+   "id": "95",
+   "who": "narrator",
+   "text": "अब बताइए, आपके केबल वाले का नाम क्या था? और उसने कौन सा मैच, आख़िरी ओवर में काटा था? कमेंट में लिखिए।",
+   "style": "friendly, playful, inviting"
+  },
+  {
+   "id": "96",
+   "who": "narrator",
+   "text": "और जाने से पहले... एक आख़िरी चीज़।",
+   "style": "stops suddenly, low, mysterious"
+  },
+  {
+   "id": "97",
+   "who": "narrator",
+   "text": "वो दुकान, बरसों से बंद है। शटर पर ज़ंग है। तो फिर हर रात... उसके नीचे से, ये हरी रोशनी किसकी आती है?",
+   "style": "whisper, thriller, slow, a chilling question"
+  },
+  {
+   "id": "98",
+   "who": "narrator",
+   "text": "जवाब, अगली फ़ाइल में है। सब्सक्राइब कर लीजिए। क्योंकि अब बारी... छतरी वाले की है।",
+   "style": "light, then dark thriller ending"
+  }
+ ],
+ "takes": [
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "name": "nh"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "18",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "29",
+    "32",
+    "33",
+    "34",
+    "35",
+    "39",
+    "40",
+    "41",
+    "42"
+   ],
+   "name": "n1"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "63",
+    "65",
+    "66",
+    "67",
+    "68",
+    "69",
+    "70",
+    "71"
+   ],
+   "name": "n2"
+  },
+  {
+   "who": "narrator",
+   "voice": "Charon",
+   "ids": [
+    "72",
+    "73",
+    "75",
+    "76",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84",
+    "85",
+    "86",
+    "88",
+    "89",
+    "90",
+    "91",
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "97",
+    "98"
+   ],
+   "name": "n3"
+  },
+  {
+   "who": "bablu",
+   "voice": "Algenib",
+   "name": "bablu",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "bhabhi",
+   "voice": "Gacrux",
+   "name": "bhabhi",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "sharma",
+   "voice": "Sadachbia",
+   "name": "sharma",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "pinky",
+   "voice": "Leda",
+   "name": "pinky",
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "who": "pinkyb",
+   "voice": "Kore",
+   "name": "pinkyb",
+   "model": "gemini-3.1-flash-tts-preview"
+  }
+ ]
+}
