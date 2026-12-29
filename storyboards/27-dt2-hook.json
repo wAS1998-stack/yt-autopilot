@@ -1,0 +1,129 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "a",
+   "text": "रात के ग्यारह बजे, मोहल्ले में, एक अजनबी आता है! बारिश नहीं है। फिर भी, हाथ में छाता है!",
+   "style": "proud, dramatic introduction, big energy, then the last words turn dark",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "2",
+   "who": "a",
+   "text": "वो एक दरवाज़ा खटखटाता है। पाँच मिनट रुकता है। और अगली सुबह, उस घर की छत से, छतरी ग़ायब!",
+   "style": "fast and tense, then shock on the word gayab, strong and clear",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "3",
+   "who": "a",
+   "text": "एक घर, फिर दस, फिर सौ! पूरे मोहल्ले का आसमान, ख़ाली!",
+   "style": "three fast sharp hits, each one higher and louder, then the last sentence is a warning",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "4",
+   "who": "a",
+   "text": "किसी ने उसका चेहरा नहीं देखा। पर हर घर में, जाते-जाते, उसने एक ही सवाल पूछा। गुड्डू का हाथ, अब कैसा है?",
+   "style": "soft and curious at first, then sudden fear, the question is chilling",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "5",
+   "who": "a",
+   "text": "और जिस रात गुड्डू ने, उसकी लाल कॉपी खोली, सारे नाम कटे हुए थे। बस एक नाम, बचा था। गुड्डू!",
+   "style": "shock, strong and clear, fast, a hard stop, then the name shouted",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "6",
+   "who": "a",
+   "text": "नमस्ते! ये है किस्सा फ़ाइल्स। पिछली फ़ाइल में, एक बंद दुकान के नीचे से, हरी रोशनी आ रही थी। आज, वो शटर उठेगा।",
+   "style": "strong confident host, big energy, then low and sharp",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "7",
+   "who": "a",
+   "text": "डी टी एच वाले को, किसने मारा? मुफ़्त वाली छतरी? मोबाइल? ख़ुद कंपनी? या वो, छाते वाला?",
+   "style": "three fast sharp questions, then a hard stop, then very low and mysterious",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "8",
+   "who": "a",
+   "text": "सुराग़ एक ही है। वो सवाल। हाथ, अब कैसा है? इसे भूलिएगा मत।",
+   "style": "a strong warning, big energy, every word clear",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "1",
+   "who": "b",
+   "text": "रात के ग्यारह बजे, मोहल्ले में, एक अजनबी आता है! बारिश नहीं है। फिर भी, हाथ में छाता है!",
+   "style": "excited storyteller speaking to a big crowd, loud, high energy, fast, then a sudden scary drop on the last words",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "2",
+   "who": "b",
+   "text": "वो एक दरवाज़ा खटखटाता है। पाँच मिनट रुकता है। और अगली सुबह, उस घर की छत से, छतरी ग़ायब!",
+   "style": "excited storyteller speaking to a big crowd, fast, rising higher and higher, the last word shouted in shock",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "3",
+   "who": "b",
+   "text": "एक घर, फिर दस, फिर सौ! पूरे मोहल्ले का आसमान, ख़ाली!",
+   "style": "excited, fast, rising, almost shouting the third number, then a sudden scary drop",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "4",
+   "who": "b",
+   "text": "किसी ने उसका चेहरा नहीं देखा। पर हर घर में, जाते-जाते, उसने एक ही सवाल पूछा। गुड्डू का हाथ, अब कैसा है?",
+   "style": "excited storyteller speaking to a big crowd, scared and amazed, high voice, then the question like a creepy old man",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "5",
+   "who": "b",
+   "text": "और जिस रात गुड्डू ने, उसकी लाल कॉपी खोली, सारे नाम कटे हुए थे। बस एक नाम, बचा था। गुड्डू!",
+   "style": "excited, fast, rising higher and higher, a hard stop, then the name screamed",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "6",
+   "who": "b",
+   "text": "नमस्ते! ये है किस्सा फ़ाइल्स। पिछली फ़ाइल में, एक बंद दुकान के नीचे से, हरी रोशनी आ रही थी। आज, वो शटर उठेगा।",
+   "style": "very happy confident show host, loud, high energy, then a dark promise",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "7",
+   "who": "b",
+   "text": "डी टी एच वाले को, किसने मारा? मुफ़्त वाली छतरी? मोबाइल? ख़ुद कंपनी? या वो, छाते वाला?",
+   "style": "show host naming suspects, loud, high energy, each question higher than the last, then the last one deep and scary",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  },
+  {
+   "id": "8",
+   "who": "b",
+   "text": "सुराग़ एक ही है। वो सवाल। हाथ, अब कैसा है? इसे भूलिएगा मत।",
+   "style": "excited show host, loud, high energy, a playful warning",
+   "lead": "The speaker is a famous Hindi crime story narrator on YouTube: deep, rich, very dramatic male voice, full of suspense, strong ups and downs, a short sharp stop at every comma, never flat, never slow without reason."
+  }
+ ],
+ "takes": [
+  {
+   "who": "a",
+   "voice": "Charon",
+   "name": "ha"
+  },
+  {
+   "who": "b",
+   "voice": "Charon",
+   "name": "hb"
+  }
+ ]
+}
