@@ -1,0 +1,11 @@
+{
+ "raw": true,
+ "ref_width": 1024,
+ "style": "Everything else stays exactly as in the given picture. No text, no letters, no religious items, no temples, no towers.",
+ "pictures": {
+  "d16b": {
+   "prompt": "This is an edit of the given picture. Keep the camera, the night, the houses around, the glowing threads and the comic ink style exactly the same. Change only this: The small building in the middle no longer stands alone. It is now a long low old Indian street shop with a sloping red tin roof, a completely blank wooden board above two rusty rolling shutters, a black plastic water tank on the roof, an old bicycle and wooden crates in front, a leaning electric pole beside it, and small brick houses and a big tree built directly against it on the left and on the right. The green light comes only from the narrow gap under its shutters and is much weaker, a small green shine on the ground in front of the shop. The pointed tower far behind is now a plain leafy tree.",
+   "ref": "library/93718a25f2fdbe4bb03d.jpg"
+  }
+ }
+}
