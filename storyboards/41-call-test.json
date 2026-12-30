@@ -1,0 +1,57 @@
+{
+ "gemini": "gemini-3.8-flash-lite-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "n",
+   "style": "dramatic opening, big energy, tense, strong and clear",
+   "text": "रात के एक बजे! Papa का phone बजा!"
+  },
+  {
+   "id": "2",
+   "who": "s",
+   "style": "a young man crying and panicking on a phone call, begging, fast, breathless",
+   "text": "Papa! मैं बहुत बड़ी मुसीबत में हूँ! जल्दी, पचास हज़ार भेज दो!"
+  },
+  {
+   "id": "3",
+   "who": "m",
+   "style": "a terrified Indian mother, almost crying, fast and loud",
+   "text": "हाय राम! सुनिए, जल्दी भेजिए ना!"
+  },
+  {
+   "id": "4",
+   "who": "d",
+   "style": "a scared teenage girl, slow, confused, voice trembling, the last words in shock",
+   "text": "Papa... भैया तो, अपने कमरे में सो रहा है!"
+  },
+  {
+   "id": "5",
+   "who": "n",
+   "style": "fast sharp question to the viewer, big energy, each choice higher",
+   "text": "पैसे भेजोगे? या call काटोगे?"
+  }
+ ],
+ "takes": [
+  {
+   "who": "n",
+   "voice": "Charon",
+   "name": "tn"
+  },
+  {
+   "who": "s",
+   "voice": "Puck",
+   "name": "ts"
+  },
+  {
+   "who": "m",
+   "voice": "Aoede",
+   "name": "tm"
+  },
+  {
+   "who": "d",
+   "voice": "Leda",
+   "name": "td"
+  }
+ ]
+}
