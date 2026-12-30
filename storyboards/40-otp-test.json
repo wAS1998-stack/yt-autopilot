@@ -1,0 +1,47 @@
+{
+ "gemini": "gemini-3.8-flash-lite-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "n",
+   "style": "dramatic opening, big energy, tense, strong and clear",
+   "text": "रात के एक बजे! दरवाज़े पर, courier वाला!"
+  },
+  {
+   "id": "2",
+   "who": "c",
+   "style": "a very polite, too sweet delivery man, smiling voice, a little hurry",
+   "text": "नमस्ते sir! आपका parcel है। बस, एक OTP बता दीजिए!"
+  },
+  {
+   "id": "3",
+   "who": "n",
+   "style": "suspense, strong whisper but clear, then sharp",
+   "text": "पर आपने तो, कुछ मँगवाया ही नहीं!"
+  },
+  {
+   "id": "4",
+   "who": "c",
+   "style": "the same man, now impatient, cold and threatening",
+   "text": "जल्दी कीजिए sir। वरना, पैसे कट जाएँगे!"
+  },
+  {
+   "id": "5",
+   "who": "n",
+   "style": "fast sharp question to the viewer, big energy, each choice higher",
+   "text": "OTP दोगे? या दरवाज़ा बंद करोगे?"
+  }
+ ],
+ "takes": [
+  {
+   "who": "n",
+   "voice": "Charon",
+   "name": "on"
+  },
+  {
+   "who": "c",
+   "voice": "Puck",
+   "name": "oc"
+  }
+ ]
+}
