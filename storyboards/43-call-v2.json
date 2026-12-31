@@ -1,0 +1,57 @@
+{
+ "gemini": "gemini-3.8-flash-tts",
+ "lines": [
+  {
+   "id": "1",
+   "who": "n",
+   "style": "an energetic Hindi storyteller opening a suspense story, strong, clear and warm, a small pause after the first sentence, the second sentence rising with tension",
+   "text": "रात के एक बजे! Papa का phone बजा!"
+  },
+  {
+   "id": "2",
+   "who": "s",
+   "style": "a young man on a phone call, scared and crying, pleading with his father, natural and believable, urgent but every word clear",
+   "text": "Papa! मैं बहुत बड़ी मुसीबत में हूँ! जल्दी, पचास हज़ार भेज दो!"
+  },
+  {
+   "id": "3",
+   "who": "m",
+   "style": "a worried Indian mother, frightened, pleading softly but urgently, natural, not shouting",
+   "text": "हाय राम! सुनिए, जल्दी भेजिए ना!"
+  },
+  {
+   "id": "4",
+   "who": "d",
+   "style": "a teenage girl, slow and confused, a little scared, natural, a pause after the first word, the last words said in disbelief",
+   "text": "Papa... भैया तो, अपने कमरे में सो रहा है!"
+  },
+  {
+   "id": "5",
+   "who": "n",
+   "style": "the same storyteller, slow and heavy, asking the viewer a serious question, a clear pause between the two questions",
+   "text": "पैसे भेजोगे? या call काटोगे?"
+  }
+ ],
+ "takes": [
+  {
+   "who": "n",
+   "voice": "Charon",
+   "name": "un"
+  },
+  {
+   "who": "s",
+   "voice": "Puck",
+   "name": "us"
+  },
+  {
+   "who": "m",
+   "voice": "Aoede",
+   "name": "um"
+  },
+  {
+   "who": "d",
+   "voice": "Leda",
+   "name": "ud"
+  }
+ ]
+}
